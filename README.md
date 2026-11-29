@@ -4,7 +4,7 @@ ModelRouter 研究长程 **单 Agent** 执行中的模型与 Provider 原生推�
 
 ModelRouter 是面向长程 Agent 任务的模型、推理档位与成本研究项目。
 
-**当前最终口径**：下方摘要采用Model-only 2026-11-29 12:52:47 +08、联合2026-11-29 11:55:32 +08与历史2026-11-30 02:38:16 +08正式导出；历史2项运行、0项未开始，联合72项维持既定排除。
+**当前最终口径**：下方摘要采用Model-only 2026-11-30 02:55:37 +08、联合2026-11-29 11:55:32 +08与历史2026-11-30 02:38:16 +08正式导出；历史2项运行、0项未开始，联合72项维持既定排除。
 
 **现场读数（2026-11-30 02:32:00 +08）**：1154474、1154475、3373702、3578341存活，17898监听；`train-fasttext/laya_original_on`与`train-fasttext/laya_trained_off`仍由现有Harbor运行。
 
@@ -12,7 +12,7 @@ ModelRouter 是面向长程 Agent 任务的模型、推理档位与成本研究�
 
 **账户端点恢复记录（2026-11-29 05:11:12 +08起）**：现有控制器`/proc/1154474/fd/5`与`fd/3`共用原memfd；主Agent将统一配置中既有`luna-oneapi`对象以6686字节写入该memfd，`ProviderRegistry.select_active_endpoint('luna','gpt-6-luna',('luna-colink','luna-codegoai'))`已返回`luna-oneapi`。旧`filter-js-from-html`两条Trial `8fe13cef-810a-4f9f-bf06-f7da6b87c585`与`f89ed1f5-8f80-4fbf-ae02-3b8adca318a8`分别记录`luna-colink` HTTP403 `This account only allows Codex official clients`与`luna-codegoai` HTTP401 `Invalid token`，两者属于账户可用性故障；响应保存在对应私有`provider_responses/*-0.sse`与`*-0.retry-001.sse`。后续真实`mailman`恢复中，job `mailman--laya_original_on--s42--infrastructure-recovery-2/mailman__BMvJeF5`的`laya_original_on` Seed42 Trial `b8bc7f34-2444-4722-9dd5-ecdd734b5f7f`的teacher decision `...-3`于05:17:12、generator decision `...-4`于05:18:29，均为`attempt_index=1`、`gpt-6-luna`、4096输出、`luna-oneapi` HTTP403，耗时63448.625ms／62342.955ms；job `mailman--laya_trained_off--s42--infrastructure-recovery-2/mailman__LE2seLZ`的`laya_trained_off` Seed42 Trial `85dbb31c-fb4e-4d7d-9079-4ae6456a1926`的generator decision `...-3`于05:18:32同为`attempt_index=1`、high/4096、`luna-oneapi` HTTP403，耗时62789.378ms。三条均`max_extra_retries=100`、`retry_scheduled=true`、`usage_status=MISSING`、Token与`cost_usd`为`null`；对应115字节响应均为`{"error":{"message":"openai_error","type":"bad_response_status_code","param":"","code":"bad_response_status_code"}}`。两份Harbor `result.json`的原始reward0对应`NonZeroAgentExitCodeError`与最终HTTP401，正式状态仍`NOT_EVALUATED`，不计正常断言Reward0；此前成功事件的用量和参考费继续保留。当前账户池为`luna-colink`403、`luna-oneapi`403、`luna-codegoai`401，第三端点已接入但尚不可用。现有Router最多2并发继续沿单题恢复入口运行。
 
-**RQ1运行状态（Model-only正式快照2026-11-29 12:52:47；联合Seed43正式快照2026-11-29 11:55:32；历史Seed42正式快照2026-11-30 02:38:16）**：[Model-only Seed43报告](our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)覆盖2136个位置，2136项已结束；有效Reward为718/587，缺有效评分766，Verifier依赖失败65，3512个Trial，已知模型与教师参考费合计$83.91832863，3438次请求费用未知，额外重试16379次，技术恢复1375次/1373个位置。联合957项：885项结束、0项运行、72项未开始；Reward276/193，缺有效评分416，1061个Trial，已知参考费$28.15977205，费用未知840，技术恢复176/146。历史1513项：1511项结束、2项运行、0项未开始；Reward504/534，缺有效评分467，Verifier依赖失败6，3568个Trial，已知模型与教师参考费合计$76.41433625，2076次请求费用未知，额外重试7414次，技术恢复1237/861个位置。历史逐项状态沿最新 `per_episode.csv` 保留。
+**RQ1运行状态（Model-only正式快照2026-11-30 02:55:37；联合Seed43正式快照2026-11-29 11:55:32；历史Seed42正式快照2026-11-30 02:38:16）**：[Model-only Seed43报告](our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)覆盖2136个位置，2136项已结束；有效Reward为718/587，缺有效评分766，Verifier依赖失败65，3512个Trial，已知模型与教师参考费合计$83.91832863，3438次请求费用未知，额外重试16379次，技术恢复1375次/1373个位置。联合957项：885项结束、0项运行、72项未开始；Reward276/193，缺有效评分416，1061个Trial，已知参考费$28.15977205，费用未知840，技术恢复176/146。历史1513项：1511项结束、2项运行、0项未开始；Reward504/534，缺有效评分467，Verifier依赖失败6，3568个Trial，已知模型与教师参考费合计$76.41433625，2076次请求费用未知，额外重试7414次，技术恢复1237/861个位置。历史逐项状态沿最新 `per_episode.csv` 保留。
 
 联合公开七项已按观察器2026-11-28 06:50:38 +08复同步，正式汇总仍为276／193、缺有效评分416、Trial1061；当前联合72项未开始由9个既定排除任务×8个Laya/Kev Router策略组成，不是等待队列；本机06:54:26复读确认Worker33729、SSH33731存活，17897由verge-mih监听。
 
