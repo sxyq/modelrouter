@@ -88,6 +88,9 @@ def recovery_reason(path, restored_providers=()):
         return interruption
     error = trial.get("error") or {}
     kind, message = error.get("exception_type"), error.get("exception_message", "")
+    if (kind == "AttributeError" and message == "'NoneType' object has no attribute 'raw'"
+            and "_set_timeout" in error.get("exception_traceback", "")):
+        return "PROVIDER_RESPONSE_EOF"
     if restored_providers and kind in ("NonZeroAgentExitCodeError", "HTTPError") and trial.get("reward") is None:
         request = next((e for e in reversed(events) if e.get("episode_id") == trial["trial_id"]
                         and e["event"] == "ERROR" and e.get("role") == "generator"), {})
@@ -107,6 +110,8 @@ def recovery_reason(path, restored_providers=()):
                 return "PROVIDER_ACCESS_RESTORED"
     if kind == "PermissionError" and "/proc/self/fd/" in message:
         return "PRIVATE_CONFIG_DESCRIPTOR_UNAVAILABLE"
+    if "FileExistsError" in message and "provider_responses" in message:
+        return "PROVIDER_CAPTURE_COLLISION"
     if kind == "NonZeroAgentExitCodeError" and any(e.get("episode_id") == trial["trial_id"]
             and e["event"] == "AGENT_OUTPUT_LIMIT" for e in events):
         return "AGENT_OUTPUT_LIMIT_NO_VALID_REWARD"

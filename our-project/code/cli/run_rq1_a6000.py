@@ -39,6 +39,10 @@ for index, config_path in enumerate(payload['configs']):
         command += ['--restored-provider', model]
     for task in payload['excluded_tasks']:
         command += ['--exclude-task', task]
+    for task in payload['tasks']:
+        command += ['--task', task]
+    for strategy in payload['strategies']:
+        command += ['--strategy', strategy]
     export = Path(tempfile.mkdtemp(prefix='rq1-watch-export.', dir=root / '.runtime'))
     def observe(pid):
         return subprocess.Popen(command + ['--watch-pids', str(pid), '--watch-interval',
@@ -84,6 +88,8 @@ def main():
     parser.add_argument('--recover-infrastructure', action='store_true', help='Run the existing one-time recovery for the first batch')
     parser.add_argument('--restored-provider', action='append', default=[], help='Resume failures for an exact model ID after its account recovers')
     parser.add_argument('--exclude-task', action='append', default=[], help='Leave these tasks out of resumed batches')
+    parser.add_argument('--task', action='append', default=[], help='Include a task in the batch command')
+    parser.add_argument('--strategy', action='append', default=[], help='Include a strategy in the batch command')
     parser.add_argument('--proxy-for-pid', type=int, nargs='+', help='Reconnect the proxy; exit when all these existing batches end')
     parser.add_argument('--proxy-after-pid', type=int, help='Let the current local proxy finish before reconnecting')
     parser.add_argument('--proxy-worker', action='store_true', help=argparse.SUPPRESS)
@@ -137,6 +143,7 @@ def main():
                             'attach_pid': args.attach_pid,
                             'recover_infrastructure': args.recover_infrastructure,
                             'restored_providers': args.restored_provider, 'excluded_tasks': args.exclude_task,
+                            'tasks': args.task, 'strategies': args.strategy,
                             'revision': revision, 'credentials': credentials}), text=True)
     raise SystemExit(result.returncode)
 
