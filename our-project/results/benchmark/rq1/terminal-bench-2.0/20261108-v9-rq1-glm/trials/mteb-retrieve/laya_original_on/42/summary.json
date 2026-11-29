@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1868.242930604145,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "62ddf426-da9c-4ff1-bb68-0bd58dd56f34",
+  "latest_trial_duration_sec": 903.410775,
+  "selected_trial_known_reference_usd": 0.00978736,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 5,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "75569144-c0c5-4a74-ab0b-e2d654505bbd",
@@ -100,7 +116,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "EnvironmentStartTimeoutError"
+      "error_type": "EnvironmentStartTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "ba538a27-f26b-470c-a133-367396806318",
@@ -117,9 +144,23 @@
         "agent_execution": 209.239,
         "verifier": 58.226934
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00048348,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00048348,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 2
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": 401,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/mteb-retrieve/laya_original_on/42/jobs/mteb-retrieve--laya_original_on--s42--infrastructure-recovery-3/mteb-retrieve__2KV5trX/verifier/reward.txt",

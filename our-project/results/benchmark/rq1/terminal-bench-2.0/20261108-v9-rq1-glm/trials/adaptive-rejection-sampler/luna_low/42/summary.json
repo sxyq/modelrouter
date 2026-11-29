@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1573.688496319577,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.02192924,
+  "latest_trial_id": "afb193c6-d9ab-4f28-898c-1ba0ca5561e7",
+  "latest_trial_duration_sec": 806.321081,
+  "selected_trial_known_reference_usd": 0.01272642,
+  "selected_trial_reference_usd": 0.01272642,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.01272642,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,20 @@
         "agent_execution": 283.334147,
         "verifier": 37.877238
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0050945,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0050945,
+      "reference_cost_usd": 0.0050945,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "c86ee11e-1885-441e-a297-3bf0f32455ce",
@@ -100,9 +118,23 @@
         "agent_execution": 335.582844,
         "verifier": 33.050019
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00410832,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00410832,
+      "reference_cost_usd": 0.00410832,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/adaptive-rejection-sampler/luna_low/42/jobs/adaptive-rejection-sampler--luna_low--s42--infrastructure-recovery-2/adaptive-rejection-sampler__pCxGuS6/verifier/reward.txt",

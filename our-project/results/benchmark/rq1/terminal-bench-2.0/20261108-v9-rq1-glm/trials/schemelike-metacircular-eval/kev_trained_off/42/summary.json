@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1425.8045560903847,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "e8984d5c-b926-4ff3-95a1-b1fb358d2bfe",
+  "latest_trial_duration_sec": 916.461077,
+  "selected_trial_known_reference_usd": 0.3510928,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -57,7 +62,7 @@
   "physical_kv_sharing": "UNKNOWN",
   "evidence_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/schemelike-metacircular-eval/kev_trained_off/42",
   "trial_id": "e8984d5c-b926-4ff3-95a1-b1fb358d2bfe",
-  "official_reward": 0.0,
+  "official_reward": null,
   "technical_fault": "PROVIDER_REQUEST_FAILED",
   "raw_verifier_rewards": [
     {
@@ -83,7 +88,18 @@
         "agent_execution": 13.537533,
         "verifier": null
       },
-      "error_type": "URLError"
+      "error_type": "URLError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "fd1eade7-fcd6-4580-918d-a071f13b61d6",
@@ -100,11 +116,23 @@
         "agent_execution": 418.477104,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.08024200000000001,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.08024200000000001,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "NOT_EVALUATED",
-  "failed_provider_http_status": 524,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/schemelike-metacircular-eval/kev_trained_off/42/jobs/schemelike-metacircular-eval--kev_trained_off--s42--infrastructure-recovery-2/schemelike-metacircular-eval__cGF3aiQ/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 58.822272,

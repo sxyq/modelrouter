@@ -48,6 +48,11 @@
   "harness_command_wall_s": 635.0752583723515,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "24d49b15-87fd-4187-87fd-49d7f4e74709",
+  "latest_trial_duration_sec": 547.076239,
+  "selected_trial_known_reference_usd": 0.11956469,
+  "selected_trial_reference_usd": 0.11956469,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.11956469,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 3.660034,
         "verifier": null
       },
-      "error_type": "URLError"
+      "error_type": "URLError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "2d1a9c88-7ff9-458f-ba91-04db05a3a21d",
@@ -100,11 +116,23 @@
         "agent_execution": 7.732098,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/make-mips-interpreter/laya_trained_off/42/jobs/make-mips-interpreter--laya_trained_off--s42--infrastructure-recovery-2/make-mips-interpreter__hNnrpBy/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 56.808827,

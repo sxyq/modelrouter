@@ -48,6 +48,11 @@
   "harness_command_wall_s": 235.7136146351695,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "200d9c32-c0f9-4fd9-af54-b78500331392",
+  "latest_trial_duration_sec": 188.945326,
+  "selected_trial_known_reference_usd": 0.008068200000000001,
+  "selected_trial_reference_usd": 0.008068200000000001,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.008068200000000001,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,11 +88,23 @@
         "agent_execution": 6.805185,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/db-wal-recovery/rule_sticky/42/jobs/db-wal-recovery--rule_sticky--s42--infrastructure-recovery-1/db-wal-recovery__pGASRBw/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 24.595648,

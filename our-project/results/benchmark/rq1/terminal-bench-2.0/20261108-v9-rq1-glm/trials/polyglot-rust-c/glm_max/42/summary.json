@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1024.2062893863767,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.03111862,
+  "latest_trial_id": "f9f79149-4958-40b0-b767-c4e12497627c",
+  "latest_trial_duration_sec": 577.572202,
+  "selected_trial_known_reference_usd": 0.02892047,
+  "selected_trial_reference_usd": 0.02892047,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.02892047,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "f8413d77-9aa9-4a03-bc76-b9aa5be04c86",
@@ -100,9 +116,21 @@
         "agent_execution": 393.403419,
         "verifier": null
       },
-      "error_type": "ProviderResponseError"
+      "error_type": "ProviderResponseError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.00219815,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00219815,
+      "reference_cost_usd": 0.00219815,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/polyglot-rust-c/glm_max/42/jobs/polyglot-rust-c--glm_max--s42--infrastructure-recovery-2/polyglot-rust-c__AZr8xKA/verifier/reward.txt",

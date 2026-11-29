@@ -39,6 +39,11 @@
   "harness_command_wall_s": 5408.055330425501,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "3618b746-bd3f-47da-a82c-11708759fb2d",
+  "latest_trial_duration_sec": 3668.827786,
+  "selected_trial_known_reference_usd": 0.05569244,
+  "selected_trial_reference_usd": 0.05569244,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.05569244,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -74,7 +79,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "b5a0831d-d3f3-4996-8bc0-8cc864e6b7ed",
@@ -91,9 +107,21 @@
         "agent_execution": 1678.52149,
         "verifier": null
       },
-      "error_type": "RemoteDisconnected"
+      "error_type": "RemoteDisconnected",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.05073432,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.05073432,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/schemelike-metacircular-eval/luna_max/42/jobs/schemelike-metacircular-eval--luna_max--s42--infrastructure-recovery-2/schemelike-metacircular-eval__VpReVTT/verifier/reward.txt",

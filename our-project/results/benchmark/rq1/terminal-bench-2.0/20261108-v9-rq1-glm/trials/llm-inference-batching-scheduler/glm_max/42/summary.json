@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2044.387431519106,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "b056d53e-9823-4c01-92e1-7cb794bef960",
+  "latest_trial_duration_sec": 1903.011913,
+  "selected_trial_known_reference_usd": 0.09205339,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 2,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "ac50a381-bf4c-46be-a76f-9ced31b68286",
@@ -100,7 +116,18 @@
         "agent_execution": 6.333775,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "f22b2d2d-993c-4a07-b363-499e758a68a8",
@@ -117,11 +144,25 @@
         "agent_execution": 1.151817,
         "verifier": 32.552824
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 429,
+  "failed_provider_http_status": 503,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/llm-inference-batching-scheduler/glm_max/42/jobs/llm-inference-batching-scheduler--glm_max--s42--infrastructure-recovery-3/llm-inference-batching-scheduler__QgzDoUE/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 58.396095,

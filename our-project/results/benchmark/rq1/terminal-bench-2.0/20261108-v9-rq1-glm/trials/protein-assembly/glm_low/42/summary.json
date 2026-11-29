@@ -48,6 +48,11 @@
   "harness_command_wall_s": 3528.659045325592,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "76b57b28-3fdb-4e65-8444-e2293254f5bd",
+  "latest_trial_duration_sec": 1449.532624,
+  "selected_trial_known_reference_usd": 0.02921209,
+  "selected_trial_reference_usd": 0.02921209,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.02921209,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "2d3989be-81b4-45f8-bc54-4601a75285c7",
@@ -100,7 +116,18 @@
         "agent_execution": 7.022383,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "b4327bfe-59d3-4d30-aa66-d6bb5bf5e481",
@@ -117,7 +144,20 @@
         "agent_execution": 1.965327,
         "verifier": 43.958717
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "f4b7a14e-ed96-4ed5-b404-3d25baf2fc44",
@@ -134,11 +174,25 @@
         "agent_execution": 1800.086604,
         "verifier": 33.360984
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 429,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/protein-assembly/glm_low/42/jobs/protein-assembly--glm_low--s42--infrastructure-recovery-4/protein-assembly__KvetatF/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 48.71744,

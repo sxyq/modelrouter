@@ -48,6 +48,11 @@
   "harness_command_wall_s": 900.2791469804943,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "1a458899-c302-40a2-a83d-6944c4f12e46",
+  "latest_trial_duration_sec": 847.585835,
+  "selected_trial_known_reference_usd": 0.02930999,
+  "selected_trial_reference_usd": 0.02930999,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.02930999,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,11 +88,23 @@
         "agent_execution": 11.631141,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 429,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/sqlite-with-gcov/glm_high/42/jobs/sqlite-with-gcov--glm_high--s42--infrastructure-recovery-1/sqlite-with-gcov__XSyeLQG/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 54.762926,

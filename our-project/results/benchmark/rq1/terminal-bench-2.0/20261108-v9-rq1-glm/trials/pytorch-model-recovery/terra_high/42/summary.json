@@ -39,6 +39,11 @@
   "harness_command_wall_s": 3011.102283138782,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.1507376,
+  "latest_trial_id": "1e1a41b9-9086-4d3f-9361-a55cec3b3713",
+  "latest_trial_duration_sec": 1082.254113,
+  "selected_trial_known_reference_usd": 0.060751400000000004,
+  "selected_trial_reference_usd": 0.060751400000000004,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.060751400000000004,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -74,7 +79,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "bc1b37c7-e7f2-494d-86da-3a31f50c9e61",
@@ -91,7 +107,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "EnvironmentStartTimeoutError"
+      "error_type": "EnvironmentStartTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "edf337b9-59b6-4140-8750-8ffc6cde645f",
@@ -108,9 +135,21 @@
         "agent_execution": 261.126861,
         "verifier": 900.102639
       },
-      "error_type": "VerifierTimeoutError"
+      "error_type": "VerifierTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.0899862,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0899862,
+      "reference_cost_usd": 0.0899862,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/pytorch-model-recovery/terra_high/42/jobs/pytorch-model-recovery--terra_high--s42--infrastructure-recovery-3/pytorch-model-recovery__DZxVTfj/verifier/reward.txt",

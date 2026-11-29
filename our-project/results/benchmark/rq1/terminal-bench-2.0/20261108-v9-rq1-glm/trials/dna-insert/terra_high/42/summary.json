@@ -48,6 +48,11 @@
   "harness_command_wall_s": 4690.325578102842,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "e0a96759-ff8d-42f7-a345-ba88e4907db0",
+  "latest_trial_duration_sec": 251.481942,
+  "selected_trial_known_reference_usd": 0.0436496,
+  "selected_trial_reference_usd": 0.0436496,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.0436496,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "9b15583b-0cf9-4350-8bbc-d6ff1ae567d1",
@@ -100,7 +116,20 @@
         "agent_execution": 270.463775,
         "verifier": 67.843966
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0489628,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0489628,
+      "reference_cost_usd": 0.0489628,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "1698d026-16d5-4fd3-ad5c-019a56f7483a",
@@ -117,7 +146,20 @@
         "agent_execution": 1799.52883,
         "verifier": 202.934631
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "94cd0839-a9de-458c-80c2-549b68220b87",
@@ -134,11 +176,25 @@
         "agent_execution": 1784.376041,
         "verifier": 56.295929
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0318892,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0318892,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/dna-insert/terra_high/42/jobs/dna-insert--terra_high--s42--infrastructure-recovery-4/dna-insert__ifieK5j/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 26.236185,

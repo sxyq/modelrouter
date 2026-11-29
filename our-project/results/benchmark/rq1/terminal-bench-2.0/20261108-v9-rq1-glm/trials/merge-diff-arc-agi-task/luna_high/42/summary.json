@@ -39,6 +39,11 @@
   "harness_command_wall_s": 2273.8307144008577,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "2152e049-9b43-4b6b-a729-106c9657629f",
+  "latest_trial_duration_sec": 720.547742,
+  "selected_trial_known_reference_usd": 0.00938764,
+  "selected_trial_reference_usd": 0.00938764,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.00938764,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -74,9 +79,23 @@
         "agent_execution": 900.049898,
         "verifier": 609.785295
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00258938,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00258938,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/merge-diff-arc-agi-task/luna_high/42/jobs/merge-diff-arc-agi-task--luna_high--s42--infrastructure-recovery-1/merge-diff-arc-agi-task__PpiCgTV/verifier/reward.txt",

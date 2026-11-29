@@ -39,6 +39,11 @@
   "harness_command_wall_s": 1428.3942920397967,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "7d40d407-e7d4-4757-81b4-1ff5ccfebc12",
+  "latest_trial_duration_sec": 717.592957,
+  "selected_trial_known_reference_usd": 0.00873996,
+  "selected_trial_reference_usd": 0.00873996,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.00873996,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -74,7 +79,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "EnvironmentStartTimeoutError"
+      "error_type": "EnvironmentStartTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "db629e8f-a83a-479a-8568-42cf3b98ccd9",
@@ -91,9 +107,21 @@
         "agent_execution": 60.159305,
         "verifier": null
       },
-      "error_type": "ProviderResponseError"
+      "error_type": "ProviderResponseError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.0002667,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0002667,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/hf-model-inference/luna_max/42/jobs/hf-model-inference--luna_max--s42--infrastructure-recovery-2/hf-model-inference__H5gaKSz/verifier/reward.txt",

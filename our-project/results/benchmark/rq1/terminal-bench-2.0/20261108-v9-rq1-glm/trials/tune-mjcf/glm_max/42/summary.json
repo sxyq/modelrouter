@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1368.9310549851507,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "5d5457c4-7b48-4180-b089-89130fcb802f",
+  "latest_trial_duration_sec": 1031.620484,
+  "selected_trial_known_reference_usd": 0.03248943,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 2.849793,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "f4ba0c4a-3b1c-4abb-8bf9-4174a1f2e12f",
@@ -100,11 +116,25 @@
         "agent_execution": 144.5085,
         "verifier": 93.202551
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00445832,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00445832,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 503,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/tune-mjcf/glm_max/42/jobs/tune-mjcf--glm_max--s42--infrastructure-recovery-2/tune-mjcf__RmybCHE/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 22.75036,

@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1403.1524193137884,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "17a11eca-d308-48b2-863f-e3b7ef8fd9ef",
+  "latest_trial_duration_sec": 1316.247307,
+  "selected_trial_known_reference_usd": 0.16643376,
+  "selected_trial_reference_usd": 0.16643376,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.16643376,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "53ff3a89-1625-42ac-aadd-58af23ff1725",
@@ -100,11 +116,23 @@
         "agent_execution": 35.712643,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.003249,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.003249,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 520,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/extract-moves-from-video/rule_sticky/42/jobs/extract-moves-from-video--rule_sticky--s42--infrastructure-recovery-2/extract-moves-from-video__W8kSRZL/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 81.49782,

@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1168.6764584034681,
   "teacher_known_reference_usd": 0.00043769999999999996,
   "reference_cost_usd": null,
+  "latest_trial_id": "db40ca96-d699-42ba-83a8-ede7a4495d5d",
+  "latest_trial_duration_sec": 254.830895,
+  "selected_trial_known_reference_usd": null,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -57,7 +62,7 @@
   "physical_kv_sharing": "UNKNOWN",
   "evidence_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/winning-avg-corewars/laya_original_on/42",
   "trial_id": "db40ca96-d699-42ba-83a8-ede7a4495d5d",
-  "official_reward": 0.0,
+  "official_reward": null,
   "technical_fault": "PROVIDER_REQUEST_FAILED",
   "raw_verifier_rewards": [
     {
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "8c67f488-f46d-4d75-9b7a-4e149487c74b",
@@ -100,11 +116,23 @@
         "agent_execution": 863.718477,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.02050369,
+      "teacher_known_reference_usd": 0.00043769999999999996,
+      "known_reference_usd": 0.02094139,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "NOT_EVALUATED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/winning-avg-corewars/laya_original_on/42/jobs/winning-avg-corewars--laya_original_on--s42--infrastructure-recovery-2/winning-avg-corewars__BcHfP4S/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 49.650416,

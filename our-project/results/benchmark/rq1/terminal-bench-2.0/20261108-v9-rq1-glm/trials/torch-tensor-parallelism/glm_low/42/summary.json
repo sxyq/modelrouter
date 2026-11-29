@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2450.023959795013,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "f2289861-2bf1-4a82-b53d-b63e5b3a7459",
+  "latest_trial_duration_sec": 1253.442853,
+  "selected_trial_known_reference_usd": 0.01025754,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 30.663656,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.000214,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.000214,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "627e56a8-ac71-4767-8afa-694f58a8456f",
@@ -100,11 +116,25 @@
         "agent_execution": 900.118035,
         "verifier": 166.009902
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00744013,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00744013,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 2
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 429,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/torch-tensor-parallelism/glm_low/42/jobs/torch-tensor-parallelism--glm_low--s42--infrastructure-recovery-2/torch-tensor-parallelism__4MuuBWZ/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 61.189675,

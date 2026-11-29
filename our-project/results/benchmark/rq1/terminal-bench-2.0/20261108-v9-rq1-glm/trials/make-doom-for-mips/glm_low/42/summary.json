@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2264.6791260708123,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "1053dc8f-326e-4891-ad89-6b4172cac80c",
+  "latest_trial_duration_sec": 1066.848154,
+  "selected_trial_known_reference_usd": 0.03527772,
+  "selected_trial_reference_usd": 0.03527772,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.03527772,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 11.504921,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "f0c7191c-a0fa-40dc-a2f0-dc045bd00e64",
@@ -100,11 +116,25 @@
         "agent_execution": 900.051747,
         "verifier": 79.893079
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.10676084,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.10676084,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 2
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 429,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/make-doom-for-mips/glm_low/42/jobs/make-doom-for-mips--glm_low--s42--infrastructure-recovery-2/make-doom-for-mips__8GZwXj4/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 58.379978,

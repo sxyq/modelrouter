@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1732.6449594087899,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "65a83adc-719f-4eef-ae07-e8260865f82d",
+  "latest_trial_duration_sec": 1643.50636,
+  "selected_trial_known_reference_usd": 0.12684098,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 8,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 3.052096,
         "verifier": null
       },
-      "error_type": "URLError"
+      "error_type": "URLError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "4c85f8a5-dbe7-466b-8810-a58bba36e866",
@@ -100,11 +116,23 @@
         "agent_execution": 9.00036,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": 401,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/compile-compcert/laya_trained_on/42/jobs/compile-compcert--laya_trained_on--s42--infrastructure-recovery-2/compile-compcert__osCoeWk/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 38.869371,

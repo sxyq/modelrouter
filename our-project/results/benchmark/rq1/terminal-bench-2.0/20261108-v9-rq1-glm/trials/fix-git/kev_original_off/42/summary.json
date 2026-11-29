@@ -48,6 +48,11 @@
   "harness_command_wall_s": 827.6728838048875,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "f061663e-c6da-423a-9e87-e16c1d67aba5",
+  "latest_trial_duration_sec": 405.861362,
+  "selected_trial_known_reference_usd": 0.0005534,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -57,7 +62,7 @@
   "physical_kv_sharing": "UNKNOWN",
   "evidence_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/fix-git/kev_original_off/42",
   "trial_id": "f061663e-c6da-423a-9e87-e16c1d67aba5",
-  "official_reward": 0.0,
+  "official_reward": null,
   "technical_fault": null,
   "raw_verifier_rewards": [
     {
@@ -83,9 +88,23 @@
         "agent_execution": 299.645648,
         "verifier": 81.062014
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00647318,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00647318,
+      "reference_cost_usd": 0.00647318,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "NOT_EVALUATED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/fix-git/kev_original_off/42/jobs/fix-git--kev_original_off--s42--infrastructure-recovery-1/fix-git__FWF7d8L/verifier/reward.txt",

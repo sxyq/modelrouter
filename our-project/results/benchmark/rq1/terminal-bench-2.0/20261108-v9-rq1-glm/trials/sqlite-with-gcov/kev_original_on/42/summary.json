@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1643.033424422145,
   "teacher_known_reference_usd": 0.0016712,
   "reference_cost_usd": null,
+  "latest_trial_id": "bd9862d4-7e1f-48d7-b713-fa96344a8e1a",
+  "latest_trial_duration_sec": 1222.019242,
+  "selected_trial_known_reference_usd": 0.00319458,
+  "selected_trial_reference_usd": 0.00319458,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.00319458,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 13.830793,
         "verifier": null
       },
-      "error_type": "URLError"
+      "error_type": "URLError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "430063b8-01bf-4f0d-9713-7da0eb5658fd",
@@ -100,9 +116,23 @@
         "agent_execution": 294.205672,
         "verifier": 30.43116
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0014807800000000001,
+      "teacher_known_reference_usd": 0.0003954,
+      "known_reference_usd": 0.00187618,
+      "reference_cost_usd": 0.00187618,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/sqlite-with-gcov/kev_original_on/42/jobs/sqlite-with-gcov--kev_original_on--s42--infrastructure-recovery-2/sqlite-with-gcov__V2c6AsM/verifier/reward.txt",

@@ -39,6 +39,11 @@
   "harness_command_wall_s": 2740.1812105104327,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.08869424,
+  "latest_trial_id": "68d4ba4b-b723-4670-bb48-81af2bbcddba",
+  "latest_trial_duration_sec": 1539.615473,
+  "selected_trial_known_reference_usd": 0.03421894,
+  "selected_trial_reference_usd": 0.03421894,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.03421894,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -74,9 +79,23 @@
         "agent_execution": 900.102976,
         "verifier": 251.686733
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0544753,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0544753,
+      "reference_cost_usd": 0.0544753,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/make-doom-for-mips/luna_high/42/jobs/make-doom-for-mips--luna_high--s42--infrastructure-recovery-1/make-doom-for-mips__kSAWRoJ/verifier/reward.txt",

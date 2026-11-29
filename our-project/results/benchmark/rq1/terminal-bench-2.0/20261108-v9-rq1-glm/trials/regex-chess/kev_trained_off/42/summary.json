@@ -48,6 +48,11 @@
   "harness_command_wall_s": 3988.0038247760385,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "9295c57b-2348-4e51-ac42-bdec6b719d36",
+  "latest_trial_duration_sec": 3707.599101,
+  "selected_trial_known_reference_usd": 0.0041118000000000005,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "4a7e8d0a-28a6-4198-af76-32356f92e2a7",
@@ -100,11 +116,23 @@
         "agent_execution": 230.67426,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.0036452,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0036452,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 524,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/regex-chess/kev_trained_off/42/jobs/regex-chess--kev_trained_off--s42--infrastructure-recovery-2/regex-chess__TcfwmJi/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 70.49535,

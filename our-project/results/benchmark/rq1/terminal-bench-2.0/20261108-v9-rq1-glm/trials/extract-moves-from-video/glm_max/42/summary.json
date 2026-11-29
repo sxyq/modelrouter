@@ -48,6 +48,11 @@
   "harness_command_wall_s": 3742.232252852991,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "a67ba09a-f042-413f-bb06-9d0462460e86",
+  "latest_trial_duration_sec": 2306.00635,
+  "selected_trial_known_reference_usd": 0.0472997,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "9b4784bc-915d-4c13-8363-bf14ca58bfe7",
@@ -100,7 +116,18 @@
         "agent_execution": 1051.201219,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.00636433,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00636433,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "7e9fc4d5-35e5-4366-b9d3-308de348093f",
@@ -117,11 +144,25 @@
         "agent_execution": 1.207734,
         "verifier": 279.697893
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 429,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/extract-moves-from-video/glm_max/42/jobs/extract-moves-from-video--glm_max--s42--infrastructure-recovery-3/extract-moves-from-video__UqN3Wwd/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 57.716113,

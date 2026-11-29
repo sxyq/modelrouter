@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1855.042687477544,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.06031216,
+  "latest_trial_id": "0dbd75c9-186f-46d4-a0c9-31436884c7fd",
+  "latest_trial_duration_sec": 557.428861,
+  "selected_trial_known_reference_usd": 0.01494058,
+  "selected_trial_reference_usd": 0.01494058,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.01494058,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "8f97c577-d49d-40bd-a5ae-5728cc891c03",
@@ -100,9 +116,21 @@
         "agent_execution": 343.488831,
         "verifier": 900.101518
       },
-      "error_type": "VerifierTimeoutError"
+      "error_type": "VerifierTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.04537158,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.04537158,
+      "reference_cost_usd": 0.04537158,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/pytorch-model-cli/rule_sticky/42/jobs/pytorch-model-cli--rule_sticky--s42--infrastructure-recovery-2/pytorch-model-cli__fA9NsLo/verifier/reward.txt",

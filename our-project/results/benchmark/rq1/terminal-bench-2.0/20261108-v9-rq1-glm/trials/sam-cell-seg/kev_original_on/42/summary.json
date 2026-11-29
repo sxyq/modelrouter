@@ -31,23 +31,28 @@
   "error_type": "NonZeroAgentExitCodeError",
   "execution_status": "UNKNOWN",
   "effort_comparison_eligible": true,
-  "episode_wall_s": 573.522798,
+  "episode_wall_s": 461.523786,
   "generator_known_reference_usd": 0.0023146,
   "execution_environment": {
-    "episode_id": "3daade6b-012d-4519-b678-cd3cdfed5c52",
+    "episode_id": "2360130c-c862-4bb7-8b5a-227f2b33bde8",
     "qemu_pid": 3832028,
     "machine": "q35,accel=kvm",
     "vm_cpus": 16,
     "vm_memory_mib": 40960,
-    "timestamp": "2026-11-29T10:38:01.687871+00:00",
-    "monotonic_ns": 16613025467609279,
+    "timestamp": "2026-11-29T19:23:32.827443+00:00",
+    "monotonic_ns": 16644556607180615,
     "event": "EXECUTION_ENVIRONMENT"
   },
-  "harbor_trial_count": 3,
-  "attempts_wall_s": 2178.798927,
-  "harness_command_wall_s": 2193.6348732765764,
+  "harbor_trial_count": 4,
+  "attempts_wall_s": 2640.322713,
+  "harness_command_wall_s": 2660.0130655188113,
   "teacher_known_reference_usd": 0.0002196,
   "reference_cost_usd": null,
+  "latest_trial_id": "2360130c-c862-4bb7-8b5a-227f2b33bde8",
+  "latest_trial_duration_sec": 461.523786,
+  "selected_trial_known_reference_usd": null,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -56,8 +61,8 @@
   "complete_cost_usd": null,
   "physical_kv_sharing": "UNKNOWN",
   "evidence_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/sam-cell-seg/kev_original_on/42",
-  "trial_id": "3daade6b-012d-4519-b678-cd3cdfed5c52",
-  "official_reward": 0.0,
+  "trial_id": "2360130c-c862-4bb7-8b5a-227f2b33bde8",
+  "official_reward": null,
   "technical_fault": null,
   "raw_verifier_rewards": [
     {
@@ -66,7 +71,7 @@
   ],
   "provider_output_budget_exceeded_requests": 0,
   "latest_output_budget_exceeded_requests": 0,
-  "outside_harbor_wall_s": 14.835946276576578,
+  "outside_harbor_wall_s": 19.690352518811324,
   "previous_attempts": [
     {
       "trial_id": "c44a5f71-adf7-4ff1-ad7f-2a6484349e0a",
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "6f5761dc-8e03-43ac-b3d7-0b6f160db153",
@@ -100,24 +116,68 @@
         "agent_execution": 140.2443,
         "verifier": 1428.798993
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0023146,
+      "teacher_known_reference_usd": 0.0002196,
+      "known_reference_usd": 0.0025342,
+      "reference_cost_usd": 0.0025342,
+      "unknown_cost_requests": 0
+    },
+    {
+      "trial_id": "3daade6b-012d-4519-b678-cd3cdfed5c52",
+      "job_name": "sam-cell-seg--kev_original_on--s42--infrastructure-recovery-2",
+      "trial_dir": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/sam-cell-seg/kev_original_on/42/jobs/sam-cell-seg--kev_original_on--s42--infrastructure-recovery-2/sam-cell-seg__REqzKdo",
+      "status": "NOT_EVALUATED",
+      "reward": null,
+      "started_at": "2026-11-29T10:36:12.405098Z",
+      "finished_at": "2026-11-29T10:45:45.927896Z",
+      "duration_sec": 573.522798,
+      "phase_wall_s": {
+        "environment_setup": 109.254211,
+        "agent_setup": 0.000264,
+        "agent_execution": 82.016116,
+        "verifier": 368.124884
+      },
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "NOT_EVALUATED",
   "failed_provider_http_status": 401,
-  "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/sam-cell-seg/kev_original_on/42/jobs/sam-cell-seg--kev_original_on--s42--infrastructure-recovery-2/sam-cell-seg__REqzKdo/verifier/reward.txt",
+  "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/sam-cell-seg/kev_original_on/42/jobs/sam-cell-seg--kev_original_on--s42--infrastructure-recovery-3/sam-cell-seg__u2dhE8E/verifier/reward.txt",
   "phase_wall_s": {
-    "environment_setup": 109.254211,
-    "agent_setup": 0.000264,
-    "agent_execution": 82.016116,
-    "verifier": 368.124884
+    "environment_setup": 111.29723,
+    "agent_setup": 0.000197,
+    "agent_execution": 78.753095,
+    "verifier": 257.71768
   },
-  "generator_requests": 5,
+  "generator_requests": 6,
   "teacher_requests": 1,
-  "provider_attempt_count": 8,
-  "provider_retry_count": 2,
+  "provider_attempt_count": 11,
+  "provider_retry_count": 4,
   "provider_retry_stop_reasons": {
-    "NON_RECOVERABLE": 1
+    "NON_RECOVERABLE": 2
   },
   "provider_attempts": [
     {
@@ -176,9 +236,66 @@
       "actual_billed_cost_usd": null,
       "role": "generator",
       "decision_id": "3daade6b-012d-4519-b678-cd3cdfed5c52-0"
+    },
+    {
+      "attempt_index": 0,
+      "request_model_id": "gpt-6-luna",
+      "requested_native_effort": "low",
+      "http_status": 403,
+      "error_type": "HTTPError",
+      "response_status": null,
+      "finish_reason": null,
+      "latency_ms": 1029.0324743837118,
+      "retry_wait_sec": 0.0,
+      "retry_stop_reason": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cost_usd": null,
+      "actual_billed_cost_usd": null,
+      "role": "generator",
+      "decision_id": "2360130c-c862-4bb7-8b5a-227f2b33bde8-0"
+    },
+    {
+      "attempt_index": 1,
+      "request_model_id": "gpt-6-luna",
+      "requested_native_effort": "low",
+      "http_status": 403,
+      "error_type": "HTTPError",
+      "response_status": null,
+      "finish_reason": null,
+      "latency_ms": 64357.71957971156,
+      "retry_wait_sec": 0.0,
+      "retry_stop_reason": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cost_usd": null,
+      "actual_billed_cost_usd": null,
+      "role": "generator",
+      "decision_id": "2360130c-c862-4bb7-8b5a-227f2b33bde8-0"
+    },
+    {
+      "attempt_index": 2,
+      "request_model_id": "gpt-6-luna",
+      "requested_native_effort": "low",
+      "http_status": 401,
+      "error_type": "HTTPError",
+      "response_status": null,
+      "finish_reason": null,
+      "latency_ms": 1233.5824761539698,
+      "retry_wait_sec": 0,
+      "retry_stop_reason": "NON_RECOVERABLE",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cost_usd": null,
+      "actual_billed_cost_usd": null,
+      "role": "generator",
+      "decision_id": "2360130c-c862-4bb7-8b5a-227f2b33bde8-0"
     }
   ],
-  "technical_recovery_count": 1,
+  "technical_recovery_count": 2,
   "started_tool_calls": 0,
   "completed_tool_calls": 4,
   "latest_trial_known_reference_usd": null,
@@ -187,31 +304,39 @@
   "latest_trial_completion_tokens": null,
   "latest_trial_known_tokens": 0,
   "latest_trial_usage_unknown_requests": 1,
-  "unknown_provider_cost_requests": 1,
+  "unknown_provider_cost_requests": 2,
   "prompt_tokens": null,
   "completion_tokens": null,
   "known_prompt_tokens": 12252,
   "known_completion_tokens": 2618,
-  "usage_unknown_requests": 1,
+  "usage_unknown_requests": 2,
   "generator_known_tokens": 12986,
   "teacher_known_tokens": 1884,
   "reasoning_tokens": null,
   "reported_cache_read_tokens": null,
   "known_cache_read_tokens": 0,
-  "cache_read_unknown_records": 1,
+  "cache_read_unknown_records": 2,
   "reported_cache_write_tokens": null,
-  "cache_write_unknown_records": 1,
-  "router_wall_s": 58.73495678789914,
-  "initial_gpu_queue_wait_s": 0.00021171942353248596,
-  "router_known_input_tokens": 35588,
-  "router_known_output_tokens": 1564,
+  "cache_write_unknown_records": 2,
+  "router_wall_s": 70.61824627406895,
+  "initial_gpu_queue_wait_s": 0.0003082640469074249,
+  "router_known_input_tokens": 41947,
+  "router_known_output_tokens": 1878,
   "router_usage_unknown_decisions": 0,
-  "router_cpu_time_sec": 58.73081199999979,
-  "router_gpu_wait_s": 0.00020409375429153442,
-  "router_transfer_s": 47.77201565168798,
+  "router_cpu_time_sec": 70.61015299999963,
+  "router_gpu_wait_s": 0.0003176182508468628,
+  "router_transfer_s": 57.886284654960036,
   "teacher_wall_s": 7.629116592928767,
-  "generator_wall_s": 144.95125893875957,
+  "generator_wall_s": 211.5730020981282,
   "selected_actions": [
+    {
+      "provider": "codegoai",
+      "model": "gpt-6-luna",
+      "revision": "latest",
+      "native_effort": "low",
+      "action_id": "gpt-6-luna:low",
+      "pool": "Reasoning"
+    },
     {
       "provider": "codegoai",
       "model": "gpt-6-luna",
@@ -383,6 +508,28 @@
       "cost_status": "VERIFIED_OFFICIAL_STANDARD_SHORT_CONTEXT",
       "cache_cost_policy": "Missing cache counts stay null; corresponding input uses the ordinary input rate",
       "reasoning_cost_policy": "Reasoning is included in completion tokens and charged once"
+    },
+    {
+      "role": "generator",
+      "request_model_id": "gpt-6-luna",
+      "returned_model_id": null,
+      "requested_native_effort": "low",
+      "returned_native_effort": null,
+      "native_effort_status": null,
+      "sent_effort_parameter": null,
+      "protocol": null,
+      "stream": null,
+      "requested_max_output_tokens": null,
+      "reported_max_output_tokens": null,
+      "finish_reason": null,
+      "http_status": 401,
+      "physical_backend_identity_status": null,
+      "provider_endpoint_id": null,
+      "identity_status": null,
+      "cost_source": null,
+      "cost_status": "UNKNOWN",
+      "cache_cost_policy": null,
+      "reasoning_cost_policy": null
     },
     {
       "role": "generator",

@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1872.2014199532568,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "a1187776-61e4-4557-9b12-80e3ffe7fea7",
+  "latest_trial_duration_sec": 695.495428,
+  "selected_trial_known_reference_usd": 0.19751718000000001,
+  "selected_trial_reference_usd": 0.19751718000000001,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.19751718000000001,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 83.438474,
         "verifier": null
       },
-      "error_type": "URLError"
+      "error_type": "URLError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.02168336,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.02168336,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "dbd8b283-6d7f-4669-a821-d63454b247eb",
@@ -100,9 +116,23 @@
         "agent_execution": 900.206248,
         "verifier": 103.128204
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_REPORT_ABSENT",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0888472,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0888472,
+      "reference_cost_usd": 0.0888472,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/build-cython-ext/rule_sticky/42/jobs/build-cython-ext--rule_sticky--s42--infrastructure-recovery-2/build-cython-ext__DHqUJKW/verifier/reward.txt",

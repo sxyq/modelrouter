@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2134.4085433278233,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "72eb31b2-8f06-4de6-a1d2-9b733bb00643",
+  "latest_trial_duration_sec": 831.240474,
+  "selected_trial_known_reference_usd": 0.04804876,
+  "selected_trial_reference_usd": 0.04804876,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.04804876,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "EnvironmentStartTimeoutError"
+      "error_type": "EnvironmentStartTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "d92bbe42-7e04-41d1-b517-1609097128a4",
@@ -100,7 +116,18 @@
         "agent_execution": 551.931618,
         "verifier": null
       },
-      "error_type": "RemoteDisconnected"
+      "error_type": "RemoteDisconnected",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.0050795,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0050795,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "88c3a250-bf0c-46bc-9c76-9ab3beb79398",
@@ -117,11 +144,25 @@
         "agent_execution": 1.256492,
         "verifier": 42.68702
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 403,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/custom-memory-heap-crash/glm_max/42/jobs/custom-memory-heap-crash--glm_max--s42--infrastructure-recovery-3/custom-memory-heap-crash__BQUEeYD/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 61.100384,

@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1776.6832848545164,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "55d17b19-b45e-48d5-a07a-762f4891e792",
+  "latest_trial_duration_sec": 456.785779,
+  "selected_trial_known_reference_usd": 0.0063862699999999994,
+  "selected_trial_reference_usd": 0.0063862699999999994,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.0063862699999999994,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 247.654059,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.0033128,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0033128,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "c9a72411-63e9-4b9f-bed8-f0bfc9feaa8d",
@@ -100,7 +116,20 @@
         "agent_execution": 900.022676,
         "verifier": 12.749866
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00349858,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00349858,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 2
     },
     {
       "trial_id": "513eba49-d230-461c-814e-5dafe73ce15a",
@@ -117,11 +146,23 @@
         "agent_execution": 0.008449,
         "verifier": null
       },
-      "error_type": "PermissionError"
+      "error_type": "PermissionError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 429,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/configure-git-webserver/glm_low/42/jobs/configure-git-webserver--glm_low--s42--infrastructure-recovery-3/configure-git-webserver__2Wfj2sB/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 60.299432,

@@ -48,6 +48,11 @@
   "harness_command_wall_s": 3582.8765147551894,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "f3779735-181c-4967-856d-443f069e343f",
+  "latest_trial_duration_sec": 412.711165,
+  "selected_trial_known_reference_usd": 0.0406174,
+  "selected_trial_reference_usd": 0.0406174,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.0406174,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "102add73-dd57-442b-a85d-abf5a304dddf",
@@ -100,7 +116,18 @@
         "agent_execution": 138.177646,
         "verifier": 900.101362
       },
-      "error_type": "VerifierTimeoutError"
+      "error_type": "VerifierTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.0311234,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0311234,
+      "reference_cost_usd": 0.0311234,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "28e4eaa9-1a77-4e8d-a398-84dc3b7badcf",
@@ -117,9 +144,23 @@
         "agent_execution": 1800.132117,
         "verifier": 175.797751
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.06510339999999999,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.06510339999999999,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 5
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/filter-js-from-html/terra_high/42/jobs/filter-js-from-html--terra_high--s42--infrastructure-recovery-3/filter-js-from-html__rLx5vFS/verifier/reward.txt",

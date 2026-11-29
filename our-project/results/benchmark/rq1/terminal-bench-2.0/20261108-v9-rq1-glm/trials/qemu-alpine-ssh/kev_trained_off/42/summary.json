@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2065.2955589387566,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.5383532,
+  "latest_trial_id": "c5bda4ff-d4ce-4ca6-85a4-94b3d2835c6f",
+  "latest_trial_duration_sec": 977.621971,
+  "selected_trial_known_reference_usd": 0.2210422,
+  "selected_trial_reference_usd": 0.2210422,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.2210422,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,9 +88,23 @@
         "agent_execution": 900.105728,
         "verifier": 137.573153
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.317311,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.317311,
+      "reference_cost_usd": 0.317311,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/qemu-alpine-ssh/kev_trained_off/42/jobs/qemu-alpine-ssh--kev_trained_off--s42--infrastructure-recovery-1/qemu-alpine-ssh__qRJVhPW/verifier/reward.txt",

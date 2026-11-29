@@ -48,6 +48,11 @@
   "harness_command_wall_s": 3575.0317575894296,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "01f105f1-66a4-4949-9534-b40db8a5ee94",
+  "latest_trial_duration_sec": 1562.340611,
+  "selected_trial_known_reference_usd": 0.01556216,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -57,7 +62,7 @@
   "physical_kv_sharing": "UNKNOWN",
   "evidence_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/rstan-to-pystan/glm_max/42",
   "trial_id": "01f105f1-66a4-4949-9534-b40db8a5ee94",
-  "official_reward": 0.0,
+  "official_reward": null,
   "technical_fault": null,
   "raw_verifier_rewards": [
     {
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "28b550a0-e837-4e3b-9f5b-ac66eb4fcaab",
@@ -100,7 +116,18 @@
         "agent_execution": 6.795189,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "c6baa9e3-04ac-4276-827c-5ff5b42c57ea",
@@ -117,7 +144,20 @@
         "agent_execution": 1.410815,
         "verifier": 38.861317
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "832af8c1-4a45-4fc0-b59a-6c1799d7c97c",
@@ -134,11 +174,25 @@
         "agent_execution": 1788.948262,
         "verifier": 32.540265
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "NOT_EVALUATED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": 403,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/rstan-to-pystan/glm_max/42/jobs/rstan-to-pystan--glm_max--s42--infrastructure-recovery-4/rstan-to-pystan__dPnoHtA/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 49.364481,

@@ -48,6 +48,11 @@
   "harness_command_wall_s": 3190.825352936983,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "14002e9d-3c8c-43e2-b03a-f9e80ffcba14",
+  "latest_trial_duration_sec": 1000.192123,
+  "selected_trial_known_reference_usd": 0.00180318,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,20 @@
         "agent_execution": 900.039431,
         "verifier": 31.408782
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.016005600000000002,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.016005600000000002,
+      "reference_cost_usd": 0.016005600000000002,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "00ddd6af-ff8a-442e-bf51-d091b240c1f9",
@@ -100,9 +118,23 @@
         "agent_execution": 900.093937,
         "verifier": 209.574742
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.01795536,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.01795536,
+      "reference_cost_usd": 0.01795536,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/adaptive-rejection-sampler/luna_max/42/jobs/adaptive-rejection-sampler--luna_max--s42--infrastructure-recovery-2/adaptive-rejection-sampler__uZpUTLG/verifier/reward.txt",

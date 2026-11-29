@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2016.1700909044594,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.13042056,
+  "latest_trial_id": "c5142544-94d1-4134-bb8a-277aaf3d1562",
+  "latest_trial_duration_sec": 616.511108,
+  "selected_trial_known_reference_usd": 0.06743692,
+  "selected_trial_reference_usd": 0.06743692,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.06743692,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "4308716c-ff94-4df7-b120-0aebab1702f7",
@@ -100,9 +116,21 @@
         "agent_execution": 406.253793,
         "verifier": 900.086705
       },
-      "error_type": "VerifierTimeoutError"
+      "error_type": "VerifierTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.06298364000000001,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.06298364000000001,
+      "reference_cost_usd": 0.06298364000000001,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/filter-js-from-html/rule_sticky/42/jobs/filter-js-from-html--rule_sticky--s42--infrastructure-recovery-2/filter-js-from-html__3mtrJAF/verifier/reward.txt",

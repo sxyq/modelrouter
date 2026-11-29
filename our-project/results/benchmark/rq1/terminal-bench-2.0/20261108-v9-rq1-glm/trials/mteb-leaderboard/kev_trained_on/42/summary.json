@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1088.7570035699755,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "63437d55-d9ec-46e2-86a1-1472bc985d7f",
+  "latest_trial_duration_sec": 465.701283,
+  "selected_trial_known_reference_usd": 0.2126712,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -57,7 +62,7 @@
   "physical_kv_sharing": "UNKNOWN",
   "evidence_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/mteb-leaderboard/kev_trained_on/42",
   "trial_id": "63437d55-d9ec-46e2-86a1-1472bc985d7f",
-  "official_reward": 0.0,
+  "official_reward": null,
   "technical_fault": "PROVIDER_REQUEST_FAILED",
   "raw_verifier_rewards": [
     {
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "e4275a12-b15d-4a87-92b9-1396d2508b76",
@@ -100,9 +116,21 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "EnvironmentStartTimeoutError"
+      "error_type": "EnvironmentStartTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "NOT_EVALUATED",
   "failed_provider_http_status": 401,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/mteb-leaderboard/kev_trained_on/42/jobs/mteb-leaderboard--kev_trained_on--s42--infrastructure-recovery-2/mteb-leaderboard__dMtZPay/verifier/reward.txt",

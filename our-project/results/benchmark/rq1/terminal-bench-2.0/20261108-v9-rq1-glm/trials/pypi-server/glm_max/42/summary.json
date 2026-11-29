@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1040.2652667500079,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "91190dd2-eb6f-429a-a558-417f580db408",
+  "latest_trial_duration_sec": 982.064459,
+  "selected_trial_known_reference_usd": 0.04046337,
+  "selected_trial_reference_usd": 0.04046337,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.04046337,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "be1dcba6-a2e0-4bb5-881e-a4b4b7ad4d80",
@@ -100,11 +116,23 @@
         "agent_execution": 8.026773,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 429,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/pypi-server/glm_max/42/jobs/pypi-server--glm_max--s42--infrastructure-recovery-2/pypi-server__3SnTwnw/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 61.650025,

@@ -48,6 +48,11 @@
   "harness_command_wall_s": 4603.283938186243,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "21e6e9ce-af09-442e-8ac2-5711f5dea572",
+  "latest_trial_duration_sec": 1133.855809,
+  "selected_trial_known_reference_usd": 0.01891011,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 362.995764,
         "verifier": null
       },
-      "error_type": "URLError"
+      "error_type": "URLError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.01559128,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.01559128,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "275807b7-e20f-4405-bebf-8d2a95e200b6",
@@ -100,7 +116,20 @@
         "agent_execution": 900.038374,
         "verifier": 117.6888
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.02820141,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.02820141,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "747730f1-4e50-465c-b4fa-2f655d0c2e80",
@@ -117,7 +146,20 @@
         "agent_execution": 895.07863,
         "verifier": 24.867984
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00908881,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00908881,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "4314b021-63b6-4265-972e-0ad2548f233c",
@@ -134,11 +176,25 @@
         "agent_execution": 897.706259,
         "verifier": 26.143419
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/cobol-modernization/glm_low/42/jobs/cobol-modernization--glm_low--s42--infrastructure-recovery-4/cobol-modernization__59XTYhp/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 45.153149,

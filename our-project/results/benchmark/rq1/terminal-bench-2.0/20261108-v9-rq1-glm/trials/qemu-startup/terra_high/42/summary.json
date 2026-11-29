@@ -39,6 +39,11 @@
   "harness_command_wall_s": 2988.8046254161745,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "d2aa9e38-45bc-45d1-8bc1-ba3a1fa42f21",
+  "latest_trial_duration_sec": 1278.256062,
+  "selected_trial_known_reference_usd": 0.223629,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -74,7 +79,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "f63bae56-2c9f-4bd3-a2c9-0d2259a8c0da",
@@ -91,7 +107,20 @@
         "agent_execution": 900.07243,
         "verifier": 95.741489
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0938254,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0938254,
+      "reference_cost_usd": 0.0938254,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "14162988-04a6-486b-905d-52a9804df79e",
@@ -108,9 +137,21 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "EnvironmentStartTimeoutError"
+      "error_type": "EnvironmentStartTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/qemu-startup/terra_high/42/jobs/qemu-startup--terra_high--s42--infrastructure-recovery-3/qemu-startup__vA9mGGZ/verifier/reward.txt",

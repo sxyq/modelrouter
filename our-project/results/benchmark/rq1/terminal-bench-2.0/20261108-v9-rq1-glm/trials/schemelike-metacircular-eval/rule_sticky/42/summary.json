@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1157.887637257576,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "e91f3224-ae39-4d87-b369-5cbe2f3788e8",
+  "latest_trial_duration_sec": 1091.619605,
+  "selected_trial_known_reference_usd": 0.19308061,
+  "selected_trial_reference_usd": 0.19308061,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.19308061,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "cfcd9b34-a5f3-450d-bfbf-f5434f9e79ad",
@@ -100,9 +116,21 @@
         "agent_execution": 13.089588,
         "verifier": null
       },
-      "error_type": "URLError"
+      "error_type": "URLError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.0016428,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0016428,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/schemelike-metacircular-eval/rule_sticky/42/jobs/schemelike-metacircular-eval--rule_sticky--s42--infrastructure-recovery-2/schemelike-metacircular-eval__2keSuvU/verifier/reward.txt",

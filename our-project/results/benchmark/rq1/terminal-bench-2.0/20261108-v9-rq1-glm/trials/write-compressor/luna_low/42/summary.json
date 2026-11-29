@@ -39,6 +39,11 @@
   "harness_command_wall_s": 1227.895529806614,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.00738222,
+  "latest_trial_id": "d7b3416b-13b1-46e8-8a4c-d5110efad48e",
+  "latest_trial_duration_sec": 459.886157,
+  "selected_trial_known_reference_usd": 0.00162994,
+  "selected_trial_reference_usd": 0.00162994,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.00162994,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -74,7 +79,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "bad5a2ad-cb86-4420-ae22-99a3340091ec",
@@ -91,7 +107,20 @@
         "agent_execution": 165.071285,
         "verifier": 37.912027
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00475056,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00475056,
+      "reference_cost_usd": 0.00475056,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "c570cbb5-b414-4f6b-a8c7-30061d5ac17e",
@@ -108,9 +137,23 @@
         "agent_execution": 59.404297,
         "verifier": 180.680802
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00100172,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00100172,
+      "reference_cost_usd": 0.00100172,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/write-compressor/luna_low/42/jobs/write-compressor--luna_low--s42--infrastructure-recovery-3/write-compressor__xX2nS3J/verifier/reward.txt",

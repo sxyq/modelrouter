@@ -31,23 +31,28 @@
   "error_type": "NonZeroAgentExitCodeError",
   "execution_status": "UNKNOWN",
   "effort_comparison_eligible": true,
-  "episode_wall_s": 352.861427,
+  "episode_wall_s": 346.084862,
   "generator_known_reference_usd": 0.0042566,
   "execution_environment": {
-    "episode_id": "4d445987-9b08-4f37-87dd-25694783c3df",
+    "episode_id": "1d5f6731-bb1b-4376-89c0-f5eda39f69e5",
     "qemu_pid": 3832028,
     "machine": "q35,accel=kvm",
     "vm_cpus": 16,
     "vm_memory_mib": 40960,
-    "timestamp": "2026-11-29T09:14:42.210497+00:00",
-    "monotonic_ns": 16608025990236578,
+    "timestamp": "2026-11-29T18:53:36.366552+00:00",
+    "monotonic_ns": 16642760146292845,
     "event": "EXECUTION_ENVIRONMENT"
   },
-  "harbor_trial_count": 3,
-  "attempts_wall_s": 923.858806,
-  "harness_command_wall_s": 939.2801629677415,
+  "harbor_trial_count": 4,
+  "attempts_wall_s": 1269.943668,
+  "harness_command_wall_s": 1290.1039394754916,
   "teacher_known_reference_usd": 0.0010176,
   "reference_cost_usd": null,
+  "latest_trial_id": "1d5f6731-bb1b-4376-89c0-f5eda39f69e5",
+  "latest_trial_duration_sec": 346.084862,
+  "selected_trial_known_reference_usd": null,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -56,9 +61,9 @@
   "complete_cost_usd": null,
   "physical_kv_sharing": "UNKNOWN",
   "evidence_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/train-fasttext/kev_original_on/42",
-  "trial_id": "4d445987-9b08-4f37-87dd-25694783c3df",
-  "official_reward": 0.0,
-  "technical_fault": "VERIFIER_REPORT_ABSENT",
+  "trial_id": "1d5f6731-bb1b-4376-89c0-f5eda39f69e5",
+  "official_reward": null,
+  "technical_fault": null,
   "raw_verifier_rewards": [
     {
       "reward": 0.0
@@ -66,7 +71,7 @@
   ],
   "provider_output_budget_exceeded_requests": 0,
   "latest_output_budget_exceeded_requests": 0,
-  "outside_harbor_wall_s": 15.42135696774153,
+  "outside_harbor_wall_s": 20.160271475491754,
   "previous_attempts": [
     {
       "trial_id": "3773d884-2d63-41c8-a1ae-2b2852849913",
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "19c99185-873c-49ce-a1c9-61e538f7e8ad",
@@ -100,24 +116,68 @@
         "agent_execution": 493.294467,
         "verifier": 40.296702
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0042566,
+      "teacher_known_reference_usd": 0.0010176,
+      "known_reference_usd": 0.0052742,
+      "reference_cost_usd": 0.0052742,
+      "unknown_cost_requests": 0
+    },
+    {
+      "trial_id": "4d445987-9b08-4f37-87dd-25694783c3df",
+      "job_name": "train-fasttext--kev_original_on--s42--infrastructure-recovery-2",
+      "trial_dir": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/train-fasttext/kev_original_on/42/jobs/train-fasttext--kev_original_on--s42--infrastructure-recovery-2/train-fasttext__6CQeh8s",
+      "status": "NOT_EVALUATED",
+      "reward": null,
+      "started_at": "2026-11-29T09:13:55.372079Z",
+      "finished_at": "2026-11-29T09:19:48.233506Z",
+      "duration_sec": 352.861427,
+      "phase_wall_s": {
+        "environment_setup": 46.775848,
+        "agent_setup": 0.000284,
+        "agent_execution": 76.447811,
+        "verifier": 217.534154
+      },
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_REPORT_ABSENT",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "NOT_EVALUATED",
   "failed_provider_http_status": 401,
-  "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/train-fasttext/kev_original_on/42/jobs/train-fasttext--kev_original_on--s42--infrastructure-recovery-2/train-fasttext__6CQeh8s/verifier/reward.txt",
+  "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/train-fasttext/kev_original_on/42/jobs/train-fasttext--kev_original_on--s42--infrastructure-recovery-3/train-fasttext__okQm9w9/verifier/reward.txt",
   "phase_wall_s": {
-    "environment_setup": 46.775848,
-    "agent_setup": 0.000284,
-    "agent_execution": 76.447811,
-    "verifier": 217.534154
+    "environment_setup": 68.17877,
+    "agent_setup": 0.000271,
+    "agent_execution": 76.193974,
+    "verifier": 188.733036
   },
-  "generator_requests": 13,
+  "generator_requests": 14,
   "teacher_requests": 3,
-  "provider_attempt_count": 18,
-  "provider_retry_count": 2,
+  "provider_attempt_count": 21,
+  "provider_retry_count": 4,
   "provider_retry_stop_reasons": {
-    "NON_RECOVERABLE": 1
+    "NON_RECOVERABLE": 2
   },
   "provider_attempts": [
     {
@@ -176,9 +236,66 @@
       "actual_billed_cost_usd": null,
       "role": "generator",
       "decision_id": "4d445987-9b08-4f37-87dd-25694783c3df-0"
+    },
+    {
+      "attempt_index": 0,
+      "request_model_id": "gpt-6-luna",
+      "requested_native_effort": "low",
+      "http_status": 403,
+      "error_type": "HTTPError",
+      "response_status": null,
+      "finish_reason": null,
+      "latency_ms": 1184.3881346285343,
+      "retry_wait_sec": 0.0,
+      "retry_stop_reason": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cost_usd": null,
+      "actual_billed_cost_usd": null,
+      "role": "generator",
+      "decision_id": "1d5f6731-bb1b-4376-89c0-f5eda39f69e5-0"
+    },
+    {
+      "attempt_index": 1,
+      "request_model_id": "gpt-6-luna",
+      "requested_native_effort": "low",
+      "http_status": 403,
+      "error_type": "HTTPError",
+      "response_status": null,
+      "finish_reason": null,
+      "latency_ms": 62291.338086128235,
+      "retry_wait_sec": 0.0,
+      "retry_stop_reason": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cost_usd": null,
+      "actual_billed_cost_usd": null,
+      "role": "generator",
+      "decision_id": "1d5f6731-bb1b-4376-89c0-f5eda39f69e5-0"
+    },
+    {
+      "attempt_index": 2,
+      "request_model_id": "gpt-6-luna",
+      "requested_native_effort": "low",
+      "http_status": 401,
+      "error_type": "HTTPError",
+      "response_status": null,
+      "finish_reason": null,
+      "latency_ms": 745.2858202159405,
+      "retry_wait_sec": 0,
+      "retry_stop_reason": "NON_RECOVERABLE",
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "cost_usd": null,
+      "actual_billed_cost_usd": null,
+      "role": "generator",
+      "decision_id": "1d5f6731-bb1b-4376-89c0-f5eda39f69e5-0"
     }
   ],
-  "technical_recovery_count": 1,
+  "technical_recovery_count": 2,
   "started_tool_calls": 0,
   "completed_tool_calls": 14,
   "latest_trial_known_reference_usd": null,
@@ -187,31 +304,39 @@
   "latest_trial_completion_tokens": null,
   "latest_trial_known_tokens": 0,
   "latest_trial_usage_unknown_requests": 1,
-  "unknown_provider_cost_requests": 1,
+  "unknown_provider_cost_requests": 2,
   "prompt_tokens": null,
   "completion_tokens": null,
   "known_prompt_tokens": 83375,
   "known_completion_tokens": 1707,
-  "usage_unknown_requests": 1,
+  "usage_unknown_requests": 2,
   "generator_known_tokens": 76242,
   "teacher_known_tokens": 8840,
   "reasoning_tokens": null,
   "reported_cache_read_tokens": null,
   "known_cache_read_tokens": 43520,
-  "cache_read_unknown_records": 1,
+  "cache_read_unknown_records": 2,
   "reported_cache_write_tokens": null,
-  "cache_write_unknown_records": 1,
-  "router_wall_s": 183.83649717643857,
-  "initial_gpu_queue_wait_s": 9.205378592014313e-05,
-  "router_known_input_tokens": 91147,
-  "router_known_output_tokens": 4071,
+  "cache_write_unknown_records": 2,
+  "router_wall_s": 195.54984454251826,
+  "initial_gpu_queue_wait_s": 0.00021470710635185242,
+  "router_known_input_tokens": 97096,
+  "router_known_output_tokens": 4384,
   "router_usage_unknown_decisions": 0,
-  "router_cpu_time_sec": 161.49079799999618,
-  "router_gpu_wait_s": 0.0003150124102830887,
-  "router_transfer_s": 132.35827637836337,
+  "router_cpu_time_sec": 173.2024479999959,
+  "router_gpu_wait_s": 0.0004297979176044464,
+  "router_transfer_s": 142.3661761265248,
   "teacher_wall_s": 34.60901875048876,
-  "generator_wall_s": 167.93963979557157,
+  "generator_wall_s": 232.16178799793124,
   "selected_actions": [
+    {
+      "provider": "codegoai",
+      "model": "gpt-6-luna",
+      "revision": "latest",
+      "native_effort": "low",
+      "action_id": "gpt-6-luna:low",
+      "pool": "Reasoning"
+    },
     {
       "provider": "codegoai",
       "model": "gpt-6-luna",
@@ -707,6 +832,28 @@
       "cost_status": "VERIFIED_OFFICIAL_STANDARD_SHORT_CONTEXT",
       "cache_cost_policy": "Missing cache counts stay null; corresponding input uses the ordinary input rate",
       "reasoning_cost_policy": "Reasoning is included in completion tokens and charged once"
+    },
+    {
+      "role": "generator",
+      "request_model_id": "gpt-6-luna",
+      "returned_model_id": null,
+      "requested_native_effort": "low",
+      "returned_native_effort": null,
+      "native_effort_status": null,
+      "sent_effort_parameter": null,
+      "protocol": null,
+      "stream": null,
+      "requested_max_output_tokens": null,
+      "reported_max_output_tokens": null,
+      "finish_reason": null,
+      "http_status": 401,
+      "physical_backend_identity_status": null,
+      "provider_endpoint_id": null,
+      "identity_status": null,
+      "cost_source": null,
+      "cost_status": "UNKNOWN",
+      "cache_cost_policy": null,
+      "reasoning_cost_policy": null
     },
     {
       "role": "generator",

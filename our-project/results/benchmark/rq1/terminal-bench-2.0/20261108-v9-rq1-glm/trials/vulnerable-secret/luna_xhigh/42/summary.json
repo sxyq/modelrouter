@@ -39,6 +39,11 @@
   "harness_command_wall_s": 1002.5844708736986,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.01132904,
+  "latest_trial_id": "fea080cd-1d4b-41c1-9a12-e867592c6839",
+  "latest_trial_duration_sec": 394.787637,
+  "selected_trial_known_reference_usd": 0.00250714,
+  "selected_trial_reference_usd": 0.00250714,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.00250714,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -74,7 +79,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "f503b06a-a888-4988-aca7-04132e545045",
@@ -91,7 +107,20 @@
         "agent_execution": 98.64398,
         "verifier": 99.422548
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0056203600000000005,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0056203600000000005,
+      "reference_cost_usd": 0.0056203600000000005,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "2427fb38-44fd-44b7-9b4e-64e60cca56bd",
@@ -108,9 +137,23 @@
         "agent_execution": 98.89539,
         "verifier": 102.604187
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00320154,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00320154,
+      "reference_cost_usd": 0.00320154,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/vulnerable-secret/luna_xhigh/42/jobs/vulnerable-secret--luna_xhigh--s42--infrastructure-recovery-3/vulnerable-secret__G7vqgmc/verifier/reward.txt",

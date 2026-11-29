@@ -48,6 +48,11 @@
   "harness_command_wall_s": 3494.8012924883515,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "195c4d8b-d074-48cb-ba0a-417823de1958",
+  "latest_trial_duration_sec": 832.204643,
+  "selected_trial_known_reference_usd": 0.00496932,
+  "selected_trial_reference_usd": 0.00496932,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.00496932,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,20 @@
         "agent_execution": 201.174837,
         "verifier": 443.791146
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00654654,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00654654,
+      "reference_cost_usd": 0.00654654,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "13402884-1d8f-45bf-af9a-d0c626da1fbb",
@@ -100,7 +118,20 @@
         "agent_execution": 191.64569,
         "verifier": 179.622865
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0055595,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0055595,
+      "reference_cost_usd": 0.0055595,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "c758e66d-ff93-4c52-8a59-51c2bf7cc028",
@@ -117,7 +148,18 @@
         "agent_execution": 205.946941,
         "verifier": 900.096869
       },
-      "error_type": "VerifierTimeoutError"
+      "error_type": "VerifierTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.00418348,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00418348,
+      "reference_cost_usd": 0.00418348,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "c374bb77-5922-4239-873f-8a7d40bbce87",
@@ -134,11 +176,25 @@
         "agent_execution": 1.587561,
         "verifier": 176.205206
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 401,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/torch-pipeline-parallelism/luna_high/42/jobs/torch-pipeline-parallelism--luna_high--s42--infrastructure-recovery-4/torch-pipeline-parallelism__AsWd6tk/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 47.967461,

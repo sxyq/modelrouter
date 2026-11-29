@@ -48,6 +48,11 @@
   "harness_command_wall_s": 396.9183391928673,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "08fb1f30-ca3a-46c0-aba9-7c7febf36da1",
+  "latest_trial_duration_sec": 142.146184,
+  "selected_trial_known_reference_usd": 0.00107168,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -57,7 +62,7 @@
   "physical_kv_sharing": "UNKNOWN",
   "evidence_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/build-cython-ext/kev_original_on/42",
   "trial_id": "08fb1f30-ca3a-46c0-aba9-7c7febf36da1",
-  "official_reward": 0.0,
+  "official_reward": null,
   "technical_fault": null,
   "raw_verifier_rewards": [
     {
@@ -83,11 +88,23 @@
         "agent_execution": 212.364559,
         "verifier": null
       },
-      "error_type": "ProviderResponseError"
+      "error_type": "ProviderResponseError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.00141832,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00141832,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 2
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "NOT_EVALUATED",
-  "failed_provider_http_status": 200,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/build-cython-ext/kev_original_on/42/jobs/build-cython-ext--kev_original_on--s42--infrastructure-recovery-1/build-cython-ext__iFrKyqG/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 1.344358,

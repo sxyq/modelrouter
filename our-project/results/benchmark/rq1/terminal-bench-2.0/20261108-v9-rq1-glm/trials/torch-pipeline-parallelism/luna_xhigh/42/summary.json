@@ -48,6 +48,11 @@
   "harness_command_wall_s": 5190.671394919977,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "03a8daaf-4c6b-4611-9653-f36d962fd1b1",
+  "latest_trial_duration_sec": 1018.685707,
+  "selected_trial_known_reference_usd": 0.0134626,
+  "selected_trial_reference_usd": 0.0134626,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.0134626,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,20 @@
         "agent_execution": 251.124842,
         "verifier": 805.50346
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00736344,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00736344,
+      "reference_cost_usd": 0.00736344,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "43bb535b-c9dc-4a3b-9dd6-503eeaca40f6",
@@ -100,7 +118,20 @@
         "agent_execution": 387.493752,
         "verifier": 175.659094
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.01188082,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.01188082,
+      "reference_cost_usd": 0.01188082,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "2bceb7df-c263-44dc-898c-362faa5f79b8",
@@ -117,7 +148,18 @@
         "agent_execution": 457.616564,
         "verifier": 900.101752
       },
-      "error_type": "VerifierTimeoutError"
+      "error_type": "VerifierTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.01063658,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.01063658,
+      "reference_cost_usd": 0.01063658,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "c4762141-d12f-468c-a59e-8d9a601fafd0",
@@ -134,7 +176,20 @@
         "agent_execution": 1.465891,
         "verifier": 180.821494
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "8fd09855-ec07-4e55-a7f3-b2bd4bdd1ca7",
@@ -151,11 +206,25 @@
         "agent_execution": 323.623426,
         "verifier": 246.875789
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00516475,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00516475,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 401,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/torch-pipeline-parallelism/luna_xhigh/42/jobs/torch-pipeline-parallelism--luna_xhigh--s42--infrastructure-recovery-5/torch-pipeline-parallelism__6BwoQC3/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 59.879969,

@@ -48,6 +48,11 @@
   "harness_command_wall_s": 3230.2962477765977,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "0d364461-bbdd-4b17-8355-a077717a0f32",
+  "latest_trial_duration_sec": 695.008403,
+  "selected_trial_known_reference_usd": 0.02661512,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "e82128bc-b3a3-41dd-9cd8-34a9b506355d",
@@ -100,7 +116,20 @@
         "agent_execution": 399.533837,
         "verifier": 23.709527
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.013647679999999999,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.013647679999999999,
+      "reference_cost_usd": 0.013647679999999999,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "4c899bb3-e73f-4415-ab7c-6d23dd839e66",
@@ -117,7 +146,18 @@
         "agent_execution": 246.324243,
         "verifier": 900.004363
       },
-      "error_type": "VerifierTimeoutError"
+      "error_type": "VerifierTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.0053158599999999995,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0053158599999999995,
+      "reference_cost_usd": 0.0053158599999999995,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "27101918-e43b-46e7-905d-bbf54163942f",
@@ -134,7 +174,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "EnvironmentStartTimeoutError"
+      "error_type": "EnvironmentStartTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "d7aaf02d-7761-4abf-adbd-fb6442601b76",
@@ -151,11 +202,25 @@
         "agent_execution": 1.478266,
         "verifier": 74.954151
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 401,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/pytorch-model-cli/luna_xhigh/42/jobs/pytorch-model-cli--luna_xhigh--s42--infrastructure-recovery-5/pytorch-model-cli__VzEtkph/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 70.323848,

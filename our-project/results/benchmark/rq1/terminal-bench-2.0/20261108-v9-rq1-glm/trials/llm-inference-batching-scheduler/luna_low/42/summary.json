@@ -39,6 +39,11 @@
   "harness_command_wall_s": 714.6308544613421,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.01649206,
+  "latest_trial_id": "6381fd9d-dbf9-4043-a28a-fc1175935747",
+  "latest_trial_duration_sec": 430.009523,
+  "selected_trial_known_reference_usd": 0.00973548,
+  "selected_trial_reference_usd": 0.00973548,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.00973548,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -74,7 +79,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "41c4a615-c27f-4cd3-9801-8a327f289a78",
@@ -91,9 +107,23 @@
         "agent_execution": 127.078233,
         "verifier": 106.667357
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00675658,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00675658,
+      "reference_cost_usd": 0.00675658,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/llm-inference-batching-scheduler/luna_low/42/jobs/llm-inference-batching-scheduler--luna_low--s42--infrastructure-recovery-2/llm-inference-batching-scheduler__YYUYQ6f/verifier/reward.txt",

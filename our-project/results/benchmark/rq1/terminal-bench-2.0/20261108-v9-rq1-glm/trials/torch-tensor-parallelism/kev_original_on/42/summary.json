@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1629.6517870482057,
   "teacher_known_reference_usd": 0.00041022,
   "reference_cost_usd": null,
+  "latest_trial_id": "fe946e3a-2503-4183-a2d1-2b7b63771709",
+  "latest_trial_duration_sec": 498.17184,
+  "selected_trial_known_reference_usd": 0.0033126,
+  "selected_trial_reference_usd": 0.0033126,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.0033126,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 12.871231,
         "verifier": null
       },
-      "error_type": "URLError"
+      "error_type": "URLError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "d767f633-7745-4bde-91eb-eec028065249",
@@ -100,9 +116,21 @@
         "agent_execution": 123.558618,
         "verifier": 900.005927
       },
-      "error_type": "VerifierTimeoutError"
+      "error_type": "VerifierTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.0015451,
+      "teacher_known_reference_usd": 0.0001835,
+      "known_reference_usd": 0.0017286,
+      "reference_cost_usd": 0.0017286,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/torch-tensor-parallelism/kev_original_on/42/jobs/torch-tensor-parallelism--kev_original_on--s42--infrastructure-recovery-2/torch-tensor-parallelism__gS3cUnm/verifier/reward.txt",

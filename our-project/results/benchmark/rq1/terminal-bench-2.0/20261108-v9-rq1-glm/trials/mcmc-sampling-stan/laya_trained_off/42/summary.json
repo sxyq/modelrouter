@@ -48,6 +48,11 @@
   "harness_command_wall_s": 4415.378456631675,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "580c2aa3-1873-4f72-a271-ebe07652502b",
+  "latest_trial_duration_sec": 3054.047759,
+  "selected_trial_known_reference_usd": 0.06976243,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -81,7 +86,18 @@
         "agent_execution": 3.566018,
         "verifier": null
       },
-      "error_type": "URLError"
+      "error_type": "URLError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "e34a84a7-b252-43da-874e-afbf34734664",
@@ -98,7 +114,18 @@
         "agent_execution": 7.561971,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "85b242d2-c8eb-4ccf-a6b0-f22e5b220a22",
@@ -115,11 +142,25 @@
         "agent_execution": 736.559992,
         "verifier": 459.534232
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 1.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00504216,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00504216,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "NOT_EVALUATED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": 401,
   "verifier_path": null,
   "phase_wall_s": {
     "environment_setup": 65.15768,

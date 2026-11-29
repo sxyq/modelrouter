@@ -39,6 +39,11 @@
   "harness_command_wall_s": 812.2762676794082,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.0074615,
+  "latest_trial_id": "125b021b-641e-4c3f-b6f9-9fb82ba78963",
+  "latest_trial_duration_sec": 452.616668,
+  "selected_trial_known_reference_usd": 0.00269756,
+  "selected_trial_reference_usd": 0.00269756,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.00269756,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -74,7 +79,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "a6a40162-c897-42eb-bb19-5832aefe232c",
@@ -91,9 +107,23 @@
         "agent_execution": 212.946156,
         "verifier": 94.451932
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00476394,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00476394,
+      "reference_cost_usd": 0.00476394,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/distribution-search/luna_xhigh/42/jobs/distribution-search--luna_xhigh--s42--infrastructure-recovery-2/distribution-search__2hdTqqw/verifier/reward.txt",

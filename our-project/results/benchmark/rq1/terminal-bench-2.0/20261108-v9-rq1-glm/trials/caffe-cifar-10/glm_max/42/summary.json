@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1425.1484628170729,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "86525631-e769-4f79-a840-72708288d441",
+  "latest_trial_duration_sec": 1273.323961,
+  "selected_trial_known_reference_usd": 0.03664577,
+  "selected_trial_reference_usd": 0.03664577,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.03664577,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 11.300428,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "7ca704a2-f9ae-459a-92d7-901426e60a13",
@@ -100,11 +116,25 @@
         "agent_execution": 1.251229,
         "verifier": 39.901728
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 429,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/caffe-cifar-10/glm_max/42/jobs/caffe-cifar-10--glm_max--s42--infrastructure-recovery-2/caffe-cifar-10__WXgEk9d/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 39.358476,

@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1938.44836881198,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "70fce828-a5c0-4aef-a12e-4f1a1fb2edd8",
+  "latest_trial_duration_sec": 765.646931,
+  "selected_trial_known_reference_usd": 0.12023442,
+  "selected_trial_reference_usd": 0.12023442,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.12023442,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "d9e62afe-5f0e-4d29-8425-d59dacb73ba2",
@@ -100,9 +116,21 @@
         "agent_execution": 1101.048321,
         "verifier": null
       },
-      "error_type": "RemoteDisconnected"
+      "error_type": "RemoteDisconnected",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.04406036,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.04406036,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/rstan-to-pystan/rule_sticky/42/jobs/rstan-to-pystan--rule_sticky--s42--infrastructure-recovery-2/rstan-to-pystan__H96BrRF/verifier/reward.txt",

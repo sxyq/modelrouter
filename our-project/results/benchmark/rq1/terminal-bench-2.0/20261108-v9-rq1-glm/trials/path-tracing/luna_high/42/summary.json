@@ -39,6 +39,11 @@
   "harness_command_wall_s": 1035.1935443803668,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "e3aa4533-f473-4939-914b-d8f41ee4aa75",
+  "latest_trial_duration_sec": 873.705166,
+  "selected_trial_known_reference_usd": 0.0041798799999999995,
+  "selected_trial_reference_usd": 0.0041798799999999995,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.0041798799999999995,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -74,7 +79,18 @@
         "agent_execution": null,
         "verifier": null
       },
-      "error_type": "RuntimeError"
+      "error_type": "RuntimeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "6c1b2b88-aaf1-4e1f-8952-082d6d2e50e2",
@@ -91,9 +107,21 @@
         "agent_execution": 106.592324,
         "verifier": null
       },
-      "error_type": "URLError"
+      "error_type": "URLError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.00126084,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00126084,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/path-tracing/luna_high/42/jobs/path-tracing--luna_high--s42--infrastructure-recovery-2/path-tracing__q3vWPSW/verifier/reward.txt",

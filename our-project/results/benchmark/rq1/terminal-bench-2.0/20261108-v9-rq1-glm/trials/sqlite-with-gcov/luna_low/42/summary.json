@@ -39,6 +39,11 @@
   "harness_command_wall_s": 991.929047184065,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.00868488,
+  "latest_trial_id": "f49b2b81-d7ef-4f6b-bae4-f38ef8d3477c",
+  "latest_trial_duration_sec": 531.541703,
+  "selected_trial_known_reference_usd": 0.00167732,
+  "selected_trial_reference_usd": 0.00167732,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.00167732,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -74,7 +79,20 @@
         "agent_execution": 115.808633,
         "verifier": 55.930217
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00128036,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00128036,
+      "reference_cost_usd": 0.00128036,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "551eaa6d-55f4-42e5-bf27-bf772f86ed91",
@@ -91,9 +109,23 @@
         "agent_execution": 151.480652,
         "verifier": 32.882346
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0057272,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0057272,
+      "reference_cost_usd": 0.0057272,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/sqlite-with-gcov/luna_low/42/jobs/sqlite-with-gcov--luna_low--s42--infrastructure-recovery-2/sqlite-with-gcov__MTzLXfa/verifier/reward.txt",

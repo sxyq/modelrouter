@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1957.895040076226,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "eff0c331-0e68-4812-a930-70111ac5130b",
+  "latest_trial_duration_sec": 948.808112,
+  "selected_trial_known_reference_usd": 0.01467993,
+  "selected_trial_reference_usd": 0.01467993,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.01467993,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 11.643003,
         "verifier": null
       },
-      "error_type": "HTTPError"
+      "error_type": "HTTPError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "94212f4f-06ee-4b81-9542-ff94efdf3173",
@@ -100,11 +116,25 @@
         "agent_execution": 900.045426,
         "verifier": 6.382895
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.06775918,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.06775918,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 2
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 429,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/largest-eigenval/glm_low/42/jobs/largest-eigenval--glm_low--s42--infrastructure-recovery-2/largest-eigenval__VyiB6rc/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 1.413288,

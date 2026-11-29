@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2445.7526347264647,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.0572432,
+  "latest_trial_id": "cd77aff6-ff9e-41fa-a5e8-de9caaf0d417",
+  "latest_trial_duration_sec": 1228.992306,
+  "selected_trial_known_reference_usd": 0.0572432,
+  "selected_trial_reference_usd": 0.0572432,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.0572432,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -81,9 +86,23 @@
         "agent_execution": 900.104599,
         "verifier": 264.833612
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "ROUTER_BEFORE_GENERATION_TIMEOUT",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "NOT_EVALUATED",
   "failed_provider_http_status": null,
   "verifier_path": null,

@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1749.7784150298685,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "b1b1d1e7-58c9-4d98-ad90-d49758ed710e",
+  "latest_trial_duration_sec": 525.409918,
+  "selected_trial_known_reference_usd": 0.0025803,
+  "selected_trial_reference_usd": 0.0025803,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.0025803,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 15.035306,
         "verifier": null
       },
-      "error_type": "URLError"
+      "error_type": "URLError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "9bb655c1-2da1-48d6-8860-1957e78d0ed5",
@@ -100,9 +116,21 @@
         "agent_execution": 217.584608,
         "verifier": 900.002507
       },
-      "error_type": "VerifierTimeoutError"
+      "error_type": "VerifierTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.00177556,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00177556,
+      "reference_cost_usd": 0.00177556,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private/episodes/torch-tensor-parallelism/kev_original_off/42/jobs/torch-tensor-parallelism--kev_original_off--s42--infrastructure-recovery-2/torch-tensor-parallelism__ETuxXPv/verifier/reward.txt",
