@@ -11,13 +11,16 @@
 | 项目 | 已确定条件与入口 |
 |---|---|
 | 官方任务 | `terminal-bench@2.0`，89题，Commit `69671fbaac6d67a7ef0dfec016cc38a64ef7a77c`；旧2.1结果不计入 |
-| 批量执行 | [唯一结果目录](benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/)，17策略×89题×seed42=1513位置全部结束；固定四并发，Router两并发 |
-| 原官方结果与费用 | [终局报告](benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)、metrics逐位置/逐任务/逐策略、trials脱敏事件；614位置有评分、899缺评分 |
+| 三批正式结果 | [Model-only Seed43报告](benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)／[metrics](benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/metrics/)、[联合 Seed43报告](benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／[metrics](benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/metrics/)、[历史 Seed42报告](benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／[metrics](benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/metrics/) |
+| 最新正式汇总 | Model-only：2136结束，Reward 718／587，缺有效评分766，Verifier依赖失败65，Trial3512；联合：885结束、72既定排除未开始，Reward 276／193，缺有效评分416，Trial1061；历史：1511结束、1运行、1未开始，Reward 502／531，缺有效评分472，Verifier依赖失败6，Trial3539 |
+| 原官方结果与费用 | 三批均保留逐位置、逐任务、逐策略、费用、比较和执行跨度metrics；已知参考费与未知费用按各自报告记录，未知项不计为零 |
 | 模型版本 | 两原始实体＋11-08各17更新GLM研究代表，事前固定；[实际实体与原生前向](benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/model_entities.json) |
 | 比较协议 | Harbor0.24.0、Mini-SWE2.4.6、原Verifier/时限、4096输出、AA v7；统一GPU Router设备及原锁 |
 | 任务用途 | 89题均未用于当前17行训练或选权重；31题历史暴露、58题未历史暴露分别展示 |
 | 费用口径 | 模型/教师参考费与真实读取；供应商逐请求实收、Router/工具/资源美元价未知，不填零 |
-| 收尾编码 | [4条真实H输入](benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/metrics/h_encoding_followup.json)原生编码无截断；原2333个Harbor Trial及其评分仍采用本批保存版本 |
+| 收尾编码 | [4条真实H输入](benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/metrics/h_encoding_followup.json)原生编码无截断；三批原始Trial与评分沿各自公开结果保存 |
+
+`benchmark/rq1/rq1_summary.json` 是旧的106 Episode历史分析，字段`total_episodes_analyzed=106`、`data_origin=UNVERIFIED`；它不并入上述Model-only、联合、历史三批正式结果。
 
 以下75迭代目录及2.1覆盖是已整理历史；当前2.0的每条完成状态沿上述独立批次更新。
 
