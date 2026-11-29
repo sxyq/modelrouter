@@ -9,6 +9,7 @@ import os
 import ssl
 import socket
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -43,7 +44,10 @@ class _DeadlineResponse:
         remaining = self.deadline - time.monotonic()
         if remaining <= 0:
             raise TimeoutError("Original task request deadline reached")
-        self.response.fp.raw._sock.settimeout(remaining)
+        raw = getattr(getattr(self.response, "fp", None), "raw", None)
+        sock = getattr(raw, "_sock", None)
+        if sock is not None:
+            sock.settimeout(remaining)
 
     def __iter__(self):
         return self
@@ -121,6 +125,16 @@ class OpenAICompatibleProvider(BaseGeneratorProvider):
         if capture is not None:
             capture.write(raw.replace(secret, b"[REDACTED_API_KEY]") if secret else raw)
             capture.flush()
+
+    @staticmethod
+    def _open_capture(path):
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+        try:
+            return os.fdopen(os.open(path, flags, 0o600), "wb")
+        except FileExistsError:
+            fd, duplicate = tempfile.mkstemp(prefix=f"{path.stem}.duplicate-",
+                                              suffix=path.suffix, dir=path.parent)
+            return os.fdopen(fd, "wb")
 
     def candidate_conditions(self, model_spec, input_tokens, max_output_tokens):
         """Expose current non-secret endpoint facts before selection; no HTTP call."""
@@ -357,11 +371,9 @@ class OpenAICompatibleProvider(BaseGeneratorProvider):
                 capture_path = Path(raw_response_path)
                 capture_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
                 if capture_request:
-                    with os.fdopen(os.open(capture_path.with_suffix(".request.json"),
-                            os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as saved_request:
+                    with self._open_capture(capture_path.with_suffix(".request.json")) as saved_request:
                         saved_request.write(request.data)
-                capture = files.enter_context(os.fdopen(os.open(
-                    capture_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb"))
+                capture = files.enter_context(self._open_capture(capture_path))
             try:
                 try:
                     timeout = self.request_timeout_sec if request_deadline is None else request_deadline - time.monotonic()
