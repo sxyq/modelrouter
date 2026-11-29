@@ -90,14 +90,26 @@ class A6000DockerEnvironment(DockerEnvironment):
             await self._run_docker_compose_command([
                 "exec", "-T", "main", "sed", "-i", "-E",
                 expression, "/etc/apt/sources.list.d/" + ("debian.sources" if debian else "ubuntu.sources")])
-        if self.environment_name in ("pytorch-model-cli", "break-filter-js-from-html"):
-            packages = "libgl1 curl ffmpeg libsm6 libxext6" if self.environment_name == "pytorch-model-cli" else "curl"
+        apt_packages = {
+            "pytorch-model-cli": "libgl1 curl ffmpeg libsm6 libxext6",
+            "break-filter-js-from-html": "curl",
+            "portfolio-optimization": "curl",
+            "regex-chess": "curl",
+            "train-fasttext": "curl",
+            "video-processing": "curl",
+            "sam-cell-seg": "libgl1",
+        }
+        if self.environment_name in apt_packages:
+            if self.environment_name == "sam-cell-seg":
+                apt_command = "apt-get update && apt-get install -y libgl1"
+            else:
+                apt_command = ("cp -a /opt/modelrouter-verifier/apt/lists/. /var/lib/apt/lists/ "
+                               "&& apt-get install -y " + apt_packages[self.environment_name])
             await self._run_docker_compose_command([
                 "exec", "-T", "main", "sh", "-ec",
                 "cp -a /opt/modelrouter-verifier/apt/archives/. /var/cache/apt/archives/ "
-                "&& cp -a /opt/modelrouter-verifier/apt/lists/. /var/lib/apt/lists/ "
                 "&& echo 'DPkg::Lock::Timeout \"-1\";' > /etc/apt/apt.conf.d/99modelrouter-lock "
-                "&& apt-get install -y " + packages])
+                "&& " + apt_command])
         if self.environment_name == "filter-js-from-html":
             # The official verifier kills ChromeDriver before quit; its browsers must exit too.
             launcher = "import ctypes,os,sys; ctypes.CDLL(None).prctl(1,15); os.execv(sys.argv[1],sys.argv[1:])"
