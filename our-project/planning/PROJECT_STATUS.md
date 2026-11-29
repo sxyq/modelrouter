@@ -1,11 +1,11 @@
 # ModelRouter · 项目现状、资源条件与执行路线
 
-## 当前执行 · Model-only报告 2026-11-30 02:55:37 +08；联合正式导出 2026-11-29 11:55:32 +08；历史正式导出 2026-11-30 02:38:16 +08
+## 当前执行 · Model-only报告 2026-11-30 02:55:37 +08；联合正式导出 2026-11-30 03:07:55 +08；历史正式导出 2026-11-30 02:38:16 +08
 
 | 批次／报告文件时间 | 计划 | 已结束 | 运行 | 未开始 | Reward 1／0 | 缺有效评分 | Verifier依赖失败 | Trial | 已知参考费 USD | 费用未知请求 | 额外重试 | 技术恢复／位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [Model-only · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)／11-30 02:55:37 | 2136（24×89） | 2136 | 0 | 0 | 718／587 | 766 | 65 | 3512 | 83.91832863 | 3438 | 16379 | 1375／1373 |
-| [联合 · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／11-29 11:55:32 | 957 | 885 | 0 | 72 | 276／193 | 416 | 0 | 1061 | 28.15977205 | 840 | 3348 | 176／146 |
+| [联合 · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／11-30 03:07:55 | 957 | 885 | 0 | 72 | 276／193 | 416 | 0 | 1061 | 28.15977205 | 840 | 3348 | 176／146 |
 | [历史 · Seed42](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／11-30 02:38:16 | 1513 | 1511 | 2 | 0 | 504／534 | 467 | 6 | 3568 | 76.41433625 | 2076 | 7414 | 1237／861 |
 
 现场读数（2026-11-30 02:32:00 +08）：1154474、1154475、3373702、3578341存活，17898监听；`train-fasttext/laya_original_on`与`train-fasttext/laya_trained_off`仍由现有Harbor运行。
@@ -18,7 +18,7 @@
 
 有限恢复队列沿 `/Users/sunyiyang/Desktop/Project/路由/our-project/code/cli/run_rq1_a6000.py` 与 `rq1_batch.py` 串行接续：`1154474` 当前执行历史阶段，`1154475` 等待其结束后精确运行 `cobol-modernization` 六项，`3373702` 等待两者结束后逐位置处理四个 `code-from-image/43` Laya EOF、Joint `sam-cell-seg/kev_original_off`、历史 `protein-assembly/glm_max`、`video-processing/glm_max`、`sam-cell-seg/rule_sticky` 和两条 `install-windows-3.11` Laya位置；每个位置启动前读取官方状态，已获Reward0/1跳过。Mac代理交接进程为 `40601`，原代理为 `79540`。Model-only 的 `65+81=146` 个技术候选中，`1154474` 已消费129个；剩余17个由9个排除题的13个位置与 COBOL目标重叠的4个位置组成，六个COBOL CLI位置由 `1154475` 负责，不另开 Model-only 队列。联合72个既定排除位置不进入；旧缺报告105的组成是 Model-only81、Joint1、历史23，`81+23=104`少Joint1。有效Reward0/1、MTEB两条最新HTTP401和无新原因的旧Provider请求不进入恢复。
 
-联合Seed43报告与六项正式metrics于2026-11-29 04:23:55 +08同批导出：957个位置中885已结束、0运行、72未开始；有效Reward 276／193，缺有效评分416，Verifier依赖失败0，Trial 1061，已知参考费$28.15977205、费用未知840次，额外重试3348次，技术恢复176次／146个位置。Provider输出超额度58次，其中4个额度终止位置另列，官方Reward保留。per_episode保留原official_reward；有效评分按分析器口径统计。metrics行数：per_episode 957、per_task 87、per_strategy 44、cost_breakdown 957、comparisons.json 291；execution_span命令起止1061／1061。A6000现场采样于2026-11-28 06:28:01 +08：三控制PID存活，GPU 0%、1938／49140 MiB、34°C、17.19 W；17898监听，Mac Worker33729及SSH子进程33731当前未列出。
+联合Seed43报告与六项正式metrics于2026-11-30 03:07:55 +08同批导出：957个位置中885已结束、0运行、72未开始；有效Reward 276／193，缺有效评分416，Verifier依赖失败0，Trial 1061，已知参考费$28.15977205、费用未知840次，额外重试3348次，技术恢复176次／146个位置。Provider输出超额度58次，其中4个额度终止位置另列，官方Reward保留。per_episode保留原official_reward；有效评分按分析器口径统计。metrics行数：per_episode 957、per_task 87、per_strategy 44、cost_breakdown 957、comparisons.json 291；execution_span命令起止1061／1061。A6000现场采样于2026-11-28 06:28:01 +08：三控制PID存活，GPU 0%、1938／49140 MiB、34°C、17.19 W；17898监听，Mac Worker33729及SSH子进程33731当前未列出。
 
 历史Seed42正式per_episode与六项metrics时间为2026-11-29 05:53:07 +08：1513个位置中1511已结束、1运行、1未开始；有效Reward 478／514，缺有效评分503，Verifier依赖失败16，Trial3388，已知参考费$65.93402894，费用未知1752次，额外重试5666次，技术恢复1057次／741个位置。`mailman/laya_original_on` Trial `b8bc7f34-2444-4722-9dd5-ecdd734b5f7f`与`mailman/laya_trained_off` Trial `85dbb31c-fb4e-4d7d-9079-4ae6456a1926`的原始reward0均为技术终止，正式状态`NOT_EVALUATED`，不计有效Reward0；此前成功请求的用量与参考费保留。四个`code-from-image` Laya/Seed43恢复项均为`PROVIDER_RESPONSE_EOF`；`filter-js-from-html/laya_trained_on`已取得官方Reward0，原无评分Trial保留。其原生GLM用量为输入3591、缓存2560、输出3330、参考费$0.00189645，Terra为输入40354、缓存20736、输出2778、参考费$0.03454480，已知生成参考费小计$0.03644125；原生总体`usage`、`actual_billed_cost`仍为`null`，`cost_statuses`含`UNKNOWN`，小计不作为总成本。另两条`kev_original_off/on` HTTP401发生在生成器首轮`gpt-6-luna`，不是Terra或GLM，Trial为`8fe13cef...`与`f89ed1f5...`，归类`NON_RECOVERABLE`。Provider审计总计79333条尝试，带index78699条，缺index634条，无index>100；Model-only/联合/历史最大index为100/100/100、63/49/100、85/63/100，RETRY_LIMIT为11/8/6。联合六条`code-from-image/Seed43` Trial已逐位置计入当前1061次Trial，其中`kev_original_off/on`两条官方Reward1计入276个Reward1，四条Laya保持缺分。Model-only与联合Seed43结果保持正式导出值。
 
