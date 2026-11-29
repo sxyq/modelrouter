@@ -1,14 +1,60 @@
 # Terminal-Bench正式2.0与历史2.1结果
 
-## 当前执行 · 2026-11-23 00:26 本地 review 与远端控制快照
+## 当前执行 · Model-only正式快照 2026-11-29 12:52:47 +08；联合正式导出 2026-11-29 11:55:32 +08；历史正式导出 2026-11-29 12:01:21 +08
 
-| 批次 | 原计划 | 已结束 | 官方1 | 有效官方0 | 缺有效评分 | 评分依赖故障 | 运行中 | 未开始快照 | Trial | 已知参考费 USD | 费用未知请求 | 额外重试 |
+| 批次／报告文件时间 | 原计划 | 已结束 | 运行中 | 未开始 | Reward 1／0 | 缺有效评分 | Verifier依赖失败 | Trial | 已知参考费 USD | 费用未知请求 | Provider额外重试 | 技术恢复／位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Model-only · Seed43 | 2136 | 2134 | 615 | 420 | 1077 | 22 | 2 | 0 | 2661 | 60.16900561 | 2702 | 12555 |
-| 联合 · Seed43 | 957 | 261 | 143 | 107 | 11 | 0 | 0 | 696 | 404 | 17.87105198 | 209 | 2377 |
-| 历史 · Seed42 | 1513 | 1513 | 439 | 488 | 544 | 42 | 0 | 0 | 3102 | 57.23135580 | 1488 | 3144 |
+| Model-only · Seed43／11-29 12:52:47 | 2136（24组×89题） | 2136 | 0 | 0 | 718／587 | 766 | 65 | 3512 | 83.91832863 | 3438 | 16379 | 1375／1373 |
+| 联合 · Seed43／11-29 11:55:32 | 957 | 885 | 0 | 72 | 276／193 | 416 | 0 | 1061 | 28.15977205 | 840 | 3348 | 176／146 |
+| 历史 · Seed42／11-29 12:01:21 | 1513 | 1511 | 1 | 1 | 488／522 | 485 | 16 | 3448 | 68.28239765 | 1851 | 6451 | 1117／801 |
 
-Reward 1／0仅统计有效官方评分；有效0、缺有效评分与Verifier依赖故障分列。Model-only数字取最新本地review，计划2136、结束2134、运行2、未开始0；review逐策略表与A6000于00:26:41实读的1154474控制器均显示`kev_trained_on_model_only_high/max`各有1个活跃位置／恢复Trial。Model-only技术恢复526次、涉及526个位置；已报输入327,779,674、输出11,018,057 Token，2685次请求缺用量；缓存读取260,888,677 Token，3268次请求缓存读取未知。联合结束261项、696项未开始快照分为624项主队列、24项续接、48项不执行，保留957项原计划分母；1154474运行，1154475等候其完成后接续六项cobol，1224021仅等待这两项。历史1513项全部结束。Provider每请求最多额外100次重试已部署；供应商实收与资源费用未知。
+历史Seed42当前正式per_episode与六项metrics为12:01:21 +08，per_episode 1513行、有效Reward 488／522、缺有效评分485；Trial 3448，已知参考费$68.28239765，费用未知1851，额外重试6451次，技术恢复1117次／801个位置。当前正式快照为1项运行、1项未开始；`install-windows-3.11/laya_original_on`新Trial `83bde82e-0775-420f-864b-602a4ba886e6`与`laya_trained_off`新Trial `a9b59e31-d776-4044-83fc-f7634527275e`最新均为`URLError: Connection refused`、`VERIFIER_REPORT_ABSENT`、NOT_EVALUATED；`mteb-leaderboard/laya_original_on`新Trial `e8a8edd0-8df1-40cd-9263-36e165f8ada1`与`laya_trained_off`新Trial `d1cd23e1-7032-43a5-b88e-b08043dcb659`最新均HTTP401、NOT_EVALUATED，账户仍无可用端点，跳过恢复。`mailman/laya_original_on` Trial `b8bc7f34-2444-4722-9dd5-ecdd734b5f7f`与`laya_trained_off` Trial `85dbb31c-fb4e-4d7d-9079-4ae6456a1926`原始reward0均为技术终止，正式状态`NOT_EVALUATED`，不计有效Reward0。四个`code-from-image` Laya/Seed43为`PROVIDER_RESPONSE_EOF`，不计有效Reward0。Provider79333条审计及未知费用口径保持。
+
+有限接续当前为 `1154474` 历史阶段、`1154475` 等待后运行 Model-only COBOL 六项、`3373702` 等待两者结束后逐位置运行四个 Joint `code-from-image/43` Laya EOF、Joint `sam-cell-seg/kev_original_off`、历史 `protein-assembly/glm_max`、`video-processing/glm_max`、`sam-cell-seg/rule_sticky`及两条 `install-windows-3.11` Laya位置；每个位置启动前读取官方状态，已获Reward0/1跳过。Mac代理交接为 `40601`→原代理`79540`。Model-only候选 `65+81=146` 中 `1154474` 已消费129个，剩余排除题13个与COBOL目标重叠4个由现有六项CLI覆盖；Joint72个既定排除位置不进入。旧缺报告105为Model-only81、Joint1、历史23，`81+23=104`少Joint1。
+
+联合`code-from-image/Seed43`逐位置对应已计入当前1061 Trial：Kev original off `f2fa2df5-d435-4400-9dc5-5836ad96bc20`与Kev original on `a9b3ecfa-885f-4f8b-8370-3669272f115c`为官方Reward1并计入276个Reward1；四个Laya最新Trial分别为`7779c31b-5c71-42b5-bfb2-2b30a46bf8eb`、`e6cce09b-f5b5-48c4-83ba-c2636a2557a4`、`1387eb4e-899d-49e0-b5c7-b3074d7337dc`、`07f1ee4d-6e2f-455d-8111-2ec37d0d17c5`，均为`PROVIDER_RESPONSE_EOF`缺分；四个位置各有3条Trial，原Trial与恢复Trial保留，未加总重复。四条官方记录的`recovery_reason`为`PROVIDER_CAPTURE_COLLISION`，与分析归类分开保存。
+
+| 联合位置 | 原Trial → 本次恢复Trial | 当前官方结果 |
+|---|---|---|
+| `code-from-image/laya_original_off/43` | `b6b6db6c-e88a-449c-b46c-a8f85a4641d7`、`33464f22-4786-4fa8-bf47-b2ff1a804cdd` → `7779c31b-5c71-42b5-bfb2-2b30a46bf8eb` | `PROVIDER_RESPONSE_EOF`／NOT_EVALUATED |
+| `code-from-image/laya_original_on/43` | `0eb0ea1a-b4f7-4998-9725-4df4ed247506`、`d33d7225-f3de-4e56-859c-50b81eb04ee9` → `e6cce09b-f5b5-48c4-83ba-c2636a2557a4` | `PROVIDER_RESPONSE_EOF`／NOT_EVALUATED |
+| `code-from-image/laya_trained_off/43` | `b0223dde-3246-40be-8bda-d2a5f4fa1ad7`、`75db52e8-774d-4e95-baa2-6e3993fd7260` → `1387eb4e-899d-49e0-b5c7-b3074d7337dc` | `PROVIDER_RESPONSE_EOF`／NOT_EVALUATED |
+| `code-from-image/laya_trained_on/43` | `ed87756b-6a85-4a50-ad9b-91838ed88ff0`、`2931eace-b49d-4ad7-b17a-509a7a8b7e6c` → `07f1ee4d-6e2f-455d-8111-2ec37d0d17c5` | `PROVIDER_RESPONSE_EOF`／NOT_EVALUATED |
+| `code-from-image/kev_original_off/43` | `123523fa-a509-4861-bac2-6e74653ff8d4`、`84159ee0-d5ff-48c1-b376-046090ba9580` → `f2fa2df5-d435-4400-9dc5-5836ad96bc20` | Reward1／OFFICIAL_ARTIFACT_VERIFIED |
+| `code-from-image/kev_original_on/43` | `93a0da4c-00e3-4fc4-8ccd-50a5a229a240`、`6731422b-bb98-45e2-83cd-25b0caa0a1fe` → `a9b3ecfa-885f-4f8b-8370-3669272f115c` | Reward1／OFFICIAL_ARTIFACT_VERIFIED |
+
+Provider部署记录：正式路径`our-project/code/src/modelrouter/providers/provider.py`，A6000路径`/home/syy/路由/our-project/code/src/modelrouter/providers/provider.py`，EOF工作区改动基于HEAD `95472c8aa`，mtime为2026-11-29 04:12:32 +08；`query_raw`沿`range(101)`执行初次请求加最多100次额外重试。三批实际尝试为44341／13808／21184，GLM/Luna/Terra最大index为100/100/100、63/49/100、85/63/100，教师共用同一Provider、原期限与100次上限。
+运行时账户端点记录：2026-11-29 05:11:12 +08，控制器`/proc/1154474/fd/5`与`fd/3`共用原memfd；统一配置既有`luna-oneapi`对象以6686字节写入，选择器对`gpt-6-luna`返回`luna-oneapi`。旧`filter-js-from-html/kev_original_off` Trial `8fe13cef-810a-4f9f-bf06-f7da6b87c585`与`kev_original_on` Trial `f89ed1f5-8f80-4fbf-ae02-3b8adca318a8`分别保留`luna-colink` HTTP403原文`This account only allows Codex official clients`与`luna-codegoai` HTTP401原文`Invalid token`，响应位于对应私有`provider_responses/*-0.sse`、`*-0.retry-001.sse`。后续真实`mailman--laya_original_on--s42--infrastructure-recovery-2/mailman__BMvJeF5`中，`laya_original_on`/Seed42/Trial `b8bc7f34-2444-4722-9dd5-ecdd734b5f7f`的teacher/generator decision `...-3`/`...-4`于05:17:12/05:18:29调用`luna-oneapi`，`attempt_index=1`、low/high、4096、HTTP403，耗时63448.625ms／62342.955ms；`mailman--laya_trained_off--s42--infrastructure-recovery-2/mailman__LE2seLZ`中，`laya_trained_off`/Seed42/Trial `85dbb31c-fb4e-4d7d-9079-4ae6456a1926`的generator decision `...-3`于05:18:32同为`attempt_index=1`、high/4096、HTTP403，耗时62789.378ms。三条真实`PROVIDER_ATTEMPT`均重试上限100、`retry_scheduled=true`、`usage_status=MISSING`、Token与费用为`null`；对应115字节响应均为`openai_error/bad_response_status_code`。两份Harbor `result.json`原始reward0由`NonZeroAgentExitCodeError`与最终HTTP401产生，正式状态为`NOT_EVALUATED`，不计正常断言Reward0；此前成功调用的用量与参考费保留。当前账户池为`luna-colink`403、`luna-oneapi`403、`luna-codegoai`401，Router保持最多2并发。
+
+联合Seed43的04:23:55 +08同批review与六项metrics汇总一致：per_episode 957行、有效Reward 276／193、缺有效评分416；per_strategy 44行（11策略×4子集）汇总885已结束、0运行、72未开始、1061个Trial；87行per_task、957行cost_breakdown、291项comparisons.json及1061次命令起始、1061次命令结束与review相符。已知参考费合计$28.15977205；840次费用未知，额外重试3348次，技术恢复176次／146个位置。Provider输出超额度58次，其中4个额度终止位置另列，官方Reward保留。A6000现场2026-11-28 06:28:01 +08：控制PID 1154474／1154475／1224021存活，GPU 0%、显存1938／49140 MiB、34°C、17.19 W；17898监听，Mac Worker33729及SSH子进程33731当前未列出。
+
+历史Seed42的01:46:13 +08同批review与六项metrics汇总一致：per_episode 1513行、有效Reward 476／510、缺有效评分510；1513个位置汇总1511已结束、1运行、1待开始、3360个Trial；已知参考费合计$63.87718701，1712次费用未知，额外重试4990次，技术恢复1029次／713个位置。metrics为per_task 89行、per_strategy 68行、cost_breakdown 1513行、comparisons 108项；execution_span命令起止3368／3366。`large-scale-text-editing/laya_original_on`的Trial `d55f7ec5-ca2e-4ffc-8829-8d0205029242`为UNKNOWN、HTTP 502、NOT_EVALUATED；`large-scale-text-editing/kev_original_off`的Trial `8823ffa6-477b-4ac9-937b-d395281bcff0`为UNKNOWN、ProviderResponseError、NOT_EVALUATED，均不计有效Reward 0。当前运行项为`dna-assembly/laya_trained_on`（Trial `a568116e-b7a5-4078-8bcb-55849f5c6ee4`，HTTP 502）与`dna-assembly/kev_original_on`（Trial `56d96121-fd51-4da4-b13e-92ba304c51b8`，ProviderResponseError），均为NOT_EVALUATED。02:02:11现场控制器、观察器存活，Harbor PID 3000291、3002788运行；GPU 0%、1938／49140 MiB、27°C、9.84 W，17898无监听。Model-only和联合结果保持原值。
+
+最终质量成本比较：历史`terra_high`与`rule_sticky`同题有效80对，通过50/57；费用齐全44对，通过28/31，参考费$5.4933694/$3.10237532。联合`terra_high`与`kev_trained_off`有效69对，通过52/50；费用齐全41对，通过32/31，参考费$3.0037582/$2.29393258。Model-only High trainedKev OFF/ON有效71对，通过52/53；费用齐全18对，通过14/16，参考费$1.1053629/$0.8721172；原始OFF High与训练OFF High有效50对，通过24/37，费用齐全18对，通过11/13，参考费$0.15584306/$1.2632152。Model-only原生档位同题配对补齐8个family/version/teacher基名的24条Low/High/Max比较：Low–High有效404对、通过189/248；Low–Max356对、通过179/218；High–Max358对、通过232/220。费用齐全分别154/102/102对，通过95/109、62/75、75/77；参考费分别为Low/High $3.89353958/$5.50054729、Low/Max $2.59657662/$7.44889006、High/Max $3.57641836/$7.73872803。Model-only comparisons272条、Joint291条，共同224条来自联合87题主批加followup两题的89题Seed43范围；`kev_trained_off`对`kev_trained_off_model_only_high`为63对、通过46/43，费用齐全32对、通过26/21、参考费$1.955791455/$2.9799725；`kev_trained_on`对应58对、通过39/44，费用齐全7对、通过7/7、参考费$0.32928409/$0.2673698。完整现金费用保持未知。Provider79333条审计无index>100；模型教师比较共用100重试上限、原时限与EOF修复。
+
+联合公开七项已按观察器2026-11-28 06:50:38 +08复同步，正式汇总仍为276／193、缺有效评分416、Trial1061；当前联合72项未开始由9个既定排除任务×8个Laya/Kev Router策略组成，不是等待队列；本机06:54:26复读确认Worker33729、SSH33731存活，17897由verge-mih监听。
+
+### 2026-11-26 15:49旧摘要（历史留存）
+
+Model-only模型／教师参考费为$83.27025128／$0.64807735，合计$83.91832863；Reward为718／587，缺有效评分766，Verifier依赖失败65；3438次请求费用未知。已获官方Reward的超额度结果保留；Provider输出超额度282次，其中4个额度终止位置单列。额外重试16379次，技术恢复1375次、涉及1373个位置。报告快照为2136项结束、0项运行、0项未开始。联合Seed43的15:49:00 +08同批review与六项metrics对照一致：957项中517结束、1运行、439未开始；Reward213／144，缺有效评分160，Verifier依赖失败0，660个Trial，模型／教师参考费$21.05860927／$0.04571371，合计$21.10432297，427次费用未知；per_episode 957行、per_strategy 44行（11种策略×4个子集）、per_task 87行、cost_breakdown 957行、comparisons 291项、execution_span 660次命令起止。现场采样为15:27:56 +08：控制PID 1154474／1154475／1224021存活，GPU 0%、显存1939／49140 MiB、43°C、10.66 W；17898监听于127.0.0.1；活动单元为`pytorch-model-recovery__m4zljix__env-main-1`与`pytorch-model-cli__ztbcsjs__env-main-1`。Mac Worker64744于15:31:05存活。`mteb-leaderboard`细项见当前`per_task.csv`。
+
+Model-only每组分母89题，整批2136位置（24组×89）；联合／历史分母分别957／1513位置。报告数值取各批`review.md`，与实时进程状态分列。联合报告和六项正式metrics均为15:49:00 +08同批快照：`per_episode.csv` 957行、有效Reward 213／144、费用未知427；`per_strategy.csv`汇总517项已结束尝试、1项运行、439项未开始、660个Trial，模型／教师参考费合计$21.10432297；87行`per_task.csv`、957行`cost_breakdown.csv`、291项`comparisons.json`及660次命令起止记录相符。逐Episode状态中1项`RUNNING`、1项`WAITING_FOR_GPU`；正式汇总将后者计入未开始。A6000 15:27:56现场：控制PID 1154474、1154475、1224021存活，GPU利用率0%、显存1939／49140 MiB、43°C、10.66 W；活动单元为`pytorch-model-recovery__m4zljix__env-main-1`与`pytorch-model-cli__ztbcsjs__env-main-1`。17898监听于127.0.0.1；Mac Worker64744于15:31:05存活。Model-only报告2136项结束，Reward 718／587，缺有效评分766，Verifier依赖失败65，3512个Trial，参考费$83.91832863，3438次费用未知。历史Seed42仍为1513项结束，技术恢复769次／453个位置，无新报告。
+
+A6000于2026-11-25 20:18:34 +08现场快照：Harbor PID `436131`、Episode PID `436129`运行；Router Serving PID `327621`、Checkpoint PID `3123237`存活；GPU利用率85%，显存13715／49140 MiB。现场进程与GPU状态独立于`review.md`报告口径。
+
+### 2026-11-23 05:55 +08 历史同步快照
+
+Model-only Seed43计划2136、结束2134、运行1、未开始1；有效官方Reward 1／0为624／434，缺有效评分1046，Verifier依赖故障30；2706 Trial。模型参考费$60.85834808、教师$0.38500775、合计$61.24335583，2729次费用未知；已报输入332,743,820、输出11,176,629 Token，2712次用量未知；缓存读取264,736,328 Token，3295次缓存未知；Router输入／输出91,022,515／945,067 Token，114次决策缺用量；教师请求2069次、Router短评输入2434次；额外重试13193次、技术恢复571个位置。输出超请求额度224次，其中2个位置为额度故障。
+
+联合Seed43计划957、结束261、未开始696（主队列624、续接24、不执行48）；有效Reward 1／0为143／107，缺分11，404 Trial，已知参考费$17.87105198，209次费用未知。历史Seed42计划／结束1513／1513；有效Reward 1／0为439／488，缺分544、Verifier依赖故障42，3102 Trial，已知参考费$57.23135580，1488次费用未知。Reward仅统计有效官方结果；缺分、Verifier依赖故障、费用未知分别记录，费用未知不按零计。
+
+05:55数据取自A6000正式结果根目录`/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/`。Model-only字段行位于`20261112-v9-model-only/review.md`第3、7、9、11、55、57、59、61、63、65行；联合字段行位于`20261112-v9-joint-paired/review.md`第7、9、11行；历史字段行位于`20261108-v9-rq1-glm/review.md`第7、9、11行。本机同步路径分别为`rq1/terminal-bench-2.0/20261112-v9-model-only/review.md`、`rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md`、`rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md`；本机副本已于14:12+08更新，05:55数值保存在本历史段。
+
+`torch-pipeline-parallelism` 的 `infrastructure-recovery-1` 在900秒Agent时限后遇Provider连接失败；官方`test.sh`经HTTP代理安装`pytest-json-ctrf`失败，容器日志显示无法连接`10.0.2.2:17898`，未生成CTR report。Harbor写入`reward.txt=0`但没有任务断言，该Trial不计有效官方Reward 0；此故障仅描述该Trial，其余29项Verifier依赖失败按各自记录列示。
+
+报告官方版本字段为`69671fbaac6d67a7ef0dfec016cc38a64ef7a77c`。额外重试最多100次，原任务时限有效，4096输出耗尽不重试。渠道档位不可用0；固定组已报告档位不符另列，Router组保留实际Reward及请求／返回档位差异。2791次Trial中恢复尝试保留原Trial、失败及费用；逐位置终局取最后结束Trial，费用与墙钟累计全部尝试。
+
+A6000 11:32+08历史快照：控制进程1154474、1154475、1224021仍在；1154474下Harbor任务2680495、2683845运行。GPU利用率41%、显存6595／49140MiB，可用RAM 260GiB，load 3.32／3.24／3.13；控制器当时未重启。批次报告按位置列运行1／未开始1，进程表列两个Harbor进程。
 
 db-wal-recovery按各批 `metrics/per_episode.csv` 的实际 `strategy_id` 归档；缺有效Reward保留缺分。
 
@@ -46,11 +92,9 @@ count-dataset-tokens新增两个有效官方1：训练Kev OFF Low为101419 Token
 
 Caffe的GLM Low独立恢复在官方APT阶段再次到1200秒，缺Reward，140465已报Token、$0.00665855已知参考费、1次费用未知。原工具历史显示Agent依赖安装已结束，Verifier停在四个InRelease。00:21同一官方镜像沿现行网络在7秒下载34.0MB索引，临时容器已自动移除。原uv／uvx缓存为官方0.9.5，发布站沿运行配置直连。
 
-Native1169087加载原四权重。
+联合Router原计划696项，624项主队列、24项续接、48项按既有范围不执行；原957项计划分母与已保存的261项完成结果保留。
 
-联合Router原计划696项。1154474主队列覆盖624项，1224021续接24项。涉及自动化漏洞利用或密钥提取的六题共48项按现有范围不执行，原957项计划分母与已保存的历史评分保留。1154473与1216401已退出；1154474仍运行，1154475等候其完成后接续六项cobol，1224021仅等待1154474与1154475。
-
-现行观察1187905／1187906／1187907继续原导出目录与1200秒间隔。SSH64205当前负责17898→17897，后续由现有接续进程处理。Provider每请求最多额外100次重试已部署。1268679已退出。两个过时公开导出副本约350MiB已删除，可从原记录重新导出。
+下一步沿现有控制器完成Model-only的1项运行与1项未开始位置，不重启；结束后接续联合Seed43的624项主队列与24项续接，48项保持不执行。
 
 联合Seed43本轮19个旧技术缺分位置全部取得有效官方评分：10通过、9失败，5,500,015个已报API Token、$1.19300481已知模型参考费，请求费用缺项0。885120、891922、972291及980527均已自然退出；历史固定恢复955580接续112个明确技术或账户故障位置。
 
