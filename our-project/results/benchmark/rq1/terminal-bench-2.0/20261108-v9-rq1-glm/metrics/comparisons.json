@@ -3,7 +3,7 @@
     "factor": "teacher",
     "left": "laya_original_off",
     "right": "laya_original_on",
-    "scored_pairs": 11,
+    "scored_pairs": 12,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -31,6 +31,10 @@
       ],
       [
         "git-multibranch",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -74,8 +78,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 6,
-    "right_reward_1": 7,
+    "left_reward_1": 7,
+    "right_reward_1": 8,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 3,
     "right_reward_1_reference_known_pairs": 3,
@@ -113,14 +117,14 @@
     "left_latest_trial_reference_usd": 0.17349489,
     "right_latest_trial_reference_usd": 0.14045166,
     "reward_delta_sum": 1.0,
-    "generator_requests_delta_sum": -12,
-    "teacher_requests_delta_sum": 31,
+    "generator_requests_delta_sum": -46,
+    "teacher_requests_delta_sum": 33,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -448640,
-    "logical_model_changes_delta_sum": 13,
-    "router_wall_s_delta_sum": -98.83044849708676,
-    "episode_wall_s_delta_sum": 429.213341,
-    "harness_command_wall_s_delta_sum": 957.9712200909853,
+    "known_cache_read_tokens_delta_sum": -640653,
+    "logical_model_changes_delta_sum": 8,
+    "router_wall_s_delta_sum": -148.12160362303257,
+    "episode_wall_s_delta_sum": -108.2780489999999,
+    "harness_command_wall_s_delta_sum": -366.8692748732865,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -128,7 +132,7 @@
     "factor": "teacher",
     "left": "laya_trained_off",
     "right": "laya_trained_on",
-    "scored_pairs": 15,
+    "scored_pairs": 17,
     "scored_task_seeds": [
       [
         "circuit-fibsqrt",
@@ -156,6 +160,14 @@
       ],
       [
         "gpt2-codegolf",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -219,8 +231,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 9,
-    "right_reward_1": 7,
+    "left_reward_1": 11,
+    "right_reward_1": 9,
     "reference_known_pairs": 5,
     "left_reward_1_reference_known_pairs": 3,
     "right_reward_1_reference_known_pairs": 3,
@@ -270,14 +282,14 @@
     "left_latest_trial_reference_usd": 0.12155521,
     "right_latest_trial_reference_usd": 0.16275941,
     "reward_delta_sum": -2.0,
-    "generator_requests_delta_sum": -20,
-    "teacher_requests_delta_sum": 30,
+    "generator_requests_delta_sum": -26,
+    "teacher_requests_delta_sum": 37,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -449152,
-    "logical_model_changes_delta_sum": 11,
-    "router_wall_s_delta_sum": 171.68094793334603,
-    "episode_wall_s_delta_sum": 376.23509600000017,
-    "harness_command_wall_s_delta_sum": 376.6303295362741,
+    "known_cache_read_tokens_delta_sum": -591872,
+    "logical_model_changes_delta_sum": 9,
+    "router_wall_s_delta_sum": 166.15498510934412,
+    "episode_wall_s_delta_sum": -1079.020846,
+    "harness_command_wall_s_delta_sum": -747.7272448763251,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -1091,7 +1103,7 @@
     "factor": "training",
     "left": "laya_original_off",
     "right": "laya_trained_off",
-    "scored_pairs": 14,
+    "scored_pairs": 15,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -1127,6 +1139,10 @@
       ],
       [
         "headless-terminal",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -1182,14 +1198,14 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 9,
-    "right_reward_1": 8,
+    "left_reward_1": 10,
+    "right_reward_1": 9,
     "reference_known_pairs": 6,
     "left_reward_1_reference_known_pairs": 5,
     "right_reward_1_reference_known_pairs": 4,
     "left_reference_known_pairs_usd": 0.07787562,
     "right_reference_known_pairs_usd": 0.09658031,
-    "latest_trial_reference_known_pairs": 13,
+    "latest_trial_reference_known_pairs": 14,
     "latest_trial_reference_known_task_seeds": [
       [
         "bn-fit-modify",
@@ -1224,6 +1240,10 @@
         42
       ],
       [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
         "make-mips-interpreter",
         42
       ],
@@ -1244,19 +1264,19 @@
         42
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 9,
-    "right_reward_1_latest_trial_reference_known_pairs": 8,
-    "left_latest_trial_reference_usd": 0.24642333,
-    "right_latest_trial_reference_usd": 0.27924478,
+    "left_reward_1_latest_trial_reference_known_pairs": 10,
+    "right_reward_1_latest_trial_reference_known_pairs": 9,
+    "left_latest_trial_reference_usd": 0.32101746,
+    "right_latest_trial_reference_usd": 0.50003259,
     "reward_delta_sum": -1.0,
-    "generator_requests_delta_sum": 6,
+    "generator_requests_delta_sum": -26,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": 68864,
-    "logical_model_changes_delta_sum": -1,
-    "router_wall_s_delta_sum": -1347.793263297528,
-    "episode_wall_s_delta_sum": 1102.093373,
-    "harness_command_wall_s_delta_sum": 489.47683128900826,
+    "known_cache_read_tokens_delta_sum": -99469,
+    "logical_model_changes_delta_sum": -10,
+    "router_wall_s_delta_sum": -1393.4395071770996,
+    "episode_wall_s_delta_sum": 776.6631600000001,
+    "harness_command_wall_s_delta_sum": -821.6427171248943,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -1264,7 +1284,7 @@
     "factor": "training",
     "left": "laya_original_on",
     "right": "laya_trained_on",
-    "scored_pairs": 11,
+    "scored_pairs": 12,
     "scored_task_seeds": [
       [
         "build-pov-ray",
@@ -1292,6 +1312,10 @@
       ],
       [
         "git-multibranch",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -1335,8 +1359,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 7,
-    "right_reward_1": 5,
+    "left_reward_1": 8,
+    "right_reward_1": 6,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 3,
     "right_reward_1_reference_known_pairs": 3,
@@ -1375,13 +1399,13 @@
     "right_latest_trial_reference_usd": 0.13473802000000001,
     "reward_delta_sum": -2.0,
     "generator_requests_delta_sum": -25,
-    "teacher_requests_delta_sum": -9,
+    "teacher_requests_delta_sum": -8,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -411200,
-    "logical_model_changes_delta_sum": -1,
-    "router_wall_s_delta_sum": 95.79844837263227,
-    "episode_wall_s_delta_sum": -517.7850049999998,
-    "harness_command_wall_s_delta_sum": -1039.2182506229728,
+    "known_cache_read_tokens_delta_sum": -394304,
+    "logical_model_changes_delta_sum": -5,
+    "router_wall_s_delta_sum": 99.45502887293696,
+    "episode_wall_s_delta_sum": -511.22823599999987,
+    "harness_command_wall_s_delta_sum": -941.1809713505208,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -25331,7 +25355,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_low",
     "right": "laya_original_off",
-    "scored_pairs": 22,
+    "scored_pairs": 23,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -25387,6 +25411,10 @@
       ],
       [
         "headless-terminal",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -25447,7 +25475,7 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 11,
-    "right_reward_1": 12,
+    "right_reward_1": 13,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 3,
     "right_reward_1_reference_known_pairs": 3,
@@ -25528,15 +25556,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 11,
     "left_latest_trial_reference_usd": 0.23148339,
     "right_latest_trial_reference_usd": 0.53850698,
-    "reward_delta_sum": 1.0,
-    "generator_requests_delta_sum": -280,
+    "reward_delta_sum": 2.0,
+    "generator_requests_delta_sum": -263,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -5963870,
-    "logical_model_changes_delta_sum": 39,
-    "router_wall_s_delta_sum": 1960.8616384137422,
-    "episode_wall_s_delta_sum": -3787.6155900000003,
-    "harness_command_wall_s_delta_sum": -8950.665671052411,
+    "known_cache_read_tokens_delta_sum": -6414225,
+    "logical_model_changes_delta_sum": 49,
+    "router_wall_s_delta_sum": 2028.995249722153,
+    "episode_wall_s_delta_sum": -4842.475134,
+    "harness_command_wall_s_delta_sum": -9080.056786539033,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -25544,7 +25572,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_low",
     "right": "laya_original_on",
-    "scored_pairs": 17,
+    "scored_pairs": 18,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -25584,6 +25612,10 @@
       ],
       [
         "git-multibranch",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -25632,7 +25664,7 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 8,
-    "right_reward_1": 9,
+    "right_reward_1": 10,
     "reference_known_pairs": 2,
     "left_reward_1_reference_known_pairs": 1,
     "right_reward_1_reference_known_pairs": 1,
@@ -25673,15 +25705,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 4,
     "left_latest_trial_reference_usd": 0.08047897,
     "right_latest_trial_reference_usd": 0.15625042,
-    "reward_delta_sum": 1.0,
-    "generator_requests_delta_sum": -136,
-    "teacher_requests_delta_sum": 72,
+    "reward_delta_sum": 2.0,
+    "generator_requests_delta_sum": -153,
+    "teacher_requests_delta_sum": 74,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -2159995,
-    "logical_model_changes_delta_sum": 50,
-    "router_wall_s_delta_sum": 520.8363531846553,
-    "episode_wall_s_delta_sum": -241.14509200000018,
-    "harness_command_wall_s_delta_sum": -7096.306742135435,
+    "known_cache_read_tokens_delta_sum": -2802363,
+    "logical_model_changes_delta_sum": 55,
+    "router_wall_s_delta_sum": 539.6788093671203,
+    "episode_wall_s_delta_sum": -1833.4960260000003,
+    "harness_command_wall_s_delta_sum": -8550.538352586329,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -25689,7 +25721,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_low",
     "right": "laya_trained_off",
-    "scored_pairs": 21,
+    "scored_pairs": 22,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -25733,6 +25765,10 @@
       ],
       [
         "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -25793,7 +25829,7 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 10,
-    "right_reward_1": 13,
+    "right_reward_1": 14,
     "reference_known_pairs": 2,
     "left_reward_1_reference_known_pairs": 2,
     "right_reward_1_reference_known_pairs": 1,
@@ -25862,15 +25898,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 9,
     "left_latest_trial_reference_usd": 0.19221897,
     "right_latest_trial_reference_usd": 0.352816,
-    "reward_delta_sum": 3.0,
-    "generator_requests_delta_sum": -275,
+    "reward_delta_sum": 4.0,
+    "generator_requests_delta_sum": -287,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -8655419,
-    "logical_model_changes_delta_sum": 29,
-    "router_wall_s_delta_sum": 444.1540433075279,
-    "episode_wall_s_delta_sum": -5247.943467,
-    "harness_command_wall_s_delta_sum": -12721.227607632056,
+    "known_cache_read_tokens_delta_sum": -8856187,
+    "logical_model_changes_delta_sum": 31,
+    "router_wall_s_delta_sum": 479.8982344958931,
+    "episode_wall_s_delta_sum": -4305.644549,
+    "harness_command_wall_s_delta_sum": -11762.912939276546,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -25878,7 +25914,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_low",
     "right": "laya_trained_on",
-    "scored_pairs": 21,
+    "scored_pairs": 23,
     "scored_task_seeds": [
       [
         "build-pov-ray",
@@ -25926,6 +25962,14 @@
       ],
       [
         "gpt2-codegolf",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -25986,7 +26030,7 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 10,
-    "right_reward_1": 9,
+    "right_reward_1": 11,
     "reference_known_pairs": 3,
     "left_reward_1_reference_known_pairs": 2,
     "right_reward_1_reference_known_pairs": 1,
@@ -26043,15 +26087,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 6,
     "left_latest_trial_reference_usd": 0.08744326,
     "right_latest_trial_reference_usd": 0.18142172,
-    "reward_delta_sum": -1.0,
-    "generator_requests_delta_sum": -253,
-    "teacher_requests_delta_sum": 50,
+    "reward_delta_sum": 1.0,
+    "generator_requests_delta_sum": -286,
+    "teacher_requests_delta_sum": 57,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -4696763,
-    "logical_model_changes_delta_sum": 52,
-    "router_wall_s_delta_sum": 1495.7348593119532,
-    "episode_wall_s_delta_sum": -3216.0397169999997,
-    "harness_command_wall_s_delta_sum": -10335.659277372062,
+    "known_cache_read_tokens_delta_sum": -5658939,
+    "logical_model_changes_delta_sum": 53,
+    "router_wall_s_delta_sum": 1548.4404551051557,
+    "episode_wall_s_delta_sum": -5109.286498,
+    "harness_command_wall_s_delta_sum": -11942.212847329676,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -27711,7 +27755,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_high",
     "right": "laya_original_off",
-    "scored_pairs": 22,
+    "scored_pairs": 23,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -27763,6 +27807,10 @@
       ],
       [
         "headless-terminal",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -27818,8 +27866,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 9,
-    "right_reward_1": 13,
+    "left_reward_1": 10,
+    "right_reward_1": 14,
     "reference_known_pairs": 2,
     "left_reward_1_reference_known_pairs": 1,
     "right_reward_1_reference_known_pairs": 1,
@@ -27901,14 +27949,14 @@
     "left_latest_trial_reference_usd": 0.57694661,
     "right_latest_trial_reference_usd": 0.65543392,
     "reward_delta_sum": 4.0,
-    "generator_requests_delta_sum": -277,
+    "generator_requests_delta_sum": -255,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -7167971,
-    "logical_model_changes_delta_sum": 39,
-    "router_wall_s_delta_sum": 1976.3846111837775,
-    "episode_wall_s_delta_sum": -6085.785604,
-    "harness_command_wall_s_delta_sum": -11040.749663993716,
+    "known_cache_read_tokens_delta_sum": -7679190,
+    "logical_model_changes_delta_sum": 49,
+    "router_wall_s_delta_sum": 2044.5191410388798,
+    "episode_wall_s_delta_sum": -7425.144979999999,
+    "harness_command_wall_s_delta_sum": -11441.647459456697,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -27916,7 +27964,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_high",
     "right": "laya_original_on",
-    "scored_pairs": 17,
+    "scored_pairs": 18,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -27959,6 +28007,10 @@
         42
       ],
       [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
         "make-mips-interpreter",
         42
       ],
@@ -27994,8 +28046,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 6,
-    "right_reward_1": 9,
+    "left_reward_1": 7,
+    "right_reward_1": 10,
     "reference_known_pairs": 0,
     "left_reward_1_reference_known_pairs": 0,
     "right_reward_1_reference_known_pairs": 0,
@@ -28029,14 +28081,14 @@
     "left_latest_trial_reference_usd": 0.10354883,
     "right_latest_trial_reference_usd": 0.08737403,
     "reward_delta_sum": 3.0,
-    "generator_requests_delta_sum": -210,
-    "teacher_requests_delta_sum": 72,
+    "generator_requests_delta_sum": -222,
+    "teacher_requests_delta_sum": 74,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -4727104,
-    "logical_model_changes_delta_sum": 50,
-    "router_wall_s_delta_sum": 520.816451722756,
-    "episode_wall_s_delta_sum": -7997.076507999999,
-    "harness_command_wall_s_delta_sum": -15436.948843181133,
+    "known_cache_read_tokens_delta_sum": -5430336,
+    "logical_model_changes_delta_sum": 55,
+    "router_wall_s_delta_sum": 539.6598264519125,
+    "episode_wall_s_delta_sum": -9873.927274,
+    "harness_command_wall_s_delta_sum": -17162.687133608386,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -28044,7 +28096,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_high",
     "right": "laya_trained_off",
-    "scored_pairs": 20,
+    "scored_pairs": 21,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -28084,6 +28136,10 @@
       ],
       [
         "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -28135,7 +28191,7 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 8,
-    "right_reward_1": 13,
+    "right_reward_1": 14,
     "reference_known_pairs": 0,
     "left_reward_1_reference_known_pairs": 0,
     "right_reward_1_reference_known_pairs": 0,
@@ -28188,15 +28244,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 6,
     "left_latest_trial_reference_usd": 0.29896184000000003,
     "right_latest_trial_reference_usd": 0.25609847,
-    "reward_delta_sum": 5.0,
-    "generator_requests_delta_sum": -177,
+    "reward_delta_sum": 6.0,
+    "generator_requests_delta_sum": -261,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -5416256,
-    "logical_model_changes_delta_sum": 28,
-    "router_wall_s_delta_sum": 431.9141895901412,
-    "episode_wall_s_delta_sum": -8233.026315,
-    "harness_command_wall_s_delta_sum": -11698.01489309594,
+    "known_cache_read_tokens_delta_sum": -7370304,
+    "logical_model_changes_delta_sum": 30,
+    "router_wall_s_delta_sum": 467.64083624631166,
+    "episode_wall_s_delta_sum": -8036.215797,
+    "harness_command_wall_s_delta_sum": -13352.165185799822,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -28204,7 +28260,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_high",
     "right": "laya_trained_on",
-    "scored_pairs": 21,
+    "scored_pairs": 23,
     "scored_task_seeds": [
       [
         "build-pov-ray",
@@ -28248,6 +28304,14 @@
       ],
       [
         "git-multibranch",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -28298,8 +28362,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 10,
-    "right_reward_1": 9,
+    "left_reward_1": 11,
+    "right_reward_1": 11,
     "reference_known_pairs": 0,
     "left_reward_1_reference_known_pairs": 0,
     "right_reward_1_reference_known_pairs": 0,
@@ -28348,15 +28412,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 5,
     "left_latest_trial_reference_usd": 0.15974712,
     "right_latest_trial_reference_usd": 0.14422879,
-    "reward_delta_sum": -1.0,
-    "generator_requests_delta_sum": -313,
-    "teacher_requests_delta_sum": 49,
+    "reward_delta_sum": 0.0,
+    "generator_requests_delta_sum": -413,
+    "teacher_requests_delta_sum": 56,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -7167040,
-    "logical_model_changes_delta_sum": 48,
-    "router_wall_s_delta_sum": 1497.5918028894812,
-    "episode_wall_s_delta_sum": -7736.3699639999995,
-    "harness_command_wall_s_delta_sum": -17671.87985761836,
+    "known_cache_read_tokens_delta_sum": -9943360,
+    "logical_model_changes_delta_sum": 49,
+    "router_wall_s_delta_sum": 1550.2807726971805,
+    "episode_wall_s_delta_sum": -10659.604976999999,
+    "harness_command_wall_s_delta_sum": -22162.405068611726,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -29780,7 +29844,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_max",
     "right": "laya_original_off",
-    "scored_pairs": 23,
+    "scored_pairs": 24,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -29836,6 +29900,10 @@
       ],
       [
         "headless-terminal",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -29899,8 +29967,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 8,
-    "right_reward_1": 13,
+    "left_reward_1": 9,
+    "right_reward_1": 14,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 4,
     "right_reward_1_reference_known_pairs": 3,
@@ -29978,14 +30046,14 @@
     "left_latest_trial_reference_usd": 0.2900819,
     "right_latest_trial_reference_usd": 0.50624343,
     "reward_delta_sum": 5.0,
-    "generator_requests_delta_sum": -249,
+    "generator_requests_delta_sum": -239,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -6436003,
-    "logical_model_changes_delta_sum": 40,
-    "router_wall_s_delta_sum": 1985.8814376592636,
-    "episode_wall_s_delta_sum": -3585.659031,
-    "harness_command_wall_s_delta_sum": -9731.04007669352,
+    "known_cache_read_tokens_delta_sum": -7742422,
+    "logical_model_changes_delta_sum": 50,
+    "router_wall_s_delta_sum": 2054.011703995988,
+    "episode_wall_s_delta_sum": -4627.052464,
+    "harness_command_wall_s_delta_sum": -9838.399301882833,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -29993,7 +30061,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_max",
     "right": "laya_original_on",
-    "scored_pairs": 16,
+    "scored_pairs": 17,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -30036,6 +30104,10 @@
         42
       ],
       [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
         "make-mips-interpreter",
         42
       ],
@@ -30072,8 +30144,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 6,
-    "right_reward_1": 9,
+    "left_reward_1": 7,
+    "right_reward_1": 10,
     "reference_known_pairs": 1,
     "left_reward_1_reference_known_pairs": 1,
     "right_reward_1_reference_known_pairs": 1,
@@ -30111,14 +30183,14 @@
     "left_latest_trial_reference_usd": 0.16303307,
     "right_latest_trial_reference_usd": 0.10317279,
     "reward_delta_sum": 3.0,
-    "generator_requests_delta_sum": -209,
-    "teacher_requests_delta_sum": 70,
+    "generator_requests_delta_sum": -233,
+    "teacher_requests_delta_sum": 72,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -5465856,
-    "logical_model_changes_delta_sum": 50,
-    "router_wall_s_delta_sum": 502.7530145421624,
-    "episode_wall_s_delta_sum": -1650.4536689999998,
-    "harness_command_wall_s_delta_sum": -8896.341149810702,
+    "known_cache_read_tokens_delta_sum": -6964288,
+    "logical_model_changes_delta_sum": 55,
+    "router_wall_s_delta_sum": 521.5921257529408,
+    "episode_wall_s_delta_sum": -3229.338492,
+    "harness_command_wall_s_delta_sum": -10328.540869964287,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -30126,7 +30198,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_max",
     "right": "laya_trained_off",
-    "scored_pairs": 20,
+    "scored_pairs": 21,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -30170,6 +30242,10 @@
       ],
       [
         "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -30226,7 +30302,7 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 9,
-    "right_reward_1": 13,
+    "right_reward_1": 14,
     "reference_known_pairs": 2,
     "left_reward_1_reference_known_pairs": 2,
     "right_reward_1_reference_known_pairs": 1,
@@ -30291,15 +30367,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 9,
     "left_latest_trial_reference_usd": 0.15537887,
     "right_latest_trial_reference_usd": 0.40307575,
-    "reward_delta_sum": 4.0,
-    "generator_requests_delta_sum": -187,
+    "reward_delta_sum": 5.0,
+    "generator_requests_delta_sum": -305,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -5293184,
-    "logical_model_changes_delta_sum": 29,
-    "router_wall_s_delta_sum": 424.05364871397614,
-    "episode_wall_s_delta_sum": -4271.6978850000005,
-    "harness_command_wall_s_delta_sum": -10440.534831149504,
+    "known_cache_read_tokens_delta_sum": -11505472,
+    "logical_model_changes_delta_sum": 31,
+    "router_wall_s_delta_sum": 459.7698697578162,
+    "episode_wall_s_delta_sum": -4156.372528,
+    "harness_command_wall_s_delta_sum": -10202.170074092224,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -30307,7 +30383,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_max",
     "right": "laya_trained_on",
-    "scored_pairs": 21,
+    "scored_pairs": 23,
     "scored_task_seeds": [
       [
         "build-pov-ray",
@@ -30355,6 +30431,14 @@
       ],
       [
         "gpt2-codegolf",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -30410,8 +30494,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 9,
-    "right_reward_1": 9,
+    "left_reward_1": 10,
+    "right_reward_1": 11,
     "reference_known_pairs": 2,
     "left_reward_1_reference_known_pairs": 2,
     "right_reward_1_reference_known_pairs": 1,
@@ -30464,15 +30548,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 5,
     "left_latest_trial_reference_usd": 0.18153717,
     "right_latest_trial_reference_usd": 0.16125013,
-    "reward_delta_sum": 0.0,
-    "generator_requests_delta_sum": -250,
-    "teacher_requests_delta_sum": 49,
+    "reward_delta_sum": 1.0,
+    "generator_requests_delta_sum": -396,
+    "teacher_requests_delta_sum": 56,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -5385856,
-    "logical_model_changes_delta_sum": 52,
-    "router_wall_s_delta_sum": 1501.9299971349537,
-    "episode_wall_s_delta_sum": -2752.516922,
-    "harness_command_wall_s_delta_sum": -14226.311278512701,
+    "known_cache_read_tokens_delta_sum": -13215616,
+    "logical_model_changes_delta_sum": 53,
+    "router_wall_s_delta_sum": 1554.6042778119445,
+    "episode_wall_s_delta_sum": -5459.271153,
+    "harness_command_wall_s_delta_sum": -16530.782869471237,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -31952,7 +32036,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_low",
     "right": "laya_original_off",
-    "scored_pairs": 21,
+    "scored_pairs": 22,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -32000,6 +32084,10 @@
       ],
       [
         "headless-terminal",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -32096,13 +32184,13 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 9,
-    "right_reward_1": 13,
+    "right_reward_1": 14,
     "reference_known_pairs": 12,
     "left_reward_1_reference_known_pairs": 6,
     "right_reward_1_reference_known_pairs": 7,
     "left_reference_known_pairs_usd": 0.03243208,
     "right_reference_known_pairs_usd": 0.44248961,
-    "latest_trial_reference_known_pairs": 21,
+    "latest_trial_reference_known_pairs": 22,
     "latest_trial_reference_known_task_seeds": [
       [
         "bn-fit-modify",
@@ -32153,6 +32241,10 @@
         42
       ],
       [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
         "make-mips-interpreter",
         42
       ],
@@ -32190,18 +32282,18 @@
       ]
     ],
     "left_reward_1_latest_trial_reference_known_pairs": 9,
-    "right_reward_1_latest_trial_reference_known_pairs": 13,
-    "left_latest_trial_reference_usd": 0.05418268,
-    "right_latest_trial_reference_usd": 0.8638714,
-    "reward_delta_sum": 4.0,
-    "generator_requests_delta_sum": 60,
+    "right_reward_1_latest_trial_reference_known_pairs": 14,
+    "left_latest_trial_reference_usd": 0.06391816,
+    "right_latest_trial_reference_usd": 0.93846553,
+    "reward_delta_sum": 5.0,
+    "generator_requests_delta_sum": 89,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": 1136477,
-    "logical_model_changes_delta_sum": 38,
-    "router_wall_s_delta_sum": 1888.8314961902797,
-    "episode_wall_s_delta_sum": 306.9953580000003,
-    "harness_command_wall_s_delta_sum": 555.940644947812,
+    "known_cache_read_tokens_delta_sum": 1293930,
+    "logical_model_changes_delta_sum": 48,
+    "router_wall_s_delta_sum": 1956.9675620440394,
+    "episode_wall_s_delta_sum": 738.6043150000003,
+    "harness_command_wall_s_delta_sum": 1778.3379968162626,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -32209,7 +32301,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_low",
     "right": "laya_original_on",
-    "scored_pairs": 15,
+    "scored_pairs": 16,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -32241,6 +32333,10 @@
       ],
       [
         "git-multibranch",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -32297,7 +32393,7 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 5,
-    "right_reward_1": 8,
+    "right_reward_1": 9,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 2,
     "right_reward_1_reference_known_pairs": 2,
@@ -32338,15 +32434,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 4,
     "left_latest_trial_reference_usd": 0.0156978,
     "right_latest_trial_reference_usd": 0.12296469,
-    "reward_delta_sum": 3.0,
-    "generator_requests_delta_sum": 148,
-    "teacher_requests_delta_sum": 64,
+    "reward_delta_sum": 4.0,
+    "generator_requests_delta_sum": 143,
+    "teacher_requests_delta_sum": 66,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": 2758656,
-    "logical_model_changes_delta_sum": 42,
-    "router_wall_s_delta_sum": 458.96439852938056,
-    "episode_wall_s_delta_sum": 9601.204428,
-    "harness_command_wall_s_delta_sum": 9482.875841906294,
+    "known_cache_read_tokens_delta_sum": 2724096,
+    "logical_model_changes_delta_sum": 47,
+    "router_wall_s_delta_sum": 477.8093092571944,
+    "episode_wall_s_delta_sum": 9495.321995,
+    "harness_command_wall_s_delta_sum": 9380.432698810473,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -32354,7 +32450,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_low",
     "right": "laya_trained_off",
-    "scored_pairs": 19,
+    "scored_pairs": 20,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -32394,6 +32490,10 @@
       ],
       [
         "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -32462,13 +32562,13 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 8,
-    "right_reward_1": 12,
+    "right_reward_1": 13,
     "reference_known_pairs": 5,
     "left_reward_1_reference_known_pairs": 4,
     "right_reward_1_reference_known_pairs": 3,
     "left_reference_known_pairs_usd": 0.0108258,
     "right_reference_known_pairs_usd": 0.05293034,
-    "latest_trial_reference_known_pairs": 17,
+    "latest_trial_reference_known_pairs": 18,
     "latest_trial_reference_known_task_seeds": [
       [
         "bn-fit-modify",
@@ -32507,6 +32607,10 @@
         42
       ],
       [
+        "mailman",
+        42
+      ],
+      [
         "make-mips-interpreter",
         42
       ],
@@ -32540,18 +32644,18 @@
       ]
     ],
     "left_reward_1_latest_trial_reference_known_pairs": 7,
-    "right_reward_1_latest_trial_reference_known_pairs": 12,
-    "left_latest_trial_reference_usd": 0.05723664,
-    "right_latest_trial_reference_usd": 0.83075092,
-    "reward_delta_sum": 4.0,
-    "generator_requests_delta_sum": 69,
+    "right_reward_1_latest_trial_reference_known_pairs": 13,
+    "left_latest_trial_reference_usd": 0.06678544,
+    "right_latest_trial_reference_usd": 0.94830562,
+    "reward_delta_sum": 5.0,
+    "generator_requests_delta_sum": 83,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": 1357824,
-    "logical_model_changes_delta_sum": 28,
-    "router_wall_s_delta_sum": 413.2015284113586,
-    "episode_wall_s_delta_sum": 2568.682983,
-    "harness_command_wall_s_delta_sum": -2395.998462487012,
+    "known_cache_read_tokens_delta_sum": 1590400,
+    "logical_model_changes_delta_sum": 30,
+    "router_wall_s_delta_sum": 448.95205403864384,
+    "episode_wall_s_delta_sum": 3621.509203,
+    "harness_command_wall_s_delta_sum": -1046.852726623416,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -32559,7 +32663,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_low",
     "right": "laya_trained_on",
-    "scored_pairs": 20,
+    "scored_pairs": 22,
     "scored_task_seeds": [
       [
         "build-pov-ray",
@@ -32603,6 +32707,14 @@
       ],
       [
         "gpt2-codegolf",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -32675,7 +32787,7 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 6,
-    "right_reward_1": 9,
+    "right_reward_1": 11,
     "reference_known_pairs": 6,
     "left_reward_1_reference_known_pairs": 3,
     "right_reward_1_reference_known_pairs": 2,
@@ -32732,15 +32844,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 6,
     "left_latest_trial_reference_usd": 0.02571336,
     "right_latest_trial_reference_usd": 0.20018837,
-    "reward_delta_sum": 3.0,
-    "generator_requests_delta_sum": 61,
-    "teacher_requests_delta_sum": 49,
+    "reward_delta_sum": 5.0,
+    "generator_requests_delta_sum": 66,
+    "teacher_requests_delta_sum": 56,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": 2114944,
-    "logical_model_changes_delta_sum": 51,
-    "router_wall_s_delta_sum": 1507.3196098785847,
-    "episode_wall_s_delta_sum": 5229.269945,
-    "harness_command_wall_s_delta_sum": 734.5328371673822,
+    "known_cache_read_tokens_delta_sum": 2193920,
+    "logical_model_changes_delta_sum": 52,
+    "router_wall_s_delta_sum": 1560.0339946560562,
+    "episode_wall_s_delta_sum": 4933.018967,
+    "harness_command_wall_s_delta_sum": 870.5988020729274,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -34676,7 +34788,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_high",
     "right": "laya_original_off",
-    "scored_pairs": 21,
+    "scored_pairs": 22,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -34724,6 +34836,10 @@
       ],
       [
         "headless-terminal",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -34812,13 +34928,13 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 9,
-    "right_reward_1": 12,
+    "right_reward_1": 13,
     "reference_known_pairs": 10,
     "left_reward_1_reference_known_pairs": 4,
     "right_reward_1_reference_known_pairs": 5,
     "left_reference_known_pairs_usd": 0.12469105999999999,
     "right_reference_known_pairs_usd": 0.38657274999999997,
-    "latest_trial_reference_known_pairs": 20,
+    "latest_trial_reference_known_pairs": 21,
     "latest_trial_reference_known_task_seeds": [
       [
         "bn-fit-modify",
@@ -34869,6 +34985,10 @@
         42
       ],
       [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
         "make-mips-interpreter",
         42
       ],
@@ -34902,18 +35022,18 @@
       ]
     ],
     "left_reward_1_latest_trial_reference_known_pairs": 8,
-    "right_reward_1_latest_trial_reference_known_pairs": 11,
-    "left_latest_trial_reference_usd": 0.25017162,
-    "right_latest_trial_reference_usd": 0.79410293,
-    "reward_delta_sum": 3.0,
-    "generator_requests_delta_sum": -124,
+    "right_reward_1_latest_trial_reference_known_pairs": 12,
+    "left_latest_trial_reference_usd": 0.26498776,
+    "right_latest_trial_reference_usd": 0.86869706,
+    "reward_delta_sum": 4.0,
+    "generator_requests_delta_sum": -91,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -3911843,
-    "logical_model_changes_delta_sum": 37,
-    "router_wall_s_delta_sum": 1860.3077248316258,
-    "episode_wall_s_delta_sum": -3677.3617169999993,
-    "harness_command_wall_s_delta_sum": -2961.2101932018995,
+    "known_cache_read_tokens_delta_sum": -3848598,
+    "logical_model_changes_delta_sum": 47,
+    "router_wall_s_delta_sum": 1928.4444984477013,
+    "episode_wall_s_delta_sum": -3552.5633399999992,
+    "harness_command_wall_s_delta_sum": -1774.830676106736,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -34921,7 +35041,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_high",
     "right": "laya_original_on",
-    "scored_pairs": 15,
+    "scored_pairs": 16,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -34953,6 +35073,10 @@
       ],
       [
         "git-leak-recovery",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -35009,7 +35133,7 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 3,
-    "right_reward_1": 8,
+    "right_reward_1": 9,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 2,
     "right_reward_1_reference_known_pairs": 2,
@@ -35046,15 +35170,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 3,
     "left_latest_trial_reference_usd": 0.02713296,
     "right_latest_trial_reference_usd": 0.09084342000000001,
-    "reward_delta_sum": 5.0,
-    "generator_requests_delta_sum": -2,
-    "teacher_requests_delta_sum": 65,
+    "reward_delta_sum": 6.0,
+    "generator_requests_delta_sum": -3,
+    "teacher_requests_delta_sum": 67,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -2352768,
-    "logical_model_changes_delta_sum": 38,
-    "router_wall_s_delta_sum": 462.0315983891487,
-    "episode_wall_s_delta_sum": 1247.3344529999997,
-    "harness_command_wall_s_delta_sum": 1916.157674137503,
+    "known_cache_read_tokens_delta_sum": -2481536,
+    "logical_model_changes_delta_sum": 43,
+    "router_wall_s_delta_sum": 480.8772168792784,
+    "episode_wall_s_delta_sum": 834.6414399999996,
+    "harness_command_wall_s_delta_sum": 1777.6966962683946,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -35062,7 +35186,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_high",
     "right": "laya_trained_off",
-    "scored_pairs": 18,
+    "scored_pairs": 19,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -35102,6 +35226,10 @@
       ],
       [
         "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -35162,13 +35290,13 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 7,
-    "right_reward_1": 11,
+    "right_reward_1": 12,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 2,
     "right_reward_1_reference_known_pairs": 2,
     "left_reference_known_pairs_usd": 0.03764212,
     "right_reference_known_pairs_usd": 0.04647809,
-    "latest_trial_reference_known_pairs": 17,
+    "latest_trial_reference_known_pairs": 18,
     "latest_trial_reference_known_task_seeds": [
       [
         "bn-fit-modify",
@@ -35207,6 +35335,10 @@
         42
       ],
       [
+        "mailman",
+        42
+      ],
+      [
         "make-mips-interpreter",
         42
       ],
@@ -35240,18 +35372,18 @@
       ]
     ],
     "left_reward_1_latest_trial_reference_known_pairs": 7,
-    "right_reward_1_latest_trial_reference_known_pairs": 11,
-    "left_latest_trial_reference_usd": 0.19066462,
-    "right_latest_trial_reference_usd": 0.7899998,
-    "reward_delta_sum": 4.0,
-    "generator_requests_delta_sum": -132,
+    "right_reward_1_latest_trial_reference_known_pairs": 12,
+    "left_latest_trial_reference_usd": 0.19849350000000002,
+    "right_latest_trial_reference_usd": 0.9075544999999999,
+    "reward_delta_sum": 5.0,
+    "generator_requests_delta_sum": -154,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -3733248,
-    "logical_model_changes_delta_sum": 27,
-    "router_wall_s_delta_sum": 395.2183100171387,
-    "episode_wall_s_delta_sum": -3740.8560349999993,
-    "harness_command_wall_s_delta_sum": -6303.599002987146,
+    "known_cache_read_tokens_delta_sum": -4543360,
+    "logical_model_changes_delta_sum": 29,
+    "router_wall_s_delta_sum": 430.95846408978105,
+    "episode_wall_s_delta_sum": -3063.7507569999993,
+    "harness_command_wall_s_delta_sum": -6207.466533362865,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -35259,7 +35391,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_high",
     "right": "laya_trained_on",
-    "scored_pairs": 19,
+    "scored_pairs": 21,
     "scored_task_seeds": [
       [
         "build-pov-ray",
@@ -35303,6 +35435,14 @@
       ],
       [
         "gpt2-codegolf",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -35367,7 +35507,7 @@
       "20261108-v9-rq1-glm"
     ],
     "left_reward_1": 6,
-    "right_reward_1": 7,
+    "right_reward_1": 9,
     "reference_known_pairs": 5,
     "left_reward_1_reference_known_pairs": 2,
     "right_reward_1_reference_known_pairs": 2,
@@ -35420,15 +35560,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 4,
     "left_latest_trial_reference_usd": 0.0710397,
     "right_latest_trial_reference_usd": 0.13964354,
-    "reward_delta_sum": 1.0,
-    "generator_requests_delta_sum": -105,
-    "teacher_requests_delta_sum": 43,
+    "reward_delta_sum": 3.0,
+    "generator_requests_delta_sum": -132,
+    "teacher_requests_delta_sum": 50,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -3276160,
-    "logical_model_changes_delta_sum": 44,
-    "router_wall_s_delta_sum": 1440.0020165890455,
-    "episode_wall_s_delta_sum": -1125.0551599999997,
-    "harness_command_wall_s_delta_sum": -3578.882840909064,
+    "known_cache_read_tokens_delta_sum": -4334080,
+    "logical_model_changes_delta_sum": 45,
+    "router_wall_s_delta_sum": 1492.70673757419,
+    "episode_wall_s_delta_sum": -2103.8376599999997,
+    "harness_command_wall_s_delta_sum": -4731.847977016121,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -37264,7 +37404,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_max",
     "right": "laya_original_off",
-    "scored_pairs": 22,
+    "scored_pairs": 23,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -37316,6 +37456,10 @@
       ],
       [
         "headless-terminal",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -37399,14 +37543,14 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 10,
-    "right_reward_1": 13,
+    "left_reward_1": 11,
+    "right_reward_1": 14,
     "reference_known_pairs": 9,
     "left_reward_1_reference_known_pairs": 5,
     "right_reward_1_reference_known_pairs": 6,
     "left_reference_known_pairs_usd": 0.18129546,
     "right_reference_known_pairs_usd": 0.41909386,
-    "latest_trial_reference_known_pairs": 19,
+    "latest_trial_reference_known_pairs": 20,
     "latest_trial_reference_known_task_seeds": [
       [
         "bn-fit-modify",
@@ -37453,6 +37597,10 @@
         42
       ],
       [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
         "make-mips-interpreter",
         42
       ],
@@ -37485,19 +37633,19 @@
         42
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 9,
-    "right_reward_1_latest_trial_reference_known_pairs": 12,
-    "left_latest_trial_reference_usd": 0.51809772,
-    "right_latest_trial_reference_usd": 0.72386802,
+    "left_reward_1_latest_trial_reference_known_pairs": 10,
+    "right_reward_1_latest_trial_reference_known_pairs": 13,
+    "left_latest_trial_reference_usd": 0.53300728,
+    "right_latest_trial_reference_usd": 0.79846215,
     "reward_delta_sum": 3.0,
-    "generator_requests_delta_sum": -212,
+    "generator_requests_delta_sum": -186,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -8102179,
-    "logical_model_changes_delta_sum": 38,
-    "router_wall_s_delta_sum": 1896.6770073380321,
-    "episode_wall_s_delta_sum": -15848.164186,
-    "harness_command_wall_s_delta_sum": -18351.99919841066,
+    "known_cache_read_tokens_delta_sum": -8075926,
+    "logical_model_changes_delta_sum": 48,
+    "router_wall_s_delta_sum": 1964.8116307426244,
+    "episode_wall_s_delta_sum": -15858.177875,
+    "harness_command_wall_s_delta_sum": -17734.78189486079,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -37505,7 +37653,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_max",
     "right": "laya_original_on",
-    "scored_pairs": 16,
+    "scored_pairs": 17,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -37541,6 +37689,10 @@
       ],
       [
         "git-multibranch",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -37600,8 +37752,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 5,
-    "right_reward_1": 9,
+    "left_reward_1": 6,
+    "right_reward_1": 10,
     "reference_known_pairs": 5,
     "left_reward_1_reference_known_pairs": 3,
     "right_reward_1_reference_known_pairs": 3,
@@ -37643,14 +37795,14 @@
     "left_latest_trial_reference_usd": 0.15622645999999998,
     "right_latest_trial_reference_usd": 0.12296469,
     "reward_delta_sum": 4.0,
-    "generator_requests_delta_sum": -318,
-    "teacher_requests_delta_sum": 67,
+    "generator_requests_delta_sum": -326,
+    "teacher_requests_delta_sum": 69,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -17854134,
-    "logical_model_changes_delta_sum": 43,
-    "router_wall_s_delta_sum": 477.4020586758852,
-    "episode_wall_s_delta_sum": -12247.48078,
-    "harness_command_wall_s_delta_sum": -17392.378190895543,
+    "known_cache_read_tokens_delta_sum": -18019894,
+    "logical_model_changes_delta_sum": 48,
+    "router_wall_s_delta_sum": 496.24552695453167,
+    "episode_wall_s_delta_sum": -12794.985859,
+    "harness_command_wall_s_delta_sum": -18100.001382309943,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -37658,7 +37810,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_max",
     "right": "laya_trained_off",
-    "scored_pairs": 19,
+    "scored_pairs": 20,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -37702,6 +37854,10 @@
       ],
       [
         "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -37765,8 +37921,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 8,
-    "right_reward_1": 12,
+    "left_reward_1": 9,
+    "right_reward_1": 13,
     "reference_known_pairs": 5,
     "left_reward_1_reference_known_pairs": 3,
     "right_reward_1_reference_known_pairs": 4,
@@ -37844,14 +38000,14 @@
     "left_latest_trial_reference_usd": 0.46832834,
     "right_latest_trial_reference_usd": 0.67604664,
     "reward_delta_sum": 4.0,
-    "generator_requests_delta_sum": -336,
+    "generator_requests_delta_sum": -347,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -13115520,
-    "logical_model_changes_delta_sum": 28,
-    "router_wall_s_delta_sum": 410.45580375753343,
-    "episode_wall_s_delta_sum": -19101.208154,
-    "harness_command_wall_s_delta_sum": -24987.1754541751,
+    "known_cache_read_tokens_delta_sum": -15177856,
+    "logical_model_changes_delta_sum": 30,
+    "router_wall_s_delta_sum": 446.1971690878272,
+    "episode_wall_s_delta_sum": -19213.064155,
+    "harness_command_wall_s_delta_sum": -24802.365864986554,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -37859,7 +38015,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_max",
     "right": "laya_trained_on",
-    "scored_pairs": 19,
+    "scored_pairs": 21,
     "scored_task_seeds": [
       [
         "build-pov-ray",
@@ -37903,6 +38059,14 @@
       ],
       [
         "gpt2-codegolf",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -37970,8 +38134,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 7,
-    "right_reward_1": 8,
+    "left_reward_1": 9,
+    "right_reward_1": 10,
     "reference_known_pairs": 6,
     "left_reward_1_reference_known_pairs": 3,
     "right_reward_1_reference_known_pairs": 3,
@@ -38029,14 +38193,14 @@
     "left_latest_trial_reference_usd": 0.21606312,
     "right_latest_trial_reference_usd": 0.18291563,
     "reward_delta_sum": 1.0,
-    "generator_requests_delta_sum": -332,
-    "teacher_requests_delta_sum": 47,
+    "generator_requests_delta_sum": -355,
+    "teacher_requests_delta_sum": 54,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -14524544,
-    "logical_model_changes_delta_sum": 48,
-    "router_wall_s_delta_sum": 1492.7189969848841,
-    "episode_wall_s_delta_sum": -14867.785608999999,
-    "harness_command_wall_s_delta_sum": -18220.340670179576,
+    "known_cache_read_tokens_delta_sum": -16871680,
+    "logical_model_changes_delta_sum": 49,
+    "router_wall_s_delta_sum": 1545.4227790161967,
+    "episode_wall_s_delta_sum": -16770.341454,
+    "harness_command_wall_s_delta_sum": -19853.79090026766,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -39820,7 +39984,7 @@
     "factor": "fixed_vs_router",
     "left": "terra_high",
     "right": "laya_original_off",
-    "scored_pairs": 23,
+    "scored_pairs": 24,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -39876,6 +40040,10 @@
       ],
       [
         "headless-terminal",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -39971,14 +40139,14 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 17,
-    "right_reward_1": 13,
+    "left_reward_1": 18,
+    "right_reward_1": 14,
     "reference_known_pairs": 12,
     "left_reward_1_reference_known_pairs": 8,
     "right_reward_1_reference_known_pairs": 7,
     "left_reference_known_pairs_usd": 0.783241,
     "right_reference_known_pairs_usd": 0.48270027,
-    "latest_trial_reference_known_pairs": 22,
+    "latest_trial_reference_known_pairs": 23,
     "latest_trial_reference_known_task_seeds": [
       [
         "bn-fit-modify",
@@ -40037,6 +40205,10 @@
         42
       ],
       [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
         "make-mips-interpreter",
         42
       ],
@@ -40069,19 +40241,19 @@
         42
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 16,
-    "right_reward_1_latest_trial_reference_known_pairs": 12,
-    "left_latest_trial_reference_usd": 1.5213642,
-    "right_latest_trial_reference_usd": 0.83676973,
+    "left_reward_1_latest_trial_reference_known_pairs": 17,
+    "right_reward_1_latest_trial_reference_known_pairs": 13,
+    "left_latest_trial_reference_usd": 1.5660954,
+    "right_latest_trial_reference_usd": 0.91136386,
     "reward_delta_sum": -4.0,
-    "generator_requests_delta_sum": -172,
+    "generator_requests_delta_sum": -134,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -3169827,
-    "logical_model_changes_delta_sum": 40,
-    "router_wall_s_delta_sum": 1985.8897170107812,
-    "episode_wall_s_delta_sum": -2860.3587290000005,
-    "harness_command_wall_s_delta_sum": -10167.57317461446,
+    "known_cache_read_tokens_delta_sum": -3013782,
+    "logical_model_changes_delta_sum": 50,
+    "router_wall_s_delta_sum": 2054.0278731137514,
+    "episode_wall_s_delta_sum": -2345.955497000001,
+    "harness_command_wall_s_delta_sum": -8591.748596932739,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -40089,7 +40261,7 @@
     "factor": "fixed_vs_router",
     "left": "terra_high",
     "right": "laya_original_on",
-    "scored_pairs": 17,
+    "scored_pairs": 18,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -40129,6 +40301,10 @@
       ],
       [
         "git-multibranch",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -40188,8 +40364,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 9,
-    "right_reward_1": 9,
+    "left_reward_1": 10,
+    "right_reward_1": 10,
     "reference_known_pairs": 5,
     "left_reward_1_reference_known_pairs": 2,
     "right_reward_1_reference_known_pairs": 2,
@@ -40231,14 +40407,14 @@
     "left_latest_trial_reference_usd": 0.5104994,
     "right_latest_trial_reference_usd": 0.17349662,
     "reward_delta_sum": 0.0,
-    "generator_requests_delta_sum": -164,
-    "teacher_requests_delta_sum": 72,
+    "generator_requests_delta_sum": -160,
+    "teacher_requests_delta_sum": 74,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -3208064,
-    "logical_model_changes_delta_sum": 50,
-    "router_wall_s_delta_sum": 520.808943958953,
-    "episode_wall_s_delta_sum": -1595.369282,
-    "harness_command_wall_s_delta_sum": -7273.3060139697045,
+    "known_cache_read_tokens_delta_sum": -3244032,
+    "logical_model_changes_delta_sum": 55,
+    "router_wall_s_delta_sum": 539.6559449359775,
+    "episode_wall_s_delta_sum": -1618.45744,
+    "harness_command_wall_s_delta_sum": -7022.321931252256,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -40246,7 +40422,7 @@
     "factor": "fixed_vs_router",
     "left": "terra_high",
     "right": "laya_trained_off",
-    "scored_pairs": 20,
+    "scored_pairs": 21,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -40290,6 +40466,10 @@
       ],
       [
         "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -40357,14 +40537,14 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 14,
-    "right_reward_1": 12,
+    "left_reward_1": 15,
+    "right_reward_1": 13,
     "reference_known_pairs": 5,
     "left_reward_1_reference_known_pairs": 3,
     "right_reward_1_reference_known_pairs": 4,
     "left_reference_known_pairs_usd": 0.1498296,
     "right_reference_known_pairs_usd": 0.08048036,
-    "latest_trial_reference_known_pairs": 17,
+    "latest_trial_reference_known_pairs": 18,
     "latest_trial_reference_known_task_seeds": [
       [
         "bn-fit-modify",
@@ -40407,6 +40587,10 @@
         42
       ],
       [
+        "mailman",
+        42
+      ],
+      [
         "make-mips-interpreter",
         42
       ],
@@ -40435,19 +40619,19 @@
         42
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 11,
-    "right_reward_1_latest_trial_reference_known_pairs": 12,
-    "left_latest_trial_reference_usd": 1.1776442,
-    "right_latest_trial_reference_usd": 0.83112437,
+    "left_reward_1_latest_trial_reference_known_pairs": 12,
+    "right_reward_1_latest_trial_reference_known_pairs": 13,
+    "left_latest_trial_reference_usd": 1.297194,
+    "right_latest_trial_reference_usd": 0.94867907,
     "reward_delta_sum": -2.0,
-    "generator_requests_delta_sum": -157,
+    "generator_requests_delta_sum": -172,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -3269248,
-    "logical_model_changes_delta_sum": 28,
-    "router_wall_s_delta_sum": 420.9801091887057,
-    "episode_wall_s_delta_sum": -5401.530168,
-    "harness_command_wall_s_delta_sum": -11690.010114783421,
+    "known_cache_read_tokens_delta_sum": -3832448,
+    "logical_model_changes_delta_sum": 30,
+    "router_wall_s_delta_sum": 456.72121030651033,
+    "episode_wall_s_delta_sum": -4687.89724,
+    "harness_command_wall_s_delta_sum": -10679.691737910733,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -40455,7 +40639,7 @@
     "factor": "fixed_vs_router",
     "left": "terra_high",
     "right": "laya_trained_on",
-    "scored_pairs": 21,
+    "scored_pairs": 23,
     "scored_task_seeds": [
       [
         "build-pov-ray",
@@ -40503,6 +40687,14 @@
       ],
       [
         "gpt2-codegolf",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -40570,8 +40762,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 13,
-    "right_reward_1": 9,
+    "left_reward_1": 15,
+    "right_reward_1": 11,
     "reference_known_pairs": 5,
     "left_reward_1_reference_known_pairs": 3,
     "right_reward_1_reference_known_pairs": 2,
@@ -40629,14 +40821,14 @@
     "left_latest_trial_reference_usd": 0.5242136000000001,
     "right_latest_trial_reference_usd": 0.20074862,
     "reward_delta_sum": -4.0,
-    "generator_requests_delta_sum": -192,
-    "teacher_requests_delta_sum": 49,
+    "generator_requests_delta_sum": -207,
+    "teacher_requests_delta_sum": 56,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -3404416,
-    "logical_model_changes_delta_sum": 51,
-    "router_wall_s_delta_sum": 1513.3391237352043,
-    "episode_wall_s_delta_sum": -3041.545752,
-    "harness_command_wall_s_delta_sum": -5489.5529065635055,
+    "known_cache_read_tokens_delta_sum": -4122624,
+    "logical_model_changes_delta_sum": 52,
+    "router_wall_s_delta_sum": 1566.0461742524058,
+    "episode_wall_s_delta_sum": -3594.195747,
+    "harness_command_wall_s_delta_sum": -5338.8870748355985,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -42560,7 +42752,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_xhigh",
     "right": "laya_original_off",
-    "scored_pairs": 21,
+    "scored_pairs": 22,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -42608,6 +42800,10 @@
       ],
       [
         "headless-terminal",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -42687,14 +42883,14 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 10,
-    "right_reward_1": 12,
+    "left_reward_1": 11,
+    "right_reward_1": 13,
     "reference_known_pairs": 8,
     "left_reward_1_reference_known_pairs": 5,
     "right_reward_1_reference_known_pairs": 5,
     "left_reference_known_pairs_usd": 0.15748028,
     "right_reference_known_pairs_usd": 0.39757596,
-    "latest_trial_reference_known_pairs": 17,
+    "latest_trial_reference_known_pairs": 18,
     "latest_trial_reference_known_task_seeds": [
       [
         "bn-fit-modify",
@@ -42733,6 +42929,10 @@
         42
       ],
       [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
         "modernize-scientific-stack",
         42
       ],
@@ -42765,19 +42965,19 @@
         42
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 10,
-    "right_reward_1_latest_trial_reference_known_pairs": 11,
-    "left_latest_trial_reference_usd": 0.31471920000000003,
-    "right_latest_trial_reference_usd": 0.75213347,
+    "left_reward_1_latest_trial_reference_known_pairs": 11,
+    "right_reward_1_latest_trial_reference_known_pairs": 12,
+    "left_latest_trial_reference_usd": 0.32721632,
+    "right_latest_trial_reference_usd": 0.8267276,
     "reward_delta_sum": 2.0,
-    "generator_requests_delta_sum": -238,
+    "generator_requests_delta_sum": -201,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -9003171,
-    "logical_model_changes_delta_sum": 37,
-    "router_wall_s_delta_sum": 1860.2633197680116,
-    "episode_wall_s_delta_sum": -12811.889873,
-    "harness_command_wall_s_delta_sum": -16189.086015928537,
+    "known_cache_read_tokens_delta_sum": -8858134,
+    "logical_model_changes_delta_sum": 47,
+    "router_wall_s_delta_sum": 1928.4009207896888,
+    "episode_wall_s_delta_sum": -12714.258429,
+    "harness_command_wall_s_delta_sum": -15030.743338953704,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -42785,7 +42985,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_xhigh",
     "right": "laya_original_on",
-    "scored_pairs": 15,
+    "scored_pairs": 16,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -42817,6 +43017,10 @@
       ],
       [
         "git-leak-recovery",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
         42
       ],
       [
@@ -42872,8 +43076,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 7,
-    "right_reward_1": 8,
+    "left_reward_1": 8,
+    "right_reward_1": 9,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 2,
     "right_reward_1_reference_known_pairs": 2,
@@ -42911,14 +43115,14 @@
     "left_latest_trial_reference_usd": 0.02706302,
     "right_latest_trial_reference_usd": 0.09084342000000001,
     "reward_delta_sum": 1.0,
-    "generator_requests_delta_sum": -147,
-    "teacher_requests_delta_sum": 65,
+    "generator_requests_delta_sum": -144,
+    "teacher_requests_delta_sum": 67,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -7149184,
-    "logical_model_changes_delta_sum": 38,
-    "router_wall_s_delta_sum": 461.9865918792784,
-    "episode_wall_s_delta_sum": -5409.946241,
-    "harness_command_wall_s_delta_sum": -7395.63081539236,
+    "known_cache_read_tokens_delta_sum": -7196160,
+    "logical_model_changes_delta_sum": 43,
+    "router_wall_s_delta_sum": 480.83303777500987,
+    "episode_wall_s_delta_sum": -5849.806187,
+    "harness_command_wall_s_delta_sum": -7562.128633381799,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -42926,7 +43130,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_xhigh",
     "right": "laya_trained_off",
-    "scored_pairs": 19,
+    "scored_pairs": 20,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -42966,6 +43170,10 @@
       ],
       [
         "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -43029,8 +43237,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 11,
-    "right_reward_1": 11,
+    "left_reward_1": 12,
+    "right_reward_1": 12,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 3,
     "right_reward_1_reference_known_pairs": 4,
@@ -43104,14 +43312,14 @@
     "left_latest_trial_reference_usd": 0.26627284,
     "right_latest_trial_reference_usd": 0.6642732299999999,
     "reward_delta_sum": 0.0,
-    "generator_requests_delta_sum": -234,
+    "generator_requests_delta_sum": -251,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -8010752,
-    "logical_model_changes_delta_sum": 27,
-    "router_wall_s_delta_sum": 405.6515143364668,
-    "episode_wall_s_delta_sum": -14056.605387,
-    "harness_command_wall_s_delta_sum": -16419.393012806773,
+    "known_cache_read_tokens_delta_sum": -9434752,
+    "logical_model_changes_delta_sum": 29,
+    "router_wall_s_delta_sum": 441.3914249483496,
+    "episode_wall_s_delta_sum": -14169.699956,
+    "harness_command_wall_s_delta_sum": -16236.383066169918,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -43119,7 +43327,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_xhigh",
     "right": "laya_trained_on",
-    "scored_pairs": 19,
+    "scored_pairs": 21,
     "scored_task_seeds": [
       [
         "build-pov-ray",
@@ -43159,6 +43367,14 @@
       ],
       [
         "gpt2-codegolf",
+        42
+      ],
+      [
+        "llm-inference-batching-scheduler",
+        42
+      ],
+      [
+        "mailman",
         42
       ],
       [
@@ -43222,8 +43438,8 @@
     "right_run_ids": [
       "20261108-v9-rq1-glm"
     ],
-    "left_reward_1": 8,
-    "right_reward_1": 8,
+    "left_reward_1": 10,
+    "right_reward_1": 10,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 2,
     "right_reward_1_reference_known_pairs": 2,
@@ -43277,14 +43493,14 @@
     "left_latest_trial_reference_usd": 0.09790588,
     "right_latest_trial_reference_usd": 0.13814963,
     "reward_delta_sum": 0.0,
-    "generator_requests_delta_sum": -243,
-    "teacher_requests_delta_sum": 43,
+    "generator_requests_delta_sum": -261,
+    "teacher_requests_delta_sum": 50,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -10105344,
-    "logical_model_changes_delta_sum": 45,
-    "router_wall_s_delta_sum": 1436.80128499493,
-    "episode_wall_s_delta_sum": -10872.255509,
-    "harness_command_wall_s_delta_sum": -12922.976767184213,
+    "known_cache_read_tokens_delta_sum": -11695360,
+    "logical_model_changes_delta_sum": 46,
+    "router_wall_s_delta_sum": 1489.5065899249166,
+    "episode_wall_s_delta_sum": -12668.404789,
+    "harness_command_wall_s_delta_sum": -14017.101266399026,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
