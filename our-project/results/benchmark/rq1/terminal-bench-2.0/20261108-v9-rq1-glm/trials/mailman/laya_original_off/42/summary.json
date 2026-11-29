@@ -3,7 +3,7 @@
   "strategy_id": "laya_original_off",
   "seed": 42,
   "unit_id": "mailman--laya_original_off--s42",
-  "status": "PARTIAL",
+  "status": "RUNNING",
   "run_id": "20261108-v9-rq1-glm",
   "benchmark_name": "Terminal-Bench",
   "benchmark_version": "2.0",
@@ -29,7 +29,7 @@
   },
   "reward": null,
   "error_type": "NonZeroAgentExitCodeError",
-  "execution_status": "UNKNOWN",
+  "execution_status": "RUNNING",
   "effort_comparison_eligible": true,
   "episode_wall_s": 178.759613,
   "generator_known_reference_usd": null,
@@ -197,9 +197,9 @@
       "decision_id": "6ff7db26-fa87-4e8d-b063-2bff7e2101b5-0"
     }
   ],
-  "technical_recovery_count": 1,
+  "technical_recovery_count": 2,
   "started_tool_calls": 0,
-  "completed_tool_calls": 0,
+  "completed_tool_calls": 8,
   "latest_trial_known_reference_usd": null,
   "latest_trial_unknown_cost_requests": 1,
   "latest_trial_prompt_tokens": null,
@@ -221,7 +221,7 @@
   "reported_cache_write_tokens": null,
   "cache_write_unknown_records": 3,
   "router_wall_s": 5.425732903182507,
-  "initial_gpu_queue_wait_s": 0.00013892725110054016,
+  "initial_gpu_queue_wait_s": 0.0027043912559747696,
   "router_known_input_tokens": 17701,
   "router_known_output_tokens": 0,
   "router_usage_unknown_decisions": 0,
@@ -324,11 +324,11 @@
       "reasoning_cost_policy": null
     }
   ],
-  "logical_model_changes": 0,
-  "endpoint_changes": 0,
+  "logical_model_changes": 1,
+  "endpoint_changes": 1,
   "prefix_continuity_counts": {
-    "FIRST_REQUEST": 0,
-    "EXACT_PREVIOUS_MESSAGES": 0,
+    "FIRST_REQUEST": 1,
+    "EXACT_PREVIOUS_MESSAGES": 2,
     "PREFIX_CHANGED": 0
   },
   "router_truncated_decisions": 0,

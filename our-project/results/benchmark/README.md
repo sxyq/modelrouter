@@ -1,16 +1,16 @@
 # Terminal-Bench正式2.0与历史2.1结果
 
-## 当前执行 · Model-only正式快照 2026-11-29 12:52:47 +08；联合正式导出 2026-11-29 11:55:32 +08；历史正式导出 2026-11-29 16:23:00 +08
+## 当前执行 · Model-only正式快照 2026-11-29 12:52:47 +08；联合正式导出 2026-11-29 11:55:32 +08；历史正式导出 2026-11-29 21:24:38 +08
 
 | 批次／报告文件时间 | 原计划 | 已结束 | 运行中 | 未开始 | Reward 1／0 | 缺有效评分 | Verifier依赖失败 | Trial | 已知参考费 USD | 费用未知请求 | Provider额外重试 | 技术恢复／位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Model-only · Seed43／11-29 12:52:47 | 2136（24组×89题） | 2136 | 0 | 0 | 718／587 | 766 | 65 | 3512 | 83.91832863 | 3438 | 16379 | 1375／1373 |
 | 联合 · Seed43／11-29 11:55:32 | 957 | 885 | 0 | 72 | 276／193 | 416 | 0 | 1061 | 28.15977205 | 840 | 3348 | 176／146 |
-| 历史 · Seed42／11-29 16:23:00 | 1513 | 1511 | 2 | 0 | 491／526 | 482 | 12 | 3477 | 70.25617675 | 1904 | 6913 | 1146／830 |
+| 历史 · Seed42／11-29 21:24:38 | 1513 | 1511 | 2 | 0 | 495／530 | 480 | 6 | 3511 | 74.47782197 | 1989 | 7135 | 1180／861 |
 
-现场读数（2026-11-29 17:07:00 +08）：历史Seed42为493／526、缺有效评分480、Trial3481；16:23:00正式七项保持已同步。
+现场读数（2026-11-29 21:16:00 +08）：Model-only与联合自上一正式导出无新增；控制PID1154474/1154475仍存活，联合维持885/957结束、72项既定排除；历史有限阶段自然结束，最新正式汇总以21:24:38导出为准。
 
-历史Seed42当前正式per_episode与六项metrics为16:23:00 +08，per_episode 1513行、有效Reward 491／526、缺有效评分482；Trial 3477，已知参考费$70.25617675，费用未知1904，额外重试6913次，技术恢复1146次／830个位置。当前正式快照为2项运行、0项未开始；`mteb-leaderboard/laya_original_off`新Trial `1bc20a24-6f97-448f-bc37-b2b2475d39dd`官方Reward0，`laya_trained_on`新Trial `f3239d9f-8db2-42c4-ab79-9d57e5049087`官方Reward1。`regex-chess/kev_trained_off`新Trial `9295c57b-2348-4e51-ac42-bdec6b719d36`与`kev_trained_on`新Trial `2b887df4-ed54-4d8a-b365-4fb9e6ae5db4`末次Terra请求分别为attempt_index23/4、TASK_DEADLINE，均`PROVIDER_RETRY_DEADLINE`，原artifact0保留、reward=null，不计有效Reward0。`install-windows-3.11/laya_original_on` Trial `83bde82e-0775-420f-864b-602a4ba886e6`与`laya_trained_off` Trial `a9b59e31-d776-4044-83fc-f7634527275e`最新均为`URLError: Connection refused`、`VERIFIER_REPORT_ABSENT`、NOT_EVALUATED；`mteb-leaderboard/laya_original_on` Trial `e8a8edd0-8df1-40cd-9263-36e165f8ada1`与`laya_trained_off` Trial `d1cd23e1-7032-43a5-b88e-b08043dcb659`最新均HTTP401、NOT_EVALUATED，账户仍无可用端点，跳过恢复。`mailman/laya_original_on` Trial `b8bc7f34-2444-4722-9dd5-ecdd734b5f7f`与`laya_trained_off` Trial `85dbb31c-fb4e-4d7d-9079-4ae6456a1926`原始reward0均为技术终止，正式状态`NOT_EVALUATED`，不计有效Reward0。四个`code-from-image` Laya/Seed43为`PROVIDER_RESPONSE_EOF`，不计有效Reward0。Provider79333条审计及未知费用口径保持。
+历史Seed42当前正式per_episode与六项metrics时间为21:24:38 +08，per_episode 1513行、有效Reward 495／530、缺有效评分480；Trial 3511，已知参考费$74.47782197，费用未知1989，额外重试7135次，技术恢复1180次／861个位置。当前正式快照为2项运行、0项未开始；逐位置最新Trial、官方状态与原始错误以同步后的`per_episode.csv`和公开摘要为准。四个`code-from-image` Laya/Seed43为`PROVIDER_RESPONSE_EOF`，不计有效Reward0。Provider79333条审计及未知费用口径保持。
 
 有限接续当前为 `1154474` 历史阶段、`1154475` 等待后运行 Model-only COBOL 六项、`3373702` 等待两者结束后逐位置运行四个 Joint `code-from-image/43` Laya EOF、Joint `sam-cell-seg/kev_original_off`、历史 `protein-assembly/glm_max`、`video-processing/glm_max`、`sam-cell-seg/rule_sticky`及两条 `install-windows-3.11` Laya位置；每个位置启动前读取官方状态，已获Reward0/1跳过。Mac代理交接为 `40601`→原代理`79540`。Model-only候选 `65+81=146` 中 `1154474` 已消费129个，剩余排除题13个与COBOL目标重叠4个由现有六项CLI覆盖；Joint72个既定排除位置不进入。旧缺报告105为Model-only81、Joint1、历史23，`81+23=104`少Joint1。
 
