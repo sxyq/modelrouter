@@ -48,6 +48,11 @@
   "harness_command_wall_s": 6949.480450509116,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "a9b761a2-2045-4787-8bfe-822b1388ac96",
+  "latest_trial_duration_sec": 3601.666216,
+  "selected_trial_known_reference_usd": 0.881566,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 5,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,11 +88,25 @@
         "agent_execution": 3013.137011,
         "verifier": 274.180854
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_REQUEST_FAILED",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/.private/episodes/fix-ocaml-gc/terra_high/43/jobs/fix-ocaml-gc--terra_high--s43--infrastructure-recovery-1/fix-ocaml-gc__4BTRm5y/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 44.389172,

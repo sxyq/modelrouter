@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2494.7784340064973,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "93b708c1-c364-4be2-8727-9cf1f62bf48f",
+  "latest_trial_duration_sec": 503.661748,
+  "selected_trial_known_reference_usd": 0.0626882,
+  "selected_trial_reference_usd": 0.0626882,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.0626882,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,20 @@
         "agent_execution": 884.370428,
         "verifier": 59.347986
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "43f7541f-95f5-4343-98cc-e43c9db8d606",
@@ -100,11 +118,25 @@
         "agent_execution": 874.749275,
         "verifier": 46.933133
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0080922,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0080922,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/.private/episodes/tune-mjcf/terra_high/43/jobs/tune-mjcf--terra_high--s43--infrastructure-recovery-2/tune-mjcf__NGrPftA/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 23.077802,

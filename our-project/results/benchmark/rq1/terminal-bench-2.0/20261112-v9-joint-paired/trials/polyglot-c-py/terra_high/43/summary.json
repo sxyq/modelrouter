@@ -48,6 +48,11 @@
   "harness_command_wall_s": 3053.352410385385,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "6f0e1217-dc2d-41c9-859e-1a2459ce5251",
+  "latest_trial_duration_sec": 443.869847,
+  "selected_trial_known_reference_usd": 0.0407594,
+  "selected_trial_reference_usd": 0.0407594,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.0407594,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 603.973104,
         "verifier": 900.095516
       },
-      "error_type": "VerifierTimeoutError"
+      "error_type": "VerifierTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.0480938,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0480938,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 2
     },
     {
       "trial_id": "672de591-29df-4098-9cf1-0ffe132ed0ba",
@@ -100,9 +116,23 @@
         "agent_execution": 900.089967,
         "verifier": 80.759924
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.006345,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.006345,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 2
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/.private/episodes/polyglot-c-py/terra_high/43/jobs/polyglot-c-py--terra_high--s43--infrastructure-recovery-2/polyglot-c-py__rAzsYnG/verifier/reward.txt",

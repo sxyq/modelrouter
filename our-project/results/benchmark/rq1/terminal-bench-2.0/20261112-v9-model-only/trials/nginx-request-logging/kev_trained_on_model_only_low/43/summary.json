@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1540.0906107202172,
   "teacher_known_reference_usd": 0.0001846,
   "reference_cost_usd": null,
+  "latest_trial_id": "e69c6c73-64cf-489c-8d44-4f98edfea472",
+  "latest_trial_duration_sec": 452.958319,
+  "selected_trial_known_reference_usd": 0.0128002,
+  "selected_trial_reference_usd": 0.0128002,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.0128002,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,11 +88,25 @@
         "agent_execution": 890.044865,
         "verifier": 118.592055
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/.private/episodes/nginx-request-logging/kev_trained_on_model_only_low/43/jobs/nginx-request-logging--kev_trained_on_model_only_low--s43--infrastructure-recovery-1/nginx-request-logging__JriDBFL/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 56.958282,

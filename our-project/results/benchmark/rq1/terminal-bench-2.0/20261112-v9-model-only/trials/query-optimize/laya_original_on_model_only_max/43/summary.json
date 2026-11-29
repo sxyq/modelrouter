@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2952.470042977482,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "62e539c2-d393-4285-bb64-cfb0268d418c",
+  "latest_trial_duration_sec": 963.833755,
+  "selected_trial_known_reference_usd": null,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -57,7 +62,7 @@
   "physical_kv_sharing": "UNKNOWN",
   "evidence_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/.private/episodes/query-optimize/laya_original_on_model_only_max/43",
   "trial_id": "62e539c2-d393-4285-bb64-cfb0268d418c",
-  "official_reward": 0.0,
+  "official_reward": null,
   "technical_fault": "VERIFIER_REPORT_ABSENT",
   "raw_verifier_rewards": [
     {
@@ -83,11 +88,23 @@
         "agent_execution": 900.022845,
         "verifier": 900.101171
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.01069514,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.01069514,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 6
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "NOT_EVALUATED",
-  "failed_provider_http_status": 403,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/.private/episodes/query-optimize/laya_original_on_model_only_max/43/jobs/query-optimize--laya_original_on_model_only_max--s43--infrastructure-recovery-1/query-optimize__NxyMv9E/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 63.771041,

@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2535.4296791553497,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "a131a96e-3ccf-4194-81cf-c924eb624257",
+  "latest_trial_duration_sec": 443.87306,
+  "selected_trial_known_reference_usd": 0.034281400000000004,
+  "selected_trial_reference_usd": 0.034281400000000004,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.034281400000000004,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 91.80378,
         "verifier": 900.09809
       },
-      "error_type": "VerifierTimeoutError"
+      "error_type": "VerifierTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.0212572,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0212572,
+      "reference_cost_usd": 0.0212572,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "98b3dc00-4141-43a5-926b-18a8b46aefe5",
@@ -100,9 +116,23 @@
         "agent_execution": 900.050825,
         "verifier": 77.980036
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.027258599999999997,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.027258599999999997,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 5
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/.private/episodes/polyglot-rust-c/terra_high/43/jobs/polyglot-rust-c--terra_high--s43--infrastructure-recovery-2/polyglot-rust-c__nnUizKb/verifier/reward.txt",

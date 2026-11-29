@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2436.823098860681,
   "teacher_known_reference_usd": 0.0013896,
   "reference_cost_usd": 0.01198694,
+  "latest_trial_id": "722fe310-67f8-4f4c-b762-895b30850935",
+  "latest_trial_duration_sec": 817.615304,
+  "selected_trial_known_reference_usd": 0.0050291,
+  "selected_trial_reference_usd": 0.0050291,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.0050291,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,11 +88,23 @@
         "agent_execution": 526.770343,
         "verifier": 900.101037
       },
-      "error_type": "VerifierTimeoutError"
+      "error_type": "VerifierTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.00594804,
+      "teacher_known_reference_usd": 0.0010098,
+      "known_reference_usd": 0.00695784,
+      "reference_cost_usd": 0.00695784,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 200,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/.private/episodes/pytorch-model-cli/laya_original_on_model_only_low/43/jobs/pytorch-model-cli--laya_original_on_model_only_low--s43--infrastructure-recovery-1/pytorch-model-cli__W4mphvM/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 99.331331,

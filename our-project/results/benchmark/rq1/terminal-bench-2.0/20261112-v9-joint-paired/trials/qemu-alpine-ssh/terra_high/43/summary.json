@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2855.58669619821,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "73077030-9f09-4c81-b7f4-dfe1a87fe01a",
+  "latest_trial_duration_sec": 940.675811,
+  "selected_trial_known_reference_usd": 0.3931532,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,20 @@
         "agent_execution": 881.83469,
         "verifier": 19.654671
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "3ea9374c-68a9-4d52-81bf-3757dddca782",
@@ -100,11 +118,25 @@
         "agent_execution": 894.711072,
         "verifier": 15.157137
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/.private/episodes/qemu-alpine-ssh/terra_high/43/jobs/qemu-alpine-ssh--terra_high--s43--infrastructure-recovery-2/qemu-alpine-ssh__A7PhQyN/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 19.085505,

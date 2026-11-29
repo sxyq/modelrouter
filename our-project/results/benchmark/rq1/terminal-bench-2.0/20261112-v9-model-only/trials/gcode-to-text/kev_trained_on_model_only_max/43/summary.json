@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2190.6975622382015,
   "teacher_known_reference_usd": 0.00144846,
   "reference_cost_usd": null,
+  "latest_trial_id": "8d0aa4fc-b363-4f8b-800f-b0e55837aa7b",
+  "latest_trial_duration_sec": 1003.417012,
+  "selected_trial_known_reference_usd": 0.4332037,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 2,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,11 +88,25 @@
         "agent_execution": 900.115175,
         "verifier": 220.548778
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.09869019999999999,
+      "teacher_known_reference_usd": 0.00093896,
+      "known_reference_usd": 0.09962916,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 2
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 200,
+  "failed_provider_http_status": 400,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/.private/episodes/gcode-to-text/kev_trained_on_model_only_max/43/jobs/gcode-to-text--kev_trained_on_model_only_max--s43--infrastructure-recovery-1/gcode-to-text__P5v6fcQ/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 63.562491,

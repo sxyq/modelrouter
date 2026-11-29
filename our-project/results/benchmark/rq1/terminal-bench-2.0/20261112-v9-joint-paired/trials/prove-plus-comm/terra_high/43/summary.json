@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2585.525302581489,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "a5de6012-6f32-4eae-b19d-f424e4ea892b",
+  "latest_trial_duration_sec": 336.666307,
+  "selected_trial_known_reference_usd": 0.06974860000000001,
+  "selected_trial_reference_usd": 0.06974860000000001,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.06974860000000001,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,20 @@
         "agent_execution": 892.40532,
         "verifier": 311.98981
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "92fbb1f8-b510-450b-87d8-7e640dfefb35",
@@ -100,11 +118,25 @@
         "agent_execution": 896.434239,
         "verifier": 47.701603
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/.private/episodes/prove-plus-comm/terra_high/43/jobs/prove-plus-comm--terra_high--s43--infrastructure-recovery-2/prove-plus-comm__ffkyLFo/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 25.107903,

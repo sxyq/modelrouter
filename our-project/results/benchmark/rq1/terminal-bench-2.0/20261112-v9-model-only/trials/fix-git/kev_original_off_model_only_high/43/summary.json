@@ -48,6 +48,11 @@
   "harness_command_wall_s": 738.3505355436355,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": 0.0057361,
+  "latest_trial_id": "875e17f9-0922-4e59-8bd4-493847127f13",
+  "latest_trial_duration_sec": 241.498733,
+  "selected_trial_known_reference_usd": 0.00198572,
+  "selected_trial_reference_usd": 0.00198572,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.00198572,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,9 +88,23 @@
         "agent_execution": 353.059341,
         "verifier": 102.921084
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00375038,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00375038,
+      "reference_cost_usd": 0.00375038,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/.private/episodes/fix-git/kev_original_off_model_only_high/43/jobs/fix-git--kev_original_off_model_only_high--s43--infrastructure-recovery-1/fix-git__xyZqt48/verifier/reward.txt",

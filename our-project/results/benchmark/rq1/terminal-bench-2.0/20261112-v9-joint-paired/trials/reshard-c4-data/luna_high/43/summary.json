@@ -48,6 +48,11 @@
   "harness_command_wall_s": 1760.75967230089,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "999af90c-eb10-4714-a76d-01c82ec49a2b",
+  "latest_trial_duration_sec": 382.066762,
+  "selected_trial_known_reference_usd": 0.00439612,
+  "selected_trial_reference_usd": 0.00439612,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.00439612,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,20 @@
         "agent_execution": 1.833362,
         "verifier": 178.940227
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "8e62823b-8174-4a74-a88f-7fc5ac652a8a",
@@ -100,11 +118,25 @@
         "agent_execution": 305.492499,
         "verifier": 849.732641
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.00499984,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.00499984,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 401,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/.private/episodes/reshard-c4-data/luna_high/43/jobs/reshard-c4-data--luna_high--s43--infrastructure-recovery-2/reshard-c4-data__E2nKffj/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 1.350183,

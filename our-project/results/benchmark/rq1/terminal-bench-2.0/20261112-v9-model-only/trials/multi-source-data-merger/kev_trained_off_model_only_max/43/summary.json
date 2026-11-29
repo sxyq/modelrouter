@@ -48,6 +48,11 @@
   "harness_command_wall_s": 2217.0578088667244,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "2be7d3ac-f14a-42ba-b8f1-7575bef79502",
+  "latest_trial_duration_sec": 1011.038388,
+  "selected_trial_known_reference_usd": 0.1147392,
+  "selected_trial_reference_usd": 0.1147392,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.1147392,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,11 +88,25 @@
         "agent_execution": 893.863085,
         "verifier": 223.825946
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/.private/episodes/multi-source-data-merger/kev_trained_off_model_only_max/43/jobs/multi-source-data-merger--kev_trained_off_model_only_max--s43--infrastructure-recovery-1/multi-source-data-merger__YjcxqH7/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 57.334043,

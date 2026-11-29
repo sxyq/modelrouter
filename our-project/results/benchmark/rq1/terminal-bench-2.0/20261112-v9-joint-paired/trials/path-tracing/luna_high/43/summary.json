@@ -48,6 +48,11 @@
   "harness_command_wall_s": 454.75196317769587,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "f158c2de-6bad-4921-b938-1a42266eccd1",
+  "latest_trial_duration_sec": 317.194001,
+  "selected_trial_known_reference_usd": 0.03233856,
+  "selected_trial_reference_usd": 0.03233856,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.03233856,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,11 +88,25 @@
         "agent_execution": 10.766987,
         "verifier": 33.587813
       },
-      "error_type": "NonZeroAgentExitCodeError"
+      "error_type": "NonZeroAgentExitCodeError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0021059,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0021059,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 401,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/.private/episodes/path-tracing/luna_high/43/jobs/path-tracing--luna_high--s43--infrastructure-recovery-1/path-tracing__QkMFyKw/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 26.060767,

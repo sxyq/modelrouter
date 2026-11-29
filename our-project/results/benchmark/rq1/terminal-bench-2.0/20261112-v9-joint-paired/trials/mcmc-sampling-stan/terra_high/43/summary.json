@@ -48,6 +48,11 @@
   "harness_command_wall_s": 5647.774357736111,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "54b4a750-4691-4f45-957a-b234ed094e16",
+  "latest_trial_duration_sec": 1281.946261,
+  "selected_trial_known_reference_usd": 0.12320539999999999,
+  "selected_trial_reference_usd": 0.12320539999999999,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.12320539999999999,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,20 @@
         "agent_execution": 1786.088744,
         "verifier": 30.424314
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": null,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": null,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 1
     },
     {
       "trial_id": "96550700-e4ac-4a7a-8b09-2d48a5d24594",
@@ -100,11 +118,25 @@
         "agent_execution": 1800.548374,
         "verifier": 578.276168
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.3233248,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.3233248,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 2
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
-  "failed_provider_http_status": 502,
+  "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/.private/episodes/mcmc-sampling-stan/terra_high/43/jobs/mcmc-sampling-stan--terra_high--s43--infrastructure-recovery-2/mcmc-sampling-stan__NuRKkKn/verifier/reward.txt",
   "phase_wall_s": {
     "environment_setup": 48.498885,

@@ -48,6 +48,11 @@
   "harness_command_wall_s": 353.45599452778697,
   "teacher_known_reference_usd": 0.0006485,
   "reference_cost_usd": null,
+  "latest_trial_id": "240234ba-341c-4371-9311-341fda3121d6",
+  "latest_trial_duration_sec": 41.225278,
+  "selected_trial_known_reference_usd": null,
+  "selected_trial_reference_usd": null,
+  "selected_trial_unknown_cost_requests": 1,
   "latest_trial_reference_usd": null,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -57,7 +62,7 @@
   "physical_kv_sharing": "UNKNOWN",
   "evidence_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/.private/episodes/largest-eigenval/kev_original_on_model_only_low/43",
   "trial_id": "240234ba-341c-4371-9311-341fda3121d6",
-  "official_reward": 0.0,
+  "official_reward": null,
   "technical_fault": null,
   "raw_verifier_rewards": [
     {
@@ -83,9 +88,23 @@
         "agent_execution": 192.214177,
         "verifier": 77.420253
       },
-      "error_type": null
+      "error_type": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_REPORT_ABSENT",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0017319199999999999,
+      "teacher_known_reference_usd": 0.0006485,
+      "known_reference_usd": 0.00238042,
+      "reference_cost_usd": 0.00238042,
+      "unknown_cost_requests": 0
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "NOT_EVALUATED",
   "failed_provider_http_status": 400,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/.private/episodes/largest-eigenval/kev_original_on_model_only_low/43/jobs/largest-eigenval--kev_original_on_model_only_low--s43--infrastructure-recovery-1/largest-eigenval__bUrRaJi/verifier/reward.txt",

@@ -48,6 +48,11 @@
   "harness_command_wall_s": 3691.687099650502,
   "teacher_known_reference_usd": null,
   "reference_cost_usd": null,
+  "latest_trial_id": "03dafb0e-c744-4eb5-b34f-9f781e17b293",
+  "latest_trial_duration_sec": 393.105665,
+  "selected_trial_known_reference_usd": 0.043077199999999996,
+  "selected_trial_reference_usd": 0.043077199999999996,
+  "selected_trial_unknown_cost_requests": 0,
   "latest_trial_reference_usd": 0.043077199999999996,
   "verifier_dependency_failure": false,
   "supplier_billed_usd": null,
@@ -83,7 +88,18 @@
         "agent_execution": 135.138616,
         "verifier": 900.006004
       },
-      "error_type": "VerifierTimeoutError"
+      "error_type": "VerifierTimeoutError",
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": null,
+      "raw_verifier_rewards": [
+        null
+      ],
+      "generator_known_reference_usd": 0.0364298,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0364298,
+      "reference_cost_usd": 0.0364298,
+      "unknown_cost_requests": 0
     },
     {
       "trial_id": "5f70a245-8835-41cd-8b7a-4d68bf849fb4",
@@ -100,9 +116,23 @@
         "agent_execution": 1800.109453,
         "verifier": 34.379006
       },
-      "error_type": "AgentTimeoutError"
+      "error_type": "AgentTimeoutError",
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "raw_verifier_rewards": [
+        {
+          "reward": 0.0
+        }
+      ],
+      "generator_known_reference_usd": 0.0076586,
+      "teacher_known_reference_usd": null,
+      "known_reference_usd": 0.0076586,
+      "reference_cost_usd": null,
+      "unknown_cost_requests": 2
     }
   ],
+  "subsequent_attempts": [],
   "official_status": "OFFICIAL_ARTIFACT_VERIFIED",
   "failed_provider_http_status": null,
   "verifier_path": "/home/syy/路由/our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/.private/episodes/filter-js-from-html/terra_high/43/jobs/filter-js-from-html--terra_high--s43--infrastructure-recovery-2/filter-js-from-html__AZPDXPC/verifier/reward.txt",

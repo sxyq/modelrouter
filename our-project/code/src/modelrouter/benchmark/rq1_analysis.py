@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import csv
+import fcntl
 import json
 import math
+import os
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -538,9 +540,19 @@ def observed_research_groups(trials, events, request_rows):
 
 
 def export_batch_results(root, config, output_root=None):
+    output_root = root if output_root is None else output_root
+    output_root.mkdir(parents=True, exist_ok=True)
+    lock_fd = os.open(output_root, os.O_RDONLY)
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX)
+        return _export_batch_results(root, config, output_root)
+    finally:
+        os.close(lock_fd)
+
+
+def _export_batch_results(root, config, output_root):
     """Collect the same Provider and official facts, including unscored paid attempts."""
     from .iterations import ROOT, rows, write_atomic, percentile
-    output_root = root if output_root is None else output_root
     if output_root != root:
         from shutil import copyfile
         output_root.mkdir(parents=True, exist_ok=True)
@@ -779,7 +791,7 @@ def export_batch_results(root, config, output_root=None):
             eligible = [r for r in group if r["effort_comparison_eligible"] and not r.get("verifier_dependency_failure")]
             one, zero = sum(r["reward"] == 1 for r in eligible), sum(r["reward"] == 0 for r in eligible)
             finished = [r for r in group if r["status"] in ("EVALUATED", "PARTIAL", "BLOCKED")]
-            running = sum(r["execution_status"] == "RUNNING" and r["status"] not in ("EVALUATED", "PARTIAL", "BLOCKED") for r in group)
+            running = sum(r["status"] == "RUNNING" for r in group)
             unavailable = sum(r["execution_status"] == "UNAVAILABLE_PROVIDER_EFFORT" for r in group)
             grouped.append({"strategy_id": strategy, "subset": subset, "tasks": n,
                             "attempted": len(finished), "reward_1": one, "reward_0": zero,
@@ -810,6 +822,11 @@ def export_batch_results(root, config, output_root=None):
     fixed = [s for s in strategies.values() if s["stage"] == "fixed"]
     pairs += [(x["id"], y["id"], "native_effort" if x.get("model") == y.get("model") else "fixed_strategy")
               for i, x in enumerate(fixed) for y in fixed[i + 1:]]
+    model_only = [s for s in strategies.values()
+                  if s.get("v9_config", {}).get("selection_scope") == "MODEL_ONLY_FIXED_NATIVE_EFFORT"]
+    for base in sorted({s["id"].rsplit("_model_only_", 1)[0] for s in model_only}):
+        same = sorted((s for s in model_only if s["id"].startswith(base + "_model_only_")), key=lambda s: s["id"])
+        pairs += [(x["id"], y["id"], "native_effort") for i, x in enumerate(same) for y in same[i + 1:]]
     comparison_episodes = list(episodes)
     comparison_strategies = dict(strategies)
     for batch in config.get("comparison_batches", []):
@@ -877,7 +894,7 @@ def export_batch_results(root, config, output_root=None):
     report = [f"# {config.get('report_title', 'Terminal-Bench 2.0 RQ1')}\n", f"官方版本：{config['dataset_commit']}；源码：{config['source_revision']}。\n",
               "**Single-Agent；Luna/GLM-5.3-Flash/Terra；Model×Native Effort；完整T/M/H；AA精确档位能力；缓存连续性；Luna教师；Laya/Kev原始与最终训练版；A6000原Harbor；完整任务质量—总成本净收益。**\n",
               f"共{totals['tasks']}个任务/策略/seed位置；已结束{totals['attempted']}，运行中{totals['running']}，未开始{totals['not_started']}，渠道档位不可用{totals['unavailable']}。有效官方任务评分1/0为{totals['reward_1']}/{totals['reward_0']}，缺有效评分 {totals['no_official_reward']}，原Verifier依赖失败{verifier_dependency_failures}位置另列；固定组已报告档位不符另列，Router组保留实际Reward及内部请求/返回档位差异。\n",
-              f"已保存原Harbor Trial {totals['harbor_trial_count']}次。恢复尝试保留原Trial、原失败及费用；逐位置终局取最后结束的Trial，费用与墙钟合计包含全部尝试。\n",
+              f"已保存原Harbor Trial {totals['harbor_trial_count']}次。恢复尝试保留原Trial、原失败及费用；逐位置评分采用最后有效Trial；无有效评分时列最新Trial，全部尝试计入费用与时长。\n",
               f"已知模型参考费${model_usd:.8f}、教师${teacher_usd:.8f}，合计${model_usd + teacher_usd:.8f}；{sum(r['unknown_provider_cost_requests'] or 0 for r in all_groups)}次请求费用未知。供应商实收、Router、工具、CPU/GPU和VM美元价缺失，完整现金费用未知。\n",
               "费用主表包含全部已结束尝试。逐Episode表的latest_trial_*字段单列最后一次运行的参考费和API Token。official_reward保留原分数；缺有效评分包含未返回Reward及已记录请求/资源故障的原0。官方测试依赖缺失且未执行任务断言的尝试另列。\n",
               f"Harbor命令累计墙钟{sum(r['harness_total_wall_s'] or 0 for r in all_groups):.6f}秒，内含官方Trial累计{sum(r['episode_total_wall_s'] or 0 for r in all_groups):.6f}秒；差值包含CLI启动、退出及已发生的等待。以上是并发尝试时长之和。\n",
@@ -935,7 +952,7 @@ def export_batch_results(root, config, output_root=None):
                "| 因素 | 左侧 → 右侧 | 评分对 | 通过数左/右 | 费用齐全对 | 费用对通过数左/右 | 参考费左/右USD |",
                "|---|---|---:|---:|---:|---:|---|"]
     for r in comparisons:
-        if r["factor"] in ("training", "teacher", "granularity", "information", "joint_vs_model_only", "fixed_vs_router"):
+        if r["factor"] in ("training", "teacher", "native_effort", "granularity", "information", "joint_vs_model_only", "fixed_vs_router"):
             costs = ["UNKNOWN" if r[key] is None else f"{r[key]:.8f}"
                      for key in ("left_reference_known_pairs_usd", "right_reference_known_pairs_usd")]
             report.append(f"| {r['factor']} | {r['left']} → {r['right']} | {r['scored_pairs']} | {r['left_reward_1']}/{r['right_reward_1']} | {r['reference_known_pairs']} | {r['left_reward_1_reference_known_pairs']}/{r['right_reward_1_reference_known_pairs']} | {' / '.join(costs)} |")
