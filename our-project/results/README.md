@@ -12,7 +12,7 @@
 |---|---|
 | 官方任务 | `terminal-bench@2.0`，89题，Commit `69671fbaac6d67a7ef0dfec016cc38a64ef7a77c`；旧2.1结果不计入 |
 | 三批正式结果 | [Model-only Seed43报告](benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)／[metrics](benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/metrics/)、[联合 Seed43报告](benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／[metrics](benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/metrics/)、[历史 Seed42报告](benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／[metrics](benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/metrics/) |
-| 最新正式汇总 | Model-only：2136结束，Reward 718／587，缺有效评分766，Verifier依赖失败65，Trial3512；联合：885结束、72既定排除未开始，Reward 276／193，缺有效评分416，Trial1061；历史：1511结束、1运行、1未开始，Reward 502／531，缺有效评分472，Verifier依赖失败6，Trial3539 |
+| 最新正式汇总 | Model-only：2136结束，Reward 718／587，缺有效评分766，Verifier依赖失败65，Trial3512；联合：885结束、72既定排除未开始，Reward 276／193，缺有效评分416，Trial1061；历史（02:38:16）：1511结束、2运行、0未开始，Reward 504／534，缺有效评分467，Verifier依赖失败6，Trial3568 |
 | 原官方结果与费用 | 三批均保留逐位置、逐任务、逐策略、费用、比较和执行跨度metrics；已知参考费与未知费用按各自报告记录，未知项不计为零 |
 | 模型版本 | 两原始实体＋11-08各17更新GLM研究代表，事前固定；[实际实体与原生前向](benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/model_entities.json) |
 | 比较协议 | Harbor0.24.0、Mini-SWE2.4.6、原Verifier/时限、4096输出、AA v7；统一GPU Router设备及原锁 |
