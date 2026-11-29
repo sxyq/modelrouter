@@ -1,18 +1,20 @@
 # ModelRouter · 项目现状、资源条件与执行路线
 
-## 当前执行 · Model-only报告 2026-11-29 12:52:47 +08；联合正式导出 2026-11-29 11:55:32 +08；历史正式导出 2026-11-29 23:33:31 +08
+## 当前执行 · Model-only报告 2026-11-29 12:52:47 +08；联合正式导出 2026-11-29 11:55:32 +08；历史正式导出 2026-11-30 00:50:08 +08
 
 | 批次／报告文件时间 | 计划 | 已结束 | 运行 | 未开始 | Reward 1／0 | 缺有效评分 | Verifier依赖失败 | Trial | 已知参考费 USD | 费用未知请求 | 额外重试 | 技术恢复／位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [Model-only · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)／11-29 12:52:47 | 2136（24×89） | 2136 | 0 | 0 | 718／587 | 766 | 65 | 3512 | 83.91832863 | 3438 | 16379 | 1375／1373 |
 | [联合 · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／11-29 11:55:32 | 957 | 885 | 0 | 72 | 276／193 | 416 | 0 | 1061 | 28.15977205 | 840 | 3348 | 176／146 |
-| [历史 · Seed42](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／11-29 23:33:31 | 1513 | 1511 | 2 | 0 | 500／530 | 475 | 6 | 3523 | 75.07422005 | 2007 | 7172 | 1192／861 |
+| [历史 · Seed42](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／11-30 00:50:08 | 1513 | 1511 | 1 | 1 | 502／531 | 472 | 6 | 3539 | 75.30610583 | 2034 | 7287 | 1208／861 |
 
-现场读数（2026-11-29 23:33:31 +08）：历史最新导出为500／530、缺有效评分475、Trial3523，仍2项运行；1154474、1154475、3373702存活，17898监听。
+现场读数（2026-11-30 01:01:04 +08）：1154474、1154475、3373702存活，17898监听；当前Harbor为`compile-compcert/laya_original_off` PID3678248／Trial `47e8788b-bf11-4ba1-886a-f72060d3a981`与`schemelike-metacircular-eval/laya_trained_on` PID3691258／Trial `54d8caad-14f2-4295-b56e-e770e70de3ba`，均运行中。
 
-历史23:33:31正式导出：1511结束、2运行、0未开始，Reward500／530，缺有效评分475，Verifier依赖失败6，Trial3523，已知参考费$75.07422005，费用未知2007，额外重试7172，技术恢复1192／861。
+历史00:50:08正式导出：1511结束、1运行、1未开始，Reward502／531，缺有效评分472，Verifier依赖失败6，Trial3539，已知模型参考费$75.13042852、教师参考费$0.17567731，合计$75.30610583，费用未知2034，额外重试7287，技术恢复1208／861。
 
-历史当前正式快照为23:33:31 +08：1513项中1511结束、2运行、0未开始，Reward500/530，缺有效评分475，Verifier依赖失败6，Trial3523，已知参考费$75.07422005，费用未知2007，额外重试7172次，技术恢复1192/861；逐位置最新Trial、官方状态与原始错误以同步后的per_episode.csv和报告为准。
+历史当前正式快照为00:50:08 +08：1513项中1511结束、1运行、1未开始，Reward502/531，缺有效评分472，Verifier依赖失败6，Trial3539，已知参考费$75.30610583，费用未知2034，额外重试7287次，技术恢复1208/861；逐位置评分采用最后有效Trial，无有效评分时列最新Trial，全部尝试计入费用与时长。
+
+历史新增官方结果：`path-tracing/laya_original_on/42` Trial `710f2013-e42c-4da0-bd07-20f77ea9afb9`与`path-tracing-reverse/laya_trained_off/42` Trial `0b118cd0-72d0-431c-8c04-543e2296d090`均为`OFFICIAL_ARTIFACT_VERIFIED`、Reward1；后者的`INCOMPLETE_RESPONSE`已保留，未改变官方评分。未知费用仍按2034次保留未知。
 
 有限恢复队列沿 `/Users/sunyiyang/Desktop/Project/路由/our-project/code/cli/run_rq1_a6000.py` 与 `rq1_batch.py` 串行接续：`1154474` 当前执行历史阶段，`1154475` 等待其结束后精确运行 `cobol-modernization` 六项，`3373702` 等待两者结束后逐位置处理四个 `code-from-image/43` Laya EOF、Joint `sam-cell-seg/kev_original_off`、历史 `protein-assembly/glm_max`、`video-processing/glm_max`、`sam-cell-seg/rule_sticky` 和两条 `install-windows-3.11` Laya位置；每个位置启动前读取官方状态，已获Reward0/1跳过。Mac代理交接进程为 `40601`，原代理为 `79540`。Model-only 的 `65+81=146` 个技术候选中，`1154474` 已消费129个；剩余17个由9个排除题的13个位置与 COBOL目标重叠的4个位置组成，六个COBOL CLI位置由 `1154475` 负责，不另开 Model-only 队列。联合72个既定排除位置不进入；旧缺报告105的组成是 Model-only81、Joint1、历史23，`81+23=104`少Joint1。有效Reward0/1、MTEB两条最新HTTP401和无新原因的旧Provider请求不进入恢复。
 
