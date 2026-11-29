@@ -80,7 +80,7 @@ def prepare_recovery(path, reason, updates):
     config["environment_kwargs"].update(updates.get("environment_kwargs", {}))
     runtime = json.loads((ROOT / "our-project/experiments/configs/benchmark_runtime.json").read_text())
     config["environment_kwargs"].update({k: v for k, v in runtime.get("environment_kwargs", {}).items()
-                                          if k == "verifier_dependencies"})
+                                          if k in ("verifier_dependencies", "apt_mirrors")})
     write_atomic(path / "run_config.json", config)
     write_atomic(path / "resume_state.json", state)
     return recovery, state, config
