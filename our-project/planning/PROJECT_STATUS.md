@@ -1,14 +1,16 @@
 # ModelRouter · 项目现状、资源条件与执行路线
 
-## 当前执行 · Model-only报告 2026-11-29 12:52:47 +08；联合正式导出 2026-11-29 11:55:32 +08；历史正式导出 2026-11-29 12:01:21 +08
+## 当前执行 · Model-only报告 2026-11-29 12:52:47 +08；联合正式导出 2026-11-29 11:55:32 +08；历史正式导出 2026-11-29 16:23:00 +08
 
 | 批次／报告文件时间 | 计划 | 已结束 | 运行 | 未开始 | Reward 1／0 | 缺有效评分 | Verifier依赖失败 | Trial | 已知参考费 USD | 费用未知请求 | 额外重试 | 技术恢复／位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [Model-only · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)／11-29 12:52:47 | 2136（24×89） | 2136 | 0 | 0 | 718／587 | 766 | 65 | 3512 | 83.91832863 | 3438 | 16379 | 1375／1373 |
 | [联合 · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／11-29 11:55:32 | 957 | 885 | 0 | 72 | 276／193 | 416 | 0 | 1061 | 28.15977205 | 840 | 3348 | 176／146 |
-| [历史 · Seed42](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／11-29 12:01:21 | 1513 | 1511 | 1 | 1 | 488／522 | 485 | 16 | 3448 | 68.28239765 | 1851 | 6451 | 1117／801 |
+| [历史 · Seed42](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／11-29 16:23:00 | 1513 | 1511 | 2 | 0 | 491／526 | 482 | 12 | 3477 | 70.25617675 | 1904 | 6913 | 1146／830 |
 
-历史当前正式快照为12:01:21 +08：`install-windows-3.11/laya_original_on` Trial `83bde82e-0775-420f-864b-602a4ba886e6`与`laya_trained_off` Trial `a9b59e31-d776-4044-83fc-f7634527275e`最新均为连接拒绝、`VERIFIER_REPORT_ABSENT`、NOT_EVALUATED；`mteb-leaderboard/laya_original_on` Trial `e8a8edd0-8df1-40cd-9263-36e165f8ada1`与`laya_trained_off` Trial `d1cd23e1-7032-43a5-b88e-b08043dcb659`最新均HTTP401，继续跳过。
+现场读数（2026-11-29 17:07:00 +08）：历史Seed42为493／526、缺有效评分480、Trial3481；16:23:00正式七项保持已同步。
+
+历史当前正式快照为16:23:00 +08：`mteb-leaderboard/laya_original_off`新Trial `1bc20a24-6f97-448f-bc37-b2b2475d39dd`官方Reward0，`laya_trained_on`新Trial `f3239d9f-8db2-42c4-ab79-9d57e5049087`官方Reward1；`regex-chess/kev_trained_off`新Trial `9295c57b-2348-4e51-ac42-bdec6b719d36`与`kev_trained_on`新Trial `2b887df4-ed54-4d8a-b365-4fb9e6ae5db4`末次Terra请求分别为attempt_index23/4、TASK_DEADLINE，均`PROVIDER_RETRY_DEADLINE`，原artifact0保留、reward=null。`install-windows-3.11/laya_original_on` Trial `83bde82e-0775-420f-864b-602a4ba886e6`与`laya_trained_off` Trial `a9b59e31-d776-4044-83fc-f7634527275e`最新均为连接拒绝、`VERIFIER_REPORT_ABSENT`、NOT_EVALUATED；`mteb-leaderboard/laya_original_on` Trial `e8a8edd0-8df1-40cd-9263-36e165f8ada1`与`laya_trained_off` Trial `d1cd23e1-7032-43a5-b88e-b08043dcb659`最新均HTTP401，继续跳过。
 
 有限恢复队列沿 `/Users/sunyiyang/Desktop/Project/路由/our-project/code/cli/run_rq1_a6000.py` 与 `rq1_batch.py` 串行接续：`1154474` 当前执行历史阶段，`1154475` 等待其结束后精确运行 `cobol-modernization` 六项，`3373702` 等待两者结束后逐位置处理四个 `code-from-image/43` Laya EOF、Joint `sam-cell-seg/kev_original_off`、历史 `protein-assembly/glm_max`、`video-processing/glm_max`、`sam-cell-seg/rule_sticky` 和两条 `install-windows-3.11` Laya位置；每个位置启动前读取官方状态，已获Reward0/1跳过。Mac代理交接进程为 `40601`，原代理为 `79540`。Model-only 的 `65+81=146` 个技术候选中，`1154474` 已消费129个；剩余17个由9个排除题的13个位置与 COBOL目标重叠的4个位置组成，六个COBOL CLI位置由 `1154475` 负责，不另开 Model-only 队列。联合72个既定排除位置不进入；旧缺报告105的组成是 Model-only81、Joint1、历史23，`81+23=104`少Joint1。有效Reward0/1、MTEB两条最新HTTP401和无新原因的旧Provider请求不进入恢复。
 
