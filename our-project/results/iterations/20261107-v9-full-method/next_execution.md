@@ -2,21 +2,23 @@
 
 ## 本轮执行范围
 
-本轮三批正式输出已同步至结果提交`39223278a`：Model-only结束2134／2136，联合957／957、历史1513／1513；Model-only两项等待GPU接续。原目标第八节八项汇总见[Benchmark正式README](../../benchmark/README.md)，保留既定权重与训练代表。后文研究条目沿原规划身份保留，当前待接续范围为下述两个PENDING位置。
+Model-only收尾输出`39f957db2`已同步：2136／2136结束，联合957／957及历史1513／1513沿用2026-11-30的`39223278a`。原目标第八节八项汇总见[Benchmark正式README](../../benchmark/README.md)，保留既定权重与训练代表。原两项Laya均已自然结束，后续10项GLM候选恢复仍由`263274`接续；后文研究条目保留原规划身份。
 
-| review文件mtime（2026-11-30 +08） | Trial | 有效Reward1／0 | 其他缺分／依赖失败 | PENDING | 已知参考费USD | 费用未知请求 |
+| review文件mtime（2026年 +08） | Trial | 有效Reward1／0 | 其他缺分／依赖失败 | PENDING | 已知参考费USD | 费用未知请求 |
 |---|---:|---:|---:|---:|---:|---:|
-| Model-only 22:23:31.994386 | 3520 | 718／587 | 770／59 | 2 | 83.95413677 | 3941 |
-| 联合 22:23:43.339925 | 1138 | 277／195 | 485／0 | 0 | 28.19804285 | 1369 |
-| 历史 22:51:34.000000 | 3597 | 504／536 | 473／0 | 0 | 76.86515194 | 2381 |
+| Model-only 12-01 02:12:33 | 3522 | 718／588 | 771／59 | 0 | 83.95506492 | 3945 |
+| 联合 11-30 22:23:43.339925 | 1138 | 277／195 | 485／0 | 0 | 28.19804285 | 1369 |
+| 历史 11-30 22:51:34.000000 | 3597 | 504／536 | 473／0 | 0 | 76.86515194 | 2381 |
 
-公开文件无本轮`generated_at`字段。合计4606位置中2817有效评分、1728其他缺分、59依赖失败、2个PENDING，累计8255个Trial。三批CSV生成与教师费用按未舍入字段求和后显示为 **$189.017332**，费用未知请求 **7691** 次；实收与资源美元价保持未知。
+公开文件无本轮`generated_at`字段。合计4606位置中2818有效评分、1729其他缺分、59依赖失败，运行与PENDING均0，累计8257个Trial。三批CSV生成与教师费用按未舍入字段汇总后显示为 **$189.018260**，费用未知请求 **7695** 次；联合及历史费用复用上轮未舍入汇总，实收与资源美元价保持未知。表内为已同步记录，后续候选恢复增量待原执行代理正式导出。
 
-本轮沿`d1068770c`拆分重复decision_id请求，`63fdff292`归类中断响应；报告历史源码标识保持。Provider `33345cd8d`已于21:52:44 +08部署读回一致，`c40cdda21`的3行恢复筛选已部署。首次请求加最多100次额外重试沿原期限；显式`--restored-provider gpt-6-luna`复用`PROVIDER_ACCESS_RESTORED`及原正式CLI。
+本轮沿`d1068770c`拆分重复decision_id请求，`63fdff292`归类中断响应；报告历史源码标识保持。Provider `33345cd8d`已于2026-11-30 21:52:44 +08部署读回一致，`c40cdda21`的3行恢复筛选已部署。首次请求加最多100次额外重试沿原期限；显式`--restored-provider gpt-6-luna`复用`PROVIDER_ACCESS_RESTORED`及原正式CLI。
 
-本轮待接续为`git-leak-recovery/laya_original_on_model_only_max/43`及`laya_trained_off_model_only_max/43`，均PENDING／`WAITING_FOR_GPU`；22:59:36 +08原控制器`197043`仍存活，两项无新Trial，启动时间未知。旧Trial `a60bf803-15ef-4857-a703-ac32e57e15e9`／`c2160390-9b78-4279-ace8-53a2ce8b688b`虽有原始官方0，均为GLM HTTP502耗尽期限的`PROVIDER_RETRY_DEADLINE`，`has_valid_official_reward=false`；保留旧技术缺分，当前位置按PENDING另列。
+两项`git-leak-recovery`已自然结束：原始ON Max新Trial `a21d0c25-8273-4a15-9486-10c0ff4dae02`于2026-11-30 23:50:21 +08结束，`official_reward=0`、`reward=0`、`technical_fault=null`、`EVALUATED`，保留`AgentTimeoutError`并计有效官方0；训练OFF Max新Trial `1427ac3b-ea98-40ac-a830-1cfb1e3a21db`于12-01 00:04:51 +08结束，`AgentTimeoutError`、原始及有效Reward均null、`PARTIAL`缺评分。旧Trial `a60bf803-15ef-4857-a703-ac32e57e15e9`／`c2160390-9b78-4279-ace8-53a2ce8b688b`的GLM HTTP502期限耗尽原始0继续保留技术缺分身份。
 
-历史`cobol-modernization/luna_high/42`及`luna_max/42`于22:28沿原CLI恢复，新Trial `b2dc6d6a-1860-4d78-899f-ae9f83051102`／`4ea8b4c1-83df-401b-8d1d-c9618297d86c`均已结束且`NOT_EVALUATED`、`reward=null`。每项15次连接失败后403→403→401，最终`NON_RECOVERABLE`，各新增一条费用未知请求，有效配对及参考费不变。`rule_sticky`21:14的单次401另列；此前联合72项已完成，`raman-fitting/glm_low/42`保留有效Reward0及jobs旧`RUNNING`。质量配对与费用齐全子集见正式README。
+本次Model-only的5组有效评分配对各增加1，费用齐全集均未变，具体数值见README第8项。后续`263274`继续10项GLM旧429恢复；两项crack最新为`ROUTER_BEFORE_GENERATION_TIMEOUT`技术缺分，无新增有效0/1。其结果及费用按下一次正式同步增量更新。
+
+历史`cobol-modernization/luna_high/42`及`luna_max/42`于2026-11-30 22:28 +08沿原CLI恢复，新Trial `b2dc6d6a-1860-4d78-899f-ae9f83051102`／`4ea8b4c1-83df-401b-8d1d-c9618297d86c`均已结束且`NOT_EVALUATED`、`reward=null`。每项15次连接失败后403→403→401，最终`NON_RECOVERABLE`，各新增一条费用未知请求，有效配对及参考费不变。`rule_sticky`当日21:14的单次401另列；此前联合72项已完成，`raman-fitting/glm_low/42`保留有效Reward0及jobs旧`RUNNING`。质量配对与费用齐全子集见正式README。
 
 ## 2026-11-23 14:12 +08快照（历史留存）
 
@@ -131,7 +133,7 @@ gcode-to-text终局：训练Kev Model-only OFF/High实际执行2条断言、1通
 
 | RQ | 尚需取得的实际结果 |
 |---|---|
-| RQ1 | Model-only两项git-leak-recovery仍PENDING等待GPU；联合与历史位置均已结束，历史两项Luna恢复仍缺有效评分。完整实收与Router/工具/CPU/GPU/VM费用未知；首次缺分与原Trial保留，后续研究沿原规划 |
+| RQ1 | 三批原矩阵位置均有结束记录，Model-only两Laya新增有效0及缺评分各1；10项GLM候选恢复仍在进行。历史两项Luna恢复仍缺有效评分，完整实收与Router/工具/CPU/GPU/VM费用未知；首次缺分与原Trial保留，后续研究沿原规划 |
 | RQ2 | 精确模型与请求档位的同题质量/费用、实际返回及缓存；GLM Low/High精确AA与渠道档位确认缺项 |
 | RQ3 | 已运行开始/阶段/逐生成；补真实子任务边界与跨机制重复，实际教师调用变化分列 |
 | RQ4 | 已运行训练/教师/T/M/H；补非验证阶段合法监督及可重复的条件选择收益 |
