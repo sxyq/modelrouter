@@ -91,6 +91,9 @@ def recovery_reason(path, restored_providers=()):
     if (kind == "AttributeError" and message == "'NoneType' object has no attribute 'raw'"
             and "_set_timeout" in error.get("exception_traceback", "")):
         return "PROVIDER_RESPONSE_EOF"
+    if ("gpt-6-luna" in restored_providers and kind == "RuntimeError"
+            and message == "No active Luna account endpoint"):
+        return "PROVIDER_ACCESS_RESTORED"
     if restored_providers and kind in ("NonZeroAgentExitCodeError", "HTTPError") and trial.get("reward") is None:
         request = next((e for e in reversed(events) if e.get("episode_id") == trial["trial_id"]
                         and e["event"] == "ERROR" and e.get("role") == "generator"), {})
