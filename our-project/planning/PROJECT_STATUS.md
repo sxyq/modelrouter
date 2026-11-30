@@ -1,18 +1,18 @@
 # ModelRouter · 项目现状、资源条件与执行路线
 
-## 当前执行 · Model-only报告 2026-11-30 03:57:57 +08；联合正式导出 2026-11-30 08:11:39 +08；历史正式导出 2026-11-30 05:41:56 +08
+## 当前执行 · Model-only报告 2026-11-30 03:57:57 +08；联合正式导出 2026-11-30 08:41:57 +08；历史正式导出 2026-11-30 05:41:56 +08
 
 | 批次／报告文件时间 | 计划 | 已结束 | 运行 | 未开始 | Reward 1／0 | 缺有效评分 | Verifier依赖失败 | Trial | 已知参考费 USD | 费用未知请求 | 额外重试 | 技术恢复／位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [Model-only · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)／11-30 03:57:57 | 2136（24×89） | 2136 | 0 | 0 | 718／587 | 770 | 61 | 3518 | 83.91832863 | 3444 | 16391 | 1381／1373 |
-| [联合 · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／11-30 08:11:39 | 957 | 933 | 2 | 22 | 277／195 | 461 | 0 | 1114 | 28.18367706 | 894 | 3348 | 181／146 |
+| [联合 · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／11-30 08:41:57 | 957 | 957 | 0 | 0 | 277／195 | 485 | 0 | 1138 | 28.19640873 | 925 | 3365 | 181／146 |
 | [历史 · Seed42](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／11-30 05:41:56 | 1513 | 1513 | 0 | 0 | 504／536 | 467 | 6 | 3586 | 76.85828124 | 2100 | 7455 | 1253／861 |
 
-现场读数（2026-11-30 08:32:31 +08）：Joint 控制器 PID `3864741`、凭据持有 PID `3864736` 运行，`17898` 已监听；ModelRouter 服务 PID `327621` 与状态页 PID `832433` 保持运行。A6000 为 11,840／49,140 MiB、91%、39°C、232.15 W。
+现场读数（2026-11-30 09:00:22 +08）：Joint 控制器 PID `3864741`、凭据持有 PID `3864736` 已自然退出；ModelRouter 服务 PID `327621` 与状态页 PID `832433` 保持运行，`17898` 已关闭。A6000 为 1,588／49,140 MiB、0%、25°C、10.03 W。
 
-最新队列事实：PID `3373702` 已自然结束。历史五个目标位置已处理完毕，其中 `protein-assembly/glm_max` 与 `video-processing/glm_max` 新增有效官方 Reward0；`sam-cell-seg/rule_sticky`、`install-windows-3.11/laya_original_on`、`install-windows-3.11/laya_trained_off` 保留无有效评分或原始技术状态。Joint 72项属于原957配置中的PENDING，上一轮CLI临时使用9个`--exclude-task`×8个Laya/Kev策略未启动；后续按原配置恢复，不作为已完成。
+最新队列事实：PID `3373702` 已自然结束。历史五个目标位置已处理完毕，其中 `protein-assembly/glm_max` 与 `video-processing/glm_max` 新增有效官方 Reward0；`sam-cell-seg/rule_sticky`、`install-windows-3.11/laya_original_on`、`install-windows-3.11/laya_trained_off` 保留无有效评分或原始技术状态。Joint 72个PENDING位置已按原配置完成，runner观察器记录控制器自然退出码0；此前临时`--exclude-task`只解释未启动原因，不作为完成结论。
 
-当前联合 metrics：`per_episode.csv` 957行、`per_task.csv` 87行、`per_strategy.csv` 44行、`cost_breakdown.csv` 957行、`comparisons.json` 291项、`execution_span` 起止1114／1114；已结束933、运行2、未开始22、Reward277／195、缺有效评分461，已知参考费$28.18367706，费用未知894次，额外重试3348次，技术恢复181次／146个位置。
+当前联合 metrics：`per_episode.csv` 957行、`per_task.csv` 87行、`per_strategy.csv` 44行、`cost_breakdown.csv` 957行、`comparisons.json` 291项、`execution_span` 起止1138／1138；已结束957、运行0、未开始0、Reward277／195、缺有效评分485，已知参考费$28.19640873，费用未知925次，额外重试3365次，技术恢复181次／146个位置。
 
 历史05:41:56正式导出：1513结束、0运行、0未开始，Reward504／536，缺有效评分467，Verifier依赖失败6，Trial3586，已知模型参考费$76.68260393、教师参考费$0.17567731，合计$76.85828124，费用未知2100，额外重试7455，技术恢复1253／861。
 
@@ -22,7 +22,7 @@
 
 有限恢复队列沿 `/Users/sunyiyang/Desktop/Project/路由/our-project/code/cli/run_rq1_a6000.py` 与 `rq1_batch.py` 串行接续：`1154474` 当前执行历史阶段，`1154475` 等待其结束后精确运行 `cobol-modernization` 六项，`3373702` 等待两者结束后逐位置处理四个 `code-from-image/43` Laya EOF、Joint `sam-cell-seg/kev_original_off`、历史 `protein-assembly/glm_max`、`video-processing/glm_max`、`sam-cell-seg/rule_sticky` 和两条 `install-windows-3.11` Laya位置；每个位置启动前读取官方状态，已获Reward0/1跳过。Mac代理交接进程为 `40601`，原代理为 `79540`。Model-only 的 `65+81=146` 个技术候选中，`1154474` 已消费129个；剩余17个由9个排除题的13个位置与 COBOL目标重叠的4个位置组成，六个COBOL CLI位置由 `1154475` 负责，不另开 Model-only 队列。联合72个既定排除位置不进入；旧缺报告105的组成是 Model-only81、Joint1、历史23，`81+23=104`少Joint1。有效Reward0/1、MTEB两条最新HTTP401和无新原因的旧Provider请求不进入恢复。
 
-联合Seed43报告与六项正式metrics于2026-11-30 03:07:55 +08同批导出：957个位置中885已结束、0运行、72未开始；有效Reward 276／193，缺有效评分416，Verifier依赖失败0，Trial 1061，已知参考费$28.15977205、费用未知840次，额外重试3348次，技术恢复176次／146个位置。Provider输出超额度58次，其中4个额度终止位置另列，官方Reward保留。per_episode保留原official_reward；有效评分按分析器口径统计。metrics行数：per_episode 957、per_task 87、per_strategy 44、cost_breakdown 957、comparisons.json 291；execution_span命令起止1061／1061。A6000现场采样于2026-11-28 06:28:01 +08：三控制PID存活，GPU 0%、1938／49140 MiB、34°C、17.19 W；17898监听，Mac Worker33729及SSH子进程33731当前未列出。
+联合Seed43终局报告与六项正式metrics于2026-11-30 08:41:57 +08导出：957个位置全部结束；有效Reward 277／195，缺有效评分485，Verifier依赖失败0，Trial 1138，已知参考费$28.19640873、费用未知925次，额外重试3365次，技术恢复181次／146个位置。Provider输出超额度58次，其中4个额度终止位置另列，官方Reward保留。per_episode保留原official_reward；metrics行数为per_episode 957、per_task 87、per_strategy 44、cost_breakdown 957、comparisons.json 291；execution_span命令起止1138／1138。runner观察器记录控制器自然退出码0。
 
 历史Seed42正式per_episode与六项metrics时间为2026-11-29 05:53:07 +08：1513个位置中1511已结束、1运行、1未开始；有效Reward 478／514，缺有效评分503，Verifier依赖失败16，Trial3388，已知参考费$65.93402894，费用未知1752次，额外重试5666次，技术恢复1057次／741个位置。`mailman/laya_original_on` Trial `b8bc7f34-2444-4722-9dd5-ecdd734b5f7f`与`mailman/laya_trained_off` Trial `85dbb31c-fb4e-4d7d-9079-4ae6456a1926`的原始reward0均为技术终止，正式状态`NOT_EVALUATED`，不计有效Reward0；此前成功请求的用量与参考费保留。四个`code-from-image` Laya/Seed43恢复项均为`PROVIDER_RESPONSE_EOF`；`filter-js-from-html/laya_trained_on`已取得官方Reward0，原无评分Trial保留。其原生GLM用量为输入3591、缓存2560、输出3330、参考费$0.00189645，Terra为输入40354、缓存20736、输出2778、参考费$0.03454480，已知生成参考费小计$0.03644125；原生总体`usage`、`actual_billed_cost`仍为`null`，`cost_statuses`含`UNKNOWN`，小计不作为总成本。另两条`kev_original_off/on` HTTP401发生在生成器首轮`gpt-6-luna`，不是Terra或GLM，Trial为`8fe13cef...`与`f89ed1f5...`，归类`NON_RECOVERABLE`。Provider审计总计79333条尝试，带index78699条，缺index634条，无index>100；Model-only/联合/历史最大index为100/100/100、63/49/100、85/63/100，RETRY_LIMIT为11/8/6。联合六条`code-from-image/Seed43` Trial已逐位置计入当前1061次Trial，其中`kev_original_off/on`两条官方Reward1计入276个Reward1，四条Laya保持缺分。Model-only与联合Seed43结果保持正式导出值。
 
