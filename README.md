@@ -4,19 +4,19 @@ ModelRouter 研究长程 **单 Agent** 执行中的模型与 Provider 原生推�
 
 ModelRouter 是面向长程 Agent 任务的模型、推理档位与成本研究项目。
 
-**当前最终口径**：下方摘要采用 Model-only 2026-11-30 03:57:57 +08、联合 2026-11-30 08:11:39 +08 与历史 2026-11-30 05:41:56 +08 正式导出；历史与 Model-only 已结束，Joint 控制器仍在运行，已结束933项、运行2项、未开始22项。
+**当前最终口径**：下方摘要采用 Model-only 2026-11-30 03:57:57 +08、联合 2026-11-30 08:41:57 +08 与历史 2026-11-30 05:41:56 +08 正式导出；三批计划位置均已结束。
 
-**现场读数（2026-11-30 08:32:31 +08）**：Joint 控制器 PID `3864741`、凭据持有 PID `3864736` 运行，`17898` 已监听；ModelRouter 服务 PID `327621` 与状态页 PID `832433` 保持运行。A6000 为 11,840／49,140 MiB、91%、39°C、232.15 W。
+**现场读数（2026-11-30 09:00:22 +08）**：Joint 控制器 PID `3864741`、凭据持有 PID `3864736` 已自然退出；ModelRouter 服务 PID `327621` 与状态页 PID `832433` 保持运行，`17898` 已关闭。A6000 为 1,588／49,140 MiB、0%、25°C、10.03 W。
 
 **正式恢复记录**：`filter-js-from-html/laya_trained_on` Trial `77059358-05e6-4f00-b8c9-312252a08a90`为有效官方Reward0，原生断言实际执行；GLM原生用量为输入3591、缓存2560、输出3330、参考费$0.00189645，Terra为输入40354、缓存20736、输出2778、参考费$0.03454480，已知生成参考费小计$0.03644125。该Trial原生总体`usage`、`actual_billed_cost`仍为`null`，`cost_statuses`含`UNKNOWN`，小计不作为总成本。`kev_original_off/on`两条HTTP401均发生在生成器首轮`gpt-6-luna`，不是Terra或GLM，归类`NON_RECOVERABLE`，Trial分别为`8fe13cef...`与`f89ed1f5...`，不归因EOF。旧技术故障Reward0、四个`code-from-image` Laya的`PROVIDER_RESPONSE_EOF`与原Trial关系均保留。
 
 **账户端点恢复记录（2026-11-29 05:11:12 +08起）**：现有控制器`/proc/1154474/fd/5`与`fd/3`共用原memfd；主Agent将统一配置中既有`luna-oneapi`对象以6686字节写入该memfd，`ProviderRegistry.select_active_endpoint('luna','gpt-6-luna',('luna-colink','luna-codegoai'))`已返回`luna-oneapi`。旧`filter-js-from-html`两条Trial `8fe13cef-810a-4f9f-bf06-f7da6b87c585`与`f89ed1f5-8f80-4fbf-ae02-3b8adca318a8`分别记录`luna-colink` HTTP403 `This account only allows Codex official clients`与`luna-codegoai` HTTP401 `Invalid token`，两者属于账户可用性故障；响应保存在对应私有`provider_responses/*-0.sse`与`*-0.retry-001.sse`。后续真实`mailman`恢复中，job `mailman--laya_original_on--s42--infrastructure-recovery-2/mailman__BMvJeF5`的`laya_original_on` Seed42 Trial `b8bc7f34-2444-4722-9dd5-ecdd734b5f7f`的teacher decision `...-3`于05:17:12、generator decision `...-4`于05:18:29，均为`attempt_index=1`、`gpt-6-luna`、4096输出、`luna-oneapi` HTTP403，耗时63448.625ms／62342.955ms；job `mailman--laya_trained_off--s42--infrastructure-recovery-2/mailman__LE2seLZ`的`laya_trained_off` Seed42 Trial `85dbb31c-fb4e-4d7d-9079-4ae6456a1926`的generator decision `...-3`于05:18:32同为`attempt_index=1`、high/4096、`luna-oneapi` HTTP403，耗时62789.378ms。三条均`max_extra_retries=100`、`retry_scheduled=true`、`usage_status=MISSING`、Token与`cost_usd`为`null`；对应115字节响应均为`{"error":{"message":"openai_error","type":"bad_response_status_code","param":"","code":"bad_response_status_code"}}`。两份Harbor `result.json`的原始reward0对应`NonZeroAgentExitCodeError`与最终HTTP401，正式状态仍`NOT_EVALUATED`，不计正常断言Reward0；此前成功事件的用量和参考费继续保留。当前账户池为`luna-colink`403、`luna-oneapi`403、`luna-codegoai`401，第三端点已接入但尚不可用。现有Router最多2并发继续沿单题恢复入口运行。
 
-**RQ1运行状态（Model-only 03:57:57；联合 08:11:39；历史 05:41:56）**：[Model-only Seed43报告](our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)覆盖2136个位置，2136项已结束；有效 Reward 为718/587，缺有效评分770，Verifier依赖失败61，3518个Trial，已知参考费$83.91832863，3444次请求费用未知，额外重试16391次，技术恢复1381次／1373个位置。联合957项：933项结束、2项运行、22项未开始；Reward为277/195，缺有效评分461，1114个Trial，已知参考费$28.18367706，894次请求费用未知，额外重试3348次，技术恢复181次／146个位置。历史1513项：1513项已结束、0项运行、0项未开始；Reward为504/536，缺有效评分467，Verifier依赖失败6，3586个Trial，已知参考费$76.85828124，2100次请求费用未知，额外重试7455次，技术恢复1253次／861个位置。三批逐项状态沿各自最新 `per_episode.csv` 保留。
+**RQ1运行状态（Model-only 03:57:57；联合 08:41:57；历史 05:41:56）**：[Model-only Seed43报告](our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)覆盖2136个位置，2136项已结束；有效 Reward 为718/587，缺有效评分770，Verifier依赖失败61，3518个Trial，已知参考费$83.91832863，3444次请求费用未知，额外重试16391次，技术恢复1381次／1373个位置。联合957项：957项结束、0项运行、0项未开始；Reward为277/195，缺有效评分485，1138个Trial，已知参考费$28.19640873，925次请求费用未知，额外重试3365次，技术恢复181次／146个位置。历史1513项：1513项已结束、0项运行、0项未开始；Reward为504/536，缺有效评分467，Verifier依赖失败6，3586个Trial，已知参考费$76.85828124，2100次请求费用未知，额外重试7455次，技术恢复1253次／861个位置。三批逐项状态沿各自最新 `per_episode.csv` 保留。
 
-Joint 72项为原957配置中的PENDING位置，上一轮CLI临时使用9个`--exclude-task`×8个Laya/Kev策略，当前 A6000 已无本轮 Harbor 控制进程；待按原配置恢复。
+Joint 72项为原957配置中的PENDING位置，已按原配置完成；上一轮CLI临时使用9个`--exclude-task`×8个Laya/Kev策略只解释此前未启动原因，runner观察器记录本次控制器自然退出码0。
 
-**最新服务器正式摘要**：Model-only `2136/2136` 结束、Reward `718/587`、缺有效评分 `770`；Joint `933/957` 结束、`2` 运行、`22` 未开始、Reward `277/195`、缺有效评分 `461`；历史 `1513/1513` 结束、Reward `504/536`、缺有效评分 `467`。三批已知模型与教师参考费合计 `$188.96028693`，费用未知 `6438` 次，完整现金费用保持 UNKNOWN。
+**最新服务器正式摘要**：Model-only `2136/2136` 结束、Reward `718/587`、缺有效评分 `770`；Joint `957/957` 结束、`0` 运行、`0` 未开始、Reward `277/195`、缺有效评分 `485`；历史 `1513/1513` 结束、Reward `504/536`、缺有效评分 `467`。三批已知模型与教师参考费合计 `$188.97301860`，费用未知 `6469` 次，完整现金费用保持 UNKNOWN。
 
 ### 旧摘要（历史留存）
 
