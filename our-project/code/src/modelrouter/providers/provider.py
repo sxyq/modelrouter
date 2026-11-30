@@ -53,6 +53,25 @@ class _DeadlineResponse:
     def __iter__(self):
         return self
 
+    def peek(self, size):
+        while len(self.buffer) < size:
+            self._set_timeout()
+            chunk = self.response.read1(size - len(self.buffer))
+            if not chunk:
+                break
+            self.buffer.extend(chunk)
+        return bytes(self.buffer[:size])
+
+    def peek_line(self):
+        while b"\n" not in self.buffer:
+            self._set_timeout()
+            chunk = self.response.read1(65536)
+            if not chunk:
+                break
+            self.buffer.extend(chunk)
+        newline = self.buffer.find(b"\n")
+        return bytes(self.buffer if newline < 0 else self.buffer[:newline + 1])
+
     def __next__(self):
         while True:
             self._set_timeout()
@@ -263,9 +282,11 @@ class OpenAICompatibleProvider(BaseGeneratorProvider):
                        (metrics.get("incomplete_details") or {}).get("reason") == "max_output_tokens")
             if str(exc) in ("INCOMPLETE_TOOL_CALL", "INCOMPLETE_RESPONSE"):
                 end = metrics.get("stream_end") or {}
-                interrupted = (metrics.get("stream") and not end.get("done_received")
+                interrupted = (metrics.get("response_stream") and not end.get("done_received")
                                and not end.get("terminal_event"))
                 return not limited and interrupted and metrics.get("finish_reason") is None
+            if str(exc) in ("incomplete_stream", "upstream_http2_stream_error"):
+                return not limited and metrics.get("response_stream", metrics.get("stream"))
             return not limited and str(exc) in (
                 "EMPTY_RESPONSE",
                 "rate_limit_error", "server_error", "overloaded_error")
@@ -365,6 +386,7 @@ class OpenAICompatibleProvider(BaseGeneratorProvider):
             method="POST",
         )
         started = time.perf_counter()
+        response_stream = False
         input_bound = len(json.dumps(payload, ensure_ascii=False).encode("utf-8"))
         request_bound = input_bound + max_tokens
         with ExitStack() as files:
@@ -385,10 +407,19 @@ class OpenAICompatibleProvider(BaseGeneratorProvider):
                         http_status = response.status
                         response_content_type = response.headers.get("Content-Type")
                         reader = _DeadlineResponse(response, request_deadline)
+                        prefix = reader.peek(6).lstrip()
+                        response_stream = (prefix.startswith((b"data:", b"event:", b":")) or
+                                           (prefix[:1] != b"{" and
+                                            (stream or "text/event-stream" in (response_content_type or ""))))
                         try:
-                            body, ttft_ms = transport.read(
-                                reader, stream or "text/event-stream" in (response_content_type or ""),
-                                started, capture, request_api_key.encode("utf-8"), self._record_response_bytes)
+                            read_args = (reader, response_stream, started, capture,
+                                         request_api_key.encode("utf-8"), self._record_response_bytes)
+                            first_line = reader.peek_line() if response_stream and request_protocol == "responses" else b""
+                            if first_line.lstrip().startswith(b"data:") and "error" in json.loads(
+                                    first_line.split(b"data:", 1)[1].strip()):
+                                body, ttft_ms = ChatCompletions.read(*read_args)
+                            else:
+                                body, ttft_ms = transport.read(*read_args)
                         except json.JSONDecodeError as exc:
                             exc.transport_interrupted = reader.truncated_line
                             raise
@@ -462,6 +493,7 @@ class OpenAICompatibleProvider(BaseGeneratorProvider):
             "protocol": request_protocol,
             "http_status": http_status,
             "response_content_type": response_content_type,
+            "response_stream": response_stream,
             "diagnostic_capture_enabled": raw_response_path is not None,
             "finish_reason": (body.get("status") if request_protocol == "responses"
                               else next((choice.get("finish_reason") for choice in body.get("choices", [])), None)),
