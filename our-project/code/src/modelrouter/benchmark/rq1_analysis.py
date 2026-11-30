@@ -163,46 +163,137 @@ def provider_requests(trial, events):
         if event.get('episode_id') is not None:
             events_by_episode[str(event['episode_id'])].append(event)
     episode = str(trial.get("trial_id") or next((e["episode_id"] for e in events if e.get("event") == "AGENT_START"), None))
+    episode_events = events_by_episode[episode]
     metadata = trial.get("agent_metadata") or {}
     recorded = {}
-    for item in events_by_episode[episode]:
+    request_keys = defaultdict(list)
+    request_info = {}
+    active = {}
+    latest_by_decision = {}
+    event_attempts = defaultdict(list)
+
+    def new_request(role, decision_id, order, start=None):
+        pair = (role, decision_id)
+        key = (role, decision_id, len(request_keys[pair]))
+        request_keys[pair].append(key)
+        request_info[key] = {"order": order, "start": start}
+        active[pair] = key
+        latest_by_decision[decision_id] = key
+        return key
+
+    def resolve_request(role, decision_id, order):
+        key = active.get((role, decision_id)) if role is not None else latest_by_decision.get(decision_id)
+        return key if key is not None else new_request(role or "generator", decision_id, order)
+
+    def fill_missing(target, source):
+        for field, value in source.items():
+            if (target.get(field) is None or field == "account_attempts" and not target.get(field)) and value is not None:
+                target[field] = value
+
+    for order, item in enumerate(episode_events):
         kind = item.get("event")
+        if kind in ("GENERATOR_START", "TEACHER_START"):
+            role = "generator" if kind == "GENERATOR_START" else "teacher"
+            decision_id = request_decision_id(item)
+            new_request(role, decision_id, order, item)
+            continue
+        if kind == "PROVIDER_ATTEMPT":
+            role = item.get("role")
+            decision_id = request_decision_id(item)
+            if decision_id is not None:
+                key = resolve_request(role, decision_id, order)
+                event_attempts[key].append(item)
+            continue
         if kind not in ("GENERATOR_END", "TEACHER_END", "TEACHER_ERROR") and not (
                 kind == "ERROR" and item.get("category") == "PROVIDER"):
             continue
         if kind == "TEACHER_ERROR" and not item.get("provider_request_attempted", True):
             continue
         role = "teacher" if kind.startswith("TEACHER") or item.get("role") == "teacher" else "generator"
-        identity = request_decision_id(item) or (kind, len(recorded))
-        key = (role, identity)
+        decision_id = request_decision_id(item)
+        key = resolve_request(role, decision_id, order)
         recorded[key] = {**recorded.get(key, {}), **item, "role": role}
-    for source, role, items in (("generator", "generator", metadata.get("provider_metrics", [])),
+
+    metadata_items = []
+    for source, role, items in (("metrics", "generator", metadata.get("provider_metrics", [])),
                                 ("failure", "generator", metadata.get("provider_failures", []))):
-        for index, item in enumerate(items):
-            identity = request_decision_id(item) or (source, index)
-            key = (role, identity)
-            row = {**recorded.get(key, {}), **item, "role": role}
-            row.setdefault("event", "ERROR" if source == "failure" else "GENERATOR_END")
-            recorded[key] = row
+        metadata_items.extend((source, role, index, item) for index, item in enumerate(items))
     v9 = metadata.get("v9") or {}
-    for index, item in enumerate(v9.get("teacher_metrics", [])):
-        if item.get("provider_request_attempted", True):
-            identity = request_decision_id(item) or ("teacher", index)
-            key = ("teacher", identity)
-            row = {**recorded.get(key, {}), **item, "role": "teacher"}
-            row.setdefault("event", "TEACHER_END")
-            recorded[key] = row
-    attempts = defaultdict(dict)
-    for item in events_by_episode[episode]:
-        if item.get("event") == "PROVIDER_ATTEMPT":
-            attempts[(item["role"], item["decision_id"])][item["attempt_index"]] = item
-    for key, values in attempts.items():
+    metadata_items.extend(("teacher", "teacher", index, item)
+                          for index, item in enumerate(v9.get("teacher_metrics", []))
+                          if item.get("provider_request_attempted", True))
+
+    assigned_metadata = set()
+    for source, role, source_index, item in metadata_items:
+        identity = request_decision_id(item)
+        pair = (role, identity)
+        candidates = [key for key in request_keys[pair] if key not in assigned_metadata]
+        scored = []
+        for key in candidates:
+            row = recorded.get(key, {})
+            start = request_info[key].get("start") or {}
+            selected = start.get("selected_action") or {}
+            score = 0
+            for field in ("request_model_id", "requested_native_effort", "provider_endpoint_id"):
+                value = item.get(field)
+                candidate = row.get(field)
+                if candidate is None and field == "request_model_id":
+                    candidate = selected.get("model")
+                if candidate is None and field == "requested_native_effort":
+                    candidate = selected.get("native_effort")
+                if value is not None and value == candidate:
+                    score += 3
+            event_kind = row.get("event")
+            if source == "metrics" and event_kind == "GENERATOR_END":
+                score += 2
+            if source == "failure" and event_kind == "ERROR":
+                score += 2
+            if source == "teacher" and event_kind in ("TEACHER_END", "TEACHER_ERROR"):
+                score += 2
+            scored.append((score, -request_info[key]["order"], key))
+        matched = max(scored)[2] if scored and (max(scored)[0] > 0 or len(scored) == 1) else None
+        if matched is None:
+            matched = new_request(role, identity, len(episode_events) + source_index)
+            recorded[matched] = dict(item)
+            recorded[matched].setdefault("event", "ERROR" if source == "failure" else
+                                         "TEACHER_END" if source == "teacher" else "GENERATOR_END")
+            recorded[matched]["role"] = role
+        else:
+            assigned_metadata.add(matched)
+            row = recorded.setdefault(matched, {"role": role, "decision_id": identity})
+            fill_missing(row, item)
+            row["role"] = role
+            row.setdefault("decision_id", identity)
+
+    for key, info in sorted(request_info.items(), key=lambda pair: pair[1]["order"]):
+        if key not in recorded:
+            recorded[key] = {"event": "ERROR", "cost_usd": None,
+                             "role": key[0], "decision_id": key[1]}
+
+    attempt_keys = set(event_attempts)
+    attempt_keys.update(key for key, row in recorded.items() if row.get("account_attempts"))
+    for key in attempt_keys:
         row = recorded.setdefault(key, {"event": "ERROR", "role": key[0], "decision_id": key[1]})
-        ordered = [dict(values[i]) for i in sorted(values)]
+        values = {}
+        for sequence, attempt in enumerate(event_attempts.get(key, [])):
+            index = attempt.get("attempt_index")
+            values[sequence if index is None else index] = dict(attempt)
+        for sequence, attempt in enumerate(row.get("account_attempts") or []):
+            index = attempt.get("attempt_index")
+            index = sequence if index is None else index
+            if index in values:
+                fill_missing(values[index], attempt)
+            else:
+                values[index] = dict(attempt)
+        ordered = [dict(values[index]) for index in sorted(values)]
+        for index, attempt in enumerate(ordered):
+            attempt.setdefault("attempt_index", index)
         registry = None
         for attempt in ordered:
             if (attempt.get("protocol") != "responses" or attempt.get("error") != "INCOMPLETE_RESPONSE"
                     or attempt.get("http_status") != 200 or attempt.get("prompt_tokens") is not None):
+                continue
+            if key[2]:
                 continue
             private = Path(trial["trial_dir"]).parents[2]
             suffix = ".teacher" if key[0] == "teacher" else ""
@@ -242,22 +333,6 @@ def provider_requests(trial, events):
             row[field] = sum(amounts) if all(v is not None for v in amounts) else None
         known = [a["cost_usd"] for a in ordered if a.get("cost_usd") is not None]
         row["known_model_rate_cost_usd"] = sum(known) if known else None
-    ended = {
-        "generator": {request_decision_id(item) for item in recorded.values()
-                      if item.get("role") == "generator" and item.get("event") in ("GENERATOR_END", "ERROR")},
-        "teacher": {request_decision_id(item) for item in recorded.values()
-                    if item.get("role") == "teacher" and item.get("event") in ("TEACHER_END", "TEACHER_ERROR")},
-    }
-    for item in events_by_episode[episode]:
-        kind = item.get("event")
-        if kind not in ("GENERATOR_START", "TEACHER_START"):
-            continue
-        role = "generator" if kind == "GENERATOR_START" else "teacher"
-        decision_id = item.get("decision_id")
-        if decision_id not in ended[role]:
-            key = (role, decision_id)
-            recorded[key] = {**recorded.get(key, {}), "event": "ERROR", "cost_usd": None,
-                             "role": role, "decision_id": decision_id}
     return list(recorded.values())
 
 
