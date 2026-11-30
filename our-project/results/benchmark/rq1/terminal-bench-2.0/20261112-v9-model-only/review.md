@@ -4,15 +4,15 @@
 
 **Single-Agent；Luna/GLM-5.3-Flash/Terra；Model×Native Effort；完整T/M/H；AA精确档位能力；缓存连续性；Luna教师；Laya/Kev原始与最终训练版；A6000原Harbor；完整任务质量—总成本净收益。**
 
-共2136个任务/策略/seed位置；已结束2136，运行中0，未开始0，渠道档位不可用0。有效官方任务评分1/0为718/588，缺有效评分 771，原Verifier依赖失败59位置另列；固定组已报告档位不符另列，Router组保留实际Reward及内部请求/返回档位差异。
+共2136个任务/策略/seed位置；已结束2136，运行中0，未开始0，渠道档位不可用0。有效官方任务评分1/0为719/588，缺有效评分 770，原Verifier依赖失败59位置另列；固定组已报告档位不符另列，Router组保留实际Reward及内部请求/返回档位差异。
 
-已保存原Harbor Trial 3534次。恢复尝试保留原Trial、原失败及费用；逐位置评分采用最后有效Trial；无有效评分时列最新Trial，全部尝试计入费用与时长。
+已保存原Harbor Trial 3537次。恢复尝试保留原Trial、原失败及费用；逐位置评分采用最后有效Trial；无有效评分时列最新Trial，全部尝试计入费用与时长。
 
-已知模型参考费$83.30866083、教师$0.64807735，合计$83.95673817；3961次请求费用未知。供应商实收、Router、工具、CPU/GPU和VM美元价缺失，完整现金费用未知。
+已知模型参考费$83.32486157、教师$0.64807735，合计$83.97293891；3975次请求费用未知。供应商实收、Router、工具、CPU/GPU和VM美元价缺失，完整现金费用未知。
 
 费用主表包含全部已结束尝试。逐Episode表的latest_trial_*字段单列最后一次运行的参考费和API Token。official_reward保留原分数；缺有效评分包含未返回Reward及已记录请求/资源故障的原0。官方测试依赖缺失且未执行任务断言的尝试另列。
 
-Harbor命令累计墙钟2313023.632840秒，内含官方Trial累计2280256.351236秒；差值包含CLI启动、退出及已发生的等待。以上是并发尝试时长之和。
+Harbor命令累计墙钟2314248.577719秒，内含官方Trial累计2281467.293477秒；差值包含CLI启动、退出及已发生的等待。以上是并发尝试时长之和。
 
 按逐题表：89/89题已有结束记录；89题已结束全部24个策略。
 
@@ -24,13 +24,13 @@ GLM Low/High/Max按请求档位分组，返回档位未报告；Luna/Terra的请
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | laya_original_off_model_only_low | 89 | 15 | 27 | 15/42 = 35.71% | 42/89 | 16.85%—69.66% | 46 | 0 | 0 | 0 | 0.48212642 |
 | laya_original_off_model_only_high | 89 | 28 | 18 | 28/46 = 60.87% | 46/89 | 31.46%—79.78% | 43 | 0 | 0 | 0 | 1.08233548 |
-| laya_original_off_model_only_max | 89 | 27 | 21 | 27/48 = 56.25% | 48/89 | 30.34%—76.40% | 39 | 0 | 0 | 0 | 1.92959842 |
+| laya_original_off_model_only_max | 89 | 28 | 21 | 28/49 = 57.14% | 49/89 | 31.46%—76.40% | 38 | 0 | 0 | 0 | 1.93613982 |
 | laya_original_on_model_only_low | 89 | 17 | 25 | 17/42 = 40.48% | 42/89 | 19.10%—71.91% | 45 | 0 | 0 | 0 | 0.43079070 |
 | laya_original_on_model_only_high | 89 | 23 | 23 | 23/46 = 50.00% | 46/89 | 25.84%—74.16% | 41 | 0 | 0 | 0 | 0.74278084 |
 | laya_original_on_model_only_max | 89 | 21 | 25 | 21/46 = 45.65% | 46/89 | 23.60%—71.91% | 39 | 0 | 0 | 0 | 1.88580714 |
 | laya_trained_off_model_only_low | 89 | 13 | 35 | 13/48 = 27.08% | 48/89 | 14.61%—60.67% | 38 | 0 | 0 | 0 | 0.39235961 |
 | laya_trained_off_model_only_high | 89 | 27 | 21 | 27/48 = 56.25% | 48/89 | 30.34%—76.40% | 38 | 0 | 0 | 0 | 0.81713114 |
-| laya_trained_off_model_only_max | 89 | 28 | 21 | 28/49 = 57.14% | 49/89 | 31.46%—76.40% | 38 | 0 | 0 | 0 | 1.72673991 |
+| laya_trained_off_model_only_max | 89 | 28 | 21 | 28/49 = 57.14% | 49/89 | 31.46%—76.40% | 38 | 0 | 0 | 0 | 1.73639925 |
 | laya_trained_on_model_only_low | 89 | 18 | 27 | 18/45 = 40.00% | 45/89 | 20.22%—69.66% | 41 | 0 | 0 | 0 | 0.40701942 |
 | laya_trained_on_model_only_high | 89 | 23 | 19 | 23/42 = 54.76% | 42/89 | 25.84%—78.65% | 45 | 0 | 0 | 0 | 0.74126220 |
 | laya_trained_on_model_only_max | 89 | 24 | 20 | 24/44 = 54.55% | 44/89 | 26.97%—77.53% | 42 | 0 | 0 | 0 | 1.38087152 |
@@ -47,20 +47,20 @@ GLM Low/High/Max按请求档位分组，返回档位未报告；Luna/Terra的请
 | kev_trained_on_model_only_high | 89 | 56 | 18 | 56/74 = 75.68% | 74/89 | 62.92%—79.78% | 11 | 0 | 0 | 0 | 7.63349478 |
 | kev_trained_on_model_only_max | 89 | 46 | 20 | 46/66 = 69.70% | 66/89 | 51.69%—77.53% | 19 | 0 | 0 | 0 | 19.84337675 |
 
-实际执行跨度：2026-11-12T03:19:08.007951+00:00至2026-11-30T21:51:53.067311+00:00，1621965.059360秒；按最早COMMAND_START与最晚COMMAND_END计算，包含批次间等待。
+实际执行跨度：2026-11-12T03:19:08.007951+00:00至2026-11-30T22:50:24.599676+00:00，1625476.591725秒；按最早COMMAND_START与最晚COMMAND_END计算，包含批次间等待。
 
 
 评分覆盖是已取得有效官方评分的任务数/89；通过率区间把其余位置分别按全部未通过或全部通过计算。
 
-已报告输入464,825,128、输出14,326,494 Token；3,944次请求缺用量。推理包含在输出内，缓存读取包含在输入内，各只计一次；数值包含模型、教师及全部已发生尝试。
+已报告输入465,071,028、输出14,336,305 Token；3,958次请求缺用量。推理包含在输出内，缓存读取包含在输入内，各只计一次；数值包含模型、教师及全部已发生尝试。
 
-Router本地前向另报告输入119,512,105、输出1,361,204 Token；129次决策缺用量。其计算费用按A6000资源计量，美元单价未知。
+Router本地前向另报告输入119,709,267、输出1,361,204 Token；129次决策缺用量。其计算费用按A6000资源计量，美元单价未知。
 
-Provider实际报告缓存读取354,712,779 Token；4542次请求未报告缓存读取；跨模型物理KV共享未知。
+Provider实际报告缓存读取354,926,027 Token；4556次请求未报告缓存读取；跨模型物理KV共享未知。
 
 教师请求2683次，短评实际输入Router 3519次；同一短评可由多次决策消费。
 
-Provider实际额外重试16530次；已记录技术恢复1397次，涉及1387个位置。最多额外100次，原任务时限有效，4096输出耗尽不重试；逐尝试原因、耗时及已知消费沿PROVIDER_ATTEMPT和account_attempts保存。
+Provider实际额外重试16582次；已记录技术恢复1400次，涉及1390个位置。最多额外100次，原任务时限有效，4096输出耗尽不重试；逐尝试原因、耗时及已知消费沿PROVIDER_ATTEMPT和account_attempts保存。
 
 Provider报告输出超过请求额度282次；其中4个额度终止位置单列渠道故障，原官方Reward及全部费用保留。请求额度内的正常length原0继续保留；不因本项重复已评分任务。
 
@@ -81,9 +81,9 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 
 | 原异常类型 | Reward1 | Reward0 | 缺有效评分 |
 |---|---:|---:|---:|
-| AgentTimeoutError | 56 | 171 | 187 |
-| NO_RECORDED_ERROR | 661 | 367 | 8 |
-| NonZeroAgentExitCodeError | 0 | 0 | 600 |
+| AgentTimeoutError | 56 | 171 | 184 |
+| NO_RECORDED_ERROR | 662 | 367 | 8 |
+| NonZeroAgentExitCodeError | 0 | 0 | 602 |
 | OutputTokenExceededError | 1 | 50 | 4 |
 | ProviderResponseError | 0 | 0 | 11 |
 | URLError | 0 | 0 | 12 |
@@ -124,7 +124,7 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | training | laya_original_on_model_only_low → laya_trained_on_model_only_low | 38 | 16/16 | 10 | 8/5 | 0.04734888 / 0.03517038 |
 | training | kev_original_off_model_only_low → kev_trained_off_model_only_low | 51 | 11/36 | 19 | 4/14 | 0.11101911 / 1.38498120 |
 | training | kev_original_on_model_only_low → kev_trained_on_model_only_low | 50 | 13/35 | 10 | 4/9 | 0.03066678 / 0.53483080 |
-| training | laya_original_off_model_only_max → laya_trained_off_model_only_max | 37 | 21/23 | 5 | 4/5 | 0.11812642 / 0.07792263 |
+| training | laya_original_off_model_only_max → laya_trained_off_model_only_max | 38 | 22/23 | 5 | 4/5 | 0.11812642 / 0.07792263 |
 | training | laya_original_on_model_only_max → laya_trained_on_model_only_max | 35 | 18/19 | 6 | 4/4 | 0.15511911 / 0.12221184 |
 | training | kev_original_off_model_only_max → kev_trained_off_model_only_max | 35 | 22/21 | 10 | 4/6 | 0.13292634 / 1.90964460 |
 | training | kev_original_on_model_only_max → kev_trained_on_model_only_max | 42 | 25/31 | 10 | 8/8 | 0.08273470 / 1.44001722 |
@@ -178,7 +178,7 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | native_effort | laya_trained_on_model_only_low → laya_trained_on_model_only_max | 32 | 15/18 | 7 | 4/5 | 0.07816059 / 0.14881487 |
 | fixed_vs_router | glm_low → laya_original_off_model_only_low | 39 | 23/14 | 15 | 13/8 | 0.12048501 / 0.05534284 |
 | fixed_vs_router | glm_low → laya_original_off_model_only_high | 43 | 25/25 | 14 | 14/12 | 0.10948467 / 0.15155643 |
-| fixed_vs_router | glm_low → laya_original_off_model_only_max | 44 | 25/26 | 11 | 11/10 | 0.06112457 / 0.24459076 |
+| fixed_vs_router | glm_low → laya_original_off_model_only_max | 45 | 26/27 | 11 | 11/10 | 0.06112457 / 0.24459076 |
 | fixed_vs_router | glm_low → laya_original_on_model_only_low | 40 | 25/16 | 10 | 8/9 | 0.10072038 / 0.04867473 |
 | fixed_vs_router | glm_low → laya_original_on_model_only_high | 41 | 24/22 | 12 | 11/10 | 0.12788904 / 0.08004478 |
 | fixed_vs_router | glm_low → laya_original_on_model_only_max | 42 | 26/20 | 9 | 8/6 | 0.08670468 / 0.20727087 |
@@ -202,7 +202,7 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | fixed_vs_router | glm_low → kev_trained_on_model_only_max | 59 | 32/41 | 9 | 8/8 | 0.08354726 / 1.29433656 |
 | fixed_vs_router | luna_high → laya_original_off_model_only_low | 42 | 22/15 | 3 | 3/3 | 0.01446218 / 0.00368824 |
 | fixed_vs_router | luna_high → laya_original_off_model_only_high | 46 | 26/28 | 3 | 3/3 | 0.01446218 / 0.00597012 |
-| fixed_vs_router | luna_high → laya_original_off_model_only_max | 48 | 27/27 | 1 | 1/1 | 0.01148994 / 0.01794657 |
+| fixed_vs_router | luna_high → laya_original_off_model_only_max | 49 | 28/28 | 1 | 1/1 | 0.01148994 / 0.01794657 |
 | fixed_vs_router | luna_high → laya_original_on_model_only_low | 42 | 24/17 | 3 | 3/3 | 0.01446218 / 0.00554765 |
 | fixed_vs_router | luna_high → laya_original_on_model_only_high | 46 | 23/23 | 3 | 3/2 | 0.01446218 / 0.01072316 |
 | fixed_vs_router | luna_high → laya_original_on_model_only_max | 46 | 25/21 | 1 | 1/1 | 0.00187274 / 0.01134179 |
@@ -226,7 +226,7 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | fixed_vs_router | luna_high → kev_trained_on_model_only_max | 66 | 34/46 | 2 | 2/2 | 0.01336268 / 0.30910010 |
 | fixed_vs_router | terra_high → laya_original_off_model_only_low | 42 | 32/15 | 14 | 13/8 | 1.04585300 / 0.04779351 |
 | fixed_vs_router | terra_high → laya_original_off_model_only_high | 46 | 34/28 | 14 | 13/12 | 0.78581600 / 0.14788498 |
-| fixed_vs_router | terra_high → laya_original_off_model_only_max | 48 | 37/27 | 9 | 9/8 | 0.49252440 / 0.20525116 |
+| fixed_vs_router | terra_high → laya_original_off_model_only_max | 49 | 38/28 | 9 | 9/8 | 0.49252440 / 0.20525116 |
 | fixed_vs_router | terra_high → laya_original_on_model_only_low | 42 | 33/17 | 11 | 10/10 | 0.91177480 / 0.04976566 |
 | fixed_vs_router | terra_high → laya_original_on_model_only_high | 46 | 34/23 | 12 | 11/9 | 0.84563560 / 0.08313901 |
 | fixed_vs_router | terra_high → laya_original_on_model_only_max | 46 | 34/21 | 9 | 8/5 | 1.15485300 / 0.23135221 |
@@ -375,13 +375,13 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 
 - laya_original_off_model_only_low: `{"glm-5.3-flash:low": 325, "gpt-6-luna:low": 538}`
 - laya_original_off_model_only_high: `{"glm-5.3-flash:high": 344, "gpt-6-luna:high": 723}`
-- laya_original_off_model_only_max: `{"glm-5.3-flash:max": 1216, "gpt-6-luna:max": 258}`
+- laya_original_off_model_only_max: `{"glm-5.3-flash:max": 1236, "gpt-6-luna:max": 259}`
 - laya_original_on_model_only_low: `{"glm-5.3-flash:low": 322, "gpt-6-luna:low": 492}`
 - laya_original_on_model_only_high: `{"glm-5.3-flash:high": 196, "gpt-6-luna:high": 767}`
 - laya_original_on_model_only_max: `{"glm-5.3-flash:max": 1114, "gpt-6-luna:max": 229}`
 - laya_trained_off_model_only_low: `{"glm-5.3-flash:low": 286, "gpt-6-luna:low": 524}`
 - laya_trained_off_model_only_high: `{"glm-5.3-flash:high": 269, "gpt-6-luna:high": 713}`
-- laya_trained_off_model_only_max: `{"glm-5.3-flash:max": 1263, "gpt-6-luna:max": 226}`
+- laya_trained_off_model_only_max: `{"glm-5.3-flash:max": 1281, "gpt-6-luna:max": 227}`
 - laya_trained_on_model_only_low: `{"glm-5.3-flash:low": 295, "gpt-6-luna:low": 454}`
 - laya_trained_on_model_only_high: `{"glm-5.3-flash:high": 245, "gpt-6-luna:high": 719}`
 - laya_trained_on_model_only_max: `{"glm-5.3-flash:max": 1053, "gpt-6-luna:max": 231}`
