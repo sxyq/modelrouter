@@ -130,6 +130,8 @@ def recovery_reason(path, restored_providers=()):
         if kind == "ProviderResponseError" and (request.get("finish_reason") == "length" or
                 (request.get("incomplete_details") or {}).get("reason") == "max_output_tokens"):
             return "AGENT_OUTPUT_LIMIT_NO_VERIFIER"
+        if kind == "ProviderResponseError" and message in ("incomplete_stream", "upstream_http2_stream_error"):
+            return "PROVIDER_INTERRUPTED_RESPONSE"
         if kind == "JSONDecodeError" and "Unterminated string" in message or kind == "ProviderResponseError" and OpenAICompatibleProvider._retryable(ProviderResponseError(message, {}, request), request):
             return "PROVIDER_INTERRUPTED_RESPONSE"
     runtime_log = Path(trial["runtime_log"]) if trial.get("runtime_log") else None
