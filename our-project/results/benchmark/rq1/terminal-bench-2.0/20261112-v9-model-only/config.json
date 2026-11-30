@@ -935,9 +935,10 @@
   "capability_snapshot_source": "Existing v7 snapshot; fixed for this follow-up comparison",
   "report_title": "Terminal-Bench 2.0 · RQ2 Model-only",
   "comparison_batches": [
+    "our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired",
     "our-project/results/benchmark/rq1/terminal-bench-2.0/20261111-v9-joint-followup"
   ],
-  "comparison_scope": "Paired seed43 joint results reused on openssl-selfsigned-cert/regex-log; old 89-task seed42 batch is historical, not seed-matched",
+  "comparison_scope": "Paired seed43 joint results reused across the 87-task joint-paired batch plus the 2-task joint-followup batch; old 89-task seed42 batch is historical, not seed-matched",
   "model_only_semantics": "Same Router checkpoints and T/M/H; exactly three model candidates sharing the requested native effort; no effort decision, no model-only retraining",
   "failure_policy": "Original Harbor timeouts and provider failures retained; no automatic rerun",
   "repaired_verifier_tasks": [
