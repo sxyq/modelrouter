@@ -138,7 +138,8 @@ def mini_configuration(max_steps=30, cost_limit=0.0):
 class PolicyModel(LitellmModel):
     """Reuse official tool handling; call the existing Provider once per query."""
 
-    abort_exceptions = LitellmModel.abort_exceptions + [ValueError, RuntimeError, TypeError, OSError]
+    abort_exceptions = LitellmModel.abort_exceptions + [
+        ValueError, RuntimeError, TypeError, OSError, http.client.HTTPException]
 
     def __init__(self, *, policy, state, record_dir, provider=None, seed=42, max_output_tokens=2048,
                  v9_config, candidate_actions=None, **kwargs):
