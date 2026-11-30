@@ -17,6 +17,7 @@ from contextlib import ExitStack
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from starlette.websockets import WebSocketDisconnect
 
 from .base import BaseGeneratorProvider, GeneratorResponse, ProviderResponseError, parse_react_response
 from .protocols import ChatCompletions, Responses, response_error as protocol_response_error
@@ -273,7 +274,8 @@ class OpenAICompatibleProvider(BaseGeneratorProvider):
         if isinstance(exc, urllib.error.URLError):
             return OpenAICompatibleProvider._retryable(exc.reason, metrics)
         return isinstance(exc, (ConnectionError, TimeoutError,
-                                http.client.HTTPException, ssl.SSLEOFError)) or (
+                                http.client.HTTPException, ssl.SSLEOFError,
+                                WebSocketDisconnect)) or (
             isinstance(exc, OSError) and exc.errno in (errno.ECONNRESET, errno.ECONNABORTED,
                 errno.ECONNREFUSED, errno.ETIMEDOUT, errno.ENETUNREACH, errno.EHOSTUNREACH,
                 socket.EAI_AGAIN))
