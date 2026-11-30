@@ -1,18 +1,18 @@
 # ModelRouter · 项目现状、资源条件与执行路线
 
-## 当前正式状态 · 三批正式导出与现场读数（2026-11-30 11:26:44 +08）
+## 当前正式状态 · 三批正式导出与历史恢复终局（2026-11-30 13:15:36 +08）
 
 | 批次／报告文件时间 | 计划 | 已结束 | 运行 | 未开始 | Reward 1／0 | 缺有效评分 | Verifier依赖失败 | Trial | 已知参考费 USD | 费用未知请求 | 额外重试 | 技术恢复／位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [Model-only · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)／11-30 03:57:57 | 2136（24×89） | 2136 | 0 | 0 | 718／587 | 770 | 61 | 3518 | 83.91832863 | 3444 | 16391 | 1381／1373 |
 | [联合 · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／11-30 08:41:57 | 957 | 957 | 0 | 0 | 277／195 | 485 | 0 | 1138 | 28.19640873 | 925 | 3365 | 181／146 |
-| [历史 · Seed42](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／11-30 05:41:56 | 1513 | 1513 | 0 | 0 | 504／536 | 467 | 6 | 3586 | 76.85828124 | 2100 | 7455 | 1253／861 |
+| [历史 · Seed42](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／11-30 13:15:36 | 1513 | 1513 | 0 | 0 | 504／536 | 471 | 2 | 3590 | 76.85847594 | 2101 | 7485 | 1257／862 |
 
 现场读数（2026-11-30 11:26:44 +08）：A6000 无活跃 Benchmark 控制器、无任务 Docker 容器，`17898` 已关闭；8000 ModelRouter 服务 PID `327621` 运行。GPU 为 42,036／49,140 MiB、利用率0%；共享模型占用显存。
 
 历史现场读数（2026-11-30 09:00:22 +08）：Joint 控制器 PID `3864741`、凭据持有 PID `3864736` 已自然退出；ModelRouter 服务 PID `327621` 与状态页 PID `832433` 保持运行，`17898` 已关闭。A6000 为 1,588／49,140 MiB、0%、25°C、10.03 W。
 
-当前接续（2026-11-30 11:26:44 +08）：主控已定位历史6项依赖故障，正使用现有CLI单项接续 `vulnerable-secret/glm_high/Seed42`；原2026-11-09 Trial `59741b69...` 因官方脚本下载 `astral.sh` 失败、`uvx` 缺失未评分。恢复尚未结束，三批正式表、metrics与费用保持上表原值，未知费用继续保留未知。
+历史恢复终局（2026-11-30 13:15:36 +08）：原CLI controller `3999832`、凭据持有进程 `3999824` 已自然退出；历史批次最终1513项结束、0运行、0未开始，3590 Trial，Reward504／536，缺有效评分471，Verifier依赖失败2，已知参考费$76.85847594，费用未知2101次，额外重试7485次，技术恢复1257次／862个位置。新增 `vulnerable-secret/glm_high/42` Trial `022f324a-af3b-41f6-9658-e179f2a3ffe2`、`large-scale-text-editing/laya_trained_on/42` Trial `c7913f76-f99b-42d6-beba-385064d90ff4`、`large-scale-text-editing/kev_original_on/42` Trial `87375a3b-070d-4d14-a0de-78356cc39681`、`large-scale-text-editing/kev_trained_off/42` Trial `a2eab087-6f62-47ab-bb5f-5528ac3c20d9`均保留原始`official_reward=0`，公开`reward`为`null`，不计有效Reward；原59741b69 Trial及全部历史记录保留。
 
 历史队列记录（2026-11-30 09:00:22 +08）：PID `3373702` 已自然结束。历史五个目标位置已处理完毕，其中 `protein-assembly/glm_max` 与 `video-processing/glm_max` 新增有效官方 Reward0；`sam-cell-seg/rule_sticky`、`install-windows-3.11/laya_original_on`、`install-windows-3.11/laya_trained_off` 保留无有效评分或原始技术状态。Joint 72个PENDING位置已按原配置完成，runner观察器记录控制器自然退出码0；此前临时`--exclude-task`只解释未启动原因，不作为完成结论。
 
