@@ -2,6 +2,10 @@
 
 ## 本轮执行范围
 
+接续中断记录：历史 `install-windows-3.11/42` 两项已由原CLI控制器 `643205` 接续。最后回执中，原始ON的Trial `c94b2bb2-609e-474a-99d0-d3de7ebe1a11` 已获官方Reward 0，Harbor异常为空；训练OFF仍在原3600秒期限内，最终结果待取。本段运行回执尚未纳入下表正式导出。
+
+Huygens随后因 `Fatal error: application network permission was revoked` 退出，线程接口同时返回 `Codex app tool request failed`。最近确认推送为 `e9b9c50f5`。后续精确范围为Model-only的21项Laya、32项Kev依赖恢复及M4四项Kev，另有Joint的19项Kev，共76个位置；尚无这76项的启动回执。网络权限恢复后，先沿原控制器及Trial身份取得终态，再接续现有名单并更新正式导出。
+
 本轮采用本地正式review mtime（2026年 +08）：Model-only 12-02 01:20:11、联合12-02 00:55:52、历史12-01 20:58:32；八项研究汇总见[Benchmark正式README](../../benchmark/README.md)，原矩阵结束记录仍为2136／2136、957／957及1513／1513。Joint `vulnerable-secret/43`原始OFF新增有效1，训练OFF／ON本轮尝试已结束仍缺评分；原8项中Joint六项已结束，历史两项交Huygens沿原CLI接续。sam及raman六项已交终态保持；余M53依赖为21项Laya／32项Kev，与M4无交集，共57个唯一位置，J19 Kev注册恢复另列；后文研究条目保留原规划身份。
 
 Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然结束：原始OFF有效1，训练OFF／ON均`NOT_EVALUATED`、Reward null、末次HTTP401；原8项Laya中Joint六项均已完成本轮尝试，历史`install-windows-3.11/42`原始ON／训练OFF两项交Huygens沿原CLI接续，历史批正式数字待新导出。
