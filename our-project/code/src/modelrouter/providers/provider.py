@@ -288,7 +288,7 @@ class OpenAICompatibleProvider(BaseGeneratorProvider):
             if str(exc) in ("incomplete_stream", "upstream_http2_stream_error"):
                 return not limited and metrics.get("response_stream", metrics.get("stream"))
             return not limited and str(exc) in (
-                "EMPTY_RESPONSE",
+                "EMPTY_RESPONSE", "get_channel_failed",
                 "rate_limit_error", "server_error", "overloaded_error")
         if isinstance(exc, json.JSONDecodeError):
             return not exc.doc.strip() or getattr(exc, "transport_interrupted", False)
