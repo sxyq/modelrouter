@@ -2,19 +2,21 @@
 
 ## 本轮状态
 
-本轮采用已推送`52abf524a`的Model-only、`bc41792af`的联合及`7385b2117`保留的历史批正式结果。[Benchmark正式README](../results/benchmark/README.md)沿原目标第八节汇总八项结果。三批原矩阵位置均有结束记录；前次Laya训练OFF Max新增有效1，本轮M5及联合DNA四项均仍为技术缺分。后续23项Laya／规则待Huygens沿原CLI接续，Joint 19项Kev与原Model-only 4项Kev分别等待资源。
+本轮Model-only沿用已推送`52abf524a`、历史沿用`7385b2117`保留的正式结果，联合更新为2026-12-01 15:39:36 +08的正式输出。[Benchmark正式README](../results/benchmark/README.md)沿原目标第八节汇总八项结果。三批原矩阵位置均有结束记录；首组12项Joint恢复已结束，新增2个有效1及2个有效0，另8项保留Provider技术缺分。其余11项Laya／规则及Model-only 59项Verifier依赖故障由Huygens沿原CLI接续，Joint 19项Kev与原Model-only 4项Kev分别等待资源。
 
 本轮沿`d1068770c`请求拆分分析与`63fdff292`中断响应恢复分类，报告`source_revision`保留批次历史身份。Provider `33345cd8d`于2026-11-30 21:52:44 +08部署读回一致，`c40cdda21`恢复筛选已部署；后续`401ad712d`识别镜像拉取连接重置，`888214c02`于12-01 07:39 +08部署读回一致，保留完整错误JSON与实际SSE断流事实。本轮源码提交`cb536cb5d`处理`get_channel_failed`共享重试条件，`fa584e34b`复用共享响应解析器处理采集JSON。`81f38bf70`已补Model-only归档配置的87题联合比较来源。原Harbor、Verifier、权重、模型池及任务时限保持，首次请求加最多100次额外Provider重试；具体恢复结果见README第8项。
+
+`1b5969ba7`于2026-12-01 15:53:37 +08部署，补12个环境的curl安装范围并删除Future循环中重复全批export，保留组末export与1200秒observer；后续依赖恢复及结果由Huygens负责。
 
 ## 当前正式导出（2026-12-01 +08）
 
 | 批次／review文件mtime | 计划 | 已结束 | 运行 | PENDING | Reward 1／0 | 其他缺有效评分 | Verifier依赖失败 | Trial | 已知参考费 USD | 费用未知请求 | 额外重试 | 技术恢复／位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [Model-only · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)／12-01 13:38:23 | 2136（24×89） | 2136 | 0 | 0 | 720／588 | 769 | 59 | 3543 | 83.978774 | 3985 | 16625 | 1406／1395 |
-| [联合 · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／12-01 12:43:00 | 957（11×87） | 957 | 0 | 0 | 277／195 | 485 | 0 | 1142 | 28.198043 | 1373 | 3589 | 185／150 |
+| [联合 · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／12-01 15:39:36 | 957（11×87） | 957 | 0 | 0 | 279／197 | 481 | 0 | 1154 | 28.292147 | 1382 | 3605 | 197／162 |
 | [历史 · Seed42](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／12-01 07:51:05 | 1513（17×89） | 1513 | 0 | 0 | 504／537 | 472 | 0 | 3608 | 76.880147 | 2390 | 7543 | 1275／877 |
 
-表内为2026年本地review文件mtime，公开文件无本轮`generated_at`字段。该正式快照合计4606个位置＝2821个有效评分＋1726个其他缺分＋59个依赖失败，运行与PENDING均0，共8293个Trial。已知生成与教师参考费按三批CSV未舍入字段汇总后显示六位为 **$189.056964**；费用未知请求 **7748** 次，供应商实收及资源美元价仍未知。相对`39bfd68b4`汇总，Model-only新增6个Trial、联合新增4个Trial，历史保持；后续恢复队列另列。
+表内为2026年本地review文件mtime，公开文件无本轮`generated_at`字段。该正式快照合计4606个位置＝2825个有效评分＋1722个其他缺分＋59个依赖失败，运行与PENDING均0，共8305个Trial。已知生成与教师参考费按三批CSV未舍入字段汇总后显示六位为 **$189.151068**；费用未知请求 **7757** 次，供应商实收及资源美元价仍未知。相对三文档上一版，联合新增12个Trial、2个有效1、2个有效0及9次费用未知请求；Model-only及历史保持各自正式版本，后续恢复队列另列。
 
 同题同Seed结果：训练Kev High OFF原始→训练50对通过24→37；联合trained Kev OFF→Model-only High为63对46→43，ON为58对39→44，方向随教师状态变化。固定Terra High→Model-only trained Kev ON High为74对55→56；费用齐全15对14→15，参考费$1.03117900→$0.67982400。完整现金费用仍缺供应商实收及资源美元价；费用齐全对的范围与质量配对分别列在README。
 
@@ -30,7 +32,9 @@ Model-only仍272条比较，原63／58等核心配对保持。M与J的`fixed_vs_
 
 本轮M5为`git-leak-recovery/43`的原始OFF Low、原始ON Low／High、训练OFF Low／High；均仍缺有效评分。除原始ON Low保留GLM HTTP502期限耗尽的原始0及`PROVIDER_RETRY_DEADLINE`外，四项Luna均403→403→401、`NON_RECOVERABLE`、官方`NOT_EVALUATED`及Reward null。控制器`446027`及原CLI于12-01 13:38:49 +08自然退出0；完整Trial身份见README第8项。
 
-联合`dna-insert/43`四项Laya恢复的原始官方Reward均0，有效Reward均null、`technical_fault=PROVIDER_RETRY_DEADLINE`，四条官方产物已验证与技术缺分并列保存；新增4个Trial及4次费用未知请求。后续23项为Joint 20项Laya、历史2项Laya与1项`rule_sticky`，启动与终态待实际回执；Joint 19项Kev与原Model-only四项Kev分别等待资源。
+联合`dna-insert/43`四项Laya此前恢复的原始官方Reward均0，有效Reward均null、`technical_fault=PROVIDER_RETRY_DEADLINE`，四条官方产物已验证与技术缺分并列保存；当次新增4个Trial及4次费用未知请求。原23项中首组12项已结束，剩余Joint 8项Laya、历史2项Laya及1项`rule_sticky`共11项，启动与终态待实际回执；Joint 19项Kev与原Model-only四项Kev分别等待资源。
+
+首组控制器`464928`自然退出0；`crack-7z-hash/43`的Laya原始OFF／ON、训练OFF／ON依次为有效0／0／1／1。`password-recovery`与`break-filter-js-from-html`各四项均缺有效评分：password原始OFF为GLM High的`content_policy_violation`；其余七项Luna High依次403→403→401，password原始ON的Colink为内容策略拒绝，其余六项Colink为仅允许Codex官方客户端的`forbidden_error`，OneAPI为`bad_response_status_code/openai_error`，Codegoai为`Invalid token`，最终`NON_RECOVERABLE`。完整字段与原Trial依据见README第8节。联合291条正式比较中，Laya OFF／ON训练配对增至8／8对、通过4→5／3→6，原始／训练版教师配对增至6／9对、通过3→3／5→6；研究比较按同一正式comparisons的各自题目子集报告。
 
 ### 历史现场与恢复记录
 

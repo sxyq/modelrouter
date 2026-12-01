@@ -2,15 +2,15 @@
 
 ## 本轮执行范围
 
-本轮采用已推送`52abf524a`的Model-only、`bc41792af`的联合及`7385b2117`保留的历史批正式结果。原矩阵结束记录为2136／2136、957／957及1513／1513；八项研究汇总见[Benchmark正式README](../../benchmark/README.md)，保留既定权重与训练代表。前次Laya训练OFF Max已得有效1；本轮M5及联合DNA四项均仍为技术缺分。后续Joint 20项Laya、历史2项Laya与1项`rule_sticky`共23项待Huygens沿原CLI接续；Joint 19项Kev与原Model-only 4项Kev分别等待资源，启动与终态待实际回执。后文研究条目保留原规划身份。
+本轮Model-only沿用已推送`52abf524a`、历史沿用`7385b2117`保留的正式结果，联合更新为2026-12-01 15:39:36 +08的正式输出。原矩阵结束记录为2136／2136、957／957及1513／1513；八项研究汇总见[Benchmark正式README](../../benchmark/README.md)，保留既定权重与训练代表。原23项Laya／规则中首组12项Joint已结束，新增2个有效1及2个有效0，其余8项仍为Provider技术缺分。后续Joint 8项Laya、历史2项Laya及1项`rule_sticky`共11项与Model-only 59项Verifier依赖故障由Huygens沿原CLI推进；Joint 19项Kev与原Model-only 4项Kev分别等待资源，启动与终态待实际回执。后文研究条目保留原规划身份。
 
 | review文件mtime（2026年 +08） | Trial | 有效Reward1／0 | 其他缺分／依赖失败 | PENDING | 已知参考费USD | 费用未知请求 |
 |---|---:|---:|---:|---:|---:|---:|
 | Model-only 12-01 13:38:23 | 3543 | 720／588 | 769／59 | 0 | 83.978774 | 3985 |
-| 联合 12-01 12:43:00 | 1142 | 277／195 | 485／0 | 0 | 28.198043 | 1373 |
+| 联合 12-01 15:39:36 | 1154 | 279／197 | 481／0 | 0 | 28.292147 | 1382 |
 | 历史 12-01 07:51:05 | 3608 | 504／537 | 472／0 | 0 | 76.880147 | 2390 |
 
-表内为2026年本地review文件mtime，公开文件无本轮`generated_at`字段。该正式快照合计4606位置中2821有效评分、1726其他缺分、59依赖失败，运行与PENDING均0，累计8293个Trial。三批CSV生成与教师费用按未舍入字段汇总后显示为 **$189.056964**，费用未知请求 **7748** 次；实收与资源美元价保持未知。相对`39bfd68b4`汇总，Model-only新增6个Trial、联合新增4个Trial，历史保持；后续恢复计划与本快照分列。
+表内为2026年本地review文件mtime，公开文件无本轮`generated_at`字段。该正式快照合计4606位置中2825有效评分、1722其他缺分、59依赖失败，运行与PENDING均0，累计8305个Trial。三批CSV生成与教师费用按未舍入字段汇总后显示为 **$189.151068**，费用未知请求 **7757** 次；实收与资源美元价保持未知。相对三文档上一版，联合新增12个Trial、2个有效1、2个有效0及9次费用未知请求；Model-only及历史保持各自正式版本，后续恢复计划与本快照分列。
 
 本轮沿`d1068770c`拆分重复decision_id请求，`63fdff292`归类中断响应；报告历史源码标识保持。Provider `33345cd8d`已于2026-11-30 21:52:44 +08部署读回一致，`c40cdda21`的3行恢复筛选已部署；`401ad712d`识别镜像拉取连接重置，`888214c02`于12-01 07:39 +08部署读回一致，保留完整错误JSON并按实际SSE读取事实识别断流。本轮源码提交`cb536cb5d`处理`get_channel_failed`共享重试条件，`fa584e34b`复用共享解析器处理采集JSON。首次请求加最多100次额外重试沿原模型、档位、参数及任务期限；显式`--restored-provider gpt-6-luna`复用`PROVIDER_ACCESS_RESTORED`及原正式CLI。
 
@@ -27,6 +27,10 @@
 本轮M5为`git-leak-recovery/43`的原始OFF Low、原始ON Low／High、训练OFF Low／High，均无新增有效评分。原始ON Low保留GLM HTTP502期限耗尽的原始0、`PROVIDER_RETRY_DEADLINE`及有效Reward null；其余四项Luna为403→403→401、`NON_RECOVERABLE`、官方`NOT_EVALUATED`及Reward null。控制器`446027`及原CLI于12-01 13:38:49 +08自然退出0，五个Trial身份见README第8项。
 
 联合`dna-insert/43`四项Laya恢复均保留官方原始0、有效Reward null及`PROVIDER_RETRY_DEADLINE`，新增4个Trial、4次费用未知请求；原有效0/1及全部旧尝试继续保留。
+
+首组Joint控制器`464928`自然退出0；`crack-7z-hash/43`的Laya原始OFF／ON、训练OFF／ON依次取得有效0／0／1／1。其余8项为`password-recovery`与`break-filter-js-from-html`各四项：password原始OFF的GLM High因内容策略403停止；其余七项Luna High经403→403→401终止，Colink分别记录password原始ON的内容策略拒绝及其余六项的Codex官方客户端限制，OneAPI记录上游状态错误，Codegoai记录无效令牌，均无有效评分。具体字段见README第8节。联合291条比较中，Laya训练OFF／ON配对为8／8对、通过4→5／3→6，教师原始／训练版配对为6／9对、通过3→3／5→6，费用齐全子集及已列63／58对核心比较保持。
+
+`1b5969ba7`于2026-12-01 15:53:37 +08部署12个环境的curl安装范围及Future循环重复export删除，保留组末export与1200秒observer。其后11项及59项依赖恢复由Huygens沿原CLI执行，结果待新正式回执；部署、Provider请求重试与Harbor Trial分别记录。
 
 ## 2026-11-23 14:12 +08快照（历史留存）
 
