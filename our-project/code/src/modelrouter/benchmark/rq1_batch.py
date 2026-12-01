@@ -32,7 +32,8 @@ def prepare(config_path, revision):
     config = json.loads(config_path.read_text())
     root = iterations.ROOT / config["result_dir"]
     if (root / "manifest.json").exists():
-        return root, {**json.loads((root / "config.json").read_text()), "source_revision": revision}
+        return root, {**json.loads((root / "config.json").read_text()), "source_revision": revision,
+                      "environment_source_revision": revision}
     registry = json.loads((iterations.ROOT / config["registry_path"]).read_text())
     dataset = next(d for d in registry if d["name"] == "terminal-bench" and d["version"] == "2.0")
     original = json.loads((iterations.ROOT / "router_data/terminal_bench_manifest.json").read_text())
