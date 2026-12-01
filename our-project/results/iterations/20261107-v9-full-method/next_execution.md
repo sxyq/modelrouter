@@ -2,15 +2,15 @@
 
 ## 本轮执行范围
 
-本轮Model-only沿用已推送`52abf524a`、历史沿用`7385b2117`保留的正式结果，联合更新为2026-12-01 15:39:36 +08的正式输出。原矩阵结束记录为2136／2136、957／957及1513／1513；八项研究汇总见[Benchmark正式README](../../benchmark/README.md)，保留既定权重与训练代表。原23项Laya／规则中首组12项Joint已结束，新增2个有效1及2个有效0，其余8项仍为Provider技术缺分。后续Joint 8项Laya、历史2项Laya及1项`rule_sticky`共11项与Model-only 59项Verifier依赖故障由Huygens沿原CLI推进；Joint 19项Kev与原Model-only 4项Kev分别等待资源，启动与终态待实际回执。后文研究条目保留原规划身份。
+本轮Model-only沿用已推送`52abf524a`、历史沿用`7385b2117`保留的正式结果，联合更新为2026-12-01 17:32:40 +08的正式输出。原矩阵结束记录为2136／2136、957／957及1513／1513；八项研究汇总见[Benchmark正式README](../../benchmark/README.md)，保留既定权重与训练代表。首组12项Joint新增的2个有效1及2个有效0保持，随后2项恢复均仍缺有效评分。原23项中余Joint 6项Laya、历史2项Laya及`sam-cell-seg/rule_sticky/42`共9项；该历史规则项曾启动控制器`541109`，最新实际读取该控制器已不存活，尚无新恢复Trial，Huygens沿原入口处理，等待新Trial。Model-only 59项Verifier依赖位置按27项Laya／32项Kev推进，Joint 19项Kev注册恢复与原Model-only 4项Kev另列，当前运行及资源等待状态待带时间回执。后文研究条目保留原规划身份。
 
 | review文件mtime（2026年 +08） | Trial | 有效Reward1／0 | 其他缺分／依赖失败 | PENDING | 已知参考费USD | 费用未知请求 |
 |---|---:|---:|---:|---:|---:|---:|
 | Model-only 12-01 13:38:23 | 3543 | 720／588 | 769／59 | 0 | 83.978774 | 3985 |
-| 联合 12-01 15:39:36 | 1154 | 279／197 | 481／0 | 0 | 28.292147 | 1382 |
+| 联合 12-01 17:32:40 | 1156 | 279／197 | 481／0 | 0 | 28.296006 | 1384 |
 | 历史 12-01 07:51:05 | 3608 | 504／537 | 472／0 | 0 | 76.880147 | 2390 |
 
-表内为2026年本地review文件mtime，公开文件无本轮`generated_at`字段。该正式快照合计4606位置中2825有效评分、1722其他缺分、59依赖失败，运行与PENDING均0，累计8305个Trial。三批CSV生成与教师费用按未舍入字段汇总后显示为 **$189.151068**，费用未知请求 **7757** 次；实收与资源美元价保持未知。相对三文档上一版，联合新增12个Trial、2个有效1、2个有效0及9次费用未知请求；Model-only及历史保持各自正式版本，后续恢复计划与本快照分列。
+表内为2026年本地review文件mtime，公开文件无本轮`generated_at`字段。该正式快照合计4606位置中2825有效评分、1722其他缺分、59依赖失败，运行与PENDING均0，累计8307个Trial。三批CSV生成与教师费用按未舍入字段汇总后显示为 **$189.154927**，费用未知请求 **7759** 次；实收与资源美元价保持未知。相对`c95d19e56`三文档版本，联合新增2个Trial及2次费用未知请求，有效评分保持；Model-only及历史保持各自正式版本，后续恢复计划与本快照分列。
 
 本轮沿`d1068770c`拆分重复decision_id请求，`63fdff292`归类中断响应；报告历史源码标识保持。Provider `33345cd8d`已于2026-11-30 21:52:44 +08部署读回一致，`c40cdda21`的3行恢复筛选已部署；`401ad712d`识别镜像拉取连接重置，`888214c02`于12-01 07:39 +08部署读回一致，保留完整错误JSON并按实际SSE读取事实识别断流。本轮源码提交`cb536cb5d`处理`get_channel_failed`共享重试条件，`fa584e34b`复用共享解析器处理采集JSON。首次请求加最多100次额外重试沿原模型、档位、参数及任务期限；显式`--restored-provider gpt-6-luna`复用`PROVIDER_ACCESS_RESTORED`及原正式CLI。
 
@@ -30,7 +30,9 @@
 
 首组Joint控制器`464928`自然退出0；`crack-7z-hash/43`的Laya原始OFF／ON、训练OFF／ON依次取得有效0／0／1／1。其余8项为`password-recovery`与`break-filter-js-from-html`各四项：password原始OFF的GLM High因内容策略403停止；其余七项Luna High经403→403→401终止，Colink分别记录password原始ON的内容策略拒绝及其余六项的Codex官方客户端限制，OneAPI记录上游状态错误，Codegoai记录无效令牌，均无有效评分。具体字段见README第8节。联合291条比较中，Laya训练OFF／ON配对为8／8对、通过4→5／3→6，教师原始／训练版配对为6／9对、通过3→3／5→6，费用齐全子集及已列63／58对核心比较保持。
 
-`1b5969ba7`于2026-12-01 15:53:37 +08部署12个环境的curl安装范围及Future循环重复export删除，保留组末export与1200秒observer。其后11项及59项依赖恢复由Huygens沿原CLI执行，结果待新正式回执；部署、Provider请求重试与Harbor Trial分别记录。
+2026-12-01 17:32:40 +08正式增量为Joint `git-leak-recovery/laya_original_on/43`与`vulnerable-secret/laya_original_on/43`。前者`NOT_EVALUATED`、原始及有效Reward均空、公开`technical_fault`为空，Huygens原件回执为`Unable to locate package curl`；后者原始官方0、有效Reward空，正式原因`PROVIDER_RETRY_DEADLINE`。精确Trial及原异常见README第8节。本轮291条Joint比较的已列同题同Seed质量配对及累计费用齐全子集保持，采用17:32:40正式JSON。
+
+`1b5969ba7`于2026-12-01 15:53:37 +08部署12个环境的curl安装范围及Future循环重复export删除，保留组末export与1200秒observer。`59b2fb334`已推送，Huygens回执APT补丁于18:23:23 +08部署，Ubuntu／Bullseye沿自身源更新，Bookworm对齐USTC源与既有缓存。`f98e785e7`已推送，本地`prepare`对已有批次仅在返回内存配置更新`source_revision`并保留旧存档；主控于2026-12-01 19:11 +08读取Huygens回执，确认已部署，远端`prepare`第35行已读回，19:11为回执读取时间。余9项及59项依赖恢复由Huygens沿原CLI执行；部署、Provider请求重试与Harbor Trial分别记录。
 
 ## 2026-11-23 14:12 +08快照（历史留存）
 
