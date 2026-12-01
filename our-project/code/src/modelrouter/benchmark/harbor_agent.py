@@ -52,7 +52,10 @@ class A6000DockerEnvironment(DockerEnvironment):
         super().__init__(*args, **kwargs)
         self.apt_mirror = (apt_mirrors or {}).get(self.environment_name) or (
             "http://mirrors.ustc.edu.cn/debian/"
-            if self.environment_name == "break-filter-js-from-html" else None)
+            if self.environment_name in (
+                "break-filter-js-from-html", "raman-fitting", "sanitize-git-repo",
+                "sqlite-db-truncate", "tune-mjcf", "mteb-retrieve",
+                "protein-assembly", "mteb-leaderboard") else None)
         self.verifier_dependencies = (verifier_dependencies or {}).get(self.environment_name)
         if self.verifier_dependencies:
             self._mounts.append({"type": "bind", "source": self.verifier_dependencies,
@@ -112,8 +115,10 @@ class A6000DockerEnvironment(DockerEnvironment):
             "mteb-leaderboard": "curl",
         }
         if self.environment_name in apt_packages:
-            if self.environment_name == "sam-cell-seg":
-                apt_command = "apt-get update && apt-get install -y libgl1"
+            if self.environment_name in (
+                    "sam-cell-seg", "qemu-startup", "compile-compcert",
+                    "git-leak-recovery", "rstan-to-pystan", "sqlite-with-gcov"):
+                apt_command = "apt-get update && apt-get install -y " + apt_packages[self.environment_name]
             else:
                 apt_command = ("cp -a /opt/modelrouter-verifier/apt/lists/. /var/lib/apt/lists/ "
                                "&& apt-get install -y " + apt_packages[self.environment_name])
