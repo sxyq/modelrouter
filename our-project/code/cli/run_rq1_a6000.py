@@ -3,10 +3,12 @@ import argparse
 import json
 import os
 from pathlib import Path
+import runpy
 import shlex
 import subprocess
 import sys
 import time
+import uuid
 from urllib.request import urlopen
 
 
@@ -137,15 +139,70 @@ def main():
                     ('Permission denied', 'Host key verification failed', 'UNPROTECTED PRIVATE KEY FILE')):
                 raise SystemExit(result.returncode)
             time.sleep(5)
-    command += ['syy@10.16.15.202', '/home/syy/路由/.runtime/benchmark-venv/bin/python -c ' + shlex.quote(REMOTE)]
+    remote = '/home/syy/路由/.runtime/benchmark-venv/bin/python -c ' + shlex.quote(REMOTE)
+    plan = None
+    if not args.attach_pid or len(args.configs) > 1 or args.recover_infrastructure or args.restored_provider:
+        resources = runpy.run_path(str(Path.home() / '.agents/skills/task-resources/scripts/task_resources.py'))
+        history = Path(resources['DEFAULT_HISTORY']).expanduser()
+        configs = [json.loads((root / path).read_text()) for path in args.configs]
+        selected = [[s for s in c['strategies'] if not args.strategy or s['id'] in args.strategy]
+                    for c in configs]
+        workers = max(c['concurrency'][s['stage']] for c, group in zip(configs, selected) for s in group)
+        amount = sum(len(args.task) * len(group) * len(c['seeds'])
+                     for c, group in zip(configs, selected)) if args.task else len(configs)
+        plan = resources['allocate']({
+            'task': {'project': 'ModelRouter', 'tool': 'Harbor-RQ1', 'tool_version': revision,
+                     'task_type': 'official-recovery' if args.recover_infrastructure or args.restored_provider else 'official-batch',
+                     'workload': {'unit': 'requested_positions' if args.task else 'batch_configs', 'amount': amount}},
+            'candidates': [{'id': 'a6000-modelrouter', 'authorized': True, 'ready': True,
+                'cwd': '/home/syy/路由', 'gpu_index': 0,
+                'ssh': {'host': 'syy@10.16.15.202',
+                        'identity_file': str(Path.home() / '.ssh/id_ed25519_remote_server')},
+                'profiles': [{'workers': workers, 'threads': 40, 'cpu_cores': None, 'memory_gib': None,
+                              'variant': json.dumps({'configs': args.configs, 'tasks': args.task,
+                                                     'strategies': args.strategy}, sort_keys=True),
+                              'argv': ['/home/syy/路由/.runtime/benchmark-venv/bin/python', '-c', REMOTE]}]}]
+        }, history)
+        print(json.dumps({'task_resources': {k: plan.get(k) for k in
+              ('status', 'reason', 'settings', 'budget', 'prediction', 'budget_fit', 'warnings')}}), flush=True)
+        if plan['status'] != 'ready':
+            raise SystemExit(2)
+        marker = '__TASK_RESOURCES_RESULT_' + uuid.uuid4().hex + '__'
+        resource_payload = {'plan': {k: plan[k] for k in
+                            ('task', 'machine', 'cwd', 'argv', 'settings', 'stats_path', 'budget', 'warnings')},
+                            'marker': marker}
+        remote = resources['ssh_command'](plan['ssh'], '_execute', resource_payload)[-1]
+    command += ['syy@10.16.15.202', remote]
     credentials = json.loads((Path.home() / '.agent-global/外部文本模型.local.json').read_text())
     result = subprocess.run(command, input=json.dumps({'configs': args.configs,
                             'attach_pid': args.attach_pid,
                             'recover_infrastructure': args.recover_infrastructure,
                             'restored_providers': args.restored_provider, 'excluded_tasks': args.exclude_task,
                             'tasks': args.task, 'strategies': args.strategy,
-                            'revision': revision, 'credentials': credentials}), text=True)
-    raise SystemExit(result.returncode)
+                            'revision': revision, 'credentials': credentials}), text=True,
+                            stderr=subprocess.PIPE if plan else None)
+    code = result.returncode
+    if plan:
+        record = None
+        for line in result.stderr.splitlines(keepends=True):
+            if line.startswith(marker):
+                record = json.loads(line[len(marker):])
+            else:
+                sys.stderr.write(line)
+        if record is None:
+            record = {'schema_version': 1, **plan['task'], 'machine': plan['machine'],
+                      'settings': plan['settings'], 'budget': plan['budget'],
+                      'finished_at_epoch': time.time(), 'status': 'remote_result_unknown',
+                      'exit_code': None, 'duration_seconds': None,
+                      'resource_anomalies': ['SSH did not return task completion statistics; do not automatically rerun']}
+            code = code or 1
+        print('task-resources result: ' + json.dumps(record, ensure_ascii=False), file=sys.stderr)
+        try:
+            resources['append_history'](history, record)
+        except (OSError, ValueError) as exc:
+            print(f'task-resources: actual task status={record["status"]}; history write failed: {exc}', file=sys.stderr)
+            code = code or 1
+    raise SystemExit(code)
 
 
 if __name__ == '__main__':
