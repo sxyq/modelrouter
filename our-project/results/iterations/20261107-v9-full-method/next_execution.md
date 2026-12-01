@@ -2,21 +2,21 @@
 
 ## 本轮执行范围
 
-接续中断记录：历史 `install-windows-3.11/42` 两项已由原CLI控制器 `643205` 接续。最后回执中，原始ON的Trial `c94b2bb2-609e-474a-99d0-d3de7ebe1a11` 已获官方Reward 0，Harbor异常为空；训练OFF仍在原3600秒期限内，最终结果待取。本段运行回执尚未纳入下表正式导出。
+接续中断记录已补终态：历史`install-windows-3.11/42`原始ON／训练OFF选中及最新Trial分别为`c94b2bb2-609e-474a-99d0-d3de7ebe1a11`／`c254f088-4285-4e16-b52e-18f760f8d7cb`，Huygens回执结束于12-02 02:09:04.370997／02:53:08.910706 +08；正式CSV均为原始及有效Reward0、`OFFICIAL_ARTIFACT_VERIFIED`、`technical_fault`空，训练OFF保留`AgentTimeoutError`。原控制器`643205`已不存活，两项终态已纳入02:54:58七文件并移出恢复范围；本次16条固定模型对Router比较各新增1个同题评分对，累计费用齐全子集保持。
 
-Huygens随后因 `Fatal error: application network permission was revoked` 退出，线程接口同时返回 `Codex app tool request failed`。最近确认推送为 `e9b9c50f5`。后续精确范围为Model-only的21项Laya、32项Kev依赖恢复及M4四项Kev，另有Joint的19项Kev，共76个位置；尚无这76项的启动回执。网络权限恢复后，先沿原控制器及Trial身份取得终态，再接续现有名单并更新正式导出。
+历史中断回执保留：Huygens曾因`Fatal error: application network permission was revoked`退出，线程接口同时返回`Codex app tool request failed`，当时确认推送为`e9b9c50f5`；该fatal状态随后已按正式close/resume回到pending_init，Windows两项终态现已同步。待接续精确范围仍为Model-only 21项Laya、32项Kev依赖及M4四项Kev，另有Joint 19项Kev，共76个位置，由Huygens沿原CLI接续；尚无这76项的新组启动回执。
 
-本轮采用本地正式review mtime（2026年 +08）：Model-only 12-02 01:20:11、联合12-02 00:55:52、历史12-01 20:58:32；八项研究汇总见[Benchmark正式README](../../benchmark/README.md)，原矩阵结束记录仍为2136／2136、957／957及1513／1513。Joint `vulnerable-secret/43`原始OFF新增有效1，训练OFF／ON本轮尝试已结束仍缺评分；原8项中Joint六项已结束，历史两项交Huygens沿原CLI接续。sam及raman六项已交终态保持；余M53依赖为21项Laya／32项Kev，与M4无交集，共57个唯一位置，J19 Kev注册恢复另列；后文研究条目保留原规划身份。
+本轮采用本地正式review mtime（2026年 +08）：Model-only 12-02 01:20:11、联合12-02 00:55:52、历史12-02 02:54:58；八项研究汇总见[Benchmark正式README](../../benchmark/README.md)，原矩阵结束记录仍为2136／2136、957／957及1513／1513。Joint `vulnerable-secret/43`原始OFF新增有效1，训练OFF／ON本轮尝试已结束仍缺评分；原8项均已完成本轮尝试，历史Windows两项新增有效0并从恢复范围排除。sam及raman六项已交终态保持；余M53依赖为21项Laya／32项Kev，与M4无交集，共57个唯一位置，J19 Kev注册恢复另列；后文研究条目保留原规划身份。
 
-Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然结束：原始OFF有效1，训练OFF／ON均`NOT_EVALUATED`、Reward null、末次HTTP401；原8项Laya中Joint六项均已完成本轮尝试，历史`install-windows-3.11/42`原始ON／训练OFF两项交Huygens沿原CLI接续，历史批正式数字待新导出。
+Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然结束：原始OFF有效1，训练OFF／ON均`NOT_EVALUATED`、Reward null、末次HTTP401；原8项Laya本轮尝试均已结束；历史`install-windows-3.11/42`原始ON／训练OFF两项最新有效Reward均0，已纳入12-02 02:54:58正式输出。
 
 | review文件mtime（2026年 +08） | Trial | 有效Reward1／0 | 其他缺分／依赖失败 | PENDING | 已知参考费USD | 费用未知请求 |
 |---|---:|---:|---:|---:|---:|---:|
 | Model-only 12-02 01:20:11 | 3549 | 720／589 | 774／53 | 0 | 84.002527 | 3994 |
 | 联合 12-02 00:55:52 | 1162 | 283／197 | 477／0 | 0 | 28.434888 | 1386 |
-| 历史 12-01 20:58:32 | 3609 | 504／537 | 472／0 | 0 | 76.897831 | 2391 |
+| 历史 12-02 02:54:58 | 3611 | 504／539 | 470／0 | 0 | 77.453024 | 2397 |
 
-表内为2026年本地review文件mtime，时区+08；公开文件无本轮`generated_at`字段。Model-only七文件均为12-02 01:20:11，Joint七文件均为12-02 00:55:52，历史七文件为12-01 20:58:31—32；历史21:48:13为本地同步时刻。三批合计4606个位置：2830个有效评分（1507个1、1323个0）、1723个其他缺分、53个Verifier依赖失败，各批正式快照中运行与PENDING均0，共8320个Trial。生成与教师已知参考费按三批`cost_breakdown.csv`未舍入字段汇总后显示六位，为 **$189.335246**；费用未知请求 **7771** 次，供应商实收及资源美元价仍未知。相对上一阶段1159-Trial联合快照，Joint新增3个Trial、1个有效1、2次费用未知请求及$0.0743052生成参考费，教师参考费不变；Model-only仅刷新比较、评分与消费保持，历史继续采用20:58:32版本，后续运行与本表分列。
+表内为2026年本地review文件mtime，时区+08；公开文件无本轮`generated_at`字段。Model-only七文件为12-02 01:20:11，Joint七文件为12-02 00:55:52，历史七文件均为12-02 02:54:58。三批合计4606个位置：2832个有效评分（1507个1、1325个0）、1721个其他缺分、53个Verifier依赖失败，各批正式快照中运行与PENDING均0，共8322个Trial。生成与教师已知参考费按三批`cost_breakdown.csv`未舍入字段汇总后显示六位，为 **$189.890440**；费用未知请求 **7777** 次，供应商实收及资源美元价仍未知。相对历史3609-Trial快照，本次新增2个Trial、2个有效0、6次费用未知请求及$0.555193730已知参考费；Model-only与Joint继续采用各自现有正式版本，研究配对保持各比较文件自身的同题同Seed及费用子集。76个待接续位置与本表分列，尚无新组启动回执。
 
 本轮沿`d1068770c`拆分重复decision_id请求，`63fdff292`归类中断响应；报告历史源码标识保持。Provider `33345cd8d`已于2026-11-30 21:52:44 +08部署读回一致，`c40cdda21`的3行恢复筛选已部署；`401ad712d`识别镜像拉取连接重置，`888214c02`于12-01 07:39 +08部署读回一致，保留完整错误JSON并按实际SSE读取事实识别断流。本轮源码提交`cb536cb5d`处理`get_channel_failed`共享重试条件，`fa584e34b`复用共享解析器处理采集JSON。首次请求加最多100次额外重试沿原模型、档位、参数及任务期限；显式`--restored-provider gpt-6-luna`复用`PROVIDER_ACCESS_RESTORED`及原正式CLI。
 
@@ -38,7 +38,7 @@ Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然�
 
 2026-12-01 17:32:40 +08历史增量中的Joint原始ON两项继续保留：`git-leak-recovery`因`Unable to locate package curl`缺分，`vulnerable-secret`原始0因`PROVIDER_RETRY_DEADLINE`列技术缺分。随后23:36:45—46正式文件确认git-leak原始OFF／训练OFF／训练ON三项有效1，精确Trial见README第8节；三项均移出待办。当前联合及跨批比较采用Joint 12-02 00:55:52 JSON，original OFF High／trained ON High跨方法配对为8／7对、通过5→5／5→4，费用齐全子集不变。Model-only 272条比较已重导同步至12-02 01:20:11，与Joint 291条中的四组共享Laya配对一致：教师原始／训练版6／10对、通过3→3／6→7，OFF／ON训练9／8对、通过5→6／3→6；各自同题同Seed及费用子集保持。
 
-`1b5969ba7`于2026-12-01 15:53:37 +08部署12个环境的curl安装范围及Future循环重复export删除，保留组末export与1200秒observer。`59b2fb334`已推送，Huygens回执APT补丁于18:23:23 +08部署，Ubuntu／Bullseye沿自身源更新，Bookworm对齐USTC源与既有缓存。`f98e785e7`已推送，本地`prepare`对已有批次仅在返回内存配置更新`source_revision`并保留旧存档；主控于2026-12-01 19:11 +08读取Huygens回执，确认已部署，远端`prepare`第35行已读回，19:11为回执读取时间。原8项中Joint六项本轮尝试均已结束，历史两项交Huygens沿原CLI接续；raman六项结束后Model-only余53项依赖，与M4无交集，57个唯一位置逐位置执行一次。M4四份完整`get_channel_failed`沿已有共享重试入口处理；Joint 19项Kev另列，均由Huygens负责。部署、Provider请求重试与Harbor Trial分别记录。
+`1b5969ba7`于2026-12-01 15:53:37 +08部署12个环境的curl安装范围及Future循环重复export删除，保留组末export与1200秒observer。`59b2fb334`已推送，Huygens回执APT补丁于18:23:23 +08部署，Ubuntu／Bullseye沿自身源更新，Bookworm对齐USTC源与既有缓存。`f98e785e7`已推送，本地`prepare`对已有批次仅在返回内存配置更新`source_revision`并保留旧存档；主控于2026-12-01 19:11 +08读取Huygens回执，确认已部署，远端`prepare`第35行已读回，19:11为回执读取时间。原8项本轮尝试均已结束，历史Windows两项均获有效0并从恢复范围排除；raman六项结束后Model-only余53项依赖，与M4无交集，57个唯一位置逐位置执行一次。M4四份完整`get_channel_failed`沿已有共享重试入口处理；Joint 19项Kev另列，均由Huygens负责。部署、Provider请求重试与Harbor Trial分别记录。
 
 ## 2026-11-23 14:12 +08快照（历史留存）
 
