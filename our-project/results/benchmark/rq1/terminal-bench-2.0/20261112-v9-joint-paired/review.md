@@ -6,13 +6,13 @@
 
 共957个任务/策略/seed位置；已结束957，运行中0，未开始0，渠道档位不可用0。有效官方任务评分1/0为277/195，缺有效评分 485，原Verifier依赖失败0位置另列；固定组已报告档位不符另列，Router组保留实际Reward及内部请求/返回档位差异。
 
-已保存原Harbor Trial 1138次。恢复尝试保留原Trial、原失败及费用；逐位置评分采用最后有效Trial；无有效评分时列最新Trial，全部尝试计入费用与时长。
+已保存原Harbor Trial 1142次。恢复尝试保留原Trial、原失败及费用；逐位置评分采用最后有效Trial；无有效评分时列最新Trial，全部尝试计入费用与时长。
 
-已知模型参考费$28.11051929、教师$0.08752355，合计$28.19804284；1369次请求费用未知。供应商实收、Router、工具、CPU/GPU和VM美元价缺失，完整现金费用未知。
+已知模型参考费$28.11051929、教师$0.08752355，合计$28.19804284；1373次请求费用未知。供应商实收、Router、工具、CPU/GPU和VM美元价缺失，完整现金费用未知。
 
 费用主表包含全部已结束尝试。逐Episode表的latest_trial_*字段单列最后一次运行的参考费和API Token。official_reward保留原分数；缺有效评分包含未返回Reward及已记录请求/资源故障的原0。官方测试依赖缺失且未执行任务断言的尝试另列。
 
-Harbor命令累计墙钟629764.855476秒，内含官方Trial累计624283.147631秒；差值包含CLI启动、退出及已发生的等待。以上是并发尝试时长之和。
+Harbor命令累计墙钟637230.001749秒，内含官方Trial累计631728.726530秒；差值包含CLI启动、退出及已发生的等待。以上是并发尝试时长之和。
 
 按逐题表：87/87题已有结束记录；87题已结束全部3个固定/简单策略；87题已结束全部11个策略。
 
@@ -34,20 +34,20 @@ GLM Low/High/Max按请求档位分组，返回档位未报告；Luna/Terra的请
 | kev_trained_off | 87 | 48 | 19 | 48/67 = 71.64% | 67/87 | 55.17%—78.16% | 20 | 0 | 0 | 0 | 4.24502645 |
 | kev_trained_on | 87 | 44 | 22 | 44/66 = 66.67% | 66/87 | 50.57%—74.71% | 21 | 0 | 0 | 0 | 4.44718412 |
 
-实际执行跨度：2026-11-14T11:29:06.657325+00:00至2026-11-30T00:40:45.136929+00:00，1343498.479604秒；按最早COMMAND_START与最晚COMMAND_END计算，包含批次间等待。
+实际执行跨度：2026-11-14T11:29:06.657325+00:00至2026-12-01T04:41:46.188129+00:00，1444359.530804秒；按最早COMMAND_START与最晚COMMAND_END计算，包含批次间等待。
 
 
 评分覆盖是已取得有效官方评分的任务数/87；通过率区间把其余位置分别按全部未通过或全部通过计算。
 
-已报告输入210,790,728、输出4,156,202 Token；1,368次请求缺用量。推理包含在输出内，缓存读取包含在输入内，各只计一次；数值包含模型、教师及全部已发生尝试。
+已报告输入210,790,728、输出4,156,202 Token；1,372次请求缺用量。推理包含在输出内，缓存读取包含在输入内，各只计一次；数值包含模型、教师及全部已发生尝试。
 
-Router本地前向另报告输入26,091,242、输出860,735 Token；4次决策缺用量。其计算费用按A6000资源计量，美元单价未知。
+Router本地前向另报告输入26,114,754、输出860,735 Token；4次决策缺用量。其计算费用按A6000资源计量，美元单价未知。
 
-Provider实际报告缓存读取179,381,387 Token；1730次请求未报告缓存读取；跨模型物理KV共享未知。
+Provider实际报告缓存读取179,381,387 Token；1734次请求未报告缓存读取；跨模型物理KV共享未知。
 
 教师请求305次，短评实际输入Router 214次；同一短评可由多次决策消费。
 
-Provider实际额外重试3365次；已记录技术恢复181次，涉及146个位置。最多额外100次，原任务时限有效，4096输出耗尽不重试；逐尝试原因、耗时及已知消费沿PROVIDER_ATTEMPT和account_attempts保存。
+Provider实际额外重试3589次；已记录技术恢复185次，涉及150个位置。最多额外100次，原任务时限有效，4096输出耗尽不重试；逐尝试原因、耗时及已知消费沿PROVIDER_ATTEMPT和account_attempts保存。
 
 Provider报告输出超过请求额度58次；其中4个额度终止位置单列渠道故障，原官方Reward及全部费用保留。请求额度内的正常length原0继续保留；不因本项重复已评分任务。
 
@@ -67,11 +67,11 @@ Provider报告输出超过请求额度58次；其中4个额度终止位置单列
 
 | 原异常类型 | Reward1 | Reward0 | 缺有效评分 |
 |---|---:|---:|---:|
-| AgentTimeoutError | 6 | 42 | 3 |
+| AgentTimeoutError | 6 | 42 | 7 |
 | NO_RECORDED_ERROR | 271 | 143 | 0 |
 | NonZeroAgentExitCodeError | 0 | 0 | 405 |
 | OutputTokenExceededError | 0 | 10 | 4 |
-| RuntimeError | 0 | 0 | 69 |
+| RuntimeError | 0 | 0 | 65 |
 | VerifierTimeoutError | 0 | 0 | 4 |
 
 ## 同题训练、教师与消融对照
@@ -373,10 +373,10 @@ Provider报告输出超过请求额度58次；其中4个额度终止位置单列
 
 以下登记实际选中模型及请求Native Effort；Model-only组固定档位、只选择模型。教师短评输入Router，不直接写入执行模型消息。
 
-- laya_original_off: `{"gpt-6.1-terra:high": 32, "glm-5.3-flash:high": 176, "gpt-6-luna:high": 51}`
-- laya_original_on: `{"gpt-6.1-terra:high": 31, "glm-5.3-flash:high": 174, "gpt-6-luna:high": 44}`
-- laya_trained_off: `{"gpt-6.1-terra:high": 36, "glm-5.3-flash:high": 153, "gpt-6-luna:high": 72}`
-- laya_trained_on: `{"gpt-6.1-terra:high": 34, "glm-5.3-flash:high": 167, "gpt-6-luna:high": 52}`
+- laya_original_off: `{"gpt-6.1-terra:high": 32, "glm-5.3-flash:high": 177, "gpt-6-luna:high": 51}`
+- laya_original_on: `{"gpt-6.1-terra:high": 31, "glm-5.3-flash:high": 175, "gpt-6-luna:high": 44}`
+- laya_trained_off: `{"gpt-6.1-terra:high": 36, "glm-5.3-flash:high": 154, "gpt-6-luna:high": 72}`
+- laya_trained_on: `{"gpt-6.1-terra:high": 34, "glm-5.3-flash:high": 168, "gpt-6-luna:high": 52}`
 - kev_original_off: `{"gpt-6-luna:low": 446}`
 - kev_original_on: `{"gpt-6-luna:low": 441}`
 - kev_trained_off: `{"gpt-6.1-terra:medium": 876, "gpt-6-luna:medium": 57, "gpt-6-luna:high": 2}`
