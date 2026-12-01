@@ -1,6 +1,6 @@
 # Terminal-Bench 2.0 · RQ2 Model-only
 
-官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：b194ba214。
+官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：5ca69b857e86e17c28ae046f5851dacc7f3668f2。
 
 **Single-Agent；Luna/GLM-5.3-Flash/Terra；Model×Native Effort；完整T/M/H；AA精确档位能力；缓存连续性；Luna教师；Laya/Kev原始与最终训练版；A6000原Harbor；完整任务质量—总成本净收益。**
 
@@ -130,7 +130,7 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | training | kev_original_on_model_only_max → kev_trained_on_model_only_max | 42 | 25/31 | 10 | 8/8 | 0.08273470 / 1.44001722 |
 | joint_vs_model_only | laya_original_off → laya_original_off_model_only_low | 6 | 4/3 | 4 | 3/3 | 0.08012812 / 0.00879212 |
 | joint_vs_model_only | laya_original_off → laya_original_off_model_only_high | 8 | 5/5 | 3 | 3/3 | 0.06417300 / 0.00597012 |
-| joint_vs_model_only | laya_original_off → laya_original_off_model_only_max | 7 | 5/5 | 1 | 1/1 | 0.02697344 / 0.01794657 |
+| joint_vs_model_only | laya_original_off → laya_original_off_model_only_max | 8 | 6/6 | 1 | 1/1 | 0.02697344 / 0.01794657 |
 | joint_vs_model_only | laya_original_on → laya_original_on_model_only_low | 6 | 3/3 | 4 | 3/3 | 0.05698720 / 0.02429480 |
 | joint_vs_model_only | laya_original_on → laya_original_on_model_only_high | 7 | 3/2 | 4 | 3/2 | 0.05698720 / 0.01642984 |
 | joint_vs_model_only | laya_original_on → laya_original_on_model_only_max | 6 | 3/2 | 2 | 1/2 | 0.02137165 / 0.04565129 |
