@@ -2,31 +2,35 @@
 
 ## 本轮状态
 
-已推送`7385b2117`纳入本轮三批正式文件：Model-only含`41740ca01`、`8381eb479`增量，历史新增DNA有效0，联合已重导受影响比较。[Benchmark正式README](../results/benchmark/README.md)沿原目标第八节汇总八项结果。三批原矩阵位置均有结束记录；Huygens正接续Model-only `git-leak-recovery/43`的训练OFF Max Laya，以及原始OFF Low／High／Max和原始ON High四项Kev，5项新结果待正式交付。
+本轮采用已推送`52abf524a`的Model-only、`bc41792af`的联合及`7385b2117`保留的历史批正式结果。[Benchmark正式README](../results/benchmark/README.md)沿原目标第八节汇总八项结果。三批原矩阵位置均有结束记录；前次Laya训练OFF Max新增有效1，本轮M5及联合DNA四项均仍为技术缺分。后续23项Laya／规则待Huygens沿原CLI接续，Joint 19项Kev与原Model-only 4项Kev分别等待资源。
 
-本轮沿`d1068770c`请求拆分分析与`63fdff292`中断响应恢复分类，报告`source_revision`保留批次历史身份。Provider `33345cd8d`于2026-11-30 21:52:44 +08部署读回一致，`c40cdda21`恢复筛选已部署；后续`401ad712d`识别镜像拉取连接重置，`888214c02`于12-01 07:39 +08部署读回一致，保留完整错误JSON与实际SSE断流事实。`81f38bf70`已补Model-only归档配置的87题联合比较来源。原Harbor、Verifier、权重、模型池及任务时限保持，首次请求加最多100次额外Provider重试；具体恢复结果见README第8项。
+本轮沿`d1068770c`请求拆分分析与`63fdff292`中断响应恢复分类，报告`source_revision`保留批次历史身份。Provider `33345cd8d`于2026-11-30 21:52:44 +08部署读回一致，`c40cdda21`恢复筛选已部署；后续`401ad712d`识别镜像拉取连接重置，`888214c02`于12-01 07:39 +08部署读回一致，保留完整错误JSON与实际SSE断流事实。本轮源码提交`cb536cb5d`处理`get_channel_failed`共享重试条件，`fa584e34b`复用共享响应解析器处理采集JSON。`81f38bf70`已补Model-only归档配置的87题联合比较来源。原Harbor、Verifier、权重、模型池及任务时限保持，首次请求加最多100次额外Provider重试；具体恢复结果见README第8项。
 
 ## 当前正式导出（2026-12-01 +08）
 
 | 批次／review文件mtime | 计划 | 已结束 | 运行 | PENDING | Reward 1／0 | 其他缺有效评分 | Verifier依赖失败 | Trial | 已知参考费 USD | 费用未知请求 | 额外重试 | 技术恢复／位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Model-only · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)／12-01 06:53:46 | 2136（24×89） | 2136 | 0 | 0 | 719／588 | 770 | 59 | 3537 | 83.972939 | 3975 | 16582 | 1400／1390 |
-| [联合 · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／12-01 08:17:15 | 957（11×87） | 957 | 0 | 0 | 277／195 | 485 | 0 | 1138 | 28.198043 | 1369 | 3365 | 181／146 |
+| [Model-only · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)／12-01 13:38:23 | 2136（24×89） | 2136 | 0 | 0 | 720／588 | 769 | 59 | 3543 | 83.978774 | 3985 | 16625 | 1406／1395 |
+| [联合 · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／12-01 12:43:00 | 957（11×87） | 957 | 0 | 0 | 277／195 | 485 | 0 | 1142 | 28.198043 | 1373 | 3589 | 185／150 |
 | [历史 · Seed42](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／12-01 07:51:05 | 1513（17×89） | 1513 | 0 | 0 | 504／537 | 472 | 0 | 3608 | 76.880147 | 2390 | 7543 | 1275／877 |
 
-表内为2026年本地review文件mtime，公开文件无本轮`generated_at`字段。该正式快照合计4606个位置＝2820个有效评分＋1727个其他缺分＋59个依赖失败，运行与PENDING均0，共8283个Trial。已知生成与教师参考费按三批CSV未舍入字段汇总后显示六位为 **$189.051129**；费用未知请求 **7734** 次，供应商实收及资源美元价仍未知。本轮较前一汇总增加Model-only 15个Trial及历史DNA 1个Trial，联合主批质量与Trial数保持；快照之后的5项接续另列。
+表内为2026年本地review文件mtime，公开文件无本轮`generated_at`字段。该正式快照合计4606个位置＝2821个有效评分＋1726个其他缺分＋59个依赖失败，运行与PENDING均0，共8293个Trial。已知生成与教师参考费按三批CSV未舍入字段汇总后显示六位为 **$189.056964**；费用未知请求 **7748** 次，供应商实收及资源美元价仍未知。相对`39bfd68b4`汇总，Model-only新增6个Trial、联合新增4个Trial，历史保持；后续恢复队列另列。
 
 同题同Seed结果：训练Kev High OFF原始→训练50对通过24→37；联合trained Kev OFF→Model-only High为63对46→43，ON为58对39→44，方向随教师状态变化。固定Terra High→Model-only trained Kev ON High为74对55→56；费用齐全15对14→15，参考费$1.03117900→$0.67982400。完整现金费用仍缺供应商实收及资源美元价；费用齐全对的范围与质量配对分别列在README。
 
-`git-leak-recovery/laya_original_on_model_only_max/43`的新Trial `a21d0c25-8273-4a15-9486-10c0ff4dae02`于2026-11-30 23:50:21 +08结束，原始及有效Reward均0、`technical_fault=null`、`EVALUATED`，计有效官方0并保留`AgentTimeoutError`。`laya_trained_off_model_only_max/43`的新Trial `1427ac3b-ea98-40ac-a830-1cfb1e3a21db`于12-01 00:04:51 +08结束，`AgentTimeoutError`、原始及有效Reward均null、`PARTIAL`缺评分。旧GLM HTTP502耗尽期限的原始0继续保留技术缺分身份。
+`git-leak-recovery/laya_original_on_model_only_max/43`的Trial `a21d0c25-8273-4a15-9486-10c0ff4dae02`于2026-11-30 23:50:21 +08结束，原始及有效Reward均0、`technical_fault=null`、`EVALUATED`，计有效官方0并保留`AgentTimeoutError`。`laya_trained_off_model_only_max/43`此前的`1427ac3b-ea98-40ac-a830-1cfb1e3a21db`仍保留超时缺分；随后Trial `0464a4f1-d3cd-420c-b796-6f2a02feddf4`于12-01 08:46:15 +08获有效1，`official_reward=reward=1`、`technical_fault=null`、`OFFICIAL_ARTIFACT_VERIFIED`，随`875b93f08`入档。旧GLM HTTP502耗尽期限的原始0继续保留技术缺分身份。
 
-Model-only仍272条比较，原63／58等核心配对保持。M与J的`fixed_vs_router`已同步：GLM Low→Laya原始OFF／ON Model-only Max分别45／42对，通过26／27及26／20，费用齐全分别11／9对。follow-up两题与本轮变化任务无交集，复用原比较。
+Model-only仍272条比较，原63／58等核心配对保持。M与J的`fixed_vs_router`已同步：GLM Low→Laya原始OFF／ON Model-only Max分别45／42对，通过26／27及26／20，费用齐全分别11／9对。新增有效1使训练OFF Max的教师、训练及三固定模型对照共五行各增一个有效同题对；三固定对照为47／50／50对，通过27／27、26／29、36／29，费用齐全子集及其结果不变，M／J对应题目子集一致。follow-up两题与本轮变化任务无交集，复用原比较。
 
 `8381eb479`新增有效1属于Model-only `break-filter-js-from-html/laya_original_off_model_only_max/43`，Trial `d50d1edd-fa7f-4139-902b-a0785df6603f`。历史`dna-insert/glm_low/42`随后产生Trial `c98beed9-eefd-4ab8-ae60-bedfbbf86dbf`，原始及有效Reward均0、`technical_fault=null`、`error_type=null`、`OFFICIAL_ARTIFACT_VERIFIED`。历史仍108条比较，DNA使8条比较各增一个有效同题对；费用齐全子集及其通过数、参考费均未变。
 
 此前10项GLM恢复中，`crack-7z-hash`训练OFF／ON各为生成前Router超时；`model-extraction-relu-logits`原始OFF／ON为Provider期限耗尽，训练OFF／ON为Provider输出超额；这6项原始官方0均为技术缺分。`password-recovery`四种Laya状态均`NOT_EVALUATED`、Reward为null。全部尝试、原有效0/1、费用与时长继续保留。
 
 历史`cobol-modernization/luna_high/42`与`luna_max/42`在2026-11-30 22:28 +08接续的恢复已结束；新Trial `b2dc6d6a-1860-4d78-899f-ae9f83051102`／`4ea8b4c1-83df-401b-8d1d-c9618297d86c`均为`NOT_EVALUATED`、原始及有效Reward均null。每项先15次连接失败，再403→403→401止于`NON_RECOVERABLE`，各新增一条费用未知请求，参考费与有效配对不变。注册表半初始化已于当日20:48处理，此次保留实际端点认证／访问故障；`rule_sticky`当日21:14单次401独立记录。`raman-fitting/glm_low/42`继续保留原有效Reward0及jobs旧`RUNNING`字段。
+
+本轮M5为`git-leak-recovery/43`的原始OFF Low、原始ON Low／High、训练OFF Low／High；均仍缺有效评分。除原始ON Low保留GLM HTTP502期限耗尽的原始0及`PROVIDER_RETRY_DEADLINE`外，四项Luna均403→403→401、`NON_RECOVERABLE`、官方`NOT_EVALUATED`及Reward null。控制器`446027`及原CLI于12-01 13:38:49 +08自然退出0；完整Trial身份见README第8项。
+
+联合`dna-insert/43`四项Laya恢复的原始官方Reward均0，有效Reward均null、`technical_fault=PROVIDER_RETRY_DEADLINE`，四条官方产物已验证与技术缺分并列保存；新增4个Trial及4次费用未知请求。后续23项为Joint 20项Laya、历史2项Laya与1项`rule_sticky`，启动与终态待实际回执；Joint 19项Kev与原Model-only四项Kev分别等待资源。
 
 ### 历史现场与恢复记录
 
