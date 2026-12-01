@@ -98,6 +98,18 @@ class A6000DockerEnvironment(DockerEnvironment):
             "train-fasttext": "curl",
             "video-processing": "curl",
             "sam-cell-seg": "libgl1",
+            "git-leak-recovery": "curl",
+            "qemu-startup": "curl",
+            "raman-fitting": "curl",
+            "sanitize-git-repo": "curl",
+            "sqlite-db-truncate": "curl",
+            "sqlite-with-gcov": "curl",
+            "tune-mjcf": "curl",
+            "mteb-retrieve": "curl",
+            "protein-assembly": "curl",
+            "rstan-to-pystan": "curl",
+            "compile-compcert": "curl",
+            "mteb-leaderboard": "curl",
         }
         if self.environment_name in apt_packages:
             if self.environment_name == "sam-cell-seg":

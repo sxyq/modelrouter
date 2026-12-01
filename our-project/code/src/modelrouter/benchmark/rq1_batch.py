@@ -351,8 +351,6 @@ def main(argv=None):
                         unavailable[record["strategy_id"]] = record["unit_id"]
                     iterations.append(root / "jobs.jsonl", record)
                     print(json.dumps(record, ensure_ascii=False), flush=True)
-                    if not record.get("reused"):
-                        export_batch_results(root, config, args.export_dir)
     finally:
         if worker is not None:
             worker.terminate()
