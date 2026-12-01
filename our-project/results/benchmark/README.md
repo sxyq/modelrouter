@@ -2,23 +2,25 @@
 
 ## 本轮恢复与正式汇总
 
-本轮Model-only沿用已推送`52abf524a`的结果，联合保留2026-12-01 17:32:40 +08正式输出；历史由`7385b2117`保留结果增量更新至本地review mtime 20:58:32 +08。三批原矩阵位置均有结束记录；原23项Laya／规则恢复范围已有15项本轮尝试结束，余8项Laya为Joint 6项、历史2项。Model-only 59项Verifier依赖位置中，raman-fitting六项已交Huygens原控制器`571311`，其余53项为21项Laya／32项Kev；Joint 19项Kev注册恢复与原Model-only 4项Kev另列，具体范围及实际回执见第8节。
+本轮采用本地正式review mtime（2026年 +08）：Model-only 12-02 00:40:44、联合12-01 23:36:46、历史12-01 20:58:32。三批原矩阵位置均有结束记录；Joint `git-leak-recovery/43`三项Laya新增有效1，原8项Laya余5项，在各批正式快照中尚无新尝试。Model-only原59项Verifier依赖中的raman-fitting六项已结束，原始ON Max有效0，其余五项技术缺分；后续53项为21项Laya／32项Kev，与另列Model-only 4项Kev无交集，共57个唯一位置。Joint 19项Kev注册恢复另列，由Huygens沿原CLI接续，具体身份见第8节。
+
+快照后运行回执（2026-12-02 00:53 +08）：Joint `vulnerable-secret/43`原始OFF／训练OFF／训练ON已由原控制器`624162`进入本轮尝试，前两项已HARBOR_END、官方评分待导出，训练ON仍进行；原8项中仅历史`install-windows-3.11/42`原始ON／训练OFF两项尚未启动，本组新结果与1159-Trial正式快照分列。
 
 请求分析沿`d1068770c`按`role/decision_id/occurrence_index`拆分重复decision_id请求；`harbor_agent.py`将`http.client.HTTPException`纳入`abort_exceptions`。`63fdff292`将`incomplete_stream`及`upstream_http2_stream_error`纳入恢复分类`PROVIDER_INTERRUPTED_RESPONSE`。Provider的`33345cd8d`已于2026-11-30 21:52:44 +08部署读回一致，恢复筛选`c40cdda21`也已部署；后续`401ad712d`识别镜像拉取连接重置，`888214c02`于12-01 07:39 +08部署读回一致，保留完整Provider错误JSON并按实际SSE读取事实识别断流。本轮源码提交`cb536cb5d`将`get_channel_failed`纳入原共享重试条件，`fa584e34b`沿共享响应解析器处理采集到的完整JSON错误。均沿`/home/syy/路由/our-project/code/`原实现，各报告`source_revision`继续表示批次历史源码身份。
 
 `1b5969ba7`于2026-12-01 15:53:37 +08部署：沿既有APT安装路径补12个环境的curl，并删除Future循环中的重复全批export，保留组末export及1200秒observer。后续恢复由Huygens执行。
 
-`59b2fb334`已推送，Huygens回执APT补丁于2026-12-01 18:23:23 +08部署：Ubuntu／Bullseye沿自身源更新，Bookworm将USTC源与既有缓存对齐。`f98e785e7`已推送，本地`rq1_batch.prepare`对已有批次仅在返回的内存配置更新`source_revision`，保留旧存档；主控于2026-12-01 19:11 +08读取Huygens回执，确认已部署，远端`prepare`第35行已读回，19:11为回执读取时间。Model-only及Joint review保留源码标签`213d4469`，历史本轮review为`2d62a4c41`，与部署回执分别保存。
+`59b2fb334`已推送，Huygens回执APT补丁于2026-12-01 18:23:23 +08部署：Ubuntu／Bullseye沿自身源更新，Bookworm将USTC源与既有缓存对齐。`f98e785e7`已推送，本地`rq1_batch.prepare`对已有批次仅在返回的内存配置更新`source_revision`，保留旧存档；主控于2026-12-01 19:11 +08读取Huygens回执，确认已部署，远端`prepare`第35行已读回，19:11为回执读取时间。当前Model-only、Joint、历史review的源码标签分别为`b194ba214`、`43b392a1e`、`2d62a4c41`，与部署回执分别保存。
 
-## 当前正式导出 · 2026-12-01 +08
+## 当前正式导出 · 2026-12-02 +08
 
 | 批次／review文件mtime | 原计划 | 已结束 | 运行中 | PENDING | Reward 1／0 | 其他缺有效评分 | Verifier依赖失败 | Trial | 已知参考费 USD | 费用未知请求 | Provider额外重试 | 技术恢复／位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Model-only · Seed43](rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)／12-01 13:38:23 | 2136（24组×89题） | 2136 | 0 | 0 | 720／588 | 769 | 59 | 3543 | 83.978774 | 3985 | 16625 | 1406／1395 |
-| [联合 · Seed43](rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／12-01 17:32:40 | 957（11组×87题） | 957 | 0 | 0 | 279／197 | 481 | 0 | 1156 | 28.296006 | 1384 | 3639 | 199／164 |
+| [Model-only · Seed43](rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)／12-02 00:40:44 | 2136（24组×89题） | 2136 | 0 | 0 | 720／589 | 774 | 53 | 3549 | 84.002527 | 3994 | 16638 | 1412／1395 |
+| [联合 · Seed43](rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／12-01 23:36:46 | 957（11组×87题） | 957 | 0 | 0 | 282／197 | 478 | 0 | 1159 | 28.360583 | 1384 | 3639 | 202／167 |
 | [历史 · Seed42](rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／12-01 20:58:32 | 1513（17组×89题） | 1513 | 0 | 0 | 504／537 | 472 | 0 | 3609 | 76.897831 | 2391 | 7545 | 1276／877 |
 
-表内时间为2026年本地`review.md`文件mtime，时区+08；公开文件无本轮`generated_at`字段。历史七文件mtime为20:58:31—20:58:32，21:48:13为本地同步时刻。该正式快照合计4606个位置：2825个有效评分（1503个1、1322个0）、1722个其他缺分、59个Verifier依赖失败，各批快照中运行与PENDING均0，共8308个Trial。三批`cost_breakdown.csv`的生成与教师已知费用按未舍入字段汇总，最后保留六位，为 **$189.172611**；费用未知请求 **7760** 次。本次历史批较07:51:05版本新增1个Trial、1次费用未知请求及$0.017684模型参考费，有效评分保持；Model-only及Joint保留各自正式快照。后续恢复队列与本快照分列；研究配对保留各批Seed及训练实体身份。
+表内时间为2026年本地`review.md`文件mtime，时区+08；公开文件无本轮`generated_at`字段。Model-only七文件均为12-02 00:40:44，Joint为12-01 23:36:45—46，历史为12-01 20:58:31—32；历史21:48:13为本地同步时刻。该正式快照合计4606个位置：2829个有效评分（1506个1、1323个0）、1724个其他缺分、53个Verifier依赖失败，各批快照中运行与PENDING均0，共8317个Trial。三批`cost_breakdown.csv`的生成与教师已知费用按未舍入字段汇总，最后保留六位，为 **$189.260941**；费用未知请求 **7769** 次。相对页内前轮快照，Model-only新增6个Trial、1个有效0及9次费用未知请求，Joint新增3个Trial及3个有效1，历史保持20:58:32版本。后续恢复队列与本快照分列；研究配对保留各批Seed、训练实体及比较文件自身的来源时刻。
 
 评分按每个任务／策略／Seed最后有效Trial；没有有效评分才列最新Trial。原始`official_reward`、有效`reward`、技术缺分及Verifier依赖失败分别保存；累计费用与时长包含全部尝试，`latest_trial_*`仅表示最后一次运行。有效通过率分母为Reward1+Reward0，缺分及依赖失败另列。下列配对只用同题、同Seed、两侧有效官方评分；费用齐全对为独立子集。
 
@@ -37,10 +39,10 @@
 | Luna XHigh | 41／40／8 | — |
 | Terra High | 52／31／6 | 63／23／1 |
 | rule_sticky | 59／24／6 | — |
-| Laya original OFF | 15／10／64 | 3／4／80 |
+| Laya original OFF | 15／10／64 | 4／4／79 |
 | Laya original ON | 11／10／68 | 1／5／81 |
-| Laya trained OFF | 15／9／65 | 6／5／76 |
-| Laya trained ON | 12／14／63 | 5／3／79 |
+| Laya trained OFF | 15／9／65 | 7／5／75 |
+| Laya trained ON | 12／14／63 | 6／3／78 |
 | Kev original OFF | 15／49／25 | 16／15／56 |
 | Kev original ON | 22／37／30 | 13／17／57 |
 | Kev trained OFF | 27／10／52 | 48／19／20 |
@@ -50,9 +52,9 @@ Model-only每组89题，下表单元格为`Reward1／Reward0／普通缺分／Ve
 
 | Router版本／教师 | Low | High | Max |
 |---|---:|---:|---:|
-| Laya original OFF | 15／27／46／1 | 28／18／43／0 | 28／21／38／2 |
-| Laya original ON | 17／25／45／2 | 23／23／41／2 | 21／25／39／4 |
-| Laya trained OFF | 13／35／38／3 | 27／21／38／3 | 29／21／37／2 |
+| Laya original OFF | 15／27／46／1 | 28／18／43／0 | 28／21／39／1 |
+| Laya original ON | 17／25／46／1 | 23／23／42／1 | 21／26／39／3 |
+| Laya trained OFF | 13／35／39／2 | 27／21／39／2 | 29／21／37／2 |
 | Laya trained ON | 18／27／41／3 | 23／19／45／2 | 24／20／42／3 |
 | Kev original OFF | 13／42／32／2 | 26／28／32／3 | 24／18／45／2 |
 | Kev original ON | 15／40／32／2 | 31／26／31／1 | 32／19／37／1 |
@@ -63,7 +65,7 @@ Model-only每组89题，下表单元格为`Reward1／Reward0／普通缺分／Ve
 
 ### 2. 原始与训练后Router
 
-下表左为original、右为trained；联合配对来源为87题主批加原两题follow-up，均为Seed43。Model-only保持同一Effort，列出High；其Low/Max完整行见[Model-only comparisons](rq1/terminal-bench-2.0/20261112-v9-model-only/metrics/comparisons.json)。
+下表左为original、右为trained；联合配对来源为87题主批加原两题follow-up，均为Seed43，采用12-01 23:36:46的Joint比较。Model-only内部比较采用12-02 00:40:44来源，保持同一Effort，列出High；其Low/Max完整行见[Model-only comparisons](rq1/terminal-bench-2.0/20261112-v9-model-only/metrics/comparisons.json)。
 
 | 范围／架构／教师 | 有效配对数 | 通过数原始→训练 | 费用齐全对 | 该子集通过数 | 子集累计参考费USD 原始→训练 |
 |---|---:|---:|---:|---:|---:|
@@ -71,7 +73,7 @@ Model-only每组89题，下表单元格为`Reward1／Reward0／普通缺分／Ve
 | Model-only High／Laya ON | 36 | 20→17 | 9 | 7→6 | 0.05598340→0.05650303 |
 | Model-only High／Kev OFF | 50 | 24→37 | 18 | 11→13 | 0.15584306→1.26321520 |
 | Model-only High／Kev ON | 50 | 27→37 | 8 | 5→8 | 0.05701220→0.32804080 |
-| 联合／Laya OFF | 8 | 4→5 | 6 | 3→3 | 0.20870870→0.41563877 |
+| 联合／Laya OFF | 9 | 5→6 | 6 | 3→3 | 0.20870870→0.41563877 |
 | 联合／Laya ON | 8 | 3→6 | 3 | 2→2 | 0.03557600→0.02686372 |
 | 联合／Kev OFF | 31 | 17→23 | 29 | 16→22 | 0.16901328→1.45753553 |
 | 联合／Kev ON | 31 | 14→25 | 6 | 2→5 | 0.03270502→0.27562508 |
@@ -80,14 +82,14 @@ Model-only每组89题，下表单元格为`Reward1／Reward0／普通缺分／Ve
 
 ### 3. Model-only与Model×Effort联合
 
-以下左为联合、右为相同架构／版本／教师的Model-only，范围为主87题加原两题、均为Seed43。`81f38bf70`已将联合主批加入Model-only归档配置的`comparison_batches`与`comparison_scope`；本轮[Model-only comparisons](rq1/terminal-bench-2.0/20261112-v9-model-only/metrics/comparisons.json)含24条跨方法、192条固定模型对Router比较。下表统一采用2026-12-01 17:32:40 +08的[联合comparisons](rq1/terminal-bench-2.0/20261112-v9-joint-paired/metrics/comparisons.json)对应行，保持各行自身的有效同题及费用齐全子集。M侧4条共享Laya训练／教师比较仍保留13:38:23旧范围，联合比较及其费用子集以本段声明的J侧来源为准。
+以下左为联合、右为相同架构／版本／教师的Model-only，范围为主87题加原两题、均为Seed43。`81f38bf70`已将联合主批加入Model-only归档配置的`comparison_batches`与`comparison_scope`；本轮[Model-only comparisons](rq1/terminal-bench-2.0/20261112-v9-model-only/metrics/comparisons.json)含24条跨方法、192条固定模型对Router比较。下表统一采用2026-12-01 23:36:46 +08的[联合comparisons](rq1/terminal-bench-2.0/20261112-v9-joint-paired/metrics/comparisons.json)对应行，保持各行自身的有效同题及费用齐全子集。M侧已于12-02 00:40:44重导同步；两侧共享Laya教师原始／训练版分别6／10对、通过3→3／6→7，OFF／ON训练分别9／8对、通过5→6／3→6，四组一致。M内部与J联合比较分别保留本段声明的正式来源。
 
 | Router／对照档位 | 有效配对数 | 通过数联合→Model-only | 费用齐全对 | 该子集通过数 | 子集累计参考费USD 联合→Model-only |
 |---|---:|---:|---:|---:|---:|
-| Laya original OFF／High | 7 | 4→4 | 3 | 3→3 | 0.06417300→0.00597012 |
+| Laya original OFF／High | 8 | 5→5 | 3 | 3→3 | 0.06417300→0.00597012 |
 | Laya original ON／High | 7 | 3→2 | 4 | 3→2 | 0.05698720→0.01642984 |
 | Laya trained OFF／High | 7 | 4→4 | 2 | 2→2 | 0.02294415→0.00814146 |
-| Laya trained ON／High | 6 | 4→3 | 1 | 1→1 | 0.00779292→0.00259735 |
+| Laya trained ON／High | 7 | 5→4 | 1 | 1→1 | 0.00779292→0.00259735 |
 | Kev original OFF／High | 27 | 14→13 | 15 | 9→9 | 0.08127899→0.08385786 |
 | Kev original ON／High | 28 | 12→16 | 6 | 4→5 | 0.02812776→0.02967738 |
 | Kev trained OFF／Low | 63 | 44→42 | 37 | 27→24 | 2.20390060→2.52788940 |
@@ -112,11 +114,11 @@ trained Kev OFF联合相对High多通过3题，费用齐全32对中多通过5题
 | Model-only High／Kev original | 48 | 25→27 | 16 | 10→10 | 0.10207932→0.17348474 |
 | Model-only High／Kev trained | 71 | 52→53 | 18 | 14→16 | 1.10536290→0.87211720 |
 | 联合／Laya original | 6 | 3→3 | 4 | 3→3 | 0.06637100→0.05675845 |
-| 联合／Laya trained | 9 | 5→6 | 4 | 2→2 | 0.03983676→0.03845006 |
+| 联合／Laya trained | 10 | 6→7 | 4 | 2→2 | 0.03983676→0.03845006 |
 | 联合／Kev original | 27 | 15→13 | 11 | 5→4 | 0.05562540→0.06082787 |
 | 联合／Kev trained | 64 | 48→45 | 16 | 15→15 | 0.77648031→0.67823773 |
 
-教师实际请求／短评输入Router次数分别为Model-only 2684／3519、联合308／219、历史772／1038；同一短评可被多次决策消费。实际干预按请求与消费字段记录，教师ON配置与真实消费分别报告。上述配对的教师收益方向有增、有减、也有相同。
+教师实际请求／短评输入Router次数分别为Model-only 2686／3519、联合310／225、历史772／1038；同一短评可被多次决策消费。实际干预按请求与消费字段记录，教师ON配置与真实消费分别报告。上述配对的教师收益方向有增、有减、也有相同。
 
 ### 5. Native Effort对照
 
@@ -136,10 +138,10 @@ Low升High在合计有效配对中增加59个通过；High升Max减少12个通�
 
 | 联合策略 | 模型:请求档位（次数） |
 |---|---|
-| Laya original OFF | Terra:high 32；GLM:high 179；Luna:high 52 |
+| Laya original OFF | Terra:high 33；GLM:high 186；Luna:high 52 |
 | Laya original ON | Terra:high 31；GLM:high 177；Luna:high 51 |
-| Laya trained OFF | Terra:high 45；GLM:high 157；Luna:high 74 |
-| Laya trained ON | Terra:high 45；GLM:high 169；Luna:high 54 |
+| Laya trained OFF | Terra:high 51；GLM:high 159；Luna:high 74 |
+| Laya trained ON | Terra:high 46；GLM:high 176；Luna:high 55 |
 | Kev original OFF | Luna:low 446 |
 | Kev original ON | Luna:low 441 |
 | Kev trained OFF | Terra:medium 876；Luna:medium 57；Luna:high 2 |
@@ -153,23 +155,23 @@ Model-only四种Laya状态在各固定Low／High／Max中实际选择GLM或Luna�
 
 | 批次 | 输入／输出Token | 缺Usage请求 | 缓存读取Token／未报缓存请求 | 生成参考费／教师参考费USD | 费用未知请求 |
 |---|---:|---:|---:|---:|---:|
-| Model-only | 465106111／14338741 | 3968 | 354931403／4572 | 83.330696895／0.648077345 | 3985 |
-| 联合 | 211031197／4160490 | 1383 | 179509259／1751 | 28.205881005／0.090125325 | 1384 |
+| Model-only | 465205834／14356330 | 3977 | 354931403／4597 | 83.354449845／0.648077345 | 3994 |
+| 联合 | 211162563／4166776 | 1383 | 179549600／1758 | 28.269285305／0.091297625 | 1384 |
 | 历史 | 553575605／16033634 | 2379 | 453761607／3032 | 76.722153225／0.175677310 | 2391 |
 
-Model-only累计生成请求27450次，Provider尝试46759次；`per_strategy.csv`汇总只取`subset=all`，`cost_breakdown.csv`按每个任务／策略／Seed一行累计生成与教师已知费用，再按页首显示六位。此前10项GLM恢复新增已知生成参考费$0.007545545及6次费用未知请求；历史DNA新增已知生成参考费$0.007449310及3次费用未知请求，教师参考费不变。历史两项Luna此前各一条费用未知请求、全部旧尝试及已知消费继续累计。供应商实收及Router、工具、CPU/GPU、VM美元价缺失，`supplier_billed_usd`和`complete_cost_usd`保持未知，未知费用不填0。
+Model-only累计生成请求27475次，Provider尝试46799次；`per_strategy.csv`汇总只取`subset=all`，`cost_breakdown.csv`按每个任务／策略／Seed一行累计生成与教师已知费用，再按页首显示六位。此前10项GLM恢复新增已知生成参考费$0.007545545及6次费用未知请求；历史DNA新增已知生成参考费$0.007449310及3次费用未知请求，教师参考费不变。历史两项Luna此前各一条费用未知请求、全部旧尝试及已知消费继续累计。供应商实收及Router、工具、CPU/GPU、VM美元价缺失，`supplier_billed_usd`和`complete_cost_usd`保持未知，未知费用不填0。
 
 | 批次 | Router本地输入／输出Token | Router缺Usage决策 | Router累计耗时秒 | 官方Trial累计秒 | Harbor命令累计秒 | 批次首尾跨度秒 |
 |---|---:|---:|---:|---:|---:|---:|
-| Model-only | 119790683／1361204 | 129 | 339867.444568 | 2283692.276395 | 2316502.391016 | 1649675.507996 |
-| 联合 | 26378257／860735 | 5 | 44644.661309 | 637982.781230 | 643550.627979 | 1461495.004438 |
+| Model-only | 119905764／1361204 | 129 | 339904.131991 | 2287754.387383 | 2320593.122498 | 1680911.120140 |
+| 联合 | 26552841／860735 | 5 | 45080.066831 | 640611.004849 | 646193.158714 | 1483338.754266 |
 | 历史 | 59657605／1560210 | 24 | 106537.354711 | 2007311.958093 | 2029354.088460 | 1976189.910807 |
 
 Harbor命令累计时长内含Trial时长；并发累计与包含等待的批次首尾跨度分别列示。逐策略时长、P50/P95、Router CPU及GPU等待在`per_strategy.csv`，逐任务全部尝试和最后Trial在`per_episode.csv`，命令首尾在`execution_span.json`。缓存前缀连续性与跨模型物理KV共享分别记录，后者未知。
 
 ### 8. 重试、恢复与尚未完成位置
 
-三批技术恢复次数／涉及位置和额外Provider重试见页首同轮表。按各review的Episode结束事件表，Model-only缺分及依赖位置的原异常主要为`NonZeroAgentExitCodeError`606、`AgentTimeoutError`184、`URLError`12、`ProviderResponseError`6；联合普通缺分为`NonZeroAgentExitCodeError`413、`RuntimeError`52、`VerifierTimeoutError`4、`OutputTokenExceededError`4、`AgentTimeoutError`8；历史主要为`NonZeroAgentExitCodeError`182、`AgentTimeoutError`118、`ProviderResponseError`70、`HTTPError`28、`VerifierTimeoutError`31、`AttributeError`18。具体HTTP响应、剩余期限、原始错误、前后Trial和已消费费用由各批`per_episode.csv`及原私有轨迹保存。
+三批技术恢复次数／涉及位置和额外Provider重试见页首同轮表。按各review的Episode结束事件表，Model-only缺分及依赖位置的原异常主要为`NonZeroAgentExitCodeError`610、`AgentTimeoutError`179、`URLError`12、`ProviderResponseError`6；联合普通缺分为`NonZeroAgentExitCodeError`413、`RuntimeError`49、`VerifierTimeoutError`4、`OutputTokenExceededError`4、`AgentTimeoutError`8；历史主要为`NonZeroAgentExitCodeError`182、`AgentTimeoutError`118、`ProviderResponseError`70、`HTTPError`28、`VerifierTimeoutError`31、`AttributeError`18。具体HTTP响应、剩余期限、原始错误、前后Trial和已消费费用由各批`per_episode.csv`及原私有轨迹保存。
 
 生成与教师共用原Provider调用：首次请求加最多100次额外重试，保持原模型、档位、消息、参数及Harbor剩余任务期限；Retry-After支持秒数／日期，无值沿1/2/4/8/16/30秒等待。401/403切同模型账户端点，无可用端点即停；4096的正常length／max_output_tokens按原响应结束，`invalid_prompt`保留原错误分类。`33345cd8d`将WebSocket断开纳入原传输重试，`888214c02`在响应头为event-stream时仍保留完整错误JSON的`error.code/message`，真实SSE断流按实际读取事实识别；`c40cdda21`仅增加3行恢复筛选。显式`--restored-provider gpt-6-luna`复用`PROVIDER_ACCESS_RESTORED`，执行仍沿`run_rq1_a6000.py`正式CLI。
 
@@ -235,9 +237,13 @@ Model-only `comparisons.json`仍272条，此前原始ON Max新增有效0使以�
 
 这8项的终止请求均为High：`password-recovery/laya_original_off/43`经`glm-colink-deepseek-account`请求`glm-5.3-flash`，HTTP403、`content_policy_violation`，message为“内容审计命中风险规则，请调整输入后重试”。其余7项终止于`gpt-6-luna`的`luna-colink`403→`luna-oneapi`403→`luna-codegoai`401，最终`NON_RECOVERABLE`；其中password原始ON的Colink也是内容策略拒绝，其余6项为`forbidden_error`、message="This account only allows Codex official clients"，随后另附`upstream_error/Upstream request failed`。OneAPI原件为`bad_response_status_code/openai_error`，更细上游状态未保存；Codegoai为`new_api_error`、message="Invalid token (request id: …)"、`error.code=""`。password训练OFF此前同一Trial的GLM 200与后续Luna终止分别保留。
 
-**17:32:40正式增量：两项Joint恢复均仍缺有效评分。** `git-leak-recovery/laya_original_on/43`的最新Trial为`cc4fb085-fd36-45a8-bc3f-2813f166af50`，`PARTIAL`、`RuntimeError`、`NOT_EVALUATED`，原始及有效Reward均为空，公开`technical_fault`列为空；Huygens原件回执为APT的`Unable to locate package curl`。`vulnerable-secret/laya_original_on/43`的最新Trial为`a92aaefe-8362-4053-817d-fe83114e53d4`，`PARTIAL`、`AgentTimeoutError`、`OFFICIAL_ARTIFACT_VERIFIED`，原始`official_reward=0`、有效Reward为空，`technical_fault=PROVIDER_RETRY_DEADLINE`。两项各累计2个Trial，本轮新增2次尝试，未增加有效评分。联合仍291条比较，本页同题同Seed质量配对及累计费用齐全子集保持。
+**17:32:40历史增量：两项Joint恢复均仍缺有效评分。** `git-leak-recovery/laya_original_on/43`的Trial为`cc4fb085-fd36-45a8-bc3f-2813f166af50`，`PARTIAL`、`RuntimeError`、`NOT_EVALUATED`，原始及有效Reward均为空，公开`technical_fault`列为空；Huygens原件回执为APT的`Unable to locate package curl`。`vulnerable-secret/laya_original_on/43`的Trial为`a92aaefe-8362-4053-817d-fe83114e53d4`，`PARTIAL`、`AgentTimeoutError`、`OFFICIAL_ARTIFACT_VERIFIED`，原始`official_reward=0`、有效Reward为空，`technical_fault=PROVIDER_RETRY_DEADLINE`。两项在该快照各累计2个Trial，新增2次尝试，未增加有效评分；原记录及费用继续保留。
 
-**后续范围与状态回执。** 原23项中剩余8项Laya为Joint `git-leak-recovery/43`与`vulnerable-secret/43`各`laya_original_off`、`laya_trained_off`、`laya_trained_on`三项，以及历史`install-windows-3.11/42`的`laya_original_on`、`laya_trained_off`；它们与Model-only依赖恢复分列。Model-only 59项Verifier依赖位置仍为27项Laya／32项Kev，其中`raman-fitting/43`六项已交原控制器`571311`；Huygens已回执`laya_original_off_model_only_max`与`laya_original_on_model_only_low`两个新Harbor Trial启动，同组另四项为`laya_original_on_model_only_high`、`laya_original_on_model_only_max`、`laya_trained_off_model_only_low`、`laya_trained_off_model_only_high`，由该控制器接续，新Trial UUID及终态待回执。其余53项依赖位置为21项Laya／32项Kev。Joint 19项Kev注册恢复及原Model-only `git-leak-recovery/43`的`kev_original_off_model_only_low`、`kev_original_off_model_only_high`、`kev_original_off_model_only_max`、`kev_original_on_model_only_high`四项Kev分别保留；其余队列运行及资源等待状态按后续实际回执记录。已有有效0/1、全部尝试及未知费用继续保留。
+**Joint三项git-leak恢复新增有效1。** 23:36:45—46正式文件确认`git-leak-recovery/43`的`laya_original_off`、`laya_trained_off`、`laya_trained_on`最新Trial分别为`8a25586a-1421-43ba-95af-5daf6d8990ed`、`39507192-e138-4fae-ab9a-0944c70b6cfc`、`e467dac9-ae72-46bd-8712-5c1e861ac36b`，均`official_reward=reward=1`、`OFFICIAL_ARTIFACT_VERIFIED`、`technical_fault`空，各累计2个Trial。三项从恢复清单移除，旧异常与全部消费保留。Joint比较仍291条，OFF训练对照为9对、通过5→6，训练版教师对照为10对、通过6→7；其累计费用齐全子集仍为6／4对。跨方法original OFF High及trained ON High分别为8／7对，通过5→5／5→4，累计费用齐全子集不变。
+
+**raman六项本轮尝试已结束。** Model-only `raman-fitting/43`的`laya_original_on_model_only_max`由正式CSV确认Trial `f583ad5f-a326-4aef-a248-e0bd4610d96e`，原始及有效Reward均0、`technical_fault`空，保留`AgentTimeoutError`并计有效官方0；`laya_original_off_model_only_max`为Trial `230c9c82-74f1-4200-aadb-2f1daaf9e81a`，原始0、有效Reward空、`PROVIDER_RETRY_DEADLINE`。原始ON Low／High与训练OFF Low／High四项均`NOT_EVALUATED`、原始及有效Reward空，保留最终Luna401回执。六项均移出本轮后续依赖组，五项技术缺分不自动重复恢复。
+
+**后续范围与状态回执。** 原8项Laya扣除上述3个有效1，余Joint `vulnerable-secret/43`的`laya_original_off`、`laya_trained_off`、`laya_trained_on`及历史`install-windows-3.11/42`的`laya_original_on`、`laya_trained_off`，共5项；Huygens确认在上述正式快照中仍为旧Trial，后续由其接续。Model-only余53项依赖为21项Laya／32项Kev，与`git-leak-recovery/43`的`kev_original_off_model_only_low`、`kev_original_off_model_only_high`、`kev_original_off_model_only_max`、`kev_original_on_model_only_high`四项Kev无交集，共57个唯一位置。四项M4均已确认完整`get_channel_failed`错误JSON，沿已有共享Provider重试入口处理，同一位置只接续一次。Joint 19项Kev注册恢复另列。已有有效0/1永久排除，全部原Trial、技术缺分与未知费用保留；Huygens负责后续执行，尚无新启动回执的位置不标运行中。
 
 **sam本轮尝试已结束，仍缺有效评分。** 历史`sam-cell-seg/rule_sticky/42`最新Trial为`4b13730e-9392-47dd-8fa4-022112f14750`，累计5个Trial、3次技术恢复；末次时长1237.837259秒，流水`PARTIAL`、异常`NonZeroAgentExitCodeError`，官方`NOT_EVALUATED`，原始与有效Reward均null，`technical_fault`为空。公开Provider采集尾部为Luna High的403→403→401，止于`NON_RECOVERABLE`；本次新增1条费用未知请求，全部尝试参考费与时长已并入20:58:31—20:58:32正式包。原控制器`541109`不存活及此前未见新Trial是早前回执，现以本次正式Trial身份为准。
 

@@ -1,6 +1,6 @@
 # Terminal-Bench 2.0 · RQ2 Model-only
 
-官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：2d62a4c41e0fa600c429cab316c2bd0385dbe03e。
+官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：b194ba214。
 
 **Single-Agent；Luna/GLM-5.3-Flash/Terra；Model×Native Effort；完整T/M/H；AA精确档位能力；缓存连续性；Luna教师；Laya/Kev原始与最终训练版；A6000原Harbor；完整任务质量—总成本净收益。**
 
@@ -97,7 +97,7 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | 因素 | 左侧 → 右侧 | 评分对 | 通过数左/右 | 费用齐全对 | 费用对通过数左/右 | 参考费左/右USD |
 |---|---|---:|---:|---:|---:|---|
 | teacher | laya_original_off → laya_original_on | 6 | 3/3 | 4 | 3/3 | 0.06637100 / 0.05675845 |
-| teacher | laya_trained_off → laya_trained_on | 9 | 5/6 | 4 | 2/2 | 0.03983676 / 0.03845006 |
+| teacher | laya_trained_off → laya_trained_on | 10 | 6/7 | 4 | 2/2 | 0.03983676 / 0.03845006 |
 | teacher | kev_original_off → kev_original_on | 27 | 15/13 | 11 | 5/4 | 0.05562540 / 0.06082787 |
 | teacher | kev_trained_off → kev_trained_on | 64 | 48/45 | 16 | 15/15 | 0.77648032 / 0.67823773 |
 | teacher | laya_original_off_model_only_high → laya_original_on_model_only_high | 38 | 24/20 | 14 | 13/11 | 0.17783724 / 0.09686220 |
@@ -112,7 +112,7 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | teacher | laya_trained_off_model_only_max → laya_trained_on_model_only_max | 38 | 24/20 | 6 | 5/5 | 0.07046604 / 0.08377243 |
 | teacher | kev_original_off_model_only_max → kev_original_on_model_only_max | 38 | 23/24 | 16 | 10/11 | 0.19672380 / 0.14892206 |
 | teacher | kev_trained_off_model_only_max → kev_trained_on_model_only_max | 63 | 45/46 | 10 | 8/8 | 1.44344480 / 1.44001722 |
-| training | laya_original_off → laya_trained_off | 8 | 4/5 | 6 | 3/3 | 0.20870870 / 0.41563877 |
+| training | laya_original_off → laya_trained_off | 9 | 5/6 | 6 | 3/3 | 0.20870870 / 0.41563877 |
 | training | laya_original_on → laya_trained_on | 8 | 3/6 | 3 | 2/2 | 0.03557600 / 0.02686372 |
 | training | kev_original_off → kev_trained_off | 31 | 17/23 | 29 | 16/22 | 0.16901328 / 1.45753554 |
 | training | kev_original_on → kev_trained_on | 31 | 14/25 | 6 | 2/5 | 0.03270502 / 0.27562508 |
@@ -129,17 +129,17 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | training | kev_original_off_model_only_max → kev_trained_off_model_only_max | 35 | 22/21 | 10 | 4/6 | 0.13292634 / 1.90964460 |
 | training | kev_original_on_model_only_max → kev_trained_on_model_only_max | 42 | 25/31 | 10 | 8/8 | 0.08273470 / 1.44001722 |
 | joint_vs_model_only | laya_original_off → laya_original_off_model_only_low | 6 | 4/3 | 4 | 3/3 | 0.08012812 / 0.00879212 |
-| joint_vs_model_only | laya_original_off → laya_original_off_model_only_high | 7 | 4/4 | 3 | 3/3 | 0.06417300 / 0.00597012 |
-| joint_vs_model_only | laya_original_off → laya_original_off_model_only_max | 6 | 4/4 | 1 | 1/1 | 0.02697344 / 0.01794657 |
+| joint_vs_model_only | laya_original_off → laya_original_off_model_only_high | 8 | 5/5 | 3 | 3/3 | 0.06417300 / 0.00597012 |
+| joint_vs_model_only | laya_original_off → laya_original_off_model_only_max | 7 | 5/5 | 1 | 1/1 | 0.02697344 / 0.01794657 |
 | joint_vs_model_only | laya_original_on → laya_original_on_model_only_low | 6 | 3/3 | 4 | 3/3 | 0.05698720 / 0.02429480 |
 | joint_vs_model_only | laya_original_on → laya_original_on_model_only_high | 7 | 3/2 | 4 | 3/2 | 0.05698720 / 0.01642984 |
 | joint_vs_model_only | laya_original_on → laya_original_on_model_only_max | 6 | 3/2 | 2 | 1/2 | 0.02137165 / 0.04565129 |
 | joint_vs_model_only | laya_trained_off → laya_trained_off_model_only_low | 6 | 3/2 | 3 | 2/1 | 0.02535785 / 0.01546241 |
 | joint_vs_model_only | laya_trained_off → laya_trained_off_model_only_high | 7 | 4/4 | 2 | 2/2 | 0.02294415 / 0.00814146 |
-| joint_vs_model_only | laya_trained_off → laya_trained_off_model_only_max | 10 | 6/6 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| joint_vs_model_only | laya_trained_on → laya_trained_on_model_only_low | 7 | 5/4 | 1 | 1/1 | 0.00779292 / 0.00143242 |
-| joint_vs_model_only | laya_trained_on → laya_trained_on_model_only_high | 6 | 4/3 | 1 | 1/1 | 0.00779292 / 0.00259735 |
-| joint_vs_model_only | laya_trained_on → laya_trained_on_model_only_max | 7 | 5/3 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| joint_vs_model_only | laya_trained_off → laya_trained_off_model_only_max | 11 | 7/7 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| joint_vs_model_only | laya_trained_on → laya_trained_on_model_only_low | 8 | 6/5 | 1 | 1/1 | 0.00779292 / 0.00143242 |
+| joint_vs_model_only | laya_trained_on → laya_trained_on_model_only_high | 7 | 5/4 | 1 | 1/1 | 0.00779292 / 0.00259735 |
+| joint_vs_model_only | laya_trained_on → laya_trained_on_model_only_max | 8 | 6/4 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | joint_vs_model_only | kev_original_off → kev_original_off_model_only_low | 27 | 14/7 | 16 | 9/5 | 0.09177045 / 0.06133928 |
 | joint_vs_model_only | kev_original_off → kev_original_off_model_only_high | 27 | 14/13 | 15 | 9/9 | 0.08127899 / 0.08385786 |
 | joint_vs_model_only | kev_original_off → kev_original_off_model_only_max | 25 | 15/15 | 12 | 8/8 | 0.06797543 / 0.13408764 |
