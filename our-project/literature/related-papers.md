@@ -25,6 +25,7 @@
 | [FrugalGPT: How to Use Large Language Models While Reducing Cost](https://arxiv.org/abs/2305.05176) | 2023-05 / 论文 | 级联与模型组合 | 通过模型级联、提示优化和选择器降低调用费用 | 说明成本感知路由已有成熟主线；你的差异要落在任务完成成本和轨迹预测，而不是再做一个普通选择器 |
 | [RouteLLM: Learning to Route LLMs with Preference Data](https://arxiv.org/abs/2406.18665) | 2024-06 / 论文 | 偏好驱动路由 | 用人类偏好数据训练路由器，在质量与费用之间切换模型 | 代表偏好/质量信号路由；没有显式建模调用次数、失败重试和任务总成本 |
 | [Route-to-Reason: Efficient LLM Routing for Reasoning Tasks](https://arxiv.org/html/2505.19435v1) | 2025-05 / arXiv | 模型与推理策略选择 | 联合选择模型和推理策略，面向推理任务控制成本与效果 | 与“模型 × 推理档位”直接相关；你的工作需要进一步证明任务级轨迹成本是额外且必要的信号 |
+| [Prompt-Induced Waste in Coding Agents: Reasoning, Effort, Harness Design, and End-to-End Cost](https://arxiv.org/abs/2608.01347v6) | 2026-09 / arXiv v6 | 编码 Agent 的提示、推理投入与 Harness 成本 | 在 24 个任务上比较模型、effort、prompt 与 Harness，报告成功和每成功任务成本 | **重要边界证据**：effort 的收益受模型、任务、提示和 Harness 交互影响；论文未评估模型路由器。共享库 `L0355/v01`（93/S；[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/c9d66f777987cf574415b20725ddd221b2ffbe0e/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0355_Prompt-Induced_Waste_arxiv-v6.pdf)；[arXiv v6](https://arxiv.org/abs/2608.01347v6)）。 |
 | [TRACE-Router](https://arxiv.org/abs/2607.22465) | 2026-07 / arXiv | 任务级在线路由 | admission 时 contextual UCB 选模型并 pin 整条轨迹；延迟 reward=(acc, latency) | **任务级粒度最近邻**；不做事前成功/token/$ 预测，无 effort 轴，质量以标量化偏好表达 |
 | [SWE-Router](https://arxiv.org/abs/2607.00053) | 2026-06 / arXiv | SWE Agent | 弱模型跑 K 步后按部分轨迹 continue/escalate；Route-AUC 0.780 | 非 k=0 事前；c_i 视为常数；Table 1 显示更强模型 $/success 更高（与“成本反转”方向相反的证据） |
 | [TACIT-Switch](https://arxiv.org/abs/2608.27911) | 2026-08 / arXiv | 多环境 Agent | 自适应时点一次性 cheap→strong handoff；max 成功 s.t. 预算 | 约束方向与“质量约束下最小成本”对偶；需 teacher 删失标注 |
@@ -84,6 +85,12 @@ ScienceWorld test 的平均分为 53.8±3.2，GPT-5 为 48.4±2.1；整组评测
 实验用 Qwen2.5-1.5B 路由器在 GPT-4.1 mini/GPT-4.1 间逐步选模，含 SciWorld、ALFWorld 与 AppWorld 三个环境；AppWorld 为主要交互式编码环境，105/168 train/test、40 步上限。三随机种子和超参见 Appendix D；Figures 1–5、Table 1 及 Table 3 已对照原文（PDF pp.6–8、11–16）。
 
 结果已占据“Agent 内逐步模型路由 + per-task 预算”方向，不能将逐步选模作为本文首创。论文的预算动作为二元 Model，没有原生 Effort 或 KV 动作；费用依公开价且不含路由器调用，延迟为吞吐估算；作者称代码将在录用后发布，当前没有可确认的仓库、commit、许可证或本地适配。统一记录为 `L0306/v01`（90/S；[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/c019ef0479c214cd1f1fa10dd7fb1e1cffaff6af/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0306_BAAR_arxiv-v1.pdf)；[arXiv v1 PDF](https://arxiv.org/pdf/2602.21227v1)）。
+
+## Prompt-Induced Waste in Coding Agents arXiv v6 正文证据
+
+论文对 24 个确定性编码任务、6 个开放模型和 Sonnet 5、18 种 prompt 变体开展 4,644 次有效核心实验，并以盲标注分析执行轨迹。多方法提示在六个开放模型上提高 reasoning 使用量 2.4–7.4 倍，却未带来可信成功率增益；Claude Code 的固定前缀成本是 PI.DEV 的 12–15 倍，单位成功费用差距为 5–30 倍，且同一 effort 控制器的结果随 Harness 改变。附录 N 的 25 题硬任务中，Opus 5 low/high/xhigh 的每成功任务费用为 $0.75/$1.89/$3.62，Sonnet 5 为 $1.76/$2.32/$3.00；xhigh 与 low 的差异经多重比较调整后不显著。
+
+论文 §8 的自适应控制器只是后续提案，本文没有评估路由；主数据集仅 24 个任务且每题不超过 4 个文件。该工作已提供 effort、Harness 与任务级费用的实证边界，不能将这些变量或“effort 对不同任务的收益不同”表述为新发现；它也没有覆盖 admission 前的候选模型×effort 预测与选择。共享库 `L0355/v01`（93/S；[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/c9d66f777987cf574415b20725ddd221b2ffbe0e/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0355_Prompt-Induced_Waste_arxiv-v6.pdf)；[arXiv v6](https://arxiv.org/abs/2608.01347v6)）。
 
 ## Agent-as-a-Router arXiv v3 正文证据
 

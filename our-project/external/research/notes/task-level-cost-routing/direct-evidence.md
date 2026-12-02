@@ -30,3 +30,7 @@
 - CASTER 的正确 arXiv 编号是 `2601.19793`；`2602.19793` 对应材料学论文，已从本地库移除。
 - `inphotoo/earlyeval` 的当前 README 实际展示 RouterBench 内容，因此没有把它列为 EarlyEval 的官方代码实现。
 - 论文 PDF 已下载并完成文件类型核对；逐条方法结论仍应在写论文时回到对应页码复读，不把题名或摘要当作方法证明。
+
+## 邻接的 effort 与 Harness 成本实证
+
+**Prompt-Induced Waste in Coding Agents**（arXiv v6；统一库 `L0355/v01`，93/S）以 24 个确定性编码任务、6 个开放模型和 Sonnet 5、18 种 prompt 变体开展 4,644 次有效核心实验。结果显示，effort 增加与否对成功和每成功任务成本的影响会随模型、任务、prompt 与 Harness 改变；§8 的自适应控制器未在本文评估。该文提供编码 Agent 成本实测，不属于路由方法，不能用于证明 admission 前预测有效。[arXiv v6](https://arxiv.org/abs/2608.01347v6)；[统一库正文 PDF](https://github.com/sxyq/Project-Code-Generation/blob/c9d66f777987cf574415b20725ddd221b2ffbe0e/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0355_Prompt-Induced_Waste_arxiv-v6.pdf)。

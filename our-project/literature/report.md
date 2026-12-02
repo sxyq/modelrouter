@@ -3,6 +3,10 @@
 > Generated 2026-09-15 · depth: deep · 检索覆盖 arXiv/会议页/官方仓库/厂商一手页 · workspace: research/task-level-cost-routing/
 > 证据分级约定：**[论文写明]** = 原文可直接引用；**[推断]** = 基于多篇原文的综合判断；**[厂商]** = 非同行评审一手测量。
 
+## 后续文献边界增补（2026-12-03）
+
+[Prompt-Induced Waste in Coding Agents](https://arxiv.org/abs/2608.01347v6)（L0355/v01，93/S）已报告编码 Agent 中模型、effort、prompt、Harness 与每成功任务费用的交互证据；本文未评估路由器，其 §8 自适应控制器只是提案。相关结论与对照已并入 §1、§2 和 §15，原始检索日期与历史判断保留。
+
 ---
 
 ## 一页结论（先读这里）
@@ -76,7 +80,7 @@ F7 精读 TRACE / TwinRouterBench / EarlyEval / SWE-Router / TACIT / UniScale / 
 
 **回答 Q1**：查询级已充分研究；Agent 运行时路由高度拥挤但目标函数与决策时点仍分散；**ex-ante 任务级成本预测路由未被充分研究，但窗口在收窄**。
 
-**回答 Q2**：单次价 vs 任务完成总成本的**系统性学术测量**（反转率 + CI + 多模型对 + 多任务集）尚未见；已有证据是分散的：RouterBench 2–5× 成本差 [21]、Switchcraft“名义更便宜模型因 reasoning token 总成本更高”[24]、Together DeepSWE solves/$ 反转 [厂商,25]、SWE-Router Table 1 反而显示更强更贵且 $/success 更高 [1]、AgentOpt 显示更便宜组合可 matched accuracy [26]。**方向不一致，正说明需要系统测量。**
+**回答 Q2**：L0355 已按模型、effort、prompt 与 Harness 报告编码 Agent 的每成功任务费用；它没有计算标价排序反转率或评估路由策略。覆盖多个模型对、多任务集并提供反转率区间的系统研究仍待补。其他边界证据包括 RouterBench 的 2–5× 成本差 [21]、Switchcraft 对 reasoning token 费用的分析 [24]、Together DeepSWE 的 solves/$ 结果 [厂商,25]、SWE-Router 中更强模型的 $/success 反向结果 [1]、AgentOpt 的等精度节省 [26]。方向不一致，支持开展系统测量。
 
 **回答 Q3**：同时预测成功 + 调用数 + token + 失败重试 + 质量的**任务级**预测器未见完整方案。最接近：RTR 预测 performance + token（query 级、模型×策略）[27]；ZIP-RC 联合预测 reward 与 remaining length（单模型 TTS）[9]；TACIT 预测“可救概率×进度”（在线 handoff）[4]；BAGEN 做预算区间 [13]。
 
@@ -103,12 +107,12 @@ flowchart LR
 |---|---|---|
 | 单次价格不能代表 Agent 任务最终费用 | **已多次出现** [论文写明/厂商] | Switchcraft：更便宜模型可因 reasoning token 总成本更高 [24]；FrugalGPT cascade 累计花费 [17]；TwinRouterBench failure-aware 记账（失败轨迹 charge 全成本）[2]；OpenRouter 表中 max 档有时更便宜 [厂商,28] |
 | 任务级总成本应同时考虑成功率与执行代价 | **部分已写** | TACIT max 成功 s.t. 预算 [4]；SWE-Router r̂−λc [1]；WISERouter workload 预算 MAB [29]；RouteLLM CPT [19]——但“success-adjusted 单位成本”作为**主指标系统报告**仍少见 |
-| 更强但更贵的模型可能每成功任务成本更低 | **厂商有、学术无系统反转表；且存在反向证据** | Together DeepSWE：Pro $0.24/rollout vs Sol $8.37，260 solves/$100 vs 9，pass@4 也更高 [厂商,25]；OpenAI：GPT-5 vs o3(high) token−22%、tool calls−45% 且分更高 [厂商,30]。反向：SWE-Router Table 1 更强模型 $/success 更高 [1]；AgentOpt 更便宜可追平精度省 32× [26] |
+| 更强但更贵的模型可能每成功任务成本更低 | **学术与厂商已有条件性实测；尚无大规模反转率报告** | L0355 比较多个模型/effort/Harness 的每成功任务成本，但未把标价排序反转率作为目标；Together DeepSWE 报告 solves/$ [厂商,25]。反向结果见 SWE-Router Table 1 [1]，AgentOpt 报告更便宜方案可匹配精度 [26] |
 | 模型选择应考虑调用次数、重试与推理 token | **步级/失败后已做；ex-ante 联合预测未做** | SWE-Router 计 K 步探索成本 [1]；Early-Abort/CodeRescue/自升级线 [31,32]；RTR 预测 token [27] |
 | 任务难度会改变模型间成本排序 | **查询级已证；任务级反转率未测** | Hybrid LLM：~20% 例上 13B 反超 GPT-3.5 [20]；test-time compute 按难度分配 [33]；DSC 按难度调采样数 [34] |
 | 路由器可提前预测不同模型完成任务的总成本 | **能力证据偏负，方法空白** | 自预测 token r≤0.39、30× 方差 [12]；BAGEN 区间覆盖 47% [13]；**未见** per-(model,effort) 任务级事前成本预测器的系统工作 [推断] |
 
-**结论**：六条“新意候选”里，前五条都已有不同程度覆盖；第六条+组合协议是贡献位。论文不能写成“我们发现更贵模型其实更便宜”，应写成：
+**结论**：effort 与 Harness 对编码 Agent 成本和成功的影响已有 L0355 实测。论文不能把这些变量的引入或条件差异写成新发现；贡献须落在明确的事前预测/选择协议及其独立效果，并报告成本排序与结果之间的系统关系。
 
 > 在受控协议下**测量**任务级成本排序与反转，**证明** ex-ante 联合预测在质量约束下能否逼近 oracle 选择，并给出可复现基准。
 
@@ -457,6 +461,7 @@ def route(x):
 | 17 | [BudgetMLAgent](https://arxiv.org/abs/2411.07464) | 2024 | ML 工程 agent | 整 run | 任务 | 级联/专家 | 否 | **$/run** | 级联 | GPT-4/Gemini 等 | $/run+成功 | $0.93→$0.05 且成功率升 | 学术任务级 $ | 组合非预测器 | 基准较旧 |
 | 18 | [Together DeepSWE](https://www.together.ai/blog/deepseek-v4-pro-0813-vs-gpt-5-6-sol-on-deepswe-cost-coding-and-routing) | 厂商 | DeepSWE | rollout/task | — | 测试套件升级 | — | **$/task, solves/$100** | 级联 | 2 | solves/$ | 便宜 35×/rollout；级联 83%@$3.35 | 任务级反转数字 | 无 CI；厂商自测 | 非论文 |
 | 19 | [RouteGuard](https://arxiv.org/abs/2608.07583) | 2026 | 路由评测 | 部署级认证 | 结果×信号矩阵 | πΔ_E | — | 低 | — | 多 advisor | 认证 bracket | AUC≠增益 | 评测协议 | 非选模算法 | accuracy-only |
+| 20 | [Prompt-Induced Waste in Coding Agents](https://arxiv.org/abs/2608.01347v6) | Weinberger & Hozez 2026 | 编码 Agent | prompt/effort/Harness 条件比较 | 配置因素与任务条件 | 否 | 不预测；记录实际调用和使用量 | 是；含 $/resolved | 否 | 6 个开放模型 + Sonnet 5 | 成功、成本、单位成功费用 | effort 与 Harness 效应因模型和任务而异 | Agent effort/Harness 费用实测 | 没有模型路由或事前配置预测 | 24 个核心任务；自适应控制器未评估 |
 
 ### 最直接相关 5 篇（深读）
 
@@ -523,6 +528,7 @@ TRACE-Router、TwinRouterBench、SWE-Router、TACIT-Switch、Route-to-Reason（+
 44. OpenAI reasoning effort 文档 — https://platform.openai.com/docs/guides/reasoning  
 45. InfraMind — https://arxiv.org/abs/2606.11440  
 46. MASS — https://arxiv.org/abs/2502.02533  
+47. Prompt-Induced Waste in Coding Agents — https://arxiv.org/abs/2608.01347v6
 
 访问日：2026-09-15。厂商来源已在正文标注。
 
