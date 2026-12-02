@@ -2,6 +2,10 @@
 
 `our-project/` 汇集项目代码、数据规范、真实实验结果和科研文档。当前研究以单 Agent 执行中的模型×Provider 原生档位联合选择为中心；完整任务仍由原 Harbor、Mini-SWE 与 Evaluator 链路执行。
 
+## 统一文献入口
+
+题录、PDF 版本与逐篇原文证据共用 Project-Code-Generation v2 文献根：[固定 v2 commit 的管理规则](https://github.com/sxyq/Project-Code-Generation/tree/c35e4c8571/论文与汇报/参考文献)。按 `library_id/version_id` 执行 `python3 scripts/literature.py L0064 v01` 可返回指定本机 PDF 路径；可用 `LITERATURE_ROOT` 指定本机根目录。不复制整库；本项目仅保留合并后仍有独立用途的相关工作论述与开源实现来源。
+
 ## 当前研究入口
 
 - [项目现状](planning/PROJECT_STATUS.md)：最新真实执行、训练状态和仍缺结果。
@@ -37,7 +41,7 @@ AA沿现有TTL自动更新、force刷新、STALE和同批固定snapshot_id机制
 | `results/training/`、`serving/` | 参数版本、训练指标、恢复、Serving运行事实 |
 | `results/benchmark/`、`benchmarks/`、`baselines/`、`agent_trials/` | 任务进度入口、历史图表及原比较记录；性质按各README/原报告 |
 | `planning/` | 四份现行规划及早期历史方案 |
-| `literature/`、`external/` | 文献笔记、第三方来源、Benchmark登记及论文素材 |
+| `literature/`、`external/` | 待归并的路由研究论述、第三方项目登记及展示素材；题录、论文版本与逐篇证据统一入口见上 |
 | `docs/` | 历史架构与运行资料；过时Docker文档合并到`docs/operations/legacy/` |
 | `dashboard/`、`汇报/` | 现有看板、组会资料及展示素材 |
 | `.runtime/`、`code/.runtime/` | 本地依赖和运行数据，保持私有原位置 |
