@@ -1,0 +1,6 @@
+group_id,type,members,scale,recoverable_gib,evidence,action
+Q01,EXACT_SHA256,runs/MR-ALLDATA-PREP-20261011/by_variable/Agent_Coordination.jsonl | Provider_Availability.jsonl,991.7 MB × 2,0.92,"两个文件 sha256 完全相同（c0d24a0d1c37…），6,400,996 行逐行一致",删除 Provider_Availability.jsonl，保留另一份并改名登记
+Q02,SAME_RECORD_SET,quality_grading | quality_grading_v2 | quality_grading_v2_1/by_source,13.6M / 13.6M / 13.6M 行,0.89,三个版本 by_source 逐文件行数相同，仅分级字段不同,保留 v2_1，删除 v1/v2
+Q03,SAME_RECORD_SET,quality_grading_v2_1/level4 | level4_legacy_backup,"561,718 行 × 2",0.15,TIME-001 两视图行数相同，后者为备份视图,确认后删除 legacy_backup
+Q04,VIEW_REPLICATION,by_variable 8 文件,"34,328,393 行 vs by_source 6,821,948 行",4.23,同一记录按 5 个变量重复索引，每行仅 195 B 指针,压缩保留（不删，因变量归属规则未落盘）
+Q05,SUBSET,.cache/huggingface/hub/datasets--* vs data/公开数据/原始数据,6.17 GiB vs 16.75 GiB,0.0,HF 缓存是下载源，data/ 为解压/清洗副本；是否可删取决于能否重下,HOLD：先补下载清单与哈希

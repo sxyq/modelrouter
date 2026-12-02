@@ -1,0 +1,68 @@
+{
+ "scope": "非 checkpoint 资产；不含 ai-serving/models（269.3 GiB 永久冻结）",
+ "measured": {
+  "docker_images_reclaimable_gb": 119.5,
+  "docker_qcow2_gib": 196.8,
+  "benchmark_total_gib": 45.55,
+  "verifier_gib": 31.39,
+  "data_gib": 23.26,
+  "pcg_gib": 14.46,
+  "alldata_gib": 7.83,
+  "codellama_venv_gib": 7.52,
+  "hf_gib": 6.19,
+  "serving_tmp_gib": 4.08,
+  "trash_gib": 1.25,
+  "pip_gib": 0.51
+ },
+ "scenarios": {
+  "E1_zero_risk": {
+   "gib": 17.51,
+   "items": [
+    "回收站",
+    "pip",
+    "codellama venv",
+    "HF 数据集",
+    "serving tmp 非模型",
+    "分级 v1/v2",
+    "by_variable 重复文件"
+   ]
+  },
+  "E2_plus_compression": {
+   "gib": 27.6,
+   "items": [
+    "E1",
+    "MR-ALLDATA 索引压缩",
+    "清洗数据压缩"
+   ]
+  },
+  "E3_plus_benchmark_archive": {
+   "gib": 50.1,
+   "items": [
+    "E2",
+    "3 个历史批次的 .private 打包压缩"
+   ]
+  },
+  "E4_plus_verifier_and_raw": {
+   "gib": 94.84,
+   "items": [
+    "E3",
+    "verifier 缓存",
+    "原始公开数据压缩"
+   ]
+  },
+  "E5_plus_docker_shrink": {
+   "gib": "194.8–234.8",
+   "items": [
+    "E4",
+    "Docker 停机 shrink（宿主 100–140 GiB，估算）"
+   ]
+  }
+ },
+ "excluded": [
+  "ai-serving/models 269.3 GiB",
+  "PCG 14.46 GiB（活跃）",
+  "benchmark 20261112-v9-model-only 20.13 GiB（运行中）",
+  "serving_tmp models 3.63 GiB（模型权重）"
+ ],
+ "notes": "E5 的 Docker 部分为宿主机可释放估算；VM 内 119.5 GB 回收不等于宿主立即释放，因 qemu 未启用 discard。"
+}

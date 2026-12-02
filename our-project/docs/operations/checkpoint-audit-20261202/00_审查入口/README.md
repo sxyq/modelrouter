@@ -103,3 +103,13 @@ ModelRouter 现存**实体训练权重只有 38.57 GiB / 43 个实体**，不是
 - 执行白名单只认 `19_清理方向纠正与最终Checkpoint精简/` 下的三个文件。
 
 详见 `../19_清理方向纠正与最终Checkpoint精简/README.md`。
+
+## 11. 非 Checkpoint 资产（2026-12-03）
+
+新增 `20_非Checkpoint资产清理执行方案/`，覆盖 Docker VM、Benchmark、Verifier 缓存、数据集、PCG、
+MR-ALLDATA-PREP、虚拟环境、HF 缓存、serving tmp、回收站。
+
+- 零风险可释放 **17.51 GiB**，含压缩 **27.60 GiB**，含 benchmark 归档 **50.10 GiB**，含 verifier **94.84 GiB**；
+- Docker 宿主回收需停机 shrink，估算 100–140 GiB；
+- `ai-serving/models` 269.3 GiB 永久排除；
+- 采样时 `20261112-v9-model-only` benchmark 正在运行，相关资产已排除。

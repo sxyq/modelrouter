@@ -1,0 +1,21 @@
+asset_id,group,path,allocated_gib,files,category,decision,detail,rebuild
+A01,Docker,.runtime/docker-vm/docker.qcow2 + 99 images,196.8,101,RUNTIME_ENV,DELETE_UNUSED_IMAGES_THEN_SHRINK,89 个 alexgshaw 公共任务镜像可重新拉取；4 个 swerebenchv2 固定 commit；6 个 modelrouter 自建镜像保留。VM 内可回收 119.5 GB，宿主机需停机 shrink。,docker pull <repo>@<digest>（公共镜像）；自建镜像无 Dockerfile 记录，标 HOLD
+A02,Benchmark,benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only,20.126,0,RESULT_ACTIVE,KEEP_ACTIVE,正在运行的 benchmark（PID 995549，已 1h+，controller.log 持续写入）,不可重建（正在生成）
+A03,Benchmark,.../20261108-v9-rq1-glm,18.817,0,RESULT_HISTORICAL,ARCHIVE_PRIVATE_THEN_COMPRESS,正式 RQ1 seed42 批次；.private 19 GiB（轨迹/事件流），metrics 仅 54 MB,不可重建；metrics 原样保留，.private 打包为 tar.zst
+A04,Benchmark,.../20261112-v9-joint-paired,6.798,0,RESULT_HISTORICAL,ARCHIVE_PRIVATE_THEN_COMPRESS,配对实验批次；.private 6.7 GiB，metrics 23 MB,不可重建；同上
+A05,Benchmark,.../20261111-v9-joint-followup,0.203,0,RESULT_HISTORICAL,ARCHIVE_PRIVATE_THEN_COMPRESS,补跑批次；.private 200 MB,不可重建；同上
+A06,Runtime,.runtime/verifier-dependencies,31.39,163153,CACHE,DELETE_REBUILDABLE,uv 解包缓存（archive-v0 30.99 GiB，含 torch/科学栈 .so）；0 个进程打开，近 3 天 0 文件修改,重跑 verifier 安装流程，uv 从索引重新下载（约 15 GB 网络）
+A07,Data,data/公开数据/原始数据,16.755,790,PUBLIC_RAW,COMPRESS_KEEP,公开数据集原始下载（SWE-smith / Open-SWE / LongMemEval / RouterBench 等）,可重新下载，但需记录 URL + 版本 + sha256；见 rebuild_sources.csv
+A08,Data,data/公开数据/清洗数据,5.962,14,DERIVED_DATA,COMPRESS_KEEP,清洗后轨迹（TRA-001 2.05 GB、TRA-002 2.64 GB 等 14 个文件）,由原始数据 + 清洗脚本重跑（需 20–40 min）
+A09,Project,Project-Code-Generation/实验结果,14.46,47933,RESULT_ACTIVE,KEEP_ACTIVE,"MAAD 4.61 / ArchBench 4.52 / R2ABench 3.21 / 整理 2.12 GiB；2026-12 仍有 11,811 个文件更新",不可重建（实验产物）
+A10,MR-ALLDATA,runs/MR-ALLDATA-PREP-20261011/by_variable,5.285,8,DERIVED_INDEX,DEDUP_AND_COMPRESS,"8 个 195 B/行的索引视图，34,328,393 行 = by_source 的 5.0 倍；其中 2 个文件 sha256 完全相同",由 by_source + 变量归属规则重建（规则未随目录保存 → 压缩保留而非删除）
+A11,MR-ALLDATA,runs/MR-ALLDATA-PREP-20261011/by_source,1.158,17,DERIVED_INDEX,COMPRESS_KEEP,"按来源的主索引，6,821,948 行 × 195 B；指向 data/公开数据 的 (file,line)",由数据清单重建
+A12,MR-ALLDATA,runs/MR-ALLDATA-PREP-20261011/quality_grading,0.547,85,DERIVED_DATA,DELETE_SUPERSEDED,"质量分级 v1；行数 13,643,890 与 v2 完全一致，字段更少",保留 v2_1 覆盖同一批记录
+A13,MR-ALLDATA,runs/MR-ALLDATA-PREP-20261011/quality_grading_v2,0.345,85,DERIVED_DATA,DELETE_SUPERSEDED,质量分级 v2；85 个文件行数与 v1 逐文件相同，被 v2_1 取代,保留 v2_1
+A14,MR-ALLDATA,runs/MR-ALLDATA-PREP-20261011/quality_grading_v2_1,0.491,179,DERIVED_DATA,KEEP,最新分级；179 个文件，含 level4 与 level4_legacy_backup（后者与 level4 行数相同，属备份视图）,—
+A15,Environment,codellama-lora/.venv,7.52,56036,ENV,DELETE_REBUILDABLE,2026-09-22 后再无改动；pip freeze 685 条已归档，pyproject.toml 存在,python -m venv + pip install -r freeze.txt（约 10–20 min）
+A16,Cache,.cache/huggingface/hub,6.19,445,CACHE,DELETE_DATASETS_KEEP_MODELS,6 个数据集缓存 6.17 GiB（SWE-smith 2.0 / routerbench 1.28 / Open-SWE 1.25 / LongMemEval 1.12 …）+ 模型 0.01 GiB,huggingface-cli download <repo> --revision <sha>
+A17,Serving,ai-serving/tmp/sxyq-demo-seedvr/models,3.626,2,MODEL_WEIGHT,PROTECT,SEEDVR2 fp8 3.16 GiB + VAE 0.47 GiB；tmp 中的模型权重，按规则排除清理,重新下载/转换成本高
+A18,Serving,ai-serving/tmp（除 models 与 output）,0.453,1766,TEMP,DELETE_VENV_KEEP_OUTPUT,演示工程 venv / python-packages / pyc（0.15 GiB）+ 11 个 mp4 输出（0.25 GiB，保留）,venv 由 requirements 重建
+A19,Cache,.Trash,1.25,21174,TRASH,DELETE,2026-09 的 image-platform node_modules、旧 generator、旧视频工程,不需要
+A20,Cache,.cache/pip,0.51,417,CACHE,DELETE,pip wheel/http 缓存,自动重新下载

@@ -1,0 +1,10 @@
+candidate_id,asset_id,path,kind,allocated_gib,files,reason,dependency_check,reversible
+D01,A19,.Trash/,dir,1.25,21174,回收站内容，2026-09 遗留,无引用,YES
+D02,A20,.cache/pip/,dir,0.51,417,pip 缓存,自动重建,YES
+D03,A15,codellama-lora/.venv/,dir,7.52,56036,闲置 2 个月，freeze 已归档,无进程/无引用,YES（需 freeze 校验）
+D04,A16,.cache/huggingface/hub/datasets--*,dir,6.17,400,公开数据集缓存,可 hf download 重下,YES（需确认 data/ 已有副本）
+D05,A18,"ai-serving/tmp/sxyq-demo-seedvr/{venv,python-packages}/",dir,0.15,1700,演示 venv 与 pyc,requirements 可重建,YES
+D06,A12,runs/MR-ALLDATA-PREP-20261011/quality_grading/,dir,0.55,85,分级 v1，被 v2_1 取代,行数逐文件一致,YES
+D07,A13,runs/MR-ALLDATA-PREP-20261011/quality_grading_v2/,dir,0.34,85,分级 v2，被 v2_1 取代,行数逐文件一致,YES
+D08,A10,runs/MR-ALLDATA-PREP-20261011/by_variable/Provider_Availability.jsonl,file,0.92,1,与 Agent_Coordination.jsonl sha256 完全相同,重复实体,YES
+D09,A06,.runtime/verifier-dependencies/,dir,31.39,163153,uv 解包缓存，0 进程占用,重跑安装即可重建,YES（需网络 15 GB）

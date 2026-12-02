@@ -1,0 +1,8 @@
+asset_id,source_type,target,version_or_digest,command,estimated_cost
+A01,docker_pull,alexgshaw/<task>:20251031（89 个）,digest 见 docker_images.csv,docker pull <repo>@sha256:<digest>,视镜像大小，10–60 min/个
+A01,image_build,modelrouter-v9-global / modelrouter-v9-joint-*（6 个）,buildah 1.38.1 + ubuntu 22.04；无 Dockerfile 记录,HOLD：需从镜像 history 反推,未知
+A06,uv_cache,verifier-dependencies,.runtime/verifier-dependencies/.lock,重跑 verifier 安装（uv sync）,15–30 min，约 15 GB 下载
+A15,pip_freeze,codellama-lora,14_.../rebuild_evidence/pip_codellama.csv（685 条）+ pyproject.toml,python -m venv .venv && pip install -r freeze.txt,10–20 min
+A16,hf_download,6 datasets,见 hf_repos.csv（含 repo 名）,huggingface-cli download <repo> --revision <sha> --local-dir ...,20–60 min
+A07,public_download,SWE-smith / Open-SWE / LongMemEval / RouterBench / MemoryCraft,data/公开数据/manifest.json,按 manifest 重新拉取并核对 sha256,1–3 h
+A10,rebuild_index,by_variable,无独立映射文件,由 by_source + 变量标注规则重建（规则缺失）,UNKNOWN

@@ -1,0 +1,8 @@
+asset,path,current_gib,method,measured_ratio,projected_gib,save_gib,compatibility
+benchmark/20261108/.private,benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/.private,18.8,tar.zst -3,0.125,2.35,16.45,整目录打包，不改内部文件；metrics 保持原样
+benchmark/20261112-joint-paired/.private,benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/.private,6.7,tar.zst -3,0.125,0.838,5.862,同上
+benchmark/20261111-followup/.private,benchmark/rq1/terminal-bench-2.0/20261111-v9-joint-followup/.private,0.195,tar.zst -3,0.125,0.024,0.171,同上
+MR-ALLDATA/by_variable,runs/MR-ALLDATA-PREP-20261011/by_variable,4.316,zstd -19,0.0247,0.107,4.21,索引文件无程序直读；保留可解压
+MR-ALLDATA/by_source,runs/MR-ALLDATA-PREP-20261011/by_source,1.158,zstd -19,0.025,0.029,1.129,同上
+data/清洗数据,data/公开数据/清洗数据,5.962,zstd -19,0.2027,1.208,4.753,清洗脚本读取需改为 .zst/.gz
+data/原始数据,data/公开数据/原始数据,16.755,zstd -19,0.2027,3.396,13.359,同上；parquet 压缩率不同，已单列

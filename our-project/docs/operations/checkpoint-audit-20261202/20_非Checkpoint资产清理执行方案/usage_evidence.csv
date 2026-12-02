@@ -1,0 +1,21 @@
+asset_id,evidence_type,evidence,observed_at,verdict
+A01,process,docker ps -a = 0 容器；docker system df 显示 101 镜像 / 119.5 GB 可回收,2026-12-03 01:20,无运行容器，但存在排队 benchmark 可能随时拉起镜像
+A02,process,PID 995549 运行 1h04m，持有 controller.log 写句柄；controller.log 持续追加 episode 结果,2026-12-03 01:20,ACTIVE — 禁止清理
+A03,file,最后写入 2026-11-12；metrics/review 已生成；无进程打开,2026-11-12,历史，可归档
+A04,file,最后写入 2026-12-12 批次目录；无进程打开,2026-12,历史，可归档
+A05,file,2026-11-11 补跑，209 MB；无进程打开,2026-11-11,历史，可归档
+A06,lsof,lsof 命中 0；近 3 天修改文件 0 个,2026-12-03,未被当前 benchmark 使用（其使用 benchmark-venv）
+A07,reference,public_sources.py / trajectory_material.py 读取；manifest.json 记录来源,2026-11,数据构建链路依赖，压缩后需改读取
+A08,reference,同上；清洗脚本产物,2026-11,同上
+A09,file,"2026-12 有 11,811 个文件更新；4.79 万文件",2026-12,ACTIVE — 禁止清理
+A10,content,每行仅 195 B 索引；8 文件 34.3M 行 = by_source 5.0×；2 文件 sha256 相同,2026-10,派生索引，可去重+压缩
+A11,content,6.82M 行主索引，指向 data/公开数据,2026-10,派生，可压缩
+A12,content,"85 文件 13,643,890 行，与 v2 逐文件行数相同",2026-10,被 v2_1 取代
+A13,content,"85 文件 13,643,890 行",2026-10,被 v2_1 取代
+A14,content,"179 文件 21,299,654 行；level4 与 level4_legacy_backup 行数相同",2026-10,最新版本，保留
+A15,file,目录 mtime 2026-09-22；无进程引用（grep 0 命中）,2026-09-22,闲置，可重建
+A16,file,hub 下 datasets 6.17 GiB；无近 14 天元数据更新,2026-11,缓存，可重下
+A17,reference,seedvr2_gateway.py 引用 sxyq-demo-seedvr 路径,2026-10,模型权重，保护
+A18,process,seedvr2 服务未运行；mp4 为历史演示输出,2026-10,非模型部分可清
+A19,file,内容为 2026-09 的 node_modules 与旧工程,2026-09,回收站，可清
+A20,file,pip http 缓存,2026-11,可清
