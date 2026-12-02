@@ -1,23 +1,2395 @@
 {
+ "schema": "modelrouter.research_archive/2",
  "checkpoint_id": "KEV-V9-001",
- "decision": "DROP",
+ "run_id": "KEV-V9-001",
+ "model_family": "kev",
+ "architecture": "UNKNOWN",
  "project_relative_path": "runs/KEV-V9-001/checkpoint",
- "run_id": null,
- "protocol_version": null,
- "base_model": null,
- "seed": null,
- "status": null,
- "layers": null,
- "supervision_classes": null,
- "total_eligible_items": null,
- "config": null,
- "rl_agent_config_training": null,
- "history_entry": null,
- "epoch_metrics_present": false,
- "recovery_state_present": false,
- "weights_sha256": "de15fa7137e1af4052ce76546f1bce05a20b9f30a47d5bd689ed32ede9272ff9",
- "weight_file_inventory": "adapter_model.safetensors|head.pt",
- "logical_size_bytes": 135173085,
- "file_count": 15,
- "validation_metrics": {}
+ "decision": "DROP",
+ "identity": {
+  "logical_size_bytes": 135173085,
+  "weights_sha256": "de15fa7137e1af4052ce76546f1bce05a20b9f30a47d5bd689ed32ede9272ff9",
+  "weight_file_inventory": "adapter_model.safetensors|head.pt",
+  "current_retention_status": "UNRECORDED",
+  "validation_protocol": ""
+ },
+ "loadability": null,
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 5202,
+   "sha256": "989b910df3ebd13ade8f07ab5c3e62cf5af6e2e2aa57d64579eabee98e05d3fd",
+   "mtime": 1793301929
+  },
+  {
+   "path": "adapter_config.json",
+   "bytes": 1171,
+   "sha256": "2623b30515a7feee1f14503e57e57a859e97bc9222ffa199ad595264fdc4f945",
+   "mtime": 1793301929
+  },
+  {
+   "path": "adapter_model.safetensors",
+   "bytes": 129924032,
+   "sha256": "78f6f2d76c628ea5d47048c6f24a82e46898fce466370bd9b487ad769da73350",
+   "mtime": 1793301929
+  },
+  {
+   "path": "chat_template.jinja",
+   "bytes": 7756,
+   "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+   "mtime": 1793301929
+  },
+  {
+   "path": "head.pt",
+   "bytes": 5249053,
+   "sha256": "58c79fcbba8d5e33c033c41f9aaeba06a9c54b69d538965aae2543594ba3d465",
+   "mtime": 1793301929
+  },
+  {
+   "path": "tokenizer.json",
+   "bytes": 19989325,
+   "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+   "mtime": 1793301930
+  },
+  {
+   "path": "tokenizer_config.json",
+   "bytes": 1127,
+   "sha256": "171ecbe7ddae98d11840698f7df2b8d5b4722139db0f0620d3bbf429bd656250",
+   "mtime": 1793301929
+  },
+  {
+   "path": "training_config.json",
+   "bytes": 15022,
+   "sha256": "8ec6d624f314f96e6e01fbc47d4a8525b7cff1fd053d9fe912b2c5ef3c4b25b9",
+   "mtime": 1793300662
+  },
+  {
+   "path": "training_metrics.json",
+   "bytes": 15335,
+   "sha256": "15490b46ae04eb94f245675159c3e3bbe1061b45804be06a67213076ab531c15",
+   "mtime": 1793301930
+  },
+  {
+   "path": "val_metrics.json",
+   "bytes": 17770,
+   "sha256": "15e4f6b3722574589168a51d4cd666b67c498745b6f8b5092f91583aa077570f",
+   "mtime": 1793305400
+  },
+  {
+   "path": "val_metrics/attempt_0001.json",
+   "bytes": 17770,
+   "sha256": "15e4f6b3722574589168a51d4cd666b67c498745b6f8b5092f91583aa077570f",
+   "mtime": 1793305400
+  },
+  {
+   "path": "val_metrics/attempt_0001.log",
+   "bytes": 5288,
+   "sha256": "6a4be4961274d00de59124d79f529543e73e3e3a36ccf64deb6f4ca4f7ca5051",
+   "mtime": 1793305398
+  },
+  {
+   "path": "val_metrics/attempt_0001/predictions.jsonl",
+   "bytes": 15650139,
+   "sha256": "f4cd739e4ababea8dfcece1fc542047d4abed90871e08cf728379ab1534bce34",
+   "mtime": 1793305397
+  },
+  {
+   "path": "val_metrics/attempt_0001/report.json",
+   "bytes": 8982,
+   "sha256": "1da5f20eecf7beda0b6cb7e92758db11c4a6e53f8a725898672b91a70391a51a",
+   "mtime": 1793305398
+  },
+  {
+   "path": "val_metrics/attempt_0001/rows.json",
+   "bytes": 9674113,
+   "sha256": "0406d49299e78e40fe05405c63f31ed5353e8eaa97e7ab7bac9ec23bc15ece02",
+   "mtime": 1793305397
+  }
+ ],
+ "raw_documents": {
+  "README.md": {
+   "_bytes": 5202,
+   "_sha256": "989b910df3ebd13ade8f07ab5c3e62cf5af6e2e2aa57d64579eabee98e05d3fd",
+   "text": "---\nbase_model: <PROJECT_ROOT>/models/qwen3.5-4b-base\nlibrary_name: peft\ntags:\n- base_model:adapter:<PROJECT_ROOT>/models/qwen3.5-4b-base\n- lora\n- transformers\n---\n\n# Model Card for Model ID\n\n<!-- Provide a quick summary of what the model is/does. -->\n\n\n\n## Model Details\n\n### Model Description\n\n<!-- Provide a longer summary of what this model is. -->\n\n\n\n- **Developed by:** [More Information Needed]\n- **Funded by [optional]:** [More Information Needed]\n- **Shared by [optional]:** [More Information Needed]\n- **Model type:** [More Information Needed]\n- **Language(s) (NLP):** [More Information Needed]\n- **License:** [More Information Needed]\n- **Finetuned from model [optional]:** [More Information Needed]\n\n### Model Sources [optional]\n\n<!-- Provide the basic links for the model. -->\n\n- **Repository:** [More Information Needed]\n- **Paper [optional]:** [More Information Needed]\n- **Demo [optional]:** [More Information Needed]\n\n## Uses\n\n<!-- Address questions around how the model is intended to be used, including the foreseeable users of the model and those affected by the model. -->\n\n### Direct Use\n\n<!-- This section is for the model use without fine-tuning or plugging into a larger ecosystem/app. -->\n\n[More Information Needed]\n\n### Downstream Use [optional]\n\n<!-- This section is for the model use when fine-tuned for a task, or when plugged into a larger ecosystem/app -->\n\n[More Information Needed]\n\n### Out-of-Scope Use\n\n<!-- This section addresses misuse, malicious use, and uses that the model will not work well for. -->\n\n[More Information Needed]\n\n## Bias, Risks, and Limitations\n\n<!-- This section is meant to convey both technical and sociotechnical limitations. -->\n\n[More Information Needed]\n\n### Recommendations\n\n<!-- This section is meant to convey recommendations with respect to the bias, risk, and technical limitations. -->\n\nUsers (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations.\n\n## How to Get Started with the Model\n\nUse the code below to get started with the model.\n\n[More Information Needed]\n\n## Training Details\n\n### Training Data\n\n<!-- This should link to a Dataset Card, perhaps with a short stub of information on what the training data is all about as well as documentation related to data pre-processing or additional filtering. -->\n\n[More Information Needed]\n\n### Training Procedure\n\n<!-- This relates heavily to the Technical Specifications. Content here should link to that section when it is relevant to the training procedure. -->\n\n#### Preprocessing [optional]\n\n[More Information Needed]\n\n\n#### Training Hyperparameters\n\n- **Training regime:** [More Information Needed] <!--fp32, fp16 mixed precision, bf16 mixed precision, bf16 non-mixed precision, fp16 non-mixed precision, fp8 mixed precision -->\n\n#### Speeds, Sizes, Times [optional]\n\n<!-- This section provides information about throughput, start/end time, checkpoint size if relevant, etc. -->\n\n[More Information Needed]\n\n## Evaluation\n\n<!-- This section describes the evaluation protocols and provides the results. -->\n\n### Testing Data, Factors & Metrics\n\n#### Testing Data\n\n<!-- This should link to a Dataset Card if possible. -->\n\n[More Information Needed]\n\n#### Factors\n\n<!-- These are the things the evaluation is disaggregating by, e.g., subpopulations or domains. -->\n\n[More Information Needed]\n\n#### Metrics\n\n<!-- These are the evaluation metrics being used, ideally with a description of why. -->\n\n[More Information Needed]\n\n### Results\n\n[More Information Needed]\n\n#### Summary\n\n\n\n## Model Examination [optional]\n\n<!-- Relevant interpretability work for the model goes here -->\n\n[More Information Needed]\n\n## Environmental Impact\n\n<!-- Total emissions (in grams of CO2eq) and additional considerations, such as electricity usage, go here. Edit the suggested text below accordingly -->\n\nCarbon emissions can be estimated using the [Machine Learning Impact calculator](https://mlco2.github.io/impact#compute) presented in [Lacoste et al. (2019)](https://arxiv.org/abs/1910.09700).\n\n- **Hardware Type:** [More Information Needed]\n- **Hours used:** [More Information Needed]\n- **Cloud Provider:** [More Information Needed]\n- **Compute Region:** [More Information Needed]\n- **Carbon Emitted:** [More Information Needed]\n\n## Technical Specifications [optional]\n\n### Model Architecture and Objective\n\n[More Information Needed]\n\n### Compute Infrastructure\n\n[More Information Needed]\n\n#### Hardware\n\n[More Information Needed]\n\n#### Software\n\n[More Information Needed]\n\n## Citation [optional]\n\n<!-- If there is a paper or blog post introducing the model, the APA and Bibtex information for that should go in this section. -->\n\n**BibTeX:**\n\n[More Information Needed]\n\n**APA:**\n\n[More Information Needed]\n\n## Glossary [optional]\n\n<!-- If relevant, include terms and calculations in this section that can help readers understand the model or model card. -->\n\n[More Information Needed]\n\n## More Information [optional]\n\n[More Information Needed]\n\n## Model Card Authors [optional]\n\n[More Information Needed]\n\n## Model Card Contact\n\n[More Information Needed]\n### Framework versions\n\n- PEFT 0.18.1"
+  },
+  "adapter_config.json": {
+   "_bytes": 1171,
+   "_sha256": "2623b30515a7feee1f14503e57e57a859e97bc9222ffa199ad595264fdc4f945",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "alora_invocation_tokens": null,
+    "alpha_pattern": {},
+    "arrow_config": null,
+    "auto_mapping": null,
+    "base_model_name_or_path": "<PROJECT_ROOT>/models/qwen3.5-4b-base",
+    "bias": "none",
+    "corda_config": null,
+    "ensure_weight_tying": false,
+    "eva_config": null,
+    "exclude_modules": null,
+    "fan_in_fan_out": false,
+    "inference_mode": true,
+    "init_lora_weights": true,
+    "layer_replication": null,
+    "layers_pattern": null,
+    "layers_to_transform": null,
+    "loftq_config": {},
+    "lora_alpha": 32,
+    "lora_bias": false,
+    "lora_dropout": 0.05,
+    "megatron_config": null,
+    "megatron_core": "megatron.core",
+    "modules_to_save": null,
+    "peft_type": "LORA",
+    "peft_version": "0.18.1",
+    "qalora_group_size": 16,
+    "r": 16,
+    "rank_pattern": {},
+    "revision": null,
+    "target_modules": [
+     "in_proj_a",
+     "in_proj_qkv",
+     "out_proj",
+     "v_proj",
+     "k_proj",
+     "up_proj",
+     "gate_proj",
+     "in_proj_z",
+     "in_proj_b",
+     "o_proj",
+     "q_proj",
+     "down_proj"
+    ],
+    "target_parameters": null,
+    "task_type": "FEATURE_EXTRACTION",
+    "trainable_token_indices": null,
+    "use_dora": false,
+    "use_qalora": false,
+    "use_rslora": false
+   }
+  },
+  "chat_template.jinja": {
+   "_bytes": 7756,
+   "_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+   "text": "{%- set image_count = namespace(value=0) %}\n{%- set video_count = namespace(value=0) %}\n{%- macro render_content(content, do_vision_count, is_system_content=false) %}\n    {%- if content is string %}\n        {{- content }}\n    {%- elif content is iterable and content is not mapping %}\n        {%- for item in content %}\n            {%- if 'image' in item or 'image_url' in item or item.type == 'image' %}\n                {%- if is_system_content %}\n                    {{- raise_exception('System message cannot contain images.') }}\n                {%- endif %}\n                {%- if do_vision_count %}\n                    {%- set image_count.value = image_count.value + 1 %}\n                {%- endif %}\n                {%- if add_vision_id %}\n                    {{- 'Picture ' ~ image_count.value ~ ': ' }}\n                {%- endif %}\n                {{- '<|vision_start|><|image_pad|><|vision_end|>' }}\n            {%- elif 'video' in item or item.type == 'video' %}\n                {%- if is_system_content %}\n                    {{- raise_exception('System message cannot contain videos.') }}\n                {%- endif %}\n                {%- if do_vision_count %}\n                    {%- set video_count.value = video_count.value + 1 %}\n                {%- endif %}\n                {%- if add_vision_id %}\n                    {{- 'Video ' ~ video_count.value ~ ': ' }}\n                {%- endif %}\n                {{- '<|vision_start|><|video_pad|><|vision_end|>' }}\n            {%- elif 'text' in item %}\n                {{- item.text }}\n            {%- else %}\n                {{- raise_exception('Unexpected item type in content.') }}\n            {%- endif %}\n        {%- endfor %}\n    {%- elif content is none or content is undefined %}\n        {{- '' }}\n    {%- else %}\n        {{- raise_exception('Unexpected content type.') }}\n    {%- endif %}\n{%- endmacro %}\n{%- if not messages %}\n    {{- raise_exception('No messages provided.') }}\n{%- endif %}\n{%- if tools and tools is iterable and tools is not mapping %}\n    {{- '<|im_start|>system\\n' }}\n    {{- \"# Tools\\n\\nYou have access to the following functions:\\n\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\" }}\n    {{- '\\n\\nIf you choose to call a function ONLY reply in the following format with NO suffix:\\n\\n<tool_call>\\n<function=example_function_name>\\n<parameter=example_parameter_1>\\nvalue_1\\n</parameter>\\n<parameter=example_parameter_2>\\nThis is the value for the second parameter\\nthat can span\\nmultiple lines\\n</parameter>\\n</function>\\n</tool_call>\\n\\n<IMPORTANT>\\nReminder:\\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\\n- Required parameters MUST be specified\\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\\n</IMPORTANT>' }}\n    {%- if messages[0].role == 'system' %}\n        {%- set content = render_content(messages[0].content, false, true)|trim %}\n        {%- if content %}\n            {{- '\\n\\n' + content }}\n        {%- endif %}\n    {%- endif %}\n    {{- '<|im_end|>\\n' }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {%- set content = render_content(messages[0].content, false, true)|trim %}\n        {{- '<|im_start|>system\\n' + content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" %}\n        {%- set content = render_content(message.content, false)|trim %}\n        {%- if not(content.startswith('<tool_response>') and content.endswith('</tool_response>')) %}\n            {%- set ns.multi_step_tool = false %}\n            {%- set ns.last_query_index = index %}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if ns.multi_step_tool %}\n    {{- raise_exception('No user query found in messages.') }}\n{%- endif %}\n{%- for message in messages %}\n    {%- set content = render_content(message.content, true)|trim %}\n    {%- if message.role == \"system\" %}\n        {%- if not loop.first %}\n            {{- raise_exception('System message must be at the beginning.') }}\n        {%- endif %}\n    {%- elif message.role == \"user\" %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in content %}\n                {%- set reasoning_content = content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n                {%- set content = content.split('</think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- set reasoning_content = reasoning_content|trim %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content + '\\n</think>\\n\\n' + content }}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls and message.tool_calls is iterable and message.tool_calls is not mapping %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if tool_call.function is defined %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {%- if loop.first %}\n                    {%- if content|trim %}\n                        {{- '\\n\\n<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                    {%- else %}\n                        {{- '<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                    {%- endif %}\n                {%- else %}\n                    {{- '\\n<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                {%- endif %}\n                {%- if tool_call.arguments is defined %}\n                    {%- for args_name, args_value in tool_call.arguments|items %}\n                        {{- '<parameter=' + args_name + '>\\n' }}\n                        {%- set args_value = args_value | tojson | safe if args_value is mapping or (args_value is sequence and args_value is not string) else args_value | string %}\n                        {{- args_value }}\n                        {{- '\\n</parameter>\\n' }}\n                    {%- endfor %}\n                {%- endif %}\n                {{- '</function>\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.previtem and loop.previtem.role != \"tool\" %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content }}\n        {{- '\\n</tool_response>' }}\n        {%- if not loop.last and loop.nextitem.role != \"tool\" %}\n            {{- '<|im_end|>\\n' }}\n        {%- elif loop.last %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- else %}\n        {{- raise_exception('Unexpected message role.') }}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- else %}\n        {{- '<think>\\n' }}\n    {%- endif %}\n{%- endif %}"
+  },
+  "tokenizer_config.json": {
+   "_bytes": 1127,
+   "_sha256": "171ecbe7ddae98d11840698f7df2b8d5b4722139db0f0620d3bbf429bd656250",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "add_prefix_space": false,
+    "audio_bos_token": "<|audio_start|>",
+    "audio_eos_token": "<|audio_end|>",
+    "audio_token": "<|audio_pad|>",
+    "backend": "tokenizers",
+    "bos_token": null,
+    "clean_up_tokenization_spaces": false,
+    "eos_token": "<|endoftext|>",
+    "errors": "replace",
+    "image_token": "<|image_pad|>",
+    "is_local": true,
+    "local_files_only": false,
+    "model_max_length": 262144,
+    "model_specific_special_tokens": {
+     "audio_bos_token": "<|audio_start|>",
+     "audio_eos_token": "<|audio_end|>",
+     "audio_token": "<|audio_pad|>",
+     "image_token": "<|image_pad|>",
+     "video_token": "<|video_pad|>",
+     "vision_bos_token": "<|vision_start|>",
+     "vision_eos_token": "<|vision_end|>"
+    },
+    "pad_token": "<|endoftext|>",
+    "pretokenize_regex": "(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\\r\\n\\p{L}\\p{N}]?[\\p{L}\\p{M}]+|\\p{N}| ?[^\\s\\p{L}\\p{M}\\p{N}]+[\\r\\n]*|\\s*[\\r\\n]+|\\s+(?!\\S)|\\s+",
+    "split_special_tokens": false,
+    "tokenizer_class": "Qwen2Tokenizer",
+    "unk_token": null,
+    "video_token": "<|video_pad|>",
+    "vision_bos_token": "<|vision_start|>",
+    "vision_eos_token": "<|vision_end|>"
+   }
+  },
+  "training_config.json": {
+   "_bytes": 15022,
+   "_sha256": "8ec6d624f314f96e6e01fbc47d4a8525b7cff1fd053d9fe912b2c5ef3c4b25b9",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "args": {
+     "base": "<PROJECT_ROOT>/models/qwen3.5-4b-base",
+     "n_per_source": 1000,
+     "epochs": 2,
+     "lr": 2e-05,
+     "head_lr": 0.0,
+     "weight_decay": 0.01,
+     "lora": 16,
+     "accum": 4,
+     "holdout": "",
+     "perm_kl": 0.0,
+     "perm_frac": 0.3,
+     "ord_w": 0.0,
+     "label_smoothing": 0.0,
+     "brier_w": 0.0,
+     "focal_gamma": 0.0,
+     "suite": null,
+     "train_sources": "",
+     "device": "cuda",
+     "batch": 1,
+     "dtype": "bf16",
+     "weights_dtype": "bf16",
+     "checkpointing": 1,
+     "option_isolation": 0,
+     "special_embeddings": 0,
+     "head_dim": 256,
+     "lora_targets": "all",
+     "base_revision": "",
+     "p_none": 0.1,
+     "p_none_distract": 0.12,
+     "p_distract": 0.15,
+     "p_none_pair": 0.0,
+     "none_pair_max_state": null,
+     "synthetic_repeat": 1,
+     "public_frac": 1.0,
+     "anchor": "",
+     "anchor_w": 0.0,
+     "anchor_sources": "",
+     "out": "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint",
+     "data": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/summary.json",
+     "max_state": 8192,
+     "replay": 0,
+     "init_from": "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+     "full_ft": 0,
+     "row_budget": 0,
+     "shared_prefix": 0,
+     "length_sort": 0,
+     "pass_tokens_max": 0,
+     "max_steps": 0,
+     "save_every_steps": 0,
+     "save_every_minutes": 0.0,
+     "resume": 0,
+     "stop_after": 0,
+     "snapshot_fractions": "",
+     "snapshot_every_steps": 0,
+     "snapshot_dir": "",
+     "seed": 42
+    },
+    "suite_sha256": null,
+    "base_revision": null,
+    "init_source": {
+     "init_from": "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+     "resolved": "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+     "weights_sha256": "1d386f67cf43e83da054524f24b0a7d34046fb51a3397444da77deebcca6750c",
+     "head_sha256": "4bf1c380ee7971c00f04981f22f113a9f0cf66e228c3ac2585c910fa9e033518",
+     "tensors": 496
+    },
+    "ordinal_objective": "ranked_probability_score",
+    "holdout": [],
+    "modelrouter_source_sha": null,
+    "question_loss_weights": {},
+    "question_exposure": {},
+    "recipe": {
+     "run_id": "KEV-V9-001",
+     "candidate_id": "KEV-V9-001",
+     "source_git_sha": null,
+     "upstream_git_sha": "fc4a17e194bca35a48c57211392ec49ea54a94ac",
+     "base_model": "models/qwen3.5-4b-base",
+     "base_revision": null,
+     "init_from": "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+     "parent_init_source": {
+      "init_from": "<PROJECT_ROOT>/runs/KEV-V8-HOMOLOGOUS-20261018/formal_run",
+      "resolved": "<PROJECT_ROOT>/runs/KEV-V8-HOMOLOGOUS-20261018/formal_run",
+      "weights_sha256": "43edc9ccf548b601e2662de350c5f4132168b1bf121fed30b788c395892cb37a",
+      "head_sha256": "346a259cd35a548f7c200360dc546cfd797794142c5134d644da396a2310b777",
+      "tensors": 496
+     },
+     "data_path": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/summary.json",
+     "data_bytes": 29021,
+     "data_identity": {
+      "prepared_metadata": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/summary.json",
+      "data_identity": {
+       "prepared_metadata": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/summary.json",
+       "dataset_revision": "MR-ALLDATA-PREP-20261011/quality_grading_v2_1",
+       "teacher_dataset_revision": null,
+       "source_records": {
+        "S1": 64,
+        "S2": 70,
+        "S3": 64
+       },
+       "teacher_data_status": "PARTIAL",
+       "teacher_model_id": "self-dploy/Qwen3.8-27B",
+       "teacher_model_ids": {
+        "self-dploy/Qwen3.8-27B": 4
+       },
+       "teacher_reference_ids": [
+        {
+         "source_id": "TRA-001",
+         "dataset_revision": "MR-ALLDATA-PREP-20261011/quality_grading_v2_1",
+         "task_id": "roniemartinez_latex2mathml_pr163",
+         "episode_id": "1197939a-b690-416b-a78a-b9ac72bb6059",
+         "split": "train",
+         "success_evidence": {
+          "field": "resolved",
+          "value": true,
+          "source_path": "<PROJECT_ROOT>/data/公开数据/原始数据/TRA-001_Open-SWE-Traces/minisweagent_qwen36_scaleswe_shard0.parquet",
+          "source_row": 267,
+          "label_nature": "PUBLIC_DATASET_RESOLVED_FIELD",
+          "train_anchor": "TRA-001:roniemartinez_latex2mathml_pr163:1197939a-b690-416b-a78a-b9ac72bb6059:1"
+         },
+         "observed_through_step": 37
+        },
+        {
+         "source_id": "TRA-001",
+         "dataset_revision": "MR-ALLDATA-PREP-20261011/quality_grading_v2_1",
+         "task_id": "cloudtools_troposphere_pr2024",
+         "episode_id": "e8044c51-72a2-42d0-b67b-7f53caa54ba5",
+         "split": "train",
+         "success_evidence": {
+          "field": "resolved",
+          "value": true,
+          "source_path": "<PROJECT_ROOT>/data/公开数据/原始数据/TRA-001_Open-SWE-Traces/minisweagent_qwen36_scaleswe_shard0.parquet",
+          "source_row": 47,
+          "label_nature": "PUBLIC_DATASET_RESOLVED_FIELD",
+          "train_anchor": "TRA-001:cloudtools_troposphere_pr2024:e8044c51-72a2-42d0-b67b-7f53caa54ba5:1"
+         },
+         "observed_through_step": 39
+        }
+       ],
+       "capability_snapshot_id": "20261029T124245843915Z-v1",
+       "capability_snapshot_ids": {
+        "20261029T124245843915Z-v1": 198
+       }
+      },
+      "training_paths": {
+       "S1": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/train/S1.jsonl",
+       "S2": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/train/S2.jsonl",
+       "S3": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/train/S3.jsonl"
+      },
+      "counts": {
+       "model_comparison/train.jsonl": 64,
+       "agent_auxiliary/train.jsonl": 70,
+       "system_auxiliary/train.jsonl": 64,
+       "model_comparison/val.jsonl": 64,
+       "agent_auxiliary/val.jsonl": 64,
+       "system_auxiliary/val.jsonl": 64
+      }
+     },
+     "validation_set": "data/kev/公开数据/val.jsonl",
+     "test_used": false,
+     "command": [
+      "<PROJECT_ROOT>/.venv/bin/python",
+      "-u",
+      "-m",
+      "modelrouter.training.kev_candidate_dispatcher",
+      "--train-candidate",
+      "KEV-V9-001",
+      "--",
+      "--base",
+      "<PROJECT_ROOT>/models/qwen3.5-4b-base",
+      "--n_per_source",
+      "1000",
+      "--epochs",
+      "2",
+      "--lr",
+      "2e-05",
+      "--head_lr",
+      "0.0",
+      "--weight_decay",
+      "0.01",
+      "--lora",
+      "16",
+      "--accum",
+      "4",
+      "--holdout",
+      "",
+      "--perm_kl",
+      "0.0",
+      "--perm_frac",
+      "0.3",
+      "--ord_w",
+      "0.0",
+      "--label_smoothing",
+      "0.0",
+      "--brier_w",
+      "0.0",
+      "--focal_gamma",
+      "0.0",
+      "--train_sources",
+      "",
+      "--device",
+      "cuda",
+      "--batch",
+      "1",
+      "--dtype",
+      "bf16",
+      "--weights_dtype",
+      "bf16",
+      "--checkpointing",
+      "1",
+      "--option_isolation",
+      "0",
+      "--special_embeddings",
+      "0",
+      "--head_dim",
+      "256",
+      "--lora_targets",
+      "all",
+      "--base_revision",
+      "",
+      "--p_none",
+      "0.1",
+      "--p_none_distract",
+      "0.12",
+      "--p_distract",
+      "0.15",
+      "--p_none_pair",
+      "0.0",
+      "--synthetic_repeat",
+      "1",
+      "--public_frac",
+      "1.0",
+      "--anchor",
+      "",
+      "--anchor_w",
+      "0.0",
+      "--anchor_sources",
+      "",
+      "--out",
+      "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint",
+      "--data",
+      "<PROJECT_ROOT>/our-project/code/data/v9/prepared/summary.json",
+      "--max_state",
+      "8192",
+      "--replay",
+      "0",
+      "--init_from",
+      "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+      "--full_ft",
+      "0",
+      "--row_budget",
+      "0",
+      "--shared_prefix",
+      "0",
+      "--length_sort",
+      "0",
+      "--pass_tokens_max",
+      "0",
+      "--max_steps",
+      "0",
+      "--save_every_steps",
+      "0",
+      "--save_every_minutes",
+      "0",
+      "--resume",
+      "0",
+      "--stop_after",
+      "0",
+      "--snapshot_fractions",
+      "",
+      "--snapshot_every_steps",
+      "0",
+      "--snapshot_dir",
+      "",
+      "--seed",
+      "42"
+     ],
+     "question_loss_weights": {},
+     "loss_formula": "mean(weight[qid] * official_question_loss) * variant_share; unchanged record normalization",
+     "checkpoint_path": "runs/KEV-V9-001/checkpoint",
+     "retraining": "Use the recorded command and same initialization/data; numeric equality is not promised",
+     "unrecorded_data_digest": "N/A; no new content digest was computed",
+     "official_args": {
+      "base": "<PROJECT_ROOT>/models/qwen3.5-4b-base",
+      "n_per_source": 1000,
+      "epochs": 2,
+      "lr": 2e-05,
+      "head_lr": 0.0,
+      "weight_decay": 0.01,
+      "lora": 16,
+      "accum": 4,
+      "holdout": "",
+      "perm_kl": 0.0,
+      "perm_frac": 0.3,
+      "ord_w": 0.0,
+      "label_smoothing": 0.0,
+      "brier_w": 0.0,
+      "focal_gamma": 0.0,
+      "suite": null,
+      "train_sources": "",
+      "device": "cuda",
+      "batch": 1,
+      "dtype": "bf16",
+      "weights_dtype": "bf16",
+      "checkpointing": 1,
+      "option_isolation": 0,
+      "special_embeddings": 0,
+      "head_dim": 256,
+      "lora_targets": "all",
+      "base_revision": "",
+      "p_none": 0.1,
+      "p_none_distract": 0.12,
+      "p_distract": 0.15,
+      "p_none_pair": 0.0,
+      "none_pair_max_state": null,
+      "synthetic_repeat": 1,
+      "public_frac": 1.0,
+      "anchor": "",
+      "anchor_w": 0.0,
+      "anchor_sources": "",
+      "out": "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint",
+      "data": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/summary.json",
+      "max_state": 8192,
+      "replay": 0,
+      "init_from": "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+      "full_ft": 0,
+      "row_budget": 0,
+      "shared_prefix": 0,
+      "length_sort": 0,
+      "pass_tokens_max": 0,
+      "max_steps": 0,
+      "save_every_steps": 0,
+      "save_every_minutes": 0.0,
+      "resume": 0,
+      "stop_after": 0,
+      "snapshot_fractions": "",
+      "snapshot_every_steps": 0,
+      "snapshot_dir": "",
+      "seed": 42
+     },
+     "init_source": {
+      "init_from": "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+      "resolved": "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+      "weights_sha256": "1d386f67cf43e83da054524f24b0a7d34046fb51a3397444da77deebcca6750c",
+      "head_sha256": "4bf1c380ee7971c00f04981f22f113a9f0cf66e228c3ac2585c910fa9e033518",
+      "tensors": 496
+     }
+    },
+    "v9_continuation": {
+     "data_identity": {
+      "prepared_metadata": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/summary.json",
+      "dataset_revision": "MR-ALLDATA-PREP-20261011/quality_grading_v2_1",
+      "teacher_dataset_revision": null,
+      "source_records": {
+       "S1": 64,
+       "S2": 70,
+       "S3": 64
+      },
+      "teacher_data_status": "PARTIAL",
+      "teacher_model_id": "self-dploy/Qwen3.8-27B",
+      "teacher_model_ids": {
+       "self-dploy/Qwen3.8-27B": 4
+      },
+      "teacher_reference_ids": [
+       {
+        "source_id": "TRA-001",
+        "dataset_revision": "MR-ALLDATA-PREP-20261011/quality_grading_v2_1",
+        "task_id": "roniemartinez_latex2mathml_pr163",
+        "episode_id": "1197939a-b690-416b-a78a-b9ac72bb6059",
+        "split": "train",
+        "success_evidence": {
+         "field": "resolved",
+         "value": true,
+         "source_path": "<PROJECT_ROOT>/data/公开数据/原始数据/TRA-001_Open-SWE-Traces/minisweagent_qwen36_scaleswe_shard0.parquet",
+         "source_row": 267,
+         "label_nature": "PUBLIC_DATASET_RESOLVED_FIELD",
+         "train_anchor": "TRA-001:roniemartinez_latex2mathml_pr163:1197939a-b690-416b-a78a-b9ac72bb6059:1"
+        },
+        "observed_through_step": 37
+       },
+       {
+        "source_id": "TRA-001",
+        "dataset_revision": "MR-ALLDATA-PREP-20261011/quality_grading_v2_1",
+        "task_id": "cloudtools_troposphere_pr2024",
+        "episode_id": "e8044c51-72a2-42d0-b67b-7f53caa54ba5",
+        "split": "train",
+        "success_evidence": {
+         "field": "resolved",
+         "value": true,
+         "source_path": "<PROJECT_ROOT>/data/公开数据/原始数据/TRA-001_Open-SWE-Traces/minisweagent_qwen36_scaleswe_shard0.parquet",
+         "source_row": 47,
+         "label_nature": "PUBLIC_DATASET_RESOLVED_FIELD",
+         "train_anchor": "TRA-001:cloudtools_troposphere_pr2024:e8044c51-72a2-42d0-b67b-7f53caa54ba5:1"
+        },
+        "observed_through_step": 39
+       }
+      ],
+      "capability_snapshot_id": "20261029T124245843915Z-v1",
+      "capability_snapshot_ids": {
+       "20261029T124245843915Z-v1": 198
+      }
+     },
+     "created_at": "2026-10-29T16:47:12Z",
+     "feature_training_status": "FEATURE_NOT_TRAINED",
+     "status": "RUNNING",
+     "original_pending_runs": [],
+     "original_completion_group": "KEV_TYPED_COVERAGE_V1",
+     "original_boundary_ids": [
+      "KEV-V8-R01",
+      "KEV-V8-R02",
+      "KEV-V8-R03",
+      "KEV-V8-R04",
+      "KEV-V8-R05",
+      "KEV-V8-R06",
+      "KEV-V8-R07",
+      "KEV-V8-R08",
+      "KEV-V8-R09",
+      "KEV-V8-R10",
+      "KEV-V8-R11",
+      "KEV-V8-R12",
+      "KEV-V8-R13",
+      "KEV-V8-R14",
+      "KEV-V8-R15",
+      "KEV-V8-R16"
+     ],
+     "training_paths": {
+      "S1": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/train/S1.jsonl",
+      "S2": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/train/S2.jsonl",
+      "S3": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/train/S3.jsonl"
+     },
+     "pending_reason": null,
+     "updated_at": "2026-10-29T19:03:33Z",
+     "candidate_id": "KEV-V9-001",
+     "parent_candidate_id": "KEV-V8-R11",
+     "parent_model_dir": "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+     "parent_comparable_group_id": "KEV_TYPED_COVERAGE_V1",
+     "parent_selection_score": 106.74866622586939,
+     "parent_selection_basis": "FIXED_VAL_FOUR_METRIC_INTERNAL_ONLY",
+     "parent_training_parameters": {
+      "epochs": 1,
+      "max_state": 384,
+      "batch": 1,
+      "accum": 4
+     },
+     "started_at": "2026-10-29T19:03:33Z",
+     "finished_at": "2026-10-29T18:49:40Z",
+     "material_records": 198,
+     "admitted_records": 198,
+     "expected_records": 396,
+     "input_exposure": {
+      "source_records": 198,
+      "records_used": 0,
+      "source_records_not_used": 198,
+      "full_state_records_retained": 0,
+      "partial_state_records_retained": 0,
+      "full_state_input_passes": 0,
+      "partial_state_input_passes": 0,
+      "teacher_source_records": 4,
+      "teacher_records_retained": 0,
+      "teacher_input_passes_retained": 0,
+      "teacher_input_passes_incomplete": 0,
+      "capability_source_records": 198,
+      "capability_records_retained": 0,
+      "capability_input_passes_retained": 0,
+      "capability_input_passes_incomplete": 0,
+      "input_passes": 0
+     },
+     "feature_exposure_basis": "ACTUAL_TRAIN_BATCH_INPUTS"
+    }
+   }
+  },
+  "training_metrics.json": {
+   "_bytes": 15335,
+   "_sha256": "15490b46ae04eb94f245675159c3e3bbe1061b45804be06a67213076ab531c15",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "wall_seconds": 1267.0303127765656,
+    "records_seen": 396,
+    "requested_records": 396,
+    "truncated_records": 0,
+    "rejected_records": 0,
+    "optimizer_steps": 100,
+    "forward_tokens": 219465,
+    "step_seconds": [
+     13.289,
+     18.108,
+     10.615,
+     10.586,
+     10.259,
+     10.459,
+     10.672,
+     11.068,
+     10.665,
+     10.648,
+     19.369,
+     10.976,
+     10.274,
+     10.293,
+     10.581,
+     10.321,
+     10.261,
+     10.517,
+     10.244,
+     10.553,
+     10.562,
+     10.504,
+     21.83,
+     10.465,
+     10.047,
+     10.151,
+     32.072,
+     10.512,
+     64.202,
+     10.446,
+     10.72,
+     10.483,
+     10.295,
+     11.154,
+     10.055,
+     10.109,
+     10.022,
+     10.546,
+     10.064,
+     10.704,
+     10.201,
+     10.517,
+     10.248,
+     10.45,
+     29.197,
+     10.0,
+     10.571,
+     9.978,
+     10.41,
+     4.887,
+     10.459,
+     9.944,
+     32.164,
+     10.148,
+     10.16,
+     10.079,
+     10.286,
+     10.051,
+     15.318,
+     10.432,
+     10.588,
+     9.984,
+     10.365,
+     9.623,
+     9.999,
+     64.606,
+     10.315,
+     9.757,
+     29.081,
+     10.197,
+     10.007,
+     10.34,
+     10.687,
+     9.988,
+     9.977,
+     10.118,
+     10.29,
+     9.999,
+     10.368,
+     10.206,
+     10.266,
+     10.029,
+     9.999,
+     10.081,
+     22.182,
+     10.454,
+     10.32,
+     9.973,
+     10.198,
+     10.036,
+     10.429,
+     10.303,
+     10.045,
+     10.218,
+     10.233,
+     10.745,
+     10.012,
+     10.679,
+     18.989,
+     5.14
+    ],
+    "optimizer_seconds": 1.8684415817260742,
+    "resume_seconds": [],
+    "resume_write_seconds": [],
+    "world_size": 1,
+    "backbone_save_seconds": 0.3,
+    "snapshots": [],
+    "grad_norm": [
+     {
+      "epoch": 0,
+      "steps": 50,
+      "mean": 8.16948824,
+      "max": 40.407715,
+      "clipped_steps": 50
+     },
+     {
+      "epoch": 1,
+      "steps": 50,
+      "mean": 7.746125459999999,
+      "max": 22.680275,
+      "clipped_steps": 50
+     }
+    ],
+    "weights": "lora",
+    "peak_device_bytes": 16336306176,
+    "device": "cuda",
+    "dtype": "bf16",
+    "batch": 1,
+    "peak_rss_bytes": 9656918016,
+    "modelrouter_source_sha": null,
+    "question_loss_weights": {},
+    "question_exposure": {
+     "trajectory_resolved": 86,
+     "model_choice": 128,
+     "historical_prefix_reuse_tier": 20,
+     "observed_action": 54,
+     "observed_output_token_tier": 22,
+     "observed_response_token_tier": 42,
+     "physical_cache_hit": 22,
+     "observed_quota_tier": 22
+    },
+    "recipe": {
+     "run_id": "KEV-V9-001",
+     "candidate_id": "KEV-V9-001",
+     "source_git_sha": null,
+     "upstream_git_sha": "fc4a17e194bca35a48c57211392ec49ea54a94ac",
+     "base_model": "models/qwen3.5-4b-base",
+     "base_revision": null,
+     "init_from": "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+     "parent_init_source": {
+      "init_from": "<PROJECT_ROOT>/runs/KEV-V8-HOMOLOGOUS-20261018/formal_run",
+      "resolved": "<PROJECT_ROOT>/runs/KEV-V8-HOMOLOGOUS-20261018/formal_run",
+      "weights_sha256": "43edc9ccf548b601e2662de350c5f4132168b1bf121fed30b788c395892cb37a",
+      "head_sha256": "346a259cd35a548f7c200360dc546cfd797794142c5134d644da396a2310b777",
+      "tensors": 496
+     },
+     "data_path": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/summary.json",
+     "data_bytes": 29021,
+     "data_identity": {
+      "prepared_metadata": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/summary.json",
+      "data_identity": {
+       "prepared_metadata": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/summary.json",
+       "dataset_revision": "MR-ALLDATA-PREP-20261011/quality_grading_v2_1",
+       "teacher_dataset_revision": null,
+       "source_records": {
+        "S1": 64,
+        "S2": 70,
+        "S3": 64
+       },
+       "teacher_data_status": "PARTIAL",
+       "teacher_model_id": "self-dploy/Qwen3.8-27B",
+       "teacher_model_ids": {
+        "self-dploy/Qwen3.8-27B": 4
+       },
+       "teacher_reference_ids": [
+        {
+         "source_id": "TRA-001",
+         "dataset_revision": "MR-ALLDATA-PREP-20261011/quality_grading_v2_1",
+         "task_id": "roniemartinez_latex2mathml_pr163",
+         "episode_id": "1197939a-b690-416b-a78a-b9ac72bb6059",
+         "split": "train",
+         "success_evidence": {
+          "field": "resolved",
+          "value": true,
+          "source_path": "<PROJECT_ROOT>/data/公开数据/原始数据/TRA-001_Open-SWE-Traces/minisweagent_qwen36_scaleswe_shard0.parquet",
+          "source_row": 267,
+          "label_nature": "PUBLIC_DATASET_RESOLVED_FIELD",
+          "train_anchor": "TRA-001:roniemartinez_latex2mathml_pr163:1197939a-b690-416b-a78a-b9ac72bb6059:1"
+         },
+         "observed_through_step": 37
+        },
+        {
+         "source_id": "TRA-001",
+         "dataset_revision": "MR-ALLDATA-PREP-20261011/quality_grading_v2_1",
+         "task_id": "cloudtools_troposphere_pr2024",
+         "episode_id": "e8044c51-72a2-42d0-b67b-7f53caa54ba5",
+         "split": "train",
+         "success_evidence": {
+          "field": "resolved",
+          "value": true,
+          "source_path": "<PROJECT_ROOT>/data/公开数据/原始数据/TRA-001_Open-SWE-Traces/minisweagent_qwen36_scaleswe_shard0.parquet",
+          "source_row": 47,
+          "label_nature": "PUBLIC_DATASET_RESOLVED_FIELD",
+          "train_anchor": "TRA-001:cloudtools_troposphere_pr2024:e8044c51-72a2-42d0-b67b-7f53caa54ba5:1"
+         },
+         "observed_through_step": 39
+        }
+       ],
+       "capability_snapshot_id": "20261029T124245843915Z-v1",
+       "capability_snapshot_ids": {
+        "20261029T124245843915Z-v1": 198
+       }
+      },
+      "training_paths": {
+       "S1": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/train/S1.jsonl",
+       "S2": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/train/S2.jsonl",
+       "S3": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/train/S3.jsonl"
+      },
+      "counts": {
+       "model_comparison/train.jsonl": 64,
+       "agent_auxiliary/train.jsonl": 70,
+       "system_auxiliary/train.jsonl": 64,
+       "model_comparison/val.jsonl": 64,
+       "agent_auxiliary/val.jsonl": 64,
+       "system_auxiliary/val.jsonl": 64
+      }
+     },
+     "validation_set": "data/kev/公开数据/val.jsonl",
+     "test_used": false,
+     "command": [
+      "<PROJECT_ROOT>/.venv/bin/python",
+      "-u",
+      "-m",
+      "modelrouter.training.kev_candidate_dispatcher",
+      "--train-candidate",
+      "KEV-V9-001",
+      "--",
+      "--base",
+      "<PROJECT_ROOT>/models/qwen3.5-4b-base",
+      "--n_per_source",
+      "1000",
+      "--epochs",
+      "2",
+      "--lr",
+      "2e-05",
+      "--head_lr",
+      "0.0",
+      "--weight_decay",
+      "0.01",
+      "--lora",
+      "16",
+      "--accum",
+      "4",
+      "--holdout",
+      "",
+      "--perm_kl",
+      "0.0",
+      "--perm_frac",
+      "0.3",
+      "--ord_w",
+      "0.0",
+      "--label_smoothing",
+      "0.0",
+      "--brier_w",
+      "0.0",
+      "--focal_gamma",
+      "0.0",
+      "--train_sources",
+      "",
+      "--device",
+      "cuda",
+      "--batch",
+      "1",
+      "--dtype",
+      "bf16",
+      "--weights_dtype",
+      "bf16",
+      "--checkpointing",
+      "1",
+      "--option_isolation",
+      "0",
+      "--special_embeddings",
+      "0",
+      "--head_dim",
+      "256",
+      "--lora_targets",
+      "all",
+      "--base_revision",
+      "",
+      "--p_none",
+      "0.1",
+      "--p_none_distract",
+      "0.12",
+      "--p_distract",
+      "0.15",
+      "--p_none_pair",
+      "0.0",
+      "--synthetic_repeat",
+      "1",
+      "--public_frac",
+      "1.0",
+      "--anchor",
+      "",
+      "--anchor_w",
+      "0.0",
+      "--anchor_sources",
+      "",
+      "--out",
+      "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint",
+      "--data",
+      "<PROJECT_ROOT>/our-project/code/data/v9/prepared/summary.json",
+      "--max_state",
+      "8192",
+      "--replay",
+      "0",
+      "--init_from",
+      "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+      "--full_ft",
+      "0",
+      "--row_budget",
+      "0",
+      "--shared_prefix",
+      "0",
+      "--length_sort",
+      "0",
+      "--pass_tokens_max",
+      "0",
+      "--max_steps",
+      "0",
+      "--save_every_steps",
+      "0",
+      "--save_every_minutes",
+      "0",
+      "--resume",
+      "0",
+      "--stop_after",
+      "0",
+      "--snapshot_fractions",
+      "",
+      "--snapshot_every_steps",
+      "0",
+      "--snapshot_dir",
+      "",
+      "--seed",
+      "42"
+     ],
+     "question_loss_weights": {},
+     "loss_formula": "mean(weight[qid] * official_question_loss) * variant_share; unchanged record normalization",
+     "checkpoint_path": "runs/KEV-V9-001/checkpoint",
+     "retraining": "Use the recorded command and same initialization/data; numeric equality is not promised",
+     "unrecorded_data_digest": "N/A; no new content digest was computed",
+     "official_args": {
+      "base": "<PROJECT_ROOT>/models/qwen3.5-4b-base",
+      "n_per_source": 1000,
+      "epochs": 2,
+      "lr": 2e-05,
+      "head_lr": 0.0,
+      "weight_decay": 0.01,
+      "lora": 16,
+      "accum": 4,
+      "holdout": "",
+      "perm_kl": 0.0,
+      "perm_frac": 0.3,
+      "ord_w": 0.0,
+      "label_smoothing": 0.0,
+      "brier_w": 0.0,
+      "focal_gamma": 0.0,
+      "suite": null,
+      "train_sources": "",
+      "device": "cuda",
+      "batch": 1,
+      "dtype": "bf16",
+      "weights_dtype": "bf16",
+      "checkpointing": 1,
+      "option_isolation": 0,
+      "special_embeddings": 0,
+      "head_dim": 256,
+      "lora_targets": "all",
+      "base_revision": "",
+      "p_none": 0.1,
+      "p_none_distract": 0.12,
+      "p_distract": 0.15,
+      "p_none_pair": 0.0,
+      "none_pair_max_state": null,
+      "synthetic_repeat": 1,
+      "public_frac": 1.0,
+      "anchor": "",
+      "anchor_w": 0.0,
+      "anchor_sources": "",
+      "out": "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint",
+      "data": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/summary.json",
+      "max_state": 8192,
+      "replay": 0,
+      "init_from": "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+      "full_ft": 0,
+      "row_budget": 0,
+      "shared_prefix": 0,
+      "length_sort": 0,
+      "pass_tokens_max": 0,
+      "max_steps": 0,
+      "save_every_steps": 0,
+      "save_every_minutes": 0.0,
+      "resume": 0,
+      "stop_after": 0,
+      "snapshot_fractions": "",
+      "snapshot_every_steps": 0,
+      "snapshot_dir": "",
+      "seed": 42
+     },
+     "init_source": {
+      "init_from": "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+      "resolved": "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+      "weights_sha256": "1d386f67cf43e83da054524f24b0a7d34046fb51a3397444da77deebcca6750c",
+      "head_sha256": "4bf1c380ee7971c00f04981f22f113a9f0cf66e228c3ac2585c910fa9e033518",
+      "tensors": 496
+     }
+    },
+    "v9_continuation": {
+     "data_identity": {
+      "prepared_metadata": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/summary.json",
+      "dataset_revision": "MR-ALLDATA-PREP-20261011/quality_grading_v2_1",
+      "teacher_dataset_revision": null,
+      "source_records": {
+       "S1": 64,
+       "S2": 70,
+       "S3": 64
+      },
+      "teacher_data_status": "PARTIAL",
+      "teacher_model_id": "self-dploy/Qwen3.8-27B",
+      "teacher_model_ids": {
+       "self-dploy/Qwen3.8-27B": 4
+      },
+      "teacher_reference_ids": [
+       {
+        "source_id": "TRA-001",
+        "dataset_revision": "MR-ALLDATA-PREP-20261011/quality_grading_v2_1",
+        "task_id": "roniemartinez_latex2mathml_pr163",
+        "episode_id": "1197939a-b690-416b-a78a-b9ac72bb6059",
+        "split": "train",
+        "success_evidence": {
+         "field": "resolved",
+         "value": true,
+         "source_path": "<PROJECT_ROOT>/data/公开数据/原始数据/TRA-001_Open-SWE-Traces/minisweagent_qwen36_scaleswe_shard0.parquet",
+         "source_row": 267,
+         "label_nature": "PUBLIC_DATASET_RESOLVED_FIELD",
+         "train_anchor": "TRA-001:roniemartinez_latex2mathml_pr163:1197939a-b690-416b-a78a-b9ac72bb6059:1"
+        },
+        "observed_through_step": 37
+       },
+       {
+        "source_id": "TRA-001",
+        "dataset_revision": "MR-ALLDATA-PREP-20261011/quality_grading_v2_1",
+        "task_id": "cloudtools_troposphere_pr2024",
+        "episode_id": "e8044c51-72a2-42d0-b67b-7f53caa54ba5",
+        "split": "train",
+        "success_evidence": {
+         "field": "resolved",
+         "value": true,
+         "source_path": "<PROJECT_ROOT>/data/公开数据/原始数据/TRA-001_Open-SWE-Traces/minisweagent_qwen36_scaleswe_shard0.parquet",
+         "source_row": 47,
+         "label_nature": "PUBLIC_DATASET_RESOLVED_FIELD",
+         "train_anchor": "TRA-001:cloudtools_troposphere_pr2024:e8044c51-72a2-42d0-b67b-7f53caa54ba5:1"
+        },
+        "observed_through_step": 39
+       }
+      ],
+      "capability_snapshot_id": "20261029T124245843915Z-v1",
+      "capability_snapshot_ids": {
+       "20261029T124245843915Z-v1": 198
+      }
+     },
+     "created_at": "2026-10-29T16:47:12Z",
+     "feature_training_status": "FEATURE_PARTIALLY_TRAINED",
+     "status": "RUNNING",
+     "original_pending_runs": [],
+     "original_completion_group": "KEV_TYPED_COVERAGE_V1",
+     "original_boundary_ids": [
+      "KEV-V8-R01",
+      "KEV-V8-R02",
+      "KEV-V8-R03",
+      "KEV-V8-R04",
+      "KEV-V8-R05",
+      "KEV-V8-R06",
+      "KEV-V8-R07",
+      "KEV-V8-R08",
+      "KEV-V8-R09",
+      "KEV-V8-R10",
+      "KEV-V8-R11",
+      "KEV-V8-R12",
+      "KEV-V8-R13",
+      "KEV-V8-R14",
+      "KEV-V8-R15",
+      "KEV-V8-R16"
+     ],
+     "training_paths": {
+      "S1": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/train/S1.jsonl",
+      "S2": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/train/S2.jsonl",
+      "S3": "<PROJECT_ROOT>/our-project/code/data/v9/prepared/train/S3.jsonl"
+     },
+     "pending_reason": null,
+     "updated_at": "2026-10-29T19:03:33Z",
+     "candidate_id": "KEV-V9-001",
+     "parent_candidate_id": "KEV-V8-R11",
+     "parent_model_dir": "<PROJECT_ROOT>/runs/KEV-V8-COVERAGE-R11/checkpoint",
+     "parent_comparable_group_id": "KEV_TYPED_COVERAGE_V1",
+     "parent_selection_score": 106.74866622586939,
+     "parent_selection_basis": "FIXED_VAL_FOUR_METRIC_INTERNAL_ONLY",
+     "parent_training_parameters": {
+      "epochs": 1,
+      "max_state": 384,
+      "batch": 1,
+      "accum": 4
+     },
+     "started_at": "2026-10-29T19:03:33Z",
+     "finished_at": "2026-10-29T18:49:40Z",
+     "material_records": 198,
+     "admitted_records": 198,
+     "expected_records": 396,
+     "input_exposure": {
+      "source_records": 198,
+      "records_used": 198,
+      "source_records_not_used": 0,
+      "full_state_records_retained": 198,
+      "partial_state_records_retained": 0,
+      "input_passes": 396,
+      "full_state_input_passes": 396,
+      "capability_input_passes_retained": 396,
+      "teacher_input_passes_retained": 8,
+      "partial_state_input_passes": 0,
+      "teacher_source_records": 4,
+      "teacher_records_retained": 4,
+      "teacher_input_passes_incomplete": 0,
+      "capability_source_records": 198,
+      "capability_records_retained": 198,
+      "capability_input_passes_incomplete": 0
+     },
+     "feature_exposure_basis": "ACTUAL_TRAIN_BATCH_INPUTS"
+    }
+   }
+  },
+  "val_metrics.json": {
+   "_bytes": 17770,
+   "_sha256": "15e4f6b3722574589168a51d4cd666b67c498745b6f8b5092f91583aa077570f",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "evaluation_status": "EVALUATED",
+    "validation_set": "<PROJECT_ROOT>/data/kev/公开数据/val.jsonl",
+    "validation_protocol": "KEV_FIXED_VAL_JSONL",
+    "dataset_split": "val",
+    "test_used": false,
+    "command": [
+     "<PROJECT_ROOT>/.venv/bin/python",
+     "-u",
+     "-m",
+     "kev.benchmark",
+     "--run",
+     "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint",
+     "--data",
+     "<PROJECT_ROOT>/data/kev/公开数据/val.jsonl",
+     "--out",
+     "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint/val_metrics/attempt_0001",
+     "--device",
+     "auto"
+    ],
+    "report_path": "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint/val_metrics/attempt_0001/report.json",
+    "exit_code": 0,
+    "attempt_id": 1,
+    "device": "auto",
+    "timeout_sec": null,
+    "log_path": "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint/val_metrics/attempt_0001.log",
+    "raw_output": "[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d\n\nLoading weights:   0%|          | 0/426 [00:00<?, ?it/s]\nLoading weights: 100%|██████████| 426/426 [00:00<00:00, 8412.03it/s]\nevaluated 50/8436\nevaluated 100/8436\nevaluated 150/8436\nevaluated 200/8436\nevaluated 250/8436\nevaluated 300/8436\nevaluated 350/8436\nevaluated 400/8436\nevaluated 450/8436\nevaluated 500/8436\nevaluated 550/8436\nevaluated 600/8436\nevaluated 650/8436\nevaluated 700/8436\nevaluated 750/8436\nevaluated 800/8436\nevaluated 850/8436\nevaluated 900/8436\nevaluated 950/8436\nevaluated 1000/8436\nevaluated 1050/8436\nevaluated 1100/8436\nevaluated 1150/8436\nevaluated 1200/8436\nevaluated 1250/8436\nevaluated 1300/8436\nevaluated 1350/8436\nevaluated 1400/8436\nevaluated 1450/8436\nevaluated 1500/8436\nevaluated 1550/8436\nevaluated 1600/8436\nevaluated 1650/8436\nevaluated 1700/8436\nevaluated 1750/8436\nevaluated 1800/8436\nevaluated 1850/8436\nevaluated 1900/8436\nevaluated 1950/8436\nevaluated 2000/8436\nevaluated 2050/8436\nevaluated 2100/8436\nevaluated 2150/8436\nevaluated 2200/8436\nevaluated 2250/8436\nevaluated 2300/8436\nevaluated 2350/8436\nevaluated 2400/8436\nevaluated 2450/8436\nevaluated 2500/8436\nevaluated 2550/8436\nevaluated 2600/8436\nevaluated 2650/8436\nevaluated 2700/8436\nevaluated 2750/8436\nevaluated 2800/8436\nevaluated 2850/8436\nevaluated 2900/8436\nevaluated 2950/8436\nevaluated 3000/8436\nevaluated 3050/8436\nevaluated 3100/8436\nevaluated 3150/8436\nevaluated 3200/8436\nevaluated 3250/8436\nevaluated 3300/8436\nevaluated 3350/8436\nevaluated 3400/8436\nevaluated 3450/8436\nevaluated 3500/8436\nevaluated 3550/8436\nevaluated 3600/8436\nevaluated 3650/8436\nevaluated 3700/8436\nevaluated 3750/8436\nevaluated 3800/8436\nevaluated 3850/8436\nevaluated 3900/8436\nevaluated 3950/8436\nevaluated 4000/8436\nevaluated 4050/8436\nevaluated 4100/8436\nevaluated 4150/8436\nevaluated 4200/8436\nevaluated 4250/8436\nevaluated 4300/8436\nevaluated 4350/8436\nevaluated 4400/8436\nevaluated 4450/8436\nevaluated 4500/8436\nevaluated 4550/8436\nevaluated 4600/8436\nevaluated 4650/8436\nevaluated 4700/8436\nevaluated 4750/8436\nevaluated 4800/8436\nevaluated 4850/8436\nevaluated 4900/8436\nevaluated 4950/8436\nevaluated 5000/8436\nevaluated 5050/8436\nevaluated 5100/8436\nevaluated 5150/8436\nevaluated 5200/8436\nevaluated 5250/8436\nevaluated 5300/8436\nevaluated 5350/8436\nevaluated 5400/8436\nevaluated 5450/8436\nevaluated 5500/8436\nevaluated 5550/8436\nevaluated 5600/8436\nevaluated 5650/8436\nevaluated 5700/8436\nevaluated 5750/8436\nevaluated 5800/8436\nevaluated 5850/8436\nevaluated 5900/8436\nevaluated 5950/8436\nevaluated 6000/8436\nevaluated 6050/8436\nevaluated 6100/8436\nevaluated 6150/8436\nevaluated 6200/8436\nevaluated 6250/8436\nevaluated 6300/8436\nevaluated 6350/8436\nevaluated 6400/8436\nevaluated 6450/8436\nevaluated 6500/8436\nevaluated 6550/8436\nevaluated 6600/8436\nevaluated 6650/8436\nevaluated 6700/8436\nevaluated 6750/8436\nevaluated 6800/8436\nevaluated 6850/8436\nevaluated 6900/8436\nevaluated 6950/8436\nevaluated 7000/8436\nevaluated 7050/8436\nevaluated 7100/8436\nevaluated 7150/8436\nevaluated 7200/8436\nevaluated 7250/8436\nevaluated 7300/8436\nevaluated 7350/8436\nevaluated 7400/8436\nevaluated 7450/8436\nevaluated 7500/8436\nevaluated 7550/8436\nevaluated 7600/8436\nevaluated 7650/8436\nevaluated 7700/8436\nevaluated 7750/8436\nevaluated 7800/8436\nevaluated 7850/8436\nevaluated 7900/8436\nevaluated 7950/8436\nevaluated 8000/8436\nevaluated 8050/8436\nevaluated 8100/8436\nevaluated 8150/8436\nevaluated 8200/8436\nevaluated 8250/8436\nevaluated 8300/8436\nevaluated 8350/8436\nevaluated 8400/8436\n{\n  \"objective\": -0.9320808929344615,\n  \"clean\": {\n    \"n\": 9330,\n    \"nll\": 1.1103247352468928,\n    \"acc\": 0.5658092175777063,\n    \"ece\": 0.08006657253210539,\n    \"brier\": 0.5461336121552054,\n    \"mean_conf\": 0.6458757901098117,\n    \"confident_error_rate\": 0.01929260450160772,\n    \"coverage_at_0_9\": 0.14812433011789924,\n    \"accuracy_at_0_9\": 0.869753979739508,\n    \"coverage_at_5pct_error\": 0.03697749196141479,\n    \"coverage_at_1pct_error\": 0.015541264737406217,\n    \"aurc\": 0.2564909567149805,\n    \"error_rate_at_0_9\": 0.13024602026049203,\n    \"confidence_bias\": 0.08006657253210536,\n    \"top_bins\": {\n      \"0.9\": {\n        \"n\": 1382,\n        \"errors\": 180,\n        \"error_rate\": 0.13024602026049203\n      },\n      \"0.95\": {\n        \"n\": 887,\n        \"errors\": 96,\n        \"error_rate\": 0.10822998872604284\n      },\n      \"0.99\": {\n        \"n\": 337,\n        \"errors\": 17,\n        \"error_rate\": 0.050445103857566766\n      }\n    },\n    \"selective\": {\n      \"0.5\": {\n        \"coverage\": 0.5,\n        \"accuracy\": 0.7292604501607717,\n        \"confidence_cutoff\": 0.6556666249160981\n      },\n      \"0.8\": {\n        \"coverage\": 0.8,\n        \"accuracy\": 0.6471061093247589,\n        \"confidence_cutoff\": 0.46518486520232505\n      }\n    },\n    \"score_mae\": 0.4316352605081045,\n    \"ranked_probability_score\": 0.12448325362257336\n  },\n  \"coverage\": {\n    \"requested_records\": 8436,\n    \"requested_questions\": 9330,\n    \"evaluated_records\": 8436,\n    \"evaluated_questions\": 9330,\n    \"rejected_records\": 0,\n    \"truncated_records\": 0\n  }\n}\n",
+    "report": {
+     "objective": -0.9320808929344615,
+     "paired_flip": null,
+     "unknowable": null,
+     "clean": {
+      "n": 9330,
+      "nll": 1.1103247352468928,
+      "acc": 0.5658092175777063,
+      "ece": 0.08006657253210539,
+      "brier": 0.5461336121552054,
+      "mean_conf": 0.6458757901098117,
+      "confident_error_rate": 0.01929260450160772,
+      "coverage_at_0_9": 0.14812433011789924,
+      "accuracy_at_0_9": 0.869753979739508,
+      "coverage_at_5pct_error": 0.03697749196141479,
+      "coverage_at_1pct_error": 0.015541264737406217,
+      "aurc": 0.2564909567149805,
+      "error_rate_at_0_9": 0.13024602026049203,
+      "confidence_bias": 0.08006657253210536,
+      "top_bins": {
+       "0.9": {
+        "n": 1382,
+        "errors": 180,
+        "error_rate": 0.13024602026049203
+       },
+       "0.95": {
+        "n": 887,
+        "errors": 96,
+        "error_rate": 0.10822998872604284
+       },
+       "0.99": {
+        "n": 337,
+        "errors": 17,
+        "error_rate": 0.050445103857566766
+       }
+      },
+      "selective": {
+       "0.5": {
+        "coverage": 0.5,
+        "accuracy": 0.7292604501607717,
+        "confidence_cutoff": 0.6556666249160981
+       },
+       "0.8": {
+        "coverage": 0.8,
+        "accuracy": 0.6471061093247589,
+        "confidence_cutoff": 0.46518486520232505
+       }
+      },
+      "score_mae": 0.4316352605081045,
+      "ranked_probability_score": 0.12448325362257336
+     },
+     "tasks": {
+      "custom_choice": {
+       "n": 8436,
+       "nll": 1.1525814297648758,
+       "acc": 0.5521574205784732,
+       "ece": 0.0865193503137787,
+       "brier": 0.5593810898049887,
+       "mean_conf": 0.6386767708922519,
+       "confident_error_rate": 0.01944049312470365,
+       "coverage_at_0_9": 0.14426268373636794,
+       "accuracy_at_0_9": 0.8652423993426458,
+       "coverage_at_5pct_error": 0.04077761972498815,
+       "coverage_at_1pct_error": 0.0171882408724514,
+       "aurc": 0.2672356363414895,
+       "error_rate_at_0_9": 0.13475760065735415,
+       "confidence_bias": 0.08651935031377878,
+       "top_bins": {
+        "0.9": {
+         "n": 1217,
+         "errors": 164,
+         "error_rate": 0.13475760065735415
+        },
+        "0.95": {
+         "n": 823,
+         "errors": 94,
+         "error_rate": 0.11421628189550426
+        },
+        "0.99": {
+         "n": 336,
+         "errors": 17,
+         "error_rate": 0.050595238095238096
+        }
+       },
+       "selective": {
+        "0.5": {
+         "coverage": 0.5,
+         "accuracy": 0.7164532954006638,
+         "confidence_cutoff": 0.6493536248831933
+        },
+        "0.8": {
+         "coverage": 0.8000237079184448,
+         "accuracy": 0.6350570454882205,
+         "confidence_cutoff": 0.4495277611605902
+        }
+       }
+      },
+      "custom_score": {
+       "n": 894,
+       "nll": 0.7115803561040471,
+       "acc": 0.6946308724832215,
+       "ece": 0.043127655294776614,
+       "brier": 0.4211272123189956,
+       "mean_conf": 0.7138074748070541,
+       "confident_error_rate": 0.017897091722595078,
+       "coverage_at_0_9": 0.18456375838926176,
+       "accuracy_at_0_9": 0.9030303030303031,
+       "coverage_at_5pct_error": 0.11409395973154363,
+       "coverage_at_1pct_error": 0.010067114093959731,
+       "aurc": 0.17074070544229103,
+       "error_rate_at_0_9": 0.09696969696969697,
+       "confidence_bias": 0.01917660232383256,
+       "top_bins": {
+        "0.9": {
+         "n": 165,
+         "errors": 16,
+         "error_rate": 0.09696969696969697
+        },
+        "0.95": {
+         "n": 64,
+         "errors": 2,
+         "error_rate": 0.03125
+        },
+        "0.99": {
+         "n": 1,
+         "errors": 0,
+         "error_rate": 0.0
+        }
+       },
+       "selective": {
+        "0.5": {
+         "coverage": 0.5,
+         "accuracy": 0.8210290827740492,
+         "confidence_cutoff": 0.7134948889148062
+        },
+        "0.8": {
+         "coverage": 0.8008948545861297,
+         "accuracy": 0.744413407821229,
+         "confidence_cutoff": 0.5303998549997817
+        }
+       },
+       "score_mae": 0.4316352605081045,
+       "ranked_probability_score": 0.12448325362257336
+      }
+     },
+     "variants": {
+      "clean": {
+       "n": 9330,
+       "nll": 1.1103247352468928,
+       "acc": 0.5658092175777063,
+       "ece": 0.08006657253210539,
+       "brier": 0.5461336121552054,
+       "mean_conf": 0.6458757901098117,
+       "confident_error_rate": 0.01929260450160772,
+       "coverage_at_0_9": 0.14812433011789924,
+       "accuracy_at_0_9": 0.869753979739508,
+       "coverage_at_5pct_error": 0.03697749196141479,
+       "coverage_at_1pct_error": 0.015541264737406217,
+       "aurc": 0.2564909567149805,
+       "error_rate_at_0_9": 0.13024602026049203,
+       "confidence_bias": 0.08006657253210536,
+       "top_bins": {
+        "0.9": {
+         "n": 1382,
+         "errors": 180,
+         "error_rate": 0.13024602026049203
+        },
+        "0.95": {
+         "n": 887,
+         "errors": 96,
+         "error_rate": 0.10822998872604284
+        },
+        "0.99": {
+         "n": 337,
+         "errors": 17,
+         "error_rate": 0.050445103857566766
+        }
+       },
+       "selective": {
+        "0.5": {
+         "coverage": 0.5,
+         "accuracy": 0.7292604501607717,
+         "confidence_cutoff": 0.6556666249160981
+        },
+        "0.8": {
+         "coverage": 0.8,
+         "accuracy": 0.6471061093247589,
+         "confidence_cutoff": 0.46518486520232505
+        }
+       },
+       "score_mae": 0.4316352605081045,
+       "ranked_probability_score": 0.12448325362257336
+      }
+     },
+     "heldout_tasks": {},
+     "permutation": {
+      "n": 0,
+      "mean_max_delta": null,
+      "flip_rate": null
+     },
+     "temperature": 1.0,
+     "calibrated_clean": {
+      "n": 9330,
+      "nll": 1.1103247352468928,
+      "acc": 0.5658092175777063,
+      "ece": 0.08006657253210539,
+      "brier": 0.5461336121552054,
+      "mean_conf": 0.6458757901098117,
+      "confident_error_rate": 0.01929260450160772,
+      "coverage_at_0_9": 0.14812433011789924,
+      "accuracy_at_0_9": 0.869753979739508,
+      "coverage_at_5pct_error": 0.03697749196141479,
+      "coverage_at_1pct_error": 0.015541264737406217,
+      "aurc": 0.2564909567149805,
+      "error_rate_at_0_9": 0.13024602026049203,
+      "confidence_bias": 0.08006657253210536,
+      "top_bins": {
+       "0.9": {
+        "n": 1382,
+        "errors": 180,
+        "error_rate": 0.13024602026049203
+       },
+       "0.95": {
+        "n": 887,
+        "errors": 96,
+        "error_rate": 0.10822998872604284
+       },
+       "0.99": {
+        "n": 337,
+        "errors": 17,
+        "error_rate": 0.050445103857566766
+       }
+      },
+      "selective": {
+       "0.5": {
+        "coverage": 0.5,
+        "accuracy": 0.7292604501607717,
+        "confidence_cutoff": 0.6556666249160981
+       },
+       "0.8": {
+        "coverage": 0.8,
+        "accuracy": 0.6471061093247589,
+        "confidence_cutoff": 0.46518486520232505
+       }
+      },
+      "score_mae": 0.4316352605081045,
+      "ranked_probability_score": 0.12448325362257336
+     },
+     "metric_policy": {
+      "version": 2,
+      "selective_ties": "whole_confidence_groups",
+      "coverage_at_error": "in-sample maximum over confidence thresholds; not a deployed error guarantee",
+      "aurc": "right-step integral over whole confidence groups",
+      "confident_error_rate": "high-confidence errors divided by all questions",
+      "error_rate_at_0_9": "errors divided by questions accepted at p_max >= 0.9",
+      "nll": "exact from logits when recorded; otherwise from floored probabilities",
+      "nll_floor": 1e-09,
+      "renormalize_returned_probabilities": true,
+      "raw_sums_outside_1e_5": 0,
+      "returned_zeros": 0
+     },
+     "coverage": {
+      "requested_records": 8436,
+      "requested_questions": 9330,
+      "evaluated_records": 8436,
+      "evaluated_questions": 9330,
+      "rejected_records": 0,
+      "truncated_records": 0
+     },
+     "latency_ms": {
+      "median": 395.9478549659252,
+      "p95": 577.843482606113
+     },
+     "calibration": {
+      "inference_temperature": 1.0,
+      "additional_temperature": 1.0,
+      "logits_recorded": true
+     },
+     "suite_sha256": "8610f830b7a6daffa8d1d20f6724ec311cf53cd7b548460cc1dd85c3bbcae09b",
+     "data": "<PROJECT_ROOT>/data/kev/公开数据/val.jsonl",
+     "date_facts": false,
+     "rotations": 1,
+     "run": "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint",
+     "split": "custom",
+     "calibration_applied": false,
+     "environment": {
+      "packages": {
+       "torch": "2.14.0+cu126",
+       "transformers": "5.8.0",
+       "peft": "0.18.1",
+       "flash-linear-attention": null,
+       "triton": "3.8.0",
+       "causal-conv1d": null,
+       "mlx": null,
+       "mlx-lm": null
+      },
+      "device": "cuda",
+      "gpu": "NVIDIA RTX A6000",
+      "backend": "torch",
+      "dtype": "bfloat16",
+      "triton_f32_default": null,
+      "attention": "sdpa",
+      "deltanet": {
+       "forward": "transformers.models.qwen3_5.modeling_qwen3_5.Qwen3_5GatedDeltaNet.forward",
+       "causal_conv1d_fn": "None.NoneType",
+       "torch_chunk_gated_delta_rule": "transformers.models.qwen3_5.modeling_qwen3_5.torch_chunk_gated_delta_rule"
+      }
+     },
+     "remote": null
+    },
+    "clean": {
+     "n": 9330,
+     "nll": 1.1103247352468928,
+     "acc": 0.5658092175777063,
+     "ece": 0.08006657253210539,
+     "brier": 0.5461336121552054,
+     "mean_conf": 0.6458757901098117,
+     "confident_error_rate": 0.01929260450160772,
+     "coverage_at_0_9": 0.14812433011789924,
+     "accuracy_at_0_9": 0.869753979739508,
+     "coverage_at_5pct_error": 0.03697749196141479,
+     "coverage_at_1pct_error": 0.015541264737406217,
+     "aurc": 0.2564909567149805,
+     "error_rate_at_0_9": 0.13024602026049203,
+     "confidence_bias": 0.08006657253210536,
+     "top_bins": {
+      "0.9": {
+       "n": 1382,
+       "errors": 180,
+       "error_rate": 0.13024602026049203
+      },
+      "0.95": {
+       "n": 887,
+       "errors": 96,
+       "error_rate": 0.10822998872604284
+      },
+      "0.99": {
+       "n": 337,
+       "errors": 17,
+       "error_rate": 0.050445103857566766
+      }
+     },
+     "selective": {
+      "0.5": {
+       "coverage": 0.5,
+       "accuracy": 0.7292604501607717,
+       "confidence_cutoff": 0.6556666249160981
+      },
+      "0.8": {
+       "coverage": 0.8,
+       "accuracy": 0.6471061093247589,
+       "confidence_cutoff": 0.46518486520232505
+      }
+     },
+     "score_mae": 0.4316352605081045,
+     "ranked_probability_score": 0.12448325362257336
+    },
+    "coverage": {
+     "requested_records": 8436,
+     "requested_questions": 9330,
+     "evaluated_records": 8436,
+     "evaluated_questions": 9330,
+     "rejected_records": 0,
+     "truncated_records": 0
+    },
+    "duration_sec": 3468.2793178632855,
+    "evaluated_at": "2026-10-29T20:23:20Z"
+   }
+  },
+  "val_metrics/attempt_0001.json": {
+   "_bytes": 17770,
+   "_sha256": "15e4f6b3722574589168a51d4cd666b67c498745b6f8b5092f91583aa077570f",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "evaluation_status": "EVALUATED",
+    "validation_set": "<PROJECT_ROOT>/data/kev/公开数据/val.jsonl",
+    "validation_protocol": "KEV_FIXED_VAL_JSONL",
+    "dataset_split": "val",
+    "test_used": false,
+    "command": [
+     "<PROJECT_ROOT>/.venv/bin/python",
+     "-u",
+     "-m",
+     "kev.benchmark",
+     "--run",
+     "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint",
+     "--data",
+     "<PROJECT_ROOT>/data/kev/公开数据/val.jsonl",
+     "--out",
+     "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint/val_metrics/attempt_0001",
+     "--device",
+     "auto"
+    ],
+    "report_path": "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint/val_metrics/attempt_0001/report.json",
+    "exit_code": 0,
+    "attempt_id": 1,
+    "device": "auto",
+    "timeout_sec": null,
+    "log_path": "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint/val_metrics/attempt_0001.log",
+    "raw_output": "[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d\n\nLoading weights:   0%|          | 0/426 [00:00<?, ?it/s]\nLoading weights: 100%|██████████| 426/426 [00:00<00:00, 8412.03it/s]\nevaluated 50/8436\nevaluated 100/8436\nevaluated 150/8436\nevaluated 200/8436\nevaluated 250/8436\nevaluated 300/8436\nevaluated 350/8436\nevaluated 400/8436\nevaluated 450/8436\nevaluated 500/8436\nevaluated 550/8436\nevaluated 600/8436\nevaluated 650/8436\nevaluated 700/8436\nevaluated 750/8436\nevaluated 800/8436\nevaluated 850/8436\nevaluated 900/8436\nevaluated 950/8436\nevaluated 1000/8436\nevaluated 1050/8436\nevaluated 1100/8436\nevaluated 1150/8436\nevaluated 1200/8436\nevaluated 1250/8436\nevaluated 1300/8436\nevaluated 1350/8436\nevaluated 1400/8436\nevaluated 1450/8436\nevaluated 1500/8436\nevaluated 1550/8436\nevaluated 1600/8436\nevaluated 1650/8436\nevaluated 1700/8436\nevaluated 1750/8436\nevaluated 1800/8436\nevaluated 1850/8436\nevaluated 1900/8436\nevaluated 1950/8436\nevaluated 2000/8436\nevaluated 2050/8436\nevaluated 2100/8436\nevaluated 2150/8436\nevaluated 2200/8436\nevaluated 2250/8436\nevaluated 2300/8436\nevaluated 2350/8436\nevaluated 2400/8436\nevaluated 2450/8436\nevaluated 2500/8436\nevaluated 2550/8436\nevaluated 2600/8436\nevaluated 2650/8436\nevaluated 2700/8436\nevaluated 2750/8436\nevaluated 2800/8436\nevaluated 2850/8436\nevaluated 2900/8436\nevaluated 2950/8436\nevaluated 3000/8436\nevaluated 3050/8436\nevaluated 3100/8436\nevaluated 3150/8436\nevaluated 3200/8436\nevaluated 3250/8436\nevaluated 3300/8436\nevaluated 3350/8436\nevaluated 3400/8436\nevaluated 3450/8436\nevaluated 3500/8436\nevaluated 3550/8436\nevaluated 3600/8436\nevaluated 3650/8436\nevaluated 3700/8436\nevaluated 3750/8436\nevaluated 3800/8436\nevaluated 3850/8436\nevaluated 3900/8436\nevaluated 3950/8436\nevaluated 4000/8436\nevaluated 4050/8436\nevaluated 4100/8436\nevaluated 4150/8436\nevaluated 4200/8436\nevaluated 4250/8436\nevaluated 4300/8436\nevaluated 4350/8436\nevaluated 4400/8436\nevaluated 4450/8436\nevaluated 4500/8436\nevaluated 4550/8436\nevaluated 4600/8436\nevaluated 4650/8436\nevaluated 4700/8436\nevaluated 4750/8436\nevaluated 4800/8436\nevaluated 4850/8436\nevaluated 4900/8436\nevaluated 4950/8436\nevaluated 5000/8436\nevaluated 5050/8436\nevaluated 5100/8436\nevaluated 5150/8436\nevaluated 5200/8436\nevaluated 5250/8436\nevaluated 5300/8436\nevaluated 5350/8436\nevaluated 5400/8436\nevaluated 5450/8436\nevaluated 5500/8436\nevaluated 5550/8436\nevaluated 5600/8436\nevaluated 5650/8436\nevaluated 5700/8436\nevaluated 5750/8436\nevaluated 5800/8436\nevaluated 5850/8436\nevaluated 5900/8436\nevaluated 5950/8436\nevaluated 6000/8436\nevaluated 6050/8436\nevaluated 6100/8436\nevaluated 6150/8436\nevaluated 6200/8436\nevaluated 6250/8436\nevaluated 6300/8436\nevaluated 6350/8436\nevaluated 6400/8436\nevaluated 6450/8436\nevaluated 6500/8436\nevaluated 6550/8436\nevaluated 6600/8436\nevaluated 6650/8436\nevaluated 6700/8436\nevaluated 6750/8436\nevaluated 6800/8436\nevaluated 6850/8436\nevaluated 6900/8436\nevaluated 6950/8436\nevaluated 7000/8436\nevaluated 7050/8436\nevaluated 7100/8436\nevaluated 7150/8436\nevaluated 7200/8436\nevaluated 7250/8436\nevaluated 7300/8436\nevaluated 7350/8436\nevaluated 7400/8436\nevaluated 7450/8436\nevaluated 7500/8436\nevaluated 7550/8436\nevaluated 7600/8436\nevaluated 7650/8436\nevaluated 7700/8436\nevaluated 7750/8436\nevaluated 7800/8436\nevaluated 7850/8436\nevaluated 7900/8436\nevaluated 7950/8436\nevaluated 8000/8436\nevaluated 8050/8436\nevaluated 8100/8436\nevaluated 8150/8436\nevaluated 8200/8436\nevaluated 8250/8436\nevaluated 8300/8436\nevaluated 8350/8436\nevaluated 8400/8436\n{\n  \"objective\": -0.9320808929344615,\n  \"clean\": {\n    \"n\": 9330,\n    \"nll\": 1.1103247352468928,\n    \"acc\": 0.5658092175777063,\n    \"ece\": 0.08006657253210539,\n    \"brier\": 0.5461336121552054,\n    \"mean_conf\": 0.6458757901098117,\n    \"confident_error_rate\": 0.01929260450160772,\n    \"coverage_at_0_9\": 0.14812433011789924,\n    \"accuracy_at_0_9\": 0.869753979739508,\n    \"coverage_at_5pct_error\": 0.03697749196141479,\n    \"coverage_at_1pct_error\": 0.015541264737406217,\n    \"aurc\": 0.2564909567149805,\n    \"error_rate_at_0_9\": 0.13024602026049203,\n    \"confidence_bias\": 0.08006657253210536,\n    \"top_bins\": {\n      \"0.9\": {\n        \"n\": 1382,\n        \"errors\": 180,\n        \"error_rate\": 0.13024602026049203\n      },\n      \"0.95\": {\n        \"n\": 887,\n        \"errors\": 96,\n        \"error_rate\": 0.10822998872604284\n      },\n      \"0.99\": {\n        \"n\": 337,\n        \"errors\": 17,\n        \"error_rate\": 0.050445103857566766\n      }\n    },\n    \"selective\": {\n      \"0.5\": {\n        \"coverage\": 0.5,\n        \"accuracy\": 0.7292604501607717,\n        \"confidence_cutoff\": 0.6556666249160981\n      },\n      \"0.8\": {\n        \"coverage\": 0.8,\n        \"accuracy\": 0.6471061093247589,\n        \"confidence_cutoff\": 0.46518486520232505\n      }\n    },\n    \"score_mae\": 0.4316352605081045,\n    \"ranked_probability_score\": 0.12448325362257336\n  },\n  \"coverage\": {\n    \"requested_records\": 8436,\n    \"requested_questions\": 9330,\n    \"evaluated_records\": 8436,\n    \"evaluated_questions\": 9330,\n    \"rejected_records\": 0,\n    \"truncated_records\": 0\n  }\n}\n",
+    "report": {
+     "objective": -0.9320808929344615,
+     "paired_flip": null,
+     "unknowable": null,
+     "clean": {
+      "n": 9330,
+      "nll": 1.1103247352468928,
+      "acc": 0.5658092175777063,
+      "ece": 0.08006657253210539,
+      "brier": 0.5461336121552054,
+      "mean_conf": 0.6458757901098117,
+      "confident_error_rate": 0.01929260450160772,
+      "coverage_at_0_9": 0.14812433011789924,
+      "accuracy_at_0_9": 0.869753979739508,
+      "coverage_at_5pct_error": 0.03697749196141479,
+      "coverage_at_1pct_error": 0.015541264737406217,
+      "aurc": 0.2564909567149805,
+      "error_rate_at_0_9": 0.13024602026049203,
+      "confidence_bias": 0.08006657253210536,
+      "top_bins": {
+       "0.9": {
+        "n": 1382,
+        "errors": 180,
+        "error_rate": 0.13024602026049203
+       },
+       "0.95": {
+        "n": 887,
+        "errors": 96,
+        "error_rate": 0.10822998872604284
+       },
+       "0.99": {
+        "n": 337,
+        "errors": 17,
+        "error_rate": 0.050445103857566766
+       }
+      },
+      "selective": {
+       "0.5": {
+        "coverage": 0.5,
+        "accuracy": 0.7292604501607717,
+        "confidence_cutoff": 0.6556666249160981
+       },
+       "0.8": {
+        "coverage": 0.8,
+        "accuracy": 0.6471061093247589,
+        "confidence_cutoff": 0.46518486520232505
+       }
+      },
+      "score_mae": 0.4316352605081045,
+      "ranked_probability_score": 0.12448325362257336
+     },
+     "tasks": {
+      "custom_choice": {
+       "n": 8436,
+       "nll": 1.1525814297648758,
+       "acc": 0.5521574205784732,
+       "ece": 0.0865193503137787,
+       "brier": 0.5593810898049887,
+       "mean_conf": 0.6386767708922519,
+       "confident_error_rate": 0.01944049312470365,
+       "coverage_at_0_9": 0.14426268373636794,
+       "accuracy_at_0_9": 0.8652423993426458,
+       "coverage_at_5pct_error": 0.04077761972498815,
+       "coverage_at_1pct_error": 0.0171882408724514,
+       "aurc": 0.2672356363414895,
+       "error_rate_at_0_9": 0.13475760065735415,
+       "confidence_bias": 0.08651935031377878,
+       "top_bins": {
+        "0.9": {
+         "n": 1217,
+         "errors": 164,
+         "error_rate": 0.13475760065735415
+        },
+        "0.95": {
+         "n": 823,
+         "errors": 94,
+         "error_rate": 0.11421628189550426
+        },
+        "0.99": {
+         "n": 336,
+         "errors": 17,
+         "error_rate": 0.050595238095238096
+        }
+       },
+       "selective": {
+        "0.5": {
+         "coverage": 0.5,
+         "accuracy": 0.7164532954006638,
+         "confidence_cutoff": 0.6493536248831933
+        },
+        "0.8": {
+         "coverage": 0.8000237079184448,
+         "accuracy": 0.6350570454882205,
+         "confidence_cutoff": 0.4495277611605902
+        }
+       }
+      },
+      "custom_score": {
+       "n": 894,
+       "nll": 0.7115803561040471,
+       "acc": 0.6946308724832215,
+       "ece": 0.043127655294776614,
+       "brier": 0.4211272123189956,
+       "mean_conf": 0.7138074748070541,
+       "confident_error_rate": 0.017897091722595078,
+       "coverage_at_0_9": 0.18456375838926176,
+       "accuracy_at_0_9": 0.9030303030303031,
+       "coverage_at_5pct_error": 0.11409395973154363,
+       "coverage_at_1pct_error": 0.010067114093959731,
+       "aurc": 0.17074070544229103,
+       "error_rate_at_0_9": 0.09696969696969697,
+       "confidence_bias": 0.01917660232383256,
+       "top_bins": {
+        "0.9": {
+         "n": 165,
+         "errors": 16,
+         "error_rate": 0.09696969696969697
+        },
+        "0.95": {
+         "n": 64,
+         "errors": 2,
+         "error_rate": 0.03125
+        },
+        "0.99": {
+         "n": 1,
+         "errors": 0,
+         "error_rate": 0.0
+        }
+       },
+       "selective": {
+        "0.5": {
+         "coverage": 0.5,
+         "accuracy": 0.8210290827740492,
+         "confidence_cutoff": 0.7134948889148062
+        },
+        "0.8": {
+         "coverage": 0.8008948545861297,
+         "accuracy": 0.744413407821229,
+         "confidence_cutoff": 0.5303998549997817
+        }
+       },
+       "score_mae": 0.4316352605081045,
+       "ranked_probability_score": 0.12448325362257336
+      }
+     },
+     "variants": {
+      "clean": {
+       "n": 9330,
+       "nll": 1.1103247352468928,
+       "acc": 0.5658092175777063,
+       "ece": 0.08006657253210539,
+       "brier": 0.5461336121552054,
+       "mean_conf": 0.6458757901098117,
+       "confident_error_rate": 0.01929260450160772,
+       "coverage_at_0_9": 0.14812433011789924,
+       "accuracy_at_0_9": 0.869753979739508,
+       "coverage_at_5pct_error": 0.03697749196141479,
+       "coverage_at_1pct_error": 0.015541264737406217,
+       "aurc": 0.2564909567149805,
+       "error_rate_at_0_9": 0.13024602026049203,
+       "confidence_bias": 0.08006657253210536,
+       "top_bins": {
+        "0.9": {
+         "n": 1382,
+         "errors": 180,
+         "error_rate": 0.13024602026049203
+        },
+        "0.95": {
+         "n": 887,
+         "errors": 96,
+         "error_rate": 0.10822998872604284
+        },
+        "0.99": {
+         "n": 337,
+         "errors": 17,
+         "error_rate": 0.050445103857566766
+        }
+       },
+       "selective": {
+        "0.5": {
+         "coverage": 0.5,
+         "accuracy": 0.7292604501607717,
+         "confidence_cutoff": 0.6556666249160981
+        },
+        "0.8": {
+         "coverage": 0.8,
+         "accuracy": 0.6471061093247589,
+         "confidence_cutoff": 0.46518486520232505
+        }
+       },
+       "score_mae": 0.4316352605081045,
+       "ranked_probability_score": 0.12448325362257336
+      }
+     },
+     "heldout_tasks": {},
+     "permutation": {
+      "n": 0,
+      "mean_max_delta": null,
+      "flip_rate": null
+     },
+     "temperature": 1.0,
+     "calibrated_clean": {
+      "n": 9330,
+      "nll": 1.1103247352468928,
+      "acc": 0.5658092175777063,
+      "ece": 0.08006657253210539,
+      "brier": 0.5461336121552054,
+      "mean_conf": 0.6458757901098117,
+      "confident_error_rate": 0.01929260450160772,
+      "coverage_at_0_9": 0.14812433011789924,
+      "accuracy_at_0_9": 0.869753979739508,
+      "coverage_at_5pct_error": 0.03697749196141479,
+      "coverage_at_1pct_error": 0.015541264737406217,
+      "aurc": 0.2564909567149805,
+      "error_rate_at_0_9": 0.13024602026049203,
+      "confidence_bias": 0.08006657253210536,
+      "top_bins": {
+       "0.9": {
+        "n": 1382,
+        "errors": 180,
+        "error_rate": 0.13024602026049203
+       },
+       "0.95": {
+        "n": 887,
+        "errors": 96,
+        "error_rate": 0.10822998872604284
+       },
+       "0.99": {
+        "n": 337,
+        "errors": 17,
+        "error_rate": 0.050445103857566766
+       }
+      },
+      "selective": {
+       "0.5": {
+        "coverage": 0.5,
+        "accuracy": 0.7292604501607717,
+        "confidence_cutoff": 0.6556666249160981
+       },
+       "0.8": {
+        "coverage": 0.8,
+        "accuracy": 0.6471061093247589,
+        "confidence_cutoff": 0.46518486520232505
+       }
+      },
+      "score_mae": 0.4316352605081045,
+      "ranked_probability_score": 0.12448325362257336
+     },
+     "metric_policy": {
+      "version": 2,
+      "selective_ties": "whole_confidence_groups",
+      "coverage_at_error": "in-sample maximum over confidence thresholds; not a deployed error guarantee",
+      "aurc": "right-step integral over whole confidence groups",
+      "confident_error_rate": "high-confidence errors divided by all questions",
+      "error_rate_at_0_9": "errors divided by questions accepted at p_max >= 0.9",
+      "nll": "exact from logits when recorded; otherwise from floored probabilities",
+      "nll_floor": 1e-09,
+      "renormalize_returned_probabilities": true,
+      "raw_sums_outside_1e_5": 0,
+      "returned_zeros": 0
+     },
+     "coverage": {
+      "requested_records": 8436,
+      "requested_questions": 9330,
+      "evaluated_records": 8436,
+      "evaluated_questions": 9330,
+      "rejected_records": 0,
+      "truncated_records": 0
+     },
+     "latency_ms": {
+      "median": 395.9478549659252,
+      "p95": 577.843482606113
+     },
+     "calibration": {
+      "inference_temperature": 1.0,
+      "additional_temperature": 1.0,
+      "logits_recorded": true
+     },
+     "suite_sha256": "8610f830b7a6daffa8d1d20f6724ec311cf53cd7b548460cc1dd85c3bbcae09b",
+     "data": "<PROJECT_ROOT>/data/kev/公开数据/val.jsonl",
+     "date_facts": false,
+     "rotations": 1,
+     "run": "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint",
+     "split": "custom",
+     "calibration_applied": false,
+     "environment": {
+      "packages": {
+       "torch": "2.14.0+cu126",
+       "transformers": "5.8.0",
+       "peft": "0.18.1",
+       "flash-linear-attention": null,
+       "triton": "3.8.0",
+       "causal-conv1d": null,
+       "mlx": null,
+       "mlx-lm": null
+      },
+      "device": "cuda",
+      "gpu": "NVIDIA RTX A6000",
+      "backend": "torch",
+      "dtype": "bfloat16",
+      "triton_f32_default": null,
+      "attention": "sdpa",
+      "deltanet": {
+       "forward": "transformers.models.qwen3_5.modeling_qwen3_5.Qwen3_5GatedDeltaNet.forward",
+       "causal_conv1d_fn": "None.NoneType",
+       "torch_chunk_gated_delta_rule": "transformers.models.qwen3_5.modeling_qwen3_5.torch_chunk_gated_delta_rule"
+      }
+     },
+     "remote": null
+    },
+    "clean": {
+     "n": 9330,
+     "nll": 1.1103247352468928,
+     "acc": 0.5658092175777063,
+     "ece": 0.08006657253210539,
+     "brier": 0.5461336121552054,
+     "mean_conf": 0.6458757901098117,
+     "confident_error_rate": 0.01929260450160772,
+     "coverage_at_0_9": 0.14812433011789924,
+     "accuracy_at_0_9": 0.869753979739508,
+     "coverage_at_5pct_error": 0.03697749196141479,
+     "coverage_at_1pct_error": 0.015541264737406217,
+     "aurc": 0.2564909567149805,
+     "error_rate_at_0_9": 0.13024602026049203,
+     "confidence_bias": 0.08006657253210536,
+     "top_bins": {
+      "0.9": {
+       "n": 1382,
+       "errors": 180,
+       "error_rate": 0.13024602026049203
+      },
+      "0.95": {
+       "n": 887,
+       "errors": 96,
+       "error_rate": 0.10822998872604284
+      },
+      "0.99": {
+       "n": 337,
+       "errors": 17,
+       "error_rate": 0.050445103857566766
+      }
+     },
+     "selective": {
+      "0.5": {
+       "coverage": 0.5,
+       "accuracy": 0.7292604501607717,
+       "confidence_cutoff": 0.6556666249160981
+      },
+      "0.8": {
+       "coverage": 0.8,
+       "accuracy": 0.6471061093247589,
+       "confidence_cutoff": 0.46518486520232505
+      }
+     },
+     "score_mae": 0.4316352605081045,
+     "ranked_probability_score": 0.12448325362257336
+    },
+    "coverage": {
+     "requested_records": 8436,
+     "requested_questions": 9330,
+     "evaluated_records": 8436,
+     "evaluated_questions": 9330,
+     "rejected_records": 0,
+     "truncated_records": 0
+    },
+    "duration_sec": 3468.2793178632855,
+    "evaluated_at": "2026-10-29T20:23:20Z"
+   }
+  },
+  "val_metrics/attempt_0001.log": {
+   "_bytes": 5288,
+   "_sha256": "6a4be4961274d00de59124d79f529543e73e3e3a36ccf64deb6f4ca4f7ca5051",
+   "text": "[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d\n\nLoading weights:   0%|          | 0/426 [00:00<?, ?it/s]\nLoading weights: 100%|██████████| 426/426 [00:00<00:00, 8412.03it/s]\nevaluated 50/8436\nevaluated 100/8436\nevaluated 150/8436\nevaluated 200/8436\nevaluated 250/8436\nevaluated 300/8436\nevaluated 350/8436\nevaluated 400/8436\nevaluated 450/8436\nevaluated 500/8436\nevaluated 550/8436\nevaluated 600/8436\nevaluated 650/8436\nevaluated 700/8436\nevaluated 750/8436\nevaluated 800/8436\nevaluated 850/8436\nevaluated 900/8436\nevaluated 950/8436\nevaluated 1000/8436\nevaluated 1050/8436\nevaluated 1100/8436\nevaluated 1150/8436\nevaluated 1200/8436\nevaluated 1250/8436\nevaluated 1300/8436\nevaluated 1350/8436\nevaluated 1400/8436\nevaluated 1450/8436\nevaluated 1500/8436\nevaluated 1550/8436\nevaluated 1600/8436\nevaluated 1650/8436\nevaluated 1700/8436\nevaluated 1750/8436\nevaluated 1800/8436\nevaluated 1850/8436\nevaluated 1900/8436\nevaluated 1950/8436\nevaluated 2000/8436\nevaluated 2050/8436\nevaluated 2100/8436\nevaluated 2150/8436\nevaluated 2200/8436\nevaluated 2250/8436\nevaluated 2300/8436\nevaluated 2350/8436\nevaluated 2400/8436\nevaluated 2450/8436\nevaluated 2500/8436\nevaluated 2550/8436\nevaluated 2600/8436\nevaluated 2650/8436\nevaluated 2700/8436\nevaluated 2750/8436\nevaluated 2800/8436\nevaluated 2850/8436\nevaluated 2900/8436\nevaluated 2950/8436\nevaluated 3000/8436\nevaluated 3050/8436\nevaluated 3100/8436\nevaluated 3150/8436\nevaluated 3200/8436\nevaluated 3250/8436\nevaluated 3300/8436\nevaluated 3350/8436\nevaluated 3400/8436\nevaluated 3450/8436\nevaluated 3500/8436\nevaluated 3550/8436\nevaluated 3600/8436\nevaluated 3650/8436\nevaluated 3700/8436\nevaluated 3750/8436\nevaluated 3800/8436\nevaluated 3850/8436\nevaluated 3900/8436\nevaluated 3950/8436\nevaluated 4000/8436\nevaluated 4050/8436\nevaluated 4100/8436\nevaluated 4150/8436\nevaluated 4200/8436\nevaluated 4250/8436\nevaluated 4300/8436\nevaluated 4350/8436\nevaluated 4400/8436\nevaluated 4450/8436\nevaluated 4500/8436\nevaluated 4550/8436\nevaluated 4600/8436\nevaluated 4650/8436\nevaluated 4700/8436\nevaluated 4750/8436\nevaluated 4800/8436\nevaluated 4850/8436\nevaluated 4900/8436\nevaluated 4950/8436\nevaluated 5000/8436\nevaluated 5050/8436\nevaluated 5100/8436\nevaluated 5150/8436\nevaluated 5200/8436\nevaluated 5250/8436\nevaluated 5300/8436\nevaluated 5350/8436\nevaluated 5400/8436\nevaluated 5450/8436\nevaluated 5500/8436\nevaluated 5550/8436\nevaluated 5600/8436\nevaluated 5650/8436\nevaluated 5700/8436\nevaluated 5750/8436\nevaluated 5800/8436\nevaluated 5850/8436\nevaluated 5900/8436\nevaluated 5950/8436\nevaluated 6000/8436\nevaluated 6050/8436\nevaluated 6100/8436\nevaluated 6150/8436\nevaluated 6200/8436\nevaluated 6250/8436\nevaluated 6300/8436\nevaluated 6350/8436\nevaluated 6400/8436\nevaluated 6450/8436\nevaluated 6500/8436\nevaluated 6550/8436\nevaluated 6600/8436\nevaluated 6650/8436\nevaluated 6700/8436\nevaluated 6750/8436\nevaluated 6800/8436\nevaluated 6850/8436\nevaluated 6900/8436\nevaluated 6950/8436\nevaluated 7000/8436\nevaluated 7050/8436\nevaluated 7100/8436\nevaluated 7150/8436\nevaluated 7200/8436\nevaluated 7250/8436\nevaluated 7300/8436\nevaluated 7350/8436\nevaluated 7400/8436\nevaluated 7450/8436\nevaluated 7500/8436\nevaluated 7550/8436\nevaluated 7600/8436\nevaluated 7650/8436\nevaluated 7700/8436\nevaluated 7750/8436\nevaluated 7800/8436\nevaluated 7850/8436\nevaluated 7900/8436\nevaluated 7950/8436\nevaluated 8000/8436\nevaluated 8050/8436\nevaluated 8100/8436\nevaluated 8150/8436\nevaluated 8200/8436\nevaluated 8250/8436\nevaluated 8300/8436\nevaluated 8350/8436\nevaluated 8400/8436\n{\n  \"objective\": -0.9320808929344615,\n  \"clean\": {\n    \"n\": 9330,\n    \"nll\": 1.1103247352468928,\n    \"acc\": 0.5658092175777063,\n    \"ece\": 0.08006657253210539,\n    \"brier\": 0.5461336121552054,\n    \"mean_conf\": 0.6458757901098117,\n    \"confident_error_rate\": 0.01929260450160772,\n    \"coverage_at_0_9\": 0.14812433011789924,\n    \"accuracy_at_0_9\": 0.869753979739508,\n    \"coverage_at_5pct_error\": 0.03697749196141479,\n    \"coverage_at_1pct_error\": 0.015541264737406217,\n    \"aurc\": 0.2564909567149805,\n    \"error_rate_at_0_9\": 0.13024602026049203,\n    \"confidence_bias\": 0.08006657253210536,\n    \"top_bins\": {\n      \"0.9\": {\n        \"n\": 1382,\n        \"errors\": 180,\n        \"error_rate\": 0.13024602026049203\n      },\n      \"0.95\": {\n        \"n\": 887,\n        \"errors\": 96,\n        \"error_rate\": 0.10822998872604284\n      },\n      \"0.99\": {\n        \"n\": 337,\n        \"errors\": 17,\n        \"error_rate\": 0.050445103857566766\n      }\n    },\n    \"selective\": {\n      \"0.5\": {\n        \"coverage\": 0.5,\n        \"accuracy\": 0.7292604501607717,\n        \"confidence_cutoff\": 0.6556666249160981\n      },\n      \"0.8\": {\n        \"coverage\": 0.8,\n        \"accuracy\": 0.6471061093247589,\n        \"confidence_cutoff\": 0.46518486520232505\n      }\n    },\n    \"score_mae\": 0.4316352605081045,\n    \"ranked_probability_score\": 0.12448325362257336\n  },\n  \"coverage\": {\n    \"requested_records\": 8436,\n    \"requested_questions\": 9330,\n    \"evaluated_records\": 8436,\n    \"evaluated_questions\": 9330,\n    \"rejected_records\": 0,\n    \"truncated_records\": 0\n  }\n}\n"
+  },
+  "val_metrics/attempt_0001/predictions.jsonl": {
+   "_bytes": 15650139,
+   "_sha256": "f4cd739e4ababea8dfcece1fc542047d4abed90871e08cf728379ab1534bce34",
+   "_omitted": "exceeds 400 KB embed limit"
+  },
+  "val_metrics/attempt_0001/report.json": {
+   "_bytes": 8982,
+   "_sha256": "1da5f20eecf7beda0b6cb7e92758db11c4a6e53f8a725898672b91a70391a51a",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "objective": -0.9320808929344615,
+    "paired_flip": null,
+    "unknowable": null,
+    "clean": {
+     "n": 9330,
+     "nll": 1.1103247352468928,
+     "acc": 0.5658092175777063,
+     "ece": 0.08006657253210539,
+     "brier": 0.5461336121552054,
+     "mean_conf": 0.6458757901098117,
+     "confident_error_rate": 0.01929260450160772,
+     "coverage_at_0_9": 0.14812433011789924,
+     "accuracy_at_0_9": 0.869753979739508,
+     "coverage_at_5pct_error": 0.03697749196141479,
+     "coverage_at_1pct_error": 0.015541264737406217,
+     "aurc": 0.2564909567149805,
+     "error_rate_at_0_9": 0.13024602026049203,
+     "confidence_bias": 0.08006657253210536,
+     "top_bins": {
+      "0.9": {
+       "n": 1382,
+       "errors": 180,
+       "error_rate": 0.13024602026049203
+      },
+      "0.95": {
+       "n": 887,
+       "errors": 96,
+       "error_rate": 0.10822998872604284
+      },
+      "0.99": {
+       "n": 337,
+       "errors": 17,
+       "error_rate": 0.050445103857566766
+      }
+     },
+     "selective": {
+      "0.5": {
+       "coverage": 0.5,
+       "accuracy": 0.7292604501607717,
+       "confidence_cutoff": 0.6556666249160981
+      },
+      "0.8": {
+       "coverage": 0.8,
+       "accuracy": 0.6471061093247589,
+       "confidence_cutoff": 0.46518486520232505
+      }
+     },
+     "score_mae": 0.4316352605081045,
+     "ranked_probability_score": 0.12448325362257336
+    },
+    "tasks": {
+     "custom_choice": {
+      "n": 8436,
+      "nll": 1.1525814297648758,
+      "acc": 0.5521574205784732,
+      "ece": 0.0865193503137787,
+      "brier": 0.5593810898049887,
+      "mean_conf": 0.6386767708922519,
+      "confident_error_rate": 0.01944049312470365,
+      "coverage_at_0_9": 0.14426268373636794,
+      "accuracy_at_0_9": 0.8652423993426458,
+      "coverage_at_5pct_error": 0.04077761972498815,
+      "coverage_at_1pct_error": 0.0171882408724514,
+      "aurc": 0.2672356363414895,
+      "error_rate_at_0_9": 0.13475760065735415,
+      "confidence_bias": 0.08651935031377878,
+      "top_bins": {
+       "0.9": {
+        "n": 1217,
+        "errors": 164,
+        "error_rate": 0.13475760065735415
+       },
+       "0.95": {
+        "n": 823,
+        "errors": 94,
+        "error_rate": 0.11421628189550426
+       },
+       "0.99": {
+        "n": 336,
+        "errors": 17,
+        "error_rate": 0.050595238095238096
+       }
+      },
+      "selective": {
+       "0.5": {
+        "coverage": 0.5,
+        "accuracy": 0.7164532954006638,
+        "confidence_cutoff": 0.6493536248831933
+       },
+       "0.8": {
+        "coverage": 0.8000237079184448,
+        "accuracy": 0.6350570454882205,
+        "confidence_cutoff": 0.4495277611605902
+       }
+      }
+     },
+     "custom_score": {
+      "n": 894,
+      "nll": 0.7115803561040471,
+      "acc": 0.6946308724832215,
+      "ece": 0.043127655294776614,
+      "brier": 0.4211272123189956,
+      "mean_conf": 0.7138074748070541,
+      "confident_error_rate": 0.017897091722595078,
+      "coverage_at_0_9": 0.18456375838926176,
+      "accuracy_at_0_9": 0.9030303030303031,
+      "coverage_at_5pct_error": 0.11409395973154363,
+      "coverage_at_1pct_error": 0.010067114093959731,
+      "aurc": 0.17074070544229103,
+      "error_rate_at_0_9": 0.09696969696969697,
+      "confidence_bias": 0.01917660232383256,
+      "top_bins": {
+       "0.9": {
+        "n": 165,
+        "errors": 16,
+        "error_rate": 0.09696969696969697
+       },
+       "0.95": {
+        "n": 64,
+        "errors": 2,
+        "error_rate": 0.03125
+       },
+       "0.99": {
+        "n": 1,
+        "errors": 0,
+        "error_rate": 0.0
+       }
+      },
+      "selective": {
+       "0.5": {
+        "coverage": 0.5,
+        "accuracy": 0.8210290827740492,
+        "confidence_cutoff": 0.7134948889148062
+       },
+       "0.8": {
+        "coverage": 0.8008948545861297,
+        "accuracy": 0.744413407821229,
+        "confidence_cutoff": 0.5303998549997817
+       }
+      },
+      "score_mae": 0.4316352605081045,
+      "ranked_probability_score": 0.12448325362257336
+     }
+    },
+    "variants": {
+     "clean": {
+      "n": 9330,
+      "nll": 1.1103247352468928,
+      "acc": 0.5658092175777063,
+      "ece": 0.08006657253210539,
+      "brier": 0.5461336121552054,
+      "mean_conf": 0.6458757901098117,
+      "confident_error_rate": 0.01929260450160772,
+      "coverage_at_0_9": 0.14812433011789924,
+      "accuracy_at_0_9": 0.869753979739508,
+      "coverage_at_5pct_error": 0.03697749196141479,
+      "coverage_at_1pct_error": 0.015541264737406217,
+      "aurc": 0.2564909567149805,
+      "error_rate_at_0_9": 0.13024602026049203,
+      "confidence_bias": 0.08006657253210536,
+      "top_bins": {
+       "0.9": {
+        "n": 1382,
+        "errors": 180,
+        "error_rate": 0.13024602026049203
+       },
+       "0.95": {
+        "n": 887,
+        "errors": 96,
+        "error_rate": 0.10822998872604284
+       },
+       "0.99": {
+        "n": 337,
+        "errors": 17,
+        "error_rate": 0.050445103857566766
+       }
+      },
+      "selective": {
+       "0.5": {
+        "coverage": 0.5,
+        "accuracy": 0.7292604501607717,
+        "confidence_cutoff": 0.6556666249160981
+       },
+       "0.8": {
+        "coverage": 0.8,
+        "accuracy": 0.6471061093247589,
+        "confidence_cutoff": 0.46518486520232505
+       }
+      },
+      "score_mae": 0.4316352605081045,
+      "ranked_probability_score": 0.12448325362257336
+     }
+    },
+    "heldout_tasks": {},
+    "permutation": {
+     "n": 0,
+     "mean_max_delta": null,
+     "flip_rate": null
+    },
+    "temperature": 1.0,
+    "calibrated_clean": {
+     "n": 9330,
+     "nll": 1.1103247352468928,
+     "acc": 0.5658092175777063,
+     "ece": 0.08006657253210539,
+     "brier": 0.5461336121552054,
+     "mean_conf": 0.6458757901098117,
+     "confident_error_rate": 0.01929260450160772,
+     "coverage_at_0_9": 0.14812433011789924,
+     "accuracy_at_0_9": 0.869753979739508,
+     "coverage_at_5pct_error": 0.03697749196141479,
+     "coverage_at_1pct_error": 0.015541264737406217,
+     "aurc": 0.2564909567149805,
+     "error_rate_at_0_9": 0.13024602026049203,
+     "confidence_bias": 0.08006657253210536,
+     "top_bins": {
+      "0.9": {
+       "n": 1382,
+       "errors": 180,
+       "error_rate": 0.13024602026049203
+      },
+      "0.95": {
+       "n": 887,
+       "errors": 96,
+       "error_rate": 0.10822998872604284
+      },
+      "0.99": {
+       "n": 337,
+       "errors": 17,
+       "error_rate": 0.050445103857566766
+      }
+     },
+     "selective": {
+      "0.5": {
+       "coverage": 0.5,
+       "accuracy": 0.7292604501607717,
+       "confidence_cutoff": 0.6556666249160981
+      },
+      "0.8": {
+       "coverage": 0.8,
+       "accuracy": 0.6471061093247589,
+       "confidence_cutoff": 0.46518486520232505
+      }
+     },
+     "score_mae": 0.4316352605081045,
+     "ranked_probability_score": 0.12448325362257336
+    },
+    "metric_policy": {
+     "version": 2,
+     "selective_ties": "whole_confidence_groups",
+     "coverage_at_error": "in-sample maximum over confidence thresholds; not a deployed error guarantee",
+     "aurc": "right-step integral over whole confidence groups",
+     "confident_error_rate": "high-confidence errors divided by all questions",
+     "error_rate_at_0_9": "errors divided by questions accepted at p_max >= 0.9",
+     "nll": "exact from logits when recorded; otherwise from floored probabilities",
+     "nll_floor": 1e-09,
+     "renormalize_returned_probabilities": true,
+     "raw_sums_outside_1e_5": 0,
+     "returned_zeros": 0
+    },
+    "coverage": {
+     "requested_records": 8436,
+     "requested_questions": 9330,
+     "evaluated_records": 8436,
+     "evaluated_questions": 9330,
+     "rejected_records": 0,
+     "truncated_records": 0
+    },
+    "latency_ms": {
+     "median": 395.9478549659252,
+     "p95": 577.843482606113
+    },
+    "calibration": {
+     "inference_temperature": 1.0,
+     "additional_temperature": 1.0,
+     "logits_recorded": true
+    },
+    "suite_sha256": "8610f830b7a6daffa8d1d20f6724ec311cf53cd7b548460cc1dd85c3bbcae09b",
+    "data": "<PROJECT_ROOT>/data/kev/公开数据/val.jsonl",
+    "date_facts": false,
+    "rotations": 1,
+    "run": "<PROJECT_ROOT>/runs/KEV-V9-001/checkpoint",
+    "split": "custom",
+    "calibration_applied": false,
+    "environment": {
+     "packages": {
+      "torch": "2.14.0+cu126",
+      "transformers": "5.8.0",
+      "peft": "0.18.1",
+      "flash-linear-attention": null,
+      "triton": "3.8.0",
+      "causal-conv1d": null,
+      "mlx": null,
+      "mlx-lm": null
+     },
+     "device": "cuda",
+     "gpu": "NVIDIA RTX A6000",
+     "backend": "torch",
+     "dtype": "bfloat16",
+     "triton_f32_default": null,
+     "attention": "sdpa",
+     "deltanet": {
+      "forward": "transformers.models.qwen3_5.modeling_qwen3_5.Qwen3_5GatedDeltaNet.forward",
+      "causal_conv1d_fn": "None.NoneType",
+      "torch_chunk_gated_delta_rule": "transformers.models.qwen3_5.modeling_qwen3_5.torch_chunk_gated_delta_rule"
+     }
+    },
+    "remote": null
+   }
+  },
+  "val_metrics/attempt_0001/rows.json": {
+   "_bytes": 9674113,
+   "_sha256": "0406d49299e78e40fe05405c63f31ed5353e8eaa97e7ab7bac9ec23bc15ece02",
+   "_omitted": "exceeds 400 KB embed limit"
+  }
+ },
+ "run_record": null,
+ "lineage": {
+  "parent_checkpoint_id": "",
+  "base_model_id": "models/qwen3.5-4b-base"
+ },
+ "unresolved": [
+  "no run.json for this entity (Kev candidates use training_config.json instead)"
+ ]
 }

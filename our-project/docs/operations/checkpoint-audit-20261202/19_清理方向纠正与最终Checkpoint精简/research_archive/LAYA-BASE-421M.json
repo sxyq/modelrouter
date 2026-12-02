@@ -1,29 +1,691 @@
 {
+ "schema": "modelrouter.research_archive/2",
  "checkpoint_id": "LAYA-BASE-421M",
- "decision": "KEEP",
+ "run_id": "laya-421m",
+ "model_family": "laya",
+ "architecture": "answerdotai/ModernBERT-large",
  "project_relative_path": "models/laya-421m",
- "run_id": null,
- "protocol_version": null,
- "base_model": "answerdotai/ModernBERT-large",
- "seed": null,
- "status": null,
- "layers": null,
- "supervision_classes": null,
- "total_eligible_items": null,
- "config": null,
- "rl_agent_config_training": {
-  "updates": 7313,
-  "epochs_completed": 1,
-  "hours": 1.96,
-  "world_size": 1,
-  "fine_tuned_from_checkpoint": true
+ "decision": "KEEP",
+ "identity": {
+  "logical_size_bytes": 842609210,
+  "weights_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+  "weight_file_inventory": "model.safetensors",
+  "current_retention_status": "UNRECORDED",
+  "validation_protocol": ""
  },
- "history_entry": null,
- "epoch_metrics_present": false,
- "recovery_state_present": false,
- "weights_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
- "weight_file_inventory": "model.safetensors",
- "logical_size_bytes": 842609210,
- "file_count": 38,
- "validation_metrics": {}
+ "loadability": {
+  "checkpoint_id": "LAYA-BASE-421M",
+  "path": "models/laya-421m",
+  "checks": {
+   "encoder_config": {
+    "ok": true,
+    "model_type": "modernbert",
+    "hidden_size": 1024,
+    "num_hidden_layers": 28,
+    "vocab_size": 50368,
+    "bytes": 2083,
+    "nan_tokens": 0,
+    "inf_tokens": 0
+   },
+   "model.safetensors": {
+    "ok": true,
+    "file_bytes": 842609210,
+    "keys": 206,
+    "bytes": 842587666,
+    "dtypes": {
+     "float16": 205,
+     "float32": 1
+    },
+    "shapes": {
+     "act_head.0.bias": [
+      256
+     ],
+     "act_head.0.weight": [
+      256,
+      1028
+     ],
+     "act_head.2.bias": [
+      2
+     ],
+     "act_head.2.weight": [
+      2,
+      256
+     ],
+     "head.layers.0.linear1.bias": [
+      4096
+     ],
+     "head.layers.0.linear1.weight": [
+      4096,
+      1024
+     ]
+    },
+    "max_rank": 2
+   },
+   "tokenizer": {
+    "ok": true,
+    "files": [
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ]
+   },
+   "rl_agent_config": {
+    "ok": true,
+    "encoder": "answerdotai/ModernBERT-large",
+    "head_layers": 2,
+    "training_run_keys": [],
+    "run_id": null,
+    "epoch": null,
+    "bytes": 745,
+    "nan_tokens": 0,
+    "inf_tokens": 0
+   }
+  },
+  "status": "LOADABLE_VERIFIED"
+ },
+ "files": [
+  {
+   "path": ".gitattributes",
+   "bytes": 1913,
+   "sha256": "4df0e0949c31f080be9a0ccce253e9b176ddbdd953e97796607ff2a20bc5ec7c",
+   "mtime": 1791573716
+  },
+  {
+   "path": "README.md",
+   "bytes": 23187,
+   "sha256": "00355613796b3f5860b0d5b20392381d26580ec242e04a1fd150c7f116858602",
+   "mtime": 1791573716
+  },
+  {
+   "path": "config.json",
+   "bytes": 160,
+   "sha256": "7add7c041b53f7091e65908553af79ab3f077946e5f2312d510ae13b17c7c134",
+   "mtime": 1791573716
+  },
+  {
+   "path": "email_utils.py",
+   "bytes": 3937,
+   "sha256": "1b1c0a6e23251ac8cae81e723bc98a31ca5483522c742937e263c2ecee42f343",
+   "mtime": 1791573716
+  },
+  {
+   "path": "model.safetensors",
+   "bytes": 842609210,
+   "sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+   "mtime": 1791575148
+  },
+  {
+   "path": "rl_agent_api.py",
+   "bytes": 4732,
+   "sha256": "be3b46819c9999c3ef88e0f2ecf6d3ab1cdfed1d9a8b466fc89811e34d44031b",
+   "mtime": 1791573717
+  },
+  {
+   "path": "rl_agent_config.json",
+   "bytes": 745,
+   "sha256": "ae287b56bbcf5f8c4f4541ae9dfd00c914c4c48b940b8398c3058af37ba92bbd",
+   "mtime": 1791573717
+  },
+  {
+   "path": "rl_common.py",
+   "bytes": 19139,
+   "sha256": "8d83611d480c971d640a7b7d3aa2f2219c5e8455e9cc2329fd073681bd8be23e",
+   "mtime": 1791573717
+  },
+  {
+   "path": ".cache/huggingface/.gitignore",
+   "bytes": 1,
+   "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+   "mtime": 1791573716
+  },
+  {
+   "path": ".cache/huggingface/CACHEDIR.TAG",
+   "bytes": 191,
+   "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d",
+   "mtime": 1791573716
+  },
+  {
+   "path": ".cache/huggingface/trees/7b928d828b7b0e022f929d9bd2e44165aa270148.json",
+   "bytes": 6185,
+   "sha256": "69d73d73230c1b0576cb9774380553e291cff0f713e92b82eb1c57ab005d0e38",
+   "mtime": 1791573716
+  },
+  {
+   "path": ".cache/huggingface/download/.gitattributes.lock",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtime": 1791575594
+  },
+  {
+   "path": ".cache/huggingface/download/.gitattributes.metadata",
+   "bytes": 101,
+   "sha256": "f89248799b2129121f6b228d04c145d3be049148b1c8b3a3bcf507f0d325517c",
+   "mtime": 1791573716
+  },
+  {
+   "path": ".cache/huggingface/download/README.md.lock",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtime": 1791575594
+  },
+  {
+   "path": ".cache/huggingface/download/README.md.metadata",
+   "bytes": 101,
+   "sha256": "0a46c801eb148166f0d012032e834e392579ff14bf2157461f192258894eb97b",
+   "mtime": 1791573716
+  },
+  {
+   "path": ".cache/huggingface/download/config.json.lock",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtime": 1791575594
+  },
+  {
+   "path": ".cache/huggingface/download/config.json.metadata",
+   "bytes": 100,
+   "sha256": "90361b221654eacc5a4ccd7cf30670441fb5c8090c183ee4514ddbc332edcfa7",
+   "mtime": 1791573716
+  },
+  {
+   "path": ".cache/huggingface/download/email_utils.py.lock",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtime": 1791575594
+  },
+  {
+   "path": ".cache/huggingface/download/email_utils.py.metadata",
+   "bytes": 101,
+   "sha256": "42c90c33c8a663e0f965b143ca5540c7a2984653c69155baddc499ad424505de",
+   "mtime": 1791573716
+  },
+  {
+   "path": ".cache/huggingface/download/model.safetensors.lock",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtime": 1791575594
+  },
+  {
+   "path": ".cache/huggingface/download/model.safetensors.metadata",
+   "bytes": 125,
+   "sha256": "fa815d1e84e09431636afd2de6a657edba283795ec3b7886afb6d2aadc536cf7",
+   "mtime": 1791575148
+  },
+  {
+   "path": ".cache/huggingface/download/rl_agent_api.py.lock",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtime": 1791575594
+  },
+  {
+   "path": ".cache/huggingface/download/rl_agent_api.py.metadata",
+   "bytes": 101,
+   "sha256": "f4cfa9fafa253679a6c37543153b0eb6c9c9adc7b0a1c7b84f9e34f9ed374752",
+   "mtime": 1791573717
+  },
+  {
+   "path": ".cache/huggingface/download/rl_agent_config.json.lock",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtime": 1791575594
+  },
+  {
+   "path": ".cache/huggingface/download/rl_agent_config.json.metadata",
+   "bytes": 101,
+   "sha256": "54e83b3d6eb981fa8ae4d788c19739aafbd140a917c0e6b88c4610dc203c860c",
+   "mtime": 1791573717
+  },
+  {
+   "path": ".cache/huggingface/download/rl_common.py.lock",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtime": 1791575594
+  },
+  {
+   "path": ".cache/huggingface/download/rl_common.py.metadata",
+   "bytes": 101,
+   "sha256": "9d8594d59def3d47eac9daff9b37d90d20f8e52ba692fbd71bb7932a65fe0d34",
+   "mtime": 1791573717
+  },
+  {
+   "path": ".cache/huggingface/download/encoder/config.json.lock",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtime": 1791575594
+  },
+  {
+   "path": ".cache/huggingface/download/encoder/config.json.metadata",
+   "bytes": 101,
+   "sha256": "320036151b9293b4302db406bc7725b1e361be3c21d2e1a0881279f42406ca58",
+   "mtime": 1791573717
+  },
+  {
+   "path": ".cache/huggingface/download/tokenizer/tokenizer.json.lock",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtime": 1791575594
+  },
+  {
+   "path": ".cache/huggingface/download/tokenizer/tokenizer.json.metadata",
+   "bytes": 101,
+   "sha256": "9b26028c6f5b3369c39fd7c5a835b2ff8665e651813567d433bac0b8cab282b9",
+   "mtime": 1791573718
+  },
+  {
+   "path": ".cache/huggingface/download/tokenizer/tokenizer_config.json.lock",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "mtime": 1791575594
+  },
+  {
+   "path": ".cache/huggingface/download/tokenizer/tokenizer_config.json.metadata",
+   "bytes": 99,
+   "sha256": "910a07ba12cda414f41ded80160dd87a538c09fe21936ec3f8634e66ae4185b2",
+   "mtime": 1791573718
+  },
+  {
+   "path": "encoder/config.json",
+   "bytes": 2083,
+   "sha256": "bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979",
+   "mtime": 1791573717
+  },
+  {
+   "path": "__pycache__/rl_agent_api.cpython-312.pyc",
+   "bytes": 8635,
+   "sha256": "2db11ecf5b027a3c9a10687fa0747aafc90a96cfa7d9544a525dbebf668fab19",
+   "mtime": 1792264402
+  },
+  {
+   "path": "__pycache__/rl_common.cpython-312.pyc",
+   "bytes": 34374,
+   "sha256": "968229830a3e161a825727e47e1798f9f50a7a98add3910e1fcd62db586bef8c",
+   "mtime": 1792264403
+  },
+  {
+   "path": "tokenizer/tokenizer.json",
+   "bytes": 3583228,
+   "sha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+   "mtime": 1791573718
+  },
+  {
+   "path": "tokenizer/tokenizer_config.json",
+   "bytes": 308,
+   "sha256": "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12",
+   "mtime": 1791573718
+  }
+ ],
+ "raw_documents": {
+  "README.md": {
+   "_bytes": 23187,
+   "_sha256": "00355613796b3f5860b0d5b20392381d26580ec242e04a1fd150c7f116858602",
+   "text": "---\nlicense: apache-2.0\nlibrary_name: transformers\npipeline_tag: text-classification\ntags: [laya, system-one, calibrated-decisions, rlcd, classification, routing, scoring, guardrails, moderation, reinforcement-learning, commercial-use]\n---\n\n# Laya\n\n**Multilingual, non-autoregressive System 1 decision model.** Give it a **state** (text, email, ticket, or JSON) and **typed questions**; it returns typed answers with mathematically calibrated probabilities in a single forward pass (~33 ms) across 100+ languages. Trained with reinforcement learning against strictly proper scoring rules (**RLCD**), so reporting honest probabilities is the only way to maximise reward. It never generates text, so there is nothing to parse and nothing to hallucinate.\n\n## Installation\n\n```bash\npip install laya\n```\n\nPython 3.10 or newer. Optional extras: `laya[serve]` (HTTP server), `laya[mcp]` (MCP server), `laya[langchain]` (LangChain and LangGraph), `laya[onnx]` (ONNX Runtime), `laya[fast]` (TileLang GPU fast path). Platform-by-platform setup is in the [GitHub README](https://github.com/NandhaKishorM/laya#installation-details).\n\n**Long documents.** `laya-multilingual` reads up to 8,192 tokens with `max_len=8192`. Measured accuracy and time by document length ([benchmark script](https://github.com/NandhaKishorM/laya/blob/main/research/scripts/bench_long_context.py)):\n\n<p align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/NandhaKishorM/laya/main/assets/long_context_8192.png\" alt=\"laya-multilingual long-document accuracy by document length\" width=\"100%\" />\n</p>\n\n## Quickstart\n\n> **Long documents: `laya-multilingual` reads up to 8,192 tokens.** It ships with a 1,024-token limit that cuts long documents off, so pass `max_len=8192` for them:\n>\n> ```python\n> result = router.predict(long_document, questions, model=\"multilingual\", max_len=8192)\n> ```\n>\n> In the table above, 16 to 18 of 20 requests were answered correctly with up to about 4,000 tokens of text before them; beyond that results vary (8 to 17 of 20), so check long-document accuracy on your own data. Short inputs give identical answers with `max_len=8192`, and speed follows the input's real length, not the limit: short inputs are unchanged, and a 4,000-token input takes about 1.7 s on an Apple GPU. Name the checkpoint with `model=\"multilingual\"`, since long mostly-English text would otherwise route to the English checkpoint.\n\n```python\nfrom laya import Router\n\nrouter = Router()  # downloads a checkpoint on first use; Router(preload=True) loads all three up front\n\nstate = \"Hi, we were billed twice for March. Please refund the duplicate today or we will cancel our plan.\"\nquestions = {\n    \"department\": {\"type\": \"choice\", \"instructions\": \"Which department should handle this?\",\n                   \"criteria\": {\"billing\": \"invoices, payments, refunds\",\n                                \"technical\": \"bugs, outages, system errors\",\n                                \"other\": \"everything else\"}},\n    \"urgency\": {\"type\": \"score\", \"instructions\": \"How urgent is this?\",\n                \"criteria\": [\"not urgent\", \"soon\", \"blocking\"]},\n    \"churn_risk\": {\"type\": \"noul\", \"instructions\": \"Does the user threaten to cancel or leave?\"},\n}\n\nresult = router.predict(state, questions)\nprint(result[\"answers\"][\"department\"][\"choice\"])  # billing\nprint(result[\"answers\"][\"churn_risk\"][\"noul\"])    # probability the answer is yes\nprint(result[\"routing\"][\"model\"])                 # english\n```\n\nThe same call works in any of 100+ languages. The `Router` detects the script and language and sends non-English text to `laya-multilingual`:\n\n```python\nfor text in [\"मुझसे मार्च में दो बार शुल्क लिया गया, कृपया डुप्लिकेट राशि वापस करें।\",\n             \"La aplicación se cierra cada vez que abro la configuración.\"]:\n    r = router.predict(text, {\"department\": questions[\"department\"]})\n    print(r[\"routing\"][\"model\"], r[\"answers\"][\"department\"][\"choice\"])\n# multilingual billing\n# multilingual technical\n```\n\n## Fine-tune for better accuracy\n\nThe shipped checkpoints work zero-shot, but fine-tuning on decisions from your own domain is where accuracy jumps. On the typed-decisions benchmark (2,000 decisions across four workflows), the fine-tuned [`laya-typed-decisions`](https://huggingface.co/convaiinnovations/laya-typed-decisions) checkpoint scores **0.766** accuracy, against **0.362** for the base English checkpoint on the same decisions.\n\n**[Fine-tuning notebook](https://github.com/NandhaKishorM/laya/blob/main/notebooks/laya_finetune_typed_decisions_2xT4_kaggle.ipynb)**: runs the whole loop on Kaggle's free 2x T4 GPUs (build the dataset, train, fit calibration temperatures, evaluate, and push the result to the Hub). Details in the [GitHub README](https://github.com/NandhaKishorM/laya#fine-tuning).\n\n## Documentation\n\n**[nandhakishorm.github.io/laya](https://nandhakishorm.github.io/laya/)**: guides for [prediction hooks](https://nandhakishorm.github.io/laya/hooks/), [schema-driven decisions](https://nandhakishorm.github.io/laya/structured/), [Docker](https://nandhakishorm.github.io/laya/docker/) and [LangChain and LangGraph](https://nandhakishorm.github.io/laya/langchain/), plus a full [API reference](https://nandhakishorm.github.io/laya/reference/).\n\n## What's new in laya 0.3.20\n\nThe checkpoints themselves are unchanged. `pip install -U laya` for the latest runtime fixes:\n\n* **Long documents with `max_len=8192`** on `laya-multilingual`: a measured table shows accuracy and time by document length.\n\n* **Sturdier fast path.** After a CUDA out-of-memory error the fallback to CPU switches the TileLang fast path off first, a single-option `choice` no longer crashes it, and concurrent calls can no longer overwrite each other's CUDA-graph buffers.\n* **Server and runtime.** `laya-serve` drains its inference pool on shutdown and returns 401 for a malformed bearer header, and `ONNXAgent` matches `Agent` on empty question sets and long conversation lists.\n\n---\n\n<p align=\"center\">\n  <img src=\"https://raw.githubusercontent.com/NandhaKishorM/laya/main/assets/laya_vs_jev_full.png\" alt=\"Laya versus TypeSafe Jev: accuracy, every application workflow, all 51 languages, speed, calibration and routing cost\" width=\"100%\" />\n</p>\n\n**This repo holds all three checkpoints** and is the hub for the family. The English checkpoint is at the repo root; the other two are bundled subfolders, and only the one you request is downloaded:\n\n| Checkpoint | Backbone Encoder | Params | Context | Best at |\n|---|---|---|---|---|\n| **`convaiinnovations/laya`** (this repo root) | ModernBERT-large | 421M | 512 | English text, guardrails, email triage |\n| [`convaiinnovations/laya-multilingual`](https://huggingface.co/convaiinnovations/laya-multilingual) | mmBERT-base | 322M | 1024 (up to 8k) | 100+ languages, ~2.2x faster |\n| [`convaiinnovations/laya-typed-decisions`](https://huggingface.co/convaiinnovations/laya-typed-decisions) | ModernBERT-large | 421M | 1024 | the four typed-decisions workflows (0.766 acc) |\n\n\n## Quickstart: Route Mode (Recommended)\n\nLaya's built-in **`Router`** is the recommended way to use Laya in production. It evaluates any state in any language, automatically detects scripts and languages in sub-milliseconds, and dispatches to the optimal checkpoint in a single forward pass.\n\n```bash\npip install laya\n```\n\n```python\nimport laya\nfrom laya import Router\n\n# Preload checkpoints into memory for instant sub-35ms routing\nrouter = Router(preload=True)\n\nstate = {\n    \"from\": \"user@acme.com\",\n    \"subject\": \"Duplicate charge on invoice #4411\",\n    \"body\": \"Hi, we were billed twice for March. Please refund the duplicate today or we will cancel our plan.\"\n}\n\nquestions = {\n    \"department\": {\n        \"type\": \"choice\",\n        \"instructions\": \"Which department should handle this request?\",\n        \"criteria\": {\n            \"billing\": \"invoices, payments, refunds\",\n            \"technical\": \"bugs, outages, system errors\",\n            \"sales\": \"pricing, new contracts\",\n            \"other\": \"everything else\"\n        }\n    },\n    \"urgency\": {\n        \"type\": \"score\",\n        \"instructions\": \"How urgent is this request?\",\n        \"criteria\": [\"not urgent\", \"soon\", \"critical deadline or blocking issue\"]\n    },\n    \"churn_risk\": {\n        \"type\": \"noul\",\n        \"instructions\": \"Does the user threaten to cancel or leave?\"\n    },\n    \"refund_requested\": {\n        \"type\": \"noul\",\n        \"instructions\": \"Does the user explicitly request a refund?\"\n    }\n}\n\n# 1. English state -> automatically routed to ModernBERT-large (39.5 ms)\nres_en = router.predict(state, questions)\nprint(\"Department :\", res_en[\"answers\"][\"department\"][\"choice\"])  # -> billing (confidence: 0.94)\nprint(\"Routing    :\", res_en[\"routing\"][\"model\"])                 # -> english\n\n# 2. Hindi state -> automatically routed to mmBERT-base (100+ languages, 32.8 ms)\nres_hi = router.predict({\"body\": \"मुझसे दो बार शुल्क लिया गया, कृपया पैसे वापस करें।\"}, questions)\nprint(\"Department :\", res_hi[\"answers\"][\"department\"][\"choice\"])  # -> billing (confidence: 0.86)\nprint(\"Routing    :\", res_hi[\"routing\"][\"model\"])                 # -> multilingual\n\n# 3. Explicit override when you already know the checkpoint\nres_td = router.predict(state, questions, model=\"typed-decisions\")\n```\n\nEvery result carries full routing metadata explaining why the choice was made:\n\n```python\nres_hi[\"routing\"]\n# {\n#   'model': 'multilingual',\n#   'repo': 'convaiinnovations/laya/multilingual',\n#   'reason': 'non-Latin script (devanagari, 100% of letters); the English checkpoint cannot read it'\n# }\n```\n\n### Why Route: The Evidence\n\nOn a shared benchmark (17,416 questions, one T4 GPU, identical questions per model):\n\n| Benchmark / Task | English (`laya`) | Multilingual (`laya-multilingual`) | `Router` (Routed) |\n|---|---|---|---|\n| MASSIVE intent, English | **0.783** | 0.657 | **0.783** |\n| MASSIVE intent, 13 other languages | 0.306 | **0.451** | **0.451** |\n| XNLI, English | **0.860** | 0.843 | **0.860** |\n| XNLI, 14 other languages | 0.521 | **0.731** | **0.731** |\n| Languages usable (>3x random) | 23 / 51 | 45 / 51 | **45 / 51** |\n| Latency, 1 question (T4 GPU) | 39.5 ms | **32.8 ms** | **32.8 ms** |\n| Latency, 10 questions batched | 158.6 ms | **72.3 ms** | **72.3 ms** |\n\nThe English checkpoint collapses on non-Latin scripts (Khmer scores **0.000 accuracy at 0.952 confidence**). Because the model stays confident while being wrong, confidence gating cannot save you. `Router` detects the script in <0.5 ms pure Python before the forward pass.\n\n### Supplying your own language detection\n\nIf you already run a language-identification model, pass its answer instead of relying on the built-in heuristic. `lang_guess` takes a language code or a callable, is checked after an explicit `lang=` and before detection, and a callable that returns `None` falls through to detection:\n\n```python\nrouter.predict(state, questions, lang_guess=\"ro\")              # a code you already know\nrouter = Router(preload=True, lang_guess=my_lid)               # or install one for every request\n```\n\n### Production Preload & Memory\n\nA cold checkpoint build costs seconds; language detection costs microseconds. The lazy default keeps **two** checkpoints resident (`english` and `multilingual`, the only two automatic routing chooses between), so after each language's first load a switch costs detection only. A single-language deployment never builds the second. `max_loaded=1` rebuilds on every switch (measured at a 7.4 s median reload on CPU and 10.3 s on T4).\n\nFor a server or a demo, preload:\n\n```python\n# Every checkpoint resident in memory; language flips cost detection only (<1 ms)\nrouter = Router(preload=True)\nrouter = Router(preload=True, device=\"cuda\")\n\n# Or preload only the specific checkpoints you serve:\nrouter.preload([\"english\", \"multilingual\"])\n\n# If your app already built an agent, attach it to avoid duplicate VRAM:\nrouter.attach(\"english\", existing_agent)\n\n# Manage resident memory (default keeps two hot: english + multilingual, LRU eviction)\nrouter = Router(max_loaded=3)       # all three hot, e.g. with auto_task_detection\nrouter = Router(max_loaded=1)       # memory-constrained host, reloads on every switch\nrouter.unload()                     # free memory\n\nwith Router() as r:                 # releases the models when the block ends\n    r.predict(state, questions)\n```\n\n| Deployment Mode | Per-Request Latency | Model Reloads |\n|---|---|---|\n| `Router()` (lazy, `max_loaded=2`) | detection only (<1 ms) after each language's first load | 1 the first time a language appears |\n| `Router(max_loaded=1)` | 7 to 10 s on every language switch | 1 per switch |\n| `Router(preload=True)` | **32.8 ms (GPU) / 193–464 ms (CPU)** | **none** |\n\n---\n\n## Single-Model Mode (Direct SDK)\n\nIf you only need a single checkpoint for a dedicated pipeline:\n\n```python\nimport laya\n\n# 1. Load from the repo root or subfolders (downloads only the requested weights)\nagent = laya.load(\"convaiinnovations/laya\")                           # English root (~808 MB)\nagent_ml = laya.load(\"convaiinnovations/laya\", subfolder=\"multilingual\") # 100+ languages (~647 MB)\nagent_td = laya.load(\"convaiinnovations/laya\", subfolder=\"typed-decisions\")\n\n# 2. Run all questions in ONE single forward pass (~35 ms on GPU)\nresult = agent.predict(state, questions)\nanswers = result[\"answers\"]\n\nprint(\"Department :\", answers[\"department\"][\"choice\"])   # -> billing (confidence: 0.94)\nprint(\"Urgency    :\", answers[\"urgency\"][\"score\"])        # -> 1.84 / 2.0\nprint(\"Churn Risk :\", answers[\"churn_risk\"][\"noul\"])       # -> 0.892 (89.2% probability)\n```\n\n> **If `laya.load()` hangs:** `transformers` probes for TensorFlow at import, and when TF is\n> installed its abseil runtime can deadlock model construction. Run with `USE_TF=0`.\n\n---\n\n## Self-hosting: Jev-compatible HTTP server\n\n`laya-serve` exposes the `Router` on the same `POST /v1/systemone` request and response shape as TypeSafe Jev, so existing TypeSafe clients work by changing their base URL:\n\n```bash\npip install \"laya[serve]\"\nLAYA_DEVICE=cuda LAYA_PRELOAD=1 laya-serve        # 0.0.0.0:8000, preloads the checkpoints\n```\n\n```bash\ncurl -s localhost:8000/v1/systemone -H 'Content-Type: application/json' -d '{\n  \"state\": {\"document\": \"I was charged twice. Please fix this ASAP.\"},\n  \"questions\": {\"billing\": {\"type\": \"noul\", \"instructions\": \"Is this ticket about billing?\"}}\n}'\n```\n\nIt accepts every question shape the Jev API does (for example `criteria` as a list), ignores unknown fields, and returns a 422 naming the problem for a malformed question. It binds `0.0.0.0` with no authentication unless `LAYA_API_KEY` is set, in which case it requires `Authorization: Bearer <key>`.\n\n---\n\n## Architecture\n\n- **Backbone:** ModernBERT-large (395M, bidirectional, fully fine-tuned) + a decision head trained from scratch: 2 transformer layers, an option-marker scorer, and an act/escalate head. 421M total. (Multilingual uses mmBERT-base, 22 layers, 256k vocab, 322M total).\n- **Option markers:** Every option is scored at its own `[MASK]` token, then softmaxed over that question's options. The answer space is defined at request time, so new schemas need no retraining.\n- **Budget:** 512 tokens per question for English (`head_max_len = 192`); 1024 tokens for multilingual (`head_max_len = 256`).\n- **Batching:** Every question in a call is answered in one single forward pass.\n\n---\n\n## Training\n\n**RLCD (Reinforcement Learning for Calibrated Decisions).** The policy reports a distribution; exploration adds zero-mean Gaussian noise to the logits; the reward is a strictly proper scoring rule (log + spherical, plus ranked probability score for ordinal questions). Expected reward is maximised only by reporting honest probabilities. Updates are REINFORCE with a group-mean baseline (GRPO-style). Multi-turn conversations use TD(λ=1.0) over prefix slices.\n\n---\n\n## Benchmarks\n\nMeasured on a Tesla T4; every checkpoint answered byte-identical questions in the same run.\n\n### Speed\n\n| questions per call | `laya` | `laya-multilingual` |\n|---|---|---|\n| 1 | 39.5 ms | **32.8 ms** |\n| 5 | 84.5 ms | **40.1 ms** |\n| 10 | 158.6 ms (15.9 ms/q) | **72.3 ms (7.2 ms/q)** |\n| 50 | 771 ms | **337 ms (6.8 ms/q)** |\n\n103–332 questions/sec batched on a single T4. For reference, TypeSafe Jev has been independently measured at 236–276 ms p50 ([AbdelStark](https://github.com/AbdelStark/jev-benchmarks), [nibzard](https://github.com/nibzard/decision-model-benchmark)), so Laya answers a single question roughly **6–8× faster**.\n\n### Laya (with routing) vs TypeSafe Jev\n\nEvery Laya figure is what `Router().predict(...)` returns — the checkpoint the router selects for that input. Jev figures are **third-party published, never measured here** (no TypeSafe API access); sample sizes and prompts differ.\n\n| Benchmark / Metric | TypeSafe Jev 1.13.0 | Laya (routed) | Comparison |\n|---|---|---|---|\n| typed-decisions, 2,000 decisions | 0.727 | **0.766** | +0.039 (beats 0.735 teacher ceiling) |\n| AG News, 4 labels | 0.910 | **0.950** | +0.040 |\n| DAIR Emotion, 6 labels | 0.480 | **0.595** | +0.115 |\n| Banking77 (72 vs 77 labels) | **0.870** | 0.425 | Jev leads on >20 options |\n| ECE *(lower better)* | 0.246 | **0.081** | 3× better (post-temperature) |\n| p50 latency, 1 question | 236–276 ms | **32.8 ms** | 7.8× faster |\n| Languages usable (>3x random) | *no published benchmark* | **45 of 51** | Global language coverage |\n| Weights | closed API | **Apache 2.0** | Open weights, on-premise capable |\n| Cost | $0.042 / 1M tokens | **$0 self-hosted** | 100% free |\n\nOn DAIR Emotion, Jev assigned zero probability to the true label on 16% of examples.\n\n#### Where Jev leads\n\n* **High-cardinality label spaces (>20 options at default settings):** On Banking77, Jev scores 0.870 (on 72 labels) while Laya scores 0.425 (on 77 labels at default 256-token head budget). Options share a fixed `head_max_len` budget (192 tokens on English, 256 on multilingual), so 77 options receive only ~3 to 4 tokens per label, causing text to become indistinguishable. Jev supports up to 255 options out-of-the-box. While `laya-multilingual` supports 1,024 context (and up to 8,192 in the encoder) and you can raise `agent.cfg[\"head_max_len\"] = 512` at runtime, Jev is currently better suited for 50+ options in a single prompt without tuning.\n* **Soft distribution matching:** On typed-decisions, while Laya achieves higher argmax accuracy (0.766 vs 0.727), Jev achieves higher soft accuracy (0.580 vs 0.471) against the teacher's full probability distributions.\n* **Out-of-the-box raw calibration:** Before temperature scaling, the base checkpoint has higher raw ECE (0.213 vs 0.144). Laya achieves its 0.081 ECE after domain temperature fitting.\n\nFull report: [BENCHMARKS.md](https://github.com/NandhaKishorM/laya/blob/main/BENCHMARKS.md).\n\n### typed-decisions, measured on all three checkpoints\n\n400 cases, 2,000 decisions, four workflows — measured here.\n\n| model | accuracy | soft acc | Brier | ECE | score MAE |\n|---|---|---|---|---|---|\n| **`laya-typed-decisions`** | **0.766** | 0.471 | **0.062** | 0.213 | **0.242** |\n| `laya` | 0.362 | 0.332 | 0.316 | 0.175 | 0.694 |\n| `laya-multilingual` | 0.342 | 0.326 | 0.439 | 0.285 | 0.687 |\n| *Jev 1.13.0 (published)* | *0.727* | *0.580* | *0.148* | *0.144* | *0.391* |\n| *teacher self-agreement ceiling* | *0.735* | | | | |\n| *per-question majority class* | *0.461* | | | | |\n\nThe fine-tuned checkpoint clears the teacher ceiling and wins all four workflows: invoice processing 0.804, security incidents 0.766, customer service 0.764, agent-trace observability 0.730. By primitive: `noul` 0.857, `choice` 0.733, `score` 0.723.\n\nThe base checkpoints sit below the majority-class baseline here — the capability on this benchmark comes from fine-tuning, which is what the [fine-tuning notebook](https://github.com/NandhaKishorM/laya/blob/main/notebooks/laya_finetune_typed_decisions_2xT4_kaggle.ipynb) is for.\n\n---\n\n## Honest Limits\n\n- **Base checkpoints are near chance on typed-decisions zero-shot** — 0.362 here and 0.352 for multilingual, against a 0.318 random and 0.461 majority-class baseline. The 0.766 belongs to the checkpoint fine-tuned on that benchmark's own training split. Laya is a fast base to specialise, not a zero-shot decision engine.\n- **High-cardinality choice questions and token budgets:** Sequences split into an option prompt budget (`head_max_len`) and the remaining document/state budget (`max_len - head_max_len`):\n  * `laya` (English) defaults to 512 context (`head_max_len = 192`, ~320 tokens for state).\n  * `laya-multilingual` and `laya-typed-decisions` default to 1,024 context (`head_max_len = 256`, ~768 tokens for state; mmBERT-base encoder supports up to 8,192 with RoPE).\n  At default settings, a 77-option question like Banking77 allocates only `(256 - 16) // 77` ≈ 3–4 tokens per label, causing accuracy to fall off sharply (0.425 vs Jev's 0.870). If evaluating 50+ options in a single question:\n  1. Raise `agent.cfg[\"head_max_len\"] = 512` and `agent.cfg[\"max_len\"] = 1024` (or up to 2048 / 4096 / 8192) so every option has enough tokens to remain distinct.\n  2. Or split large option sets into a two-step coarse-to-fine hierarchical choice.\n- **Ordinal `score` questions are the weakest primitive** (SST-5 0.372).\n- **`noul` can follow its option labels instead of the state, most strongly on this English checkpoint.** `noul` renders its two options as `false:` / `true:`, and here that label pair can dominate the answer, returning a confident \"no\" for clearly positive input ([#156](https://github.com/NandhaKishorM/laya/issues/156)). Check `noul` answers on your own data. If they look stuck, ask the same question as a two-option `choice` with neutral keys and your yes/no wording as the descriptions:\n\n  ```python\n  {\"type\": \"choice\", \"instructions\": \"Is this review positive?\",\n   \"criteria\": {\"A\": \"yes, the review is positive\", \"B\": \"no, the review is negative\"}}\n  ```\n- **`action.act_probability` carries no usable signal yet** ([#185](https://github.com/NandhaKishorM/laya/issues/185)). It reads 1.0 for almost every input, and its raw logits run against correctness (AUROC 0.30 on 396 labelled decisions). Gate on `confidence` instead, which reaches an AUROC of 0.77 on the same items.\n- **Ships over-confident:** Refitting one temperature per (question type, option count) moves mean ECE **0.466 → 0.081** (`laya`) and **0.314 → 0.106** (`laya-multilingual`). Do this on your own data before trusting the probabilities.\n- **English only on root:** Use `laya-multilingual` for anything outside English.\n\n---\n\n## Links\n\n- **GitHub:** https://github.com/NandhaKishorM/laya\n- **PyPI:** https://pypi.org/project/laya/\n- **Live Demo:** https://huggingface.co/spaces/convaiinnovations/laya-demo\n- **Write-up:** [Read on Dev.to](https://dev.to/nandakishor_m_6cc0adfde9f/i-built-non-autoregressive-decision-models-a-year-ago-then-a-frontier-lab-called-it-a-18me)\n\nApache 2.0 · Convai Innovations\n"
+  },
+  "config.json": {
+   "_bytes": 160,
+   "_sha256": "7add7c041b53f7091e65908553af79ab3f077946e5f2312d510ae13b17c7c134",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "model_type": "laya",
+    "architectures": [
+     "LayaTypedDecisions"
+    ],
+    "_comment": "Root config for Hub download tracking. See README for how to load Laya."
+   }
+  },
+  "rl_agent_config.json": {
+   "_bytes": 745,
+   "_sha256": "ae287b56bbcf5f8c4f4541ae9dfd00c914c4c48b940b8398c3058af37ba92bbd",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "encoder": "answerdotai/ModernBERT-large",
+    "head_layers": 2,
+    "max_len": 512,
+    "head_max_len": 192,
+    "max_prefixes": 6,
+    "act_costs": {
+     "escalate": 0.5
+    },
+    "cost_wrong_act": 3.0,
+    "amp_dtype": "bf16",
+    "model_name": "rl-agent",
+    "temperature": [
+     1.6369030475616455,
+     1.2514300346374512,
+     1.983399510383606
+    ],
+    "temperature_by_options": {
+     "choice:3-5": 1.7601518630981445,
+     "choice:6-10": 1.0000158548355103,
+     "score:3-5": 1.2514300346374512,
+     "noul:2": 1.983399510383606,
+     "choice:11+": 0.10058280825614929,
+     "choice:2": 1.9063563346862793
+    },
+    "training": {
+     "updates": 7313,
+     "epochs_completed": 1,
+     "hours": 1.96,
+     "world_size": 1,
+     "fine_tuned_from_checkpoint": true
+    }
+   }
+  },
+  ".cache/huggingface/trees/7b928d828b7b0e022f929d9bd2e44165aa270148.json": {
+   "_bytes": 6185,
+   "_sha256": "69d73d73230c1b0576cb9774380553e291cff0f713e92b82eb1c57ab005d0e38",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "format_version": 1,
+    "files": {
+     ".gitattributes": {
+      "size": 1913,
+      "blob_id": "dceb67c98a62aff599412b8884267372c16870bf"
+     },
+     "README.md": {
+      "size": 23187,
+      "blob_id": "ac11a565c217959d0cb062748a2f83e05da446a5"
+     },
+     "assets/laya_benchmark.png": {
+      "size": 260892,
+      "blob_id": "b514d800b01bdc9eeb5df4fa37294fd63262ca64",
+      "lfs_sha256": "e01e49f0d842b4616e44c4c9a0feb92a9ae45efeb533f8f838888715dc89c2b9",
+      "lfs_size": 260892,
+      "xet_hash": "05ccb1f0c4f8ba19ede46814b92c306be1966d530a2e71e3385e303b3f1ce162"
+     },
+     "assets/laya_benchmark_common.png": {
+      "size": 278159,
+      "blob_id": "98b8f335652d8f051f9d7c213c4dd20d22d280ec",
+      "lfs_sha256": "183b0b17e8d90e091582e415d9f1da0ef34b40c3db6ccd2c8bbfd2b9232b95a6",
+      "lfs_size": 278159,
+      "xet_hash": "ba384e36cf6e71324e6560a9dfac5490be1b34e68522455b806e571b5d027b41"
+     },
+     "assets/laya_vs_jev.png": {
+      "size": 216412,
+      "blob_id": "30ec453679622fbc541fe6fb68cf81665d6fcc6d",
+      "lfs_sha256": "5c06517ea7f3e5f3f84873ddaa3cb470f101ad0276f921c58886f8fb12fbe0a8",
+      "lfs_size": 216412,
+      "xet_hash": "bfcb9833f043da9f4abd2046ffab1d694afc37ea8df8226bbdc2cdc33c3ff268"
+     },
+     "assets/laya_vs_jev_full.png": {
+      "size": 487005,
+      "blob_id": "2725f4d30d16b2868229a754d1290e23dfdbbfe1",
+      "lfs_sha256": "ee47b751d524a0bb65159e026141b4ce70cc83d03b14df8ec68afbc7bcdb95b3",
+      "lfs_size": 487005,
+      "xet_hash": "00bef152bb96585f7c8830333076fe0fd0683f8666a7d29cc7fefee9707398d1"
+     },
+     "assets/logo-lockup-dark.png": {
+      "size": 27666,
+      "blob_id": "dd36fd15f0b8e78ab37571146f3342695f476257"
+     },
+     "assets/logo-lockup-dark.svg": {
+      "size": 1590,
+      "blob_id": "4c554bff104db984f9e7fbeee6723089b6caadb5"
+     },
+     "assets/logo-lockup.png": {
+      "size": 26761,
+      "blob_id": "4eb8314e10129298d87fc8961431fb8bdf455fcc"
+     },
+     "assets/logo-lockup.svg": {
+      "size": 1590,
+      "blob_id": "df3c20fd2c2cd346763b2a19847549dc7a15e125"
+     },
+     "assets/logo-mark-ink.png": {
+      "size": 17378,
+      "blob_id": "3de0fb5871026c69bfcf6a2171af9878d190c21d"
+     },
+     "assets/logo-mark-ink.svg": {
+      "size": 1320,
+      "blob_id": "81a5dc2ea0be5588ff56d1843d257e89a3132f07"
+     },
+     "assets/logo-mark-mono.svg": {
+      "size": 1380,
+      "blob_id": "d5ea7429b190610006a5ffd6d1b3957da9f8dad8"
+     },
+     "assets/logo-mark.png": {
+      "size": 17962,
+      "blob_id": "c90077fc8eab8c7689ad748aeefa763bfab5f595"
+     },
+     "assets/logo-mark.svg": {
+      "size": 1320,
+      "blob_id": "ba86d6a056c48d2ecb28e2ae516d40ceadcdc185"
+     },
+     "config.json": {
+      "size": 160,
+      "blob_id": "7b4305a11f6d6936882e99492abe8e34d8ae6e3a"
+     },
+     "email_utils.py": {
+      "size": 3937,
+      "blob_id": "7fad36ed6e631fb3fb62c7ad26cc440923efca27"
+     },
+     "encoder/config.json": {
+      "size": 2083,
+      "blob_id": "5881ba831f2db5ce0f606bbaa1f2668e1e6cb706"
+     },
+     "eval/benchmark_comparison.png": {
+      "size": 467466,
+      "blob_id": "4beb2735e3f259c78787d082870b70c08f758ebe",
+      "lfs_sha256": "78e4b926bfca3950ff5441d1030a1453515973fbe5d7dd70a1c764a81f0d3d38",
+      "lfs_size": 467466,
+      "xet_hash": "7eeec5fa00f146898dd0d92bb3d628e0f0e978c5e970d9ee9a23f6b83aadf40d"
+     },
+     "eval/reliability_eval_in.png": {
+      "size": 65436,
+      "blob_id": "ec88017c0d24d9eefaabd7540916dc9b244e06a7"
+     },
+     "eval/reliability_eval_zs.png": {
+      "size": 72014,
+      "blob_id": "e17099e08c5c1970de51c4c00db674635c8a28db"
+     },
+     "eval/results.json": {
+      "size": 2976,
+      "blob_id": "db4219c92927e0c5d3f44daca3133eb3d179b836"
+     },
+     "eval/results.md": {
+      "size": 1608,
+      "blob_id": "99340c1099ebe7139cb33acab5f57735626ce7f2"
+     },
+     "model.safetensors": {
+      "size": 842609210,
+      "blob_id": "9bef25a12dcb807627a798837cfbb0ea73c0e38d",
+      "lfs_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+      "lfs_size": 842609210,
+      "xet_hash": "dd8562d713759821a0bc049e79abd09e5817d218d18fa51478ad16986d018764"
+     },
+     "multilingual/encoder/config.json": {
+      "size": 1938,
+      "blob_id": "0de0e2d30638873790cf962def52e2acf4db3eef"
+     },
+     "multilingual/model.safetensors": {
+      "size": 643835514,
+      "blob_id": "b99c8bea239c53f6f6bce734557dc6c403fa6b3e",
+      "lfs_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+      "lfs_size": 643835514,
+      "xet_hash": "53499790a05bdabd4023a797e9e2776d39efd3bac72d6ddaed70495da40c6eb0"
+     },
+     "multilingual/rl_agent_config.json": {
+      "size": 472,
+      "blob_id": "00e35f88bb731bb9126a914666ab1cdac8a204c8"
+     },
+     "multilingual/tokenizer/tokenizer.json": {
+      "size": 34363188,
+      "blob_id": "56d765858ed38eaabd35cd90759cbb1f89b0baa4",
+      "lfs_sha256": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+      "lfs_size": 34363188,
+      "xet_hash": "8fdbdb0307b65058d3b81a88cba0082cd1bbe8e85d34295d2271d6fa85a31c7a"
+     },
+     "multilingual/tokenizer/tokenizer_config.json": {
+      "size": 524,
+      "blob_id": "c255ac0c8cb34a37d066cd0dafe313fd769d27ae"
+     },
+     "rl_agent_api.py": {
+      "size": 4732,
+      "blob_id": "51b0c3b899d2f6b45c1ffe5a57522f75a686f2bc"
+     },
+     "rl_agent_config.json": {
+      "size": 745,
+      "blob_id": "3e4fcbf12cf36164ce18a1398aa9f35f58375ae0"
+     },
+     "rl_common.py": {
+      "size": 19139,
+      "blob_id": "d90d564964bcdc77586a257b0acccb5b7b19d6cf"
+     },
+     "tokenizer/tokenizer.json": {
+      "size": 3583228,
+      "blob_id": "2f4d8583e507b7466d2490e2d6c045647a822698"
+     },
+     "tokenizer/tokenizer_config.json": {
+      "size": 308,
+      "blob_id": "9fd800115c5c92353220aa66addfce67a9135f32"
+     },
+     "typed-decisions/encoder/config.json": {
+      "size": 2084,
+      "blob_id": "d4be4829750fb04c0aa8b9897c3ea827f76c0109"
+     },
+     "typed-decisions/model.safetensors": {
+      "size": 842609220,
+      "blob_id": "3fb9c9678050815e76d0c847115919d7871ace3e",
+      "lfs_sha256": "4fa56de72383a9d3efa9cfa78955733c81b9fc8067a587ca4beb82c78107a24e",
+      "lfs_size": 842609220,
+      "xet_hash": "b944f07439893c34eed267bc3430ed0da390d5e435952f8a77e6a7dbf79669d1"
+     },
+     "typed-decisions/rl_agent_config.json": {
+      "size": 847,
+      "blob_id": "5f0e1d5f2366fe8ba2ff330dffaeed53b469e97e"
+     },
+     "typed-decisions/tokenizer/tokenizer.json": {
+      "size": 3583228,
+      "blob_id": "2f4d8583e507b7466d2490e2d6c045647a822698"
+     },
+     "typed-decisions/tokenizer/tokenizer_config.json": {
+      "size": 337,
+      "blob_id": "ed1ffabc2ce11120754705709569e365e46da71a"
+     }
+    }
+   }
+  },
+  "encoder/config.json": {
+   "_bytes": 2083,
+   "_sha256": "bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "architectures": [
+     "ModernBertForMaskedLM"
+    ],
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 50281,
+    "classifier_activation": "gelu",
+    "classifier_bias": false,
+    "classifier_dropout": 0.0,
+    "classifier_pooling": "mean",
+    "cls_token_id": 50281,
+    "decoder_bias": true,
+    "deterministic_flash_attn": false,
+    "dtype": "float32",
+    "embedding_dropout": 0.0,
+    "eos_token_id": 50282,
+    "global_attn_every_n_layers": 3,
+    "gradient_checkpointing": false,
+    "hidden_activation": "gelu",
+    "hidden_size": 1024,
+    "initializer_cutoff_factor": 2.0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2624,
+    "layer_norm_eps": 1e-05,
+    "layer_types": [
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention"
+    ],
+    "local_attention": 128,
+    "max_position_embeddings": 8192,
+    "mlp_bias": false,
+    "mlp_dropout": 0.0,
+    "model_type": "modernbert",
+    "norm_bias": false,
+    "norm_eps": 1e-05,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 28,
+    "pad_token_id": 50283,
+    "position_embedding_type": "absolute",
+    "repad_logits_with_grad": false,
+    "rope_parameters": {
+     "full_attention": {
+      "rope_theta": 160000.0,
+      "rope_type": "default"
+     },
+     "sliding_attention": {
+      "rope_theta": 10000.0,
+      "rope_type": "default"
+     }
+    },
+    "sep_token_id": 50282,
+    "sparse_pred_ignore_index": -100,
+    "sparse_prediction": false,
+    "tie_word_embeddings": true,
+    "transformers_version": "5.0.0",
+    "vocab_size": 50368
+   }
+  },
+  "tokenizer/tokenizer_config.json": {
+   "_bytes": 308,
+   "_sha256": "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "clean_up_tokenization_spaces": true,
+    "cls_token": "[CLS]",
+    "mask_token": "[MASK]",
+    "model_input_names": [
+     "input_ids",
+     "attention_mask"
+    ],
+    "model_max_length": 8192,
+    "pad_token": "[PAD]",
+    "sep_token": "[SEP]",
+    "tokenizer_class": "PreTrainedTokenizerFast",
+    "unk_token": "[UNK]"
+   }
+  }
+ },
+ "run_record": null,
+ "lineage": {
+  "parent_checkpoint_id": "",
+  "base_model_id": "answerdotai/ModernBERT-large"
+ },
+ "unresolved": [
+  "no run.json for this entity (Kev candidates use training_config.json instead)"
+ ]
 }

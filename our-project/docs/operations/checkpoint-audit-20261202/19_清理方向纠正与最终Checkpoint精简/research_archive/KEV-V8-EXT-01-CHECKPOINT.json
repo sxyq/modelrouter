@@ -1,23 +1,46 @@
 {
+ "schema": "modelrouter.research_archive/2",
  "checkpoint_id": "KEV-V8-EXT-01-CHECKPOINT",
- "decision": "DROP",
+ "run_id": "KEV-V8-EXT-01",
+ "model_family": "kev",
+ "architecture": "UNKNOWN",
  "project_relative_path": "runs/KEV-V8-EXT-01/checkpoint",
- "run_id": null,
- "protocol_version": null,
- "base_model": null,
- "seed": null,
- "status": null,
- "layers": null,
- "supervision_classes": null,
- "total_eligible_items": null,
- "config": null,
- "rl_agent_config_training": null,
- "history_entry": null,
- "epoch_metrics_present": false,
- "recovery_state_present": false,
- "weights_sha256": "011d78730f2fe78f045b15bde1bcf5933a32708ea513d59b61a720b7009b3788",
- "weight_file_inventory": "head.pt",
- "logical_size_bytes": 5384063,
- "file_count": 1,
- "validation_metrics": {}
+ "decision": "DROP",
+ "identity": {
+  "logical_size_bytes": 5384063,
+  "weights_sha256": "011d78730f2fe78f045b15bde1bcf5933a32708ea513d59b61a720b7009b3788",
+  "weight_file_inventory": "head.pt",
+  "current_retention_status": "UNRECORDED",
+  "validation_protocol": ""
+ },
+ "loadability": null,
+ "files": [
+  {
+   "path": "head.pt",
+   "bytes": 5384063,
+   "sha256": "011d78730f2fe78f045b15bde1bcf5933a32708ea513d59b61a720b7009b3788",
+   "mtime": 1792326457
+  }
+ ],
+ "raw_documents": {},
+ "run_record": {
+  "run_json_path": "runs/KEV-V8-EXT-01/run.json",
+  "run_json_sha256": "e0951bd887fb59e02a0b443f6b12aedd7e48a28696761814273b9b9587d0a3f9",
+  "config": null,
+  "status": null,
+  "protocol_version": null,
+  "seed": null,
+  "base_model": null,
+  "started_at": null,
+  "completed_at": null,
+  "history_entry": null,
+  "history_entries_in_run": 0
+ },
+ "lineage": {
+  "parent_checkpoint_id": "",
+  "base_model_id": "models/qwen3.5-4b-base"
+ },
+ "unresolved": [
+  "no text documents inside entity directory"
+ ]
 }

@@ -1,23 +1,399 @@
 {
+ "schema": "modelrouter.research_archive/2",
  "checkpoint_id": "V9-K3-GLM-KEV-20261108",
- "decision": "KEEP",
+ "run_id": "V9-K3-GLM-KEV-20261108",
+ "model_family": "v9_kev",
+ "architecture": "UNKNOWN",
  "project_relative_path": "runs/V9-K3-GLM-KEV-20261108",
- "run_id": null,
- "protocol_version": null,
- "base_model": null,
- "seed": null,
- "status": null,
- "layers": null,
- "supervision_classes": null,
- "total_eligible_items": null,
- "config": null,
- "rl_agent_config_training": null,
- "history_entry": null,
- "epoch_metrics_present": false,
- "recovery_state_present": false,
- "weights_sha256": "660ede83f43d28b6668468aa89788bd86a312bb22632f77fcd5b757febdb6fdd",
- "weight_file_inventory": "adapter_model.safetensors|head.pt",
- "logical_size_bytes": 135172863,
- "file_count": 9,
- "validation_metrics": {}
+ "decision": "KEEP",
+ "identity": {
+  "logical_size_bytes": 135172863,
+  "weights_sha256": "660ede83f43d28b6668468aa89788bd86a312bb22632f77fcd5b757febdb6fdd",
+  "weight_file_inventory": "adapter_model.safetensors|head.pt",
+  "current_retention_status": "UNRECORDED",
+  "validation_protocol": ""
+ },
+ "loadability": {
+  "checkpoint_id": "V9-K3-GLM-KEV-20261108",
+  "path": "runs/V9-K3-GLM-KEV-20261108",
+  "checks": {
+   "adapter_config": {
+    "ok": true,
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+     "out_proj",
+     "in_proj_b",
+     "in_proj_a",
+     "v_proj",
+     "in_proj_qkv",
+     "in_proj_z",
+     "q_proj",
+     "k_proj",
+     "up_proj",
+     "gate_proj",
+     "o_proj",
+     "down_proj"
+    ],
+    "base_model": "models/qwen3.5-4b-base",
+    "task_type": "FEATURE_EXTRACTION",
+    "bytes": 1148,
+    "nan_tokens": 0,
+    "inf_tokens": 0
+   },
+   "base_model_present": {
+    "path": "models/qwen3.5-4b-base",
+    "exists": true,
+    "files": [
+     ".cache",
+     ".gitattributes",
+     "LICENSE",
+     "README.md",
+     "config.json",
+     "merges.txt",
+     "model.safetensors-00001-of-00002.safetensors",
+     "model.safetensors-00002-of-00002.safetensors"
+    ]
+   },
+   "adapter_model.safetensors": {
+    "ok": true,
+    "file_bytes": 129924032,
+    "keys": 496,
+    "bytes": 129859584,
+    "dtypes": {
+     "float32": 496
+    },
+    "shapes": {},
+    "max_rank": 2
+   },
+   "head.pt": {
+    "ok": true,
+    "tensors": 14,
+    "sample": [
+     "args",
+     "suite_sha256",
+     "init_source",
+     "base"
+    ],
+    "file_bytes": 5248831
+   },
+   "tokenizer": {
+    "ok": true,
+    "files": [
+     "chat_template.jinja",
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ]
+   }
+  },
+  "status": "LOADABLE_VERIFIED"
+ },
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 5168,
+   "sha256": "219fdf45fb63ef585dd7355747bd6ec531a83928d08ed738fbf9bf2607ece6e8",
+   "mtime": 1794088701
+  },
+  {
+   "path": "adapter_config.json",
+   "bytes": 1148,
+   "sha256": "ddc368e5aa7f0acdac365be3cf95b76ec9aae5023a01668946453b85f0ad716a",
+   "mtime": 1794088701
+  },
+  {
+   "path": "adapter_model.safetensors",
+   "bytes": 129924032,
+   "sha256": "829aff48d3a7c8fbec54822491b196e45b82fd79a2ee0981a7630420c620dcc0",
+   "mtime": 1794088701
+  },
+  {
+   "path": "chat_template.jinja",
+   "bytes": 7756,
+   "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+   "mtime": 1794088701
+  },
+  {
+   "path": "head.pt",
+   "bytes": 5248831,
+   "sha256": "c8bb5c36c0a0e33c6edcfb84b13c57c30946ffa370eea128fbfa57edd7b8946b",
+   "mtime": 1794088701
+  },
+  {
+   "path": "tokenizer.json",
+   "bytes": 19989325,
+   "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+   "mtime": 1794088701
+  },
+  {
+   "path": "tokenizer_config.json",
+   "bytes": 1126,
+   "sha256": "353c083805d863719e54973335a38e252a92e1ac64d32b83bb0b333cc1644ef2",
+   "mtime": 1794088701
+  },
+  {
+   "path": "training_config.json",
+   "bytes": 1842,
+   "sha256": "61e52b7f1fd21bb1af57db192576499615fb8b7d27c4ab9ed648d815dbdec5ff",
+   "mtime": 1794075280
+  },
+  {
+   "path": "training_metrics.json",
+   "bytes": 894,
+   "sha256": "7ae40239a17ac6814f89314480f483300a048ca612fa90ebd931a8ac829fc1cd",
+   "mtime": 1794088701
+  }
+ ],
+ "raw_documents": {
+  "README.md": {
+   "_bytes": 5168,
+   "_sha256": "219fdf45fb63ef585dd7355747bd6ec531a83928d08ed738fbf9bf2607ece6e8",
+   "text": "---\nbase_model: models/qwen3.5-4b-base\nlibrary_name: peft\ntags:\n- base_model:adapter:models/qwen3.5-4b-base\n- lora\n- transformers\n---\n\n# Model Card for Model ID\n\n<!-- Provide a quick summary of what the model is/does. -->\n\n\n\n## Model Details\n\n### Model Description\n\n<!-- Provide a longer summary of what this model is. -->\n\n\n\n- **Developed by:** [More Information Needed]\n- **Funded by [optional]:** [More Information Needed]\n- **Shared by [optional]:** [More Information Needed]\n- **Model type:** [More Information Needed]\n- **Language(s) (NLP):** [More Information Needed]\n- **License:** [More Information Needed]\n- **Finetuned from model [optional]:** [More Information Needed]\n\n### Model Sources [optional]\n\n<!-- Provide the basic links for the model. -->\n\n- **Repository:** [More Information Needed]\n- **Paper [optional]:** [More Information Needed]\n- **Demo [optional]:** [More Information Needed]\n\n## Uses\n\n<!-- Address questions around how the model is intended to be used, including the foreseeable users of the model and those affected by the model. -->\n\n### Direct Use\n\n<!-- This section is for the model use without fine-tuning or plugging into a larger ecosystem/app. -->\n\n[More Information Needed]\n\n### Downstream Use [optional]\n\n<!-- This section is for the model use when fine-tuned for a task, or when plugged into a larger ecosystem/app -->\n\n[More Information Needed]\n\n### Out-of-Scope Use\n\n<!-- This section addresses misuse, malicious use, and uses that the model will not work well for. -->\n\n[More Information Needed]\n\n## Bias, Risks, and Limitations\n\n<!-- This section is meant to convey both technical and sociotechnical limitations. -->\n\n[More Information Needed]\n\n### Recommendations\n\n<!-- This section is meant to convey recommendations with respect to the bias, risk, and technical limitations. -->\n\nUsers (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations.\n\n## How to Get Started with the Model\n\nUse the code below to get started with the model.\n\n[More Information Needed]\n\n## Training Details\n\n### Training Data\n\n<!-- This should link to a Dataset Card, perhaps with a short stub of information on what the training data is all about as well as documentation related to data pre-processing or additional filtering. -->\n\n[More Information Needed]\n\n### Training Procedure\n\n<!-- This relates heavily to the Technical Specifications. Content here should link to that section when it is relevant to the training procedure. -->\n\n#### Preprocessing [optional]\n\n[More Information Needed]\n\n\n#### Training Hyperparameters\n\n- **Training regime:** [More Information Needed] <!--fp32, fp16 mixed precision, bf16 mixed precision, bf16 non-mixed precision, fp16 non-mixed precision, fp8 mixed precision -->\n\n#### Speeds, Sizes, Times [optional]\n\n<!-- This section provides information about throughput, start/end time, checkpoint size if relevant, etc. -->\n\n[More Information Needed]\n\n## Evaluation\n\n<!-- This section describes the evaluation protocols and provides the results. -->\n\n### Testing Data, Factors & Metrics\n\n#### Testing Data\n\n<!-- This should link to a Dataset Card if possible. -->\n\n[More Information Needed]\n\n#### Factors\n\n<!-- These are the things the evaluation is disaggregating by, e.g., subpopulations or domains. -->\n\n[More Information Needed]\n\n#### Metrics\n\n<!-- These are the evaluation metrics being used, ideally with a description of why. -->\n\n[More Information Needed]\n\n### Results\n\n[More Information Needed]\n\n#### Summary\n\n\n\n## Model Examination [optional]\n\n<!-- Relevant interpretability work for the model goes here -->\n\n[More Information Needed]\n\n## Environmental Impact\n\n<!-- Total emissions (in grams of CO2eq) and additional considerations, such as electricity usage, go here. Edit the suggested text below accordingly -->\n\nCarbon emissions can be estimated using the [Machine Learning Impact calculator](https://mlco2.github.io/impact#compute) presented in [Lacoste et al. (2019)](https://arxiv.org/abs/1910.09700).\n\n- **Hardware Type:** [More Information Needed]\n- **Hours used:** [More Information Needed]\n- **Cloud Provider:** [More Information Needed]\n- **Compute Region:** [More Information Needed]\n- **Carbon Emitted:** [More Information Needed]\n\n## Technical Specifications [optional]\n\n### Model Architecture and Objective\n\n[More Information Needed]\n\n### Compute Infrastructure\n\n[More Information Needed]\n\n#### Hardware\n\n[More Information Needed]\n\n#### Software\n\n[More Information Needed]\n\n## Citation [optional]\n\n<!-- If there is a paper or blog post introducing the model, the APA and Bibtex information for that should go in this section. -->\n\n**BibTeX:**\n\n[More Information Needed]\n\n**APA:**\n\n[More Information Needed]\n\n## Glossary [optional]\n\n<!-- If relevant, include terms and calculations in this section that can help readers understand the model or model card. -->\n\n[More Information Needed]\n\n## More Information [optional]\n\n[More Information Needed]\n\n## Model Card Authors [optional]\n\n[More Information Needed]\n\n## Model Card Contact\n\n[More Information Needed]\n### Framework versions\n\n- PEFT 0.18.1"
+  },
+  "adapter_config.json": {
+   "_bytes": 1148,
+   "_sha256": "ddc368e5aa7f0acdac365be3cf95b76ec9aae5023a01668946453b85f0ad716a",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "alora_invocation_tokens": null,
+    "alpha_pattern": {},
+    "arrow_config": null,
+    "auto_mapping": null,
+    "base_model_name_or_path": "models/qwen3.5-4b-base",
+    "bias": "none",
+    "corda_config": null,
+    "ensure_weight_tying": false,
+    "eva_config": null,
+    "exclude_modules": null,
+    "fan_in_fan_out": false,
+    "inference_mode": true,
+    "init_lora_weights": true,
+    "layer_replication": null,
+    "layers_pattern": null,
+    "layers_to_transform": null,
+    "loftq_config": {},
+    "lora_alpha": 32,
+    "lora_bias": false,
+    "lora_dropout": 0.05,
+    "megatron_config": null,
+    "megatron_core": "megatron.core",
+    "modules_to_save": null,
+    "peft_type": "LORA",
+    "peft_version": "0.18.1",
+    "qalora_group_size": 16,
+    "r": 16,
+    "rank_pattern": {},
+    "revision": null,
+    "target_modules": [
+     "out_proj",
+     "in_proj_b",
+     "in_proj_a",
+     "v_proj",
+     "in_proj_qkv",
+     "in_proj_z",
+     "q_proj",
+     "k_proj",
+     "up_proj",
+     "gate_proj",
+     "o_proj",
+     "down_proj"
+    ],
+    "target_parameters": null,
+    "task_type": "FEATURE_EXTRACTION",
+    "trainable_token_indices": null,
+    "use_dora": false,
+    "use_qalora": false,
+    "use_rslora": false
+   }
+  },
+  "chat_template.jinja": {
+   "_bytes": 7756,
+   "_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+   "text": "{%- set image_count = namespace(value=0) %}\n{%- set video_count = namespace(value=0) %}\n{%- macro render_content(content, do_vision_count, is_system_content=false) %}\n    {%- if content is string %}\n        {{- content }}\n    {%- elif content is iterable and content is not mapping %}\n        {%- for item in content %}\n            {%- if 'image' in item or 'image_url' in item or item.type == 'image' %}\n                {%- if is_system_content %}\n                    {{- raise_exception('System message cannot contain images.') }}\n                {%- endif %}\n                {%- if do_vision_count %}\n                    {%- set image_count.value = image_count.value + 1 %}\n                {%- endif %}\n                {%- if add_vision_id %}\n                    {{- 'Picture ' ~ image_count.value ~ ': ' }}\n                {%- endif %}\n                {{- '<|vision_start|><|image_pad|><|vision_end|>' }}\n            {%- elif 'video' in item or item.type == 'video' %}\n                {%- if is_system_content %}\n                    {{- raise_exception('System message cannot contain videos.') }}\n                {%- endif %}\n                {%- if do_vision_count %}\n                    {%- set video_count.value = video_count.value + 1 %}\n                {%- endif %}\n                {%- if add_vision_id %}\n                    {{- 'Video ' ~ video_count.value ~ ': ' }}\n                {%- endif %}\n                {{- '<|vision_start|><|video_pad|><|vision_end|>' }}\n            {%- elif 'text' in item %}\n                {{- item.text }}\n            {%- else %}\n                {{- raise_exception('Unexpected item type in content.') }}\n            {%- endif %}\n        {%- endfor %}\n    {%- elif content is none or content is undefined %}\n        {{- '' }}\n    {%- else %}\n        {{- raise_exception('Unexpected content type.') }}\n    {%- endif %}\n{%- endmacro %}\n{%- if not messages %}\n    {{- raise_exception('No messages provided.') }}\n{%- endif %}\n{%- if tools and tools is iterable and tools is not mapping %}\n    {{- '<|im_start|>system\\n' }}\n    {{- \"# Tools\\n\\nYou have access to the following functions:\\n\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\" }}\n    {{- '\\n\\nIf you choose to call a function ONLY reply in the following format with NO suffix:\\n\\n<tool_call>\\n<function=example_function_name>\\n<parameter=example_parameter_1>\\nvalue_1\\n</parameter>\\n<parameter=example_parameter_2>\\nThis is the value for the second parameter\\nthat can span\\nmultiple lines\\n</parameter>\\n</function>\\n</tool_call>\\n\\n<IMPORTANT>\\nReminder:\\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\\n- Required parameters MUST be specified\\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\\n</IMPORTANT>' }}\n    {%- if messages[0].role == 'system' %}\n        {%- set content = render_content(messages[0].content, false, true)|trim %}\n        {%- if content %}\n            {{- '\\n\\n' + content }}\n        {%- endif %}\n    {%- endif %}\n    {{- '<|im_end|>\\n' }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {%- set content = render_content(messages[0].content, false, true)|trim %}\n        {{- '<|im_start|>system\\n' + content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" %}\n        {%- set content = render_content(message.content, false)|trim %}\n        {%- if not(content.startswith('<tool_response>') and content.endswith('</tool_response>')) %}\n            {%- set ns.multi_step_tool = false %}\n            {%- set ns.last_query_index = index %}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if ns.multi_step_tool %}\n    {{- raise_exception('No user query found in messages.') }}\n{%- endif %}\n{%- for message in messages %}\n    {%- set content = render_content(message.content, true)|trim %}\n    {%- if message.role == \"system\" %}\n        {%- if not loop.first %}\n            {{- raise_exception('System message must be at the beginning.') }}\n        {%- endif %}\n    {%- elif message.role == \"user\" %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in content %}\n                {%- set reasoning_content = content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n                {%- set content = content.split('</think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- set reasoning_content = reasoning_content|trim %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content + '\\n</think>\\n\\n' + content }}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls and message.tool_calls is iterable and message.tool_calls is not mapping %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if tool_call.function is defined %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {%- if loop.first %}\n                    {%- if content|trim %}\n                        {{- '\\n\\n<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                    {%- else %}\n                        {{- '<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                    {%- endif %}\n                {%- else %}\n                    {{- '\\n<tool_call>\\n<function=' + tool_call.name + '>\\n' }}\n                {%- endif %}\n                {%- if tool_call.arguments is defined %}\n                    {%- for args_name, args_value in tool_call.arguments|items %}\n                        {{- '<parameter=' + args_name + '>\\n' }}\n                        {%- set args_value = args_value | tojson | safe if args_value is mapping or (args_value is sequence and args_value is not string) else args_value | string %}\n                        {{- args_value }}\n                        {{- '\\n</parameter>\\n' }}\n                    {%- endfor %}\n                {%- endif %}\n                {{- '</function>\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.previtem and loop.previtem.role != \"tool\" %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content }}\n        {{- '\\n</tool_response>' }}\n        {%- if not loop.last and loop.nextitem.role != \"tool\" %}\n            {{- '<|im_end|>\\n' }}\n        {%- elif loop.last %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- else %}\n        {{- raise_exception('Unexpected message role.') }}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- else %}\n        {{- '<think>\\n' }}\n    {%- endif %}\n{%- endif %}"
+  },
+  "tokenizer_config.json": {
+   "_bytes": 1126,
+   "_sha256": "353c083805d863719e54973335a38e252a92e1ac64d32b83bb0b333cc1644ef2",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "add_prefix_space": false,
+    "audio_bos_token": "<|audio_start|>",
+    "audio_eos_token": "<|audio_end|>",
+    "audio_token": "<|audio_pad|>",
+    "backend": "tokenizers",
+    "bos_token": null,
+    "clean_up_tokenization_spaces": false,
+    "eos_token": "<|endoftext|>",
+    "errors": "replace",
+    "image_token": "<|image_pad|>",
+    "is_local": true,
+    "local_files_only": true,
+    "model_max_length": 262144,
+    "model_specific_special_tokens": {
+     "audio_bos_token": "<|audio_start|>",
+     "audio_eos_token": "<|audio_end|>",
+     "audio_token": "<|audio_pad|>",
+     "image_token": "<|image_pad|>",
+     "video_token": "<|video_pad|>",
+     "vision_bos_token": "<|vision_start|>",
+     "vision_eos_token": "<|vision_end|>"
+    },
+    "pad_token": "<|endoftext|>",
+    "pretokenize_regex": "(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\\r\\n\\p{L}\\p{N}]?[\\p{L}\\p{M}]+|\\p{N}| ?[^\\s\\p{L}\\p{M}\\p{N}]+[\\r\\n]*|\\s*[\\r\\n]+|\\s+(?!\\S)|\\s+",
+    "split_special_tokens": false,
+    "tokenizer_class": "Qwen2Tokenizer",
+    "unk_token": null,
+    "video_token": "<|video_pad|>",
+    "vision_bos_token": "<|vision_start|>",
+    "vision_eos_token": "<|vision_end|>"
+   }
+  },
+  "training_config.json": {
+   "_bytes": 1842,
+   "_sha256": "61e52b7f1fd21bb1af57db192576499615fb8b7d27c4ab9ed648d815dbdec5ff",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "args": {
+     "base": "models/qwen3.5-4b-base",
+     "n_per_source": 1000,
+     "epochs": 1,
+     "lr": 0.0002,
+     "head_lr": 0.0,
+     "weight_decay": 0.01,
+     "lora": 16,
+     "accum": 1,
+     "holdout": "",
+     "perm_kl": 0.0,
+     "perm_frac": 0.3,
+     "ord_w": 0.0,
+     "label_smoothing": 0.0,
+     "brier_w": 0.0,
+     "focal_gamma": 0.0,
+     "suite": null,
+     "train_sources": "",
+     "device": "cpu",
+     "batch": 1,
+     "dtype": "fp32",
+     "weights_dtype": "fp32",
+     "checkpointing": 0,
+     "option_isolation": 0,
+     "special_embeddings": 0,
+     "head_dim": 256,
+     "lora_targets": "all",
+     "base_revision": "",
+     "p_none": 0.1,
+     "p_none_distract": 0.12,
+     "p_distract": 0.15,
+     "p_none_pair": 0.0,
+     "none_pair_max_state": null,
+     "synthetic_repeat": 1,
+     "public_frac": 1.0,
+     "anchor": "",
+     "anchor_w": 0.0,
+     "anchor_sources": "",
+     "out": "runs/V9-K3-GLM-KEV-20261108",
+     "data": "our-project/results/iterations/20261108-v9-k3-training/private/joint_train.jsonl",
+     "max_state": 8192,
+     "replay": 0,
+     "init_from": "models/kev-4b-adapter",
+     "full_ft": 0,
+     "row_budget": 0,
+     "shared_prefix": 0,
+     "length_sort": 0,
+     "pass_tokens_max": 0,
+     "max_steps": 0,
+     "save_every_steps": 0,
+     "save_every_minutes": 0,
+     "resume": 0,
+     "stop_after": 0,
+     "snapshot_fractions": "",
+     "snapshot_every_steps": 0,
+     "snapshot_dir": "",
+     "seed": 42
+    },
+    "suite_sha256": null,
+    "base_revision": null,
+    "init_source": {
+     "init_from": "models/kev-4b-adapter",
+     "resolved": "models/kev-4b-adapter",
+     "weights_sha256": "90e817356246e7f18bfa7ca3d31794cd4fbeb3332a66a84cb51d9ceae925f2b2",
+     "head_sha256": "dd633435998ecc751ac538717a3742e32149500fabf7d7276287dbf0693f347c",
+     "tensors": 496
+    },
+    "ordinal_objective": "ranked_probability_score",
+    "holdout": []
+   }
+  },
+  "training_metrics.json": {
+   "_bytes": 894,
+   "_sha256": "7ae40239a17ac6814f89314480f483300a048ca612fa90ebd931a8ac829fc1cd",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "wall_seconds": 13420.54917383194,
+    "records_seen": 17,
+    "requested_records": 17,
+    "truncated_records": 0,
+    "rejected_records": 0,
+    "optimizer_steps": 17,
+    "forward_tokens": 99745,
+    "step_seconds": [
+     782.577,
+     835.682,
+     1042.004,
+     797.602,
+     702.489,
+     653.523,
+     637.927,
+     655.464,
+     650.687,
+     650.568,
+     710.218,
+     919.627,
+     813.069,
+     797.964,
+     926.225,
+     1112.725,
+     732.198
+    ],
+    "optimizer_seconds": 7.469627141952515,
+    "resume_seconds": [],
+    "resume_write_seconds": [],
+    "world_size": 1,
+    "backbone_save_seconds": 0.2,
+    "snapshots": [],
+    "grad_norm": [
+     {
+      "epoch": 0,
+      "steps": 17,
+      "mean": 29.112070705882353,
+      "max": 132.367844,
+      "clipped_steps": 16
+     }
+    ],
+    "weights": "lora",
+    "peak_device_bytes": 0,
+    "device": "cpu",
+    "dtype": "fp32",
+    "batch": 1,
+    "peak_rss_bytes": 238751465472
+   }
+  }
+ },
+ "run_record": null,
+ "lineage": {
+  "parent_checkpoint_id": "",
+  "base_model_id": ""
+ },
+ "unresolved": [
+  "no run.json for this entity (Kev candidates use training_config.json instead)"
+ ]
 }

@@ -1,181 +1,1042 @@
 {
+ "schema": "modelrouter.research_archive/2",
  "checkpoint_id": "V9-K3-GLM-LAYA-20261111",
- "decision": "KEEP",
+ "run_id": "V9-K3-GLM-LAYA-20261111",
+ "model_family": "v9_laya",
+ "architecture": "answerdotai/ModernBERT-large",
  "project_relative_path": "runs/V9-K3-GLM-LAYA-20261111",
- "run_id": null,
- "protocol_version": null,
- "base_model": "answerdotai/ModernBERT-large",
- "seed": null,
- "status": null,
- "layers": null,
- "supervision_classes": null,
- "total_eligible_items": null,
- "config": {
-  "epochs": 1,
-  "micro_batch": 1,
-  "grad_accum": 1,
-  "encoder_lr": 2.5e-05,
-  "head_lr": 0.0001,
-  "min_lr": 1e-06,
-  "weight_decay": 0.01,
-  "grad_clip": 1.0,
-  "loss": "soft-ce",
-  "rl_samples": 4,
-  "sigma_start": 0.4,
-  "sigma_end": 0.1,
-  "w_sph": 0.75,
-  "w_rps": 1.0,
-  "shuffle_options": [],
-  "option_layout": null,
-  "freeze_encoder": true,
-  "calib_max": 400,
-  "calib_frac": 0,
-  "calib_seed": 20260922,
-  "seed": 42,
-  "max_len": 8192,
-  "head_max_len": 512,
-  "amp": null,
-  "gradient_checkpointing": null,
-  "log_every": 1,
-  "label_smoothing": 0.0,
-  "text_column": "text",
-  "label_column": "label",
-  "question_id": "label",
-  "instructions": null,
-  "eval_data": null,
-  "target_error": 0.1,
-  "min_abstain_n": 10
+ "decision": "KEEP",
+ "identity": {
+  "logical_size_bytes": 842609220,
+  "weights_sha256": "93b9760703411e944cd0e3536326ee30d1d8a1d87d7d4a03277d6e9f33d84c97",
+  "weight_file_inventory": "model.safetensors",
+  "current_retention_status": "UNRECORDED",
+  "validation_protocol": ""
  },
- "rl_agent_config_training": {
-  "updates": 7313,
-  "epochs_completed": 1,
-  "hours": 1.96,
-  "world_size": 1,
-  "fine_tuned_from_checkpoint": true,
-  "laya_train": {
-   "epochs": 1,
-   "micro_batch": 1,
-   "grad_accum": 1,
-   "encoder_lr": 2.5e-05,
-   "head_lr": 0.0001,
-   "min_lr": 1e-06,
-   "weight_decay": 0.01,
-   "grad_clip": 1.0,
-   "loss": "soft-ce",
-   "rl_samples": 4,
-   "sigma_start": 0.4,
-   "sigma_end": 0.1,
-   "w_sph": 0.75,
-   "w_rps": 1.0,
-   "shuffle_options": [],
-   "option_layout": null,
-   "freeze_encoder": true,
-   "calib_max": 400,
-   "calib_frac": 0,
-   "calib_seed": 20260922,
-   "seed": 42,
-   "max_len": 8192,
-   "head_max_len": 512,
-   "amp": null,
-   "gradient_checkpointing": null,
-   "log_every": 1,
-   "label_smoothing": 0.0,
-   "text_column": "text",
-   "label_column": "label",
-   "question_id": "label",
-   "instructions": null,
-   "eval_data": null,
-   "target_error": 0.1,
-   "min_abstain_n": 10
-  },
-  "laya_train_calibration": {
-   "choice": {
-    "items": 0,
-    "temperature": 1.0,
-    "issues": []
+ "loadability": {
+  "checkpoint_id": "V9-K3-GLM-LAYA-20261111",
+  "path": "runs/V9-K3-GLM-LAYA-20261111",
+  "checks": {
+   "encoder_config": {
+    "ok": true,
+    "model_type": "modernbert",
+    "hidden_size": 1024,
+    "num_hidden_layers": 28,
+    "vocab_size": 50368,
+    "bytes": 2083,
+    "nan_tokens": 0,
+    "inf_tokens": 0
    },
-   "score": {
-    "items": 0,
-    "temperature": 1.0,
-    "issues": []
+   "model.safetensors": {
+    "ok": true,
+    "file_bytes": 842609220,
+    "keys": 206,
+    "bytes": 842587660,
+    "dtypes": {
+     "float16": 206
+    },
+    "shapes": {
+     "act_head.0.bias": [
+      256
+     ],
+     "act_head.0.weight": [
+      256,
+      1028
+     ],
+     "act_head.2.bias": [
+      2
+     ],
+     "act_head.2.weight": [
+      2,
+      256
+     ],
+     "head.layers.0.linear1.bias": [
+      4096
+     ],
+     "head.layers.0.linear1.weight": [
+      4096,
+      1024
+     ]
+    },
+    "max_rank": 2
    },
-   "noul": {
-    "items": 0,
-    "temperature": 1.0,
-    "issues": []
+   "tokenizer": {
+    "ok": true,
+    "files": [
+     "tokenizer.json",
+     "tokenizer_config.json"
+    ]
+   },
+   "rl_agent_config": {
+    "ok": true,
+    "encoder": "answerdotai/ModernBERT-large",
+    "head_layers": 2,
+    "training_run_keys": [],
+    "run_id": null,
+    "epoch": null,
+    "bytes": 3335,
+    "nan_tokens": 0,
+    "inf_tokens": 0
    }
   },
-  "train_report": {
-   "eval_source": null,
-   "eval_mode": null,
-   "is_held_out": false,
-   "eval_items": 0,
-   "note": "No evaluation performed (0 calibration items and no --eval set was provided).",
-   "before": null,
-   "after": null,
-   "comparison": null,
-   "calibration": {
-    "choice": {
-     "items": 0,
-     "temperature": 1.0,
-     "issues": []
+  "status": "LOADABLE_VERIFIED"
+ },
+ "files": [
+  {
+   "path": "model.safetensors",
+   "bytes": 842609220,
+   "sha256": "93b9760703411e944cd0e3536326ee30d1d8a1d87d7d4a03277d6e9f33d84c97",
+   "mtime": 1794413579
+  },
+  {
+   "path": "questions.json",
+   "bytes": 3425,
+   "sha256": "08cebca416bac4944eace26e75fdf39c5a2d9adbb326672127cd0009675a99ea",
+   "mtime": 1794413580
+  },
+  {
+   "path": "rl_agent_config.json",
+   "bytes": 3335,
+   "sha256": "2f0c1c41ebac2a0ae6fe8a4ed6a61bd90af92131f70cd97630954f25c1316c58",
+   "mtime": 1794413580
+  },
+  {
+   "path": "train_report.json",
+   "bytes": 1371,
+   "sha256": "435b89ba2be41efff9a46dd80b6aee562e378124662986db34a101df688e4b58",
+   "mtime": 1794413580
+  },
+  {
+   "path": "checkpoint_latest/model.safetensors",
+   "bytes": 842609220,
+   "sha256": "93b9760703411e944cd0e3536326ee30d1d8a1d87d7d4a03277d6e9f33d84c97",
+   "mtime": 1794413579
+  },
+  {
+   "path": "checkpoint_latest/questions.json",
+   "bytes": 3425,
+   "sha256": "08cebca416bac4944eace26e75fdf39c5a2d9adbb326672127cd0009675a99ea",
+   "mtime": 1794413580
+  },
+  {
+   "path": "checkpoint_latest/rl_agent_config.json",
+   "bytes": 3335,
+   "sha256": "2f0c1c41ebac2a0ae6fe8a4ed6a61bd90af92131f70cd97630954f25c1316c58",
+   "mtime": 1794413580
+  },
+  {
+   "path": "checkpoint_latest/train_report.json",
+   "bytes": 1371,
+   "sha256": "435b89ba2be41efff9a46dd80b6aee562e378124662986db34a101df688e4b58",
+   "mtime": 1794413580
+  },
+  {
+   "path": "checkpoint_latest/encoder/config.json",
+   "bytes": 2083,
+   "sha256": "f5cfcdd1dadae989439bd02173cb68244dd630de020cf8d940c30b492b533fff",
+   "mtime": 1794413579
+  },
+  {
+   "path": "checkpoint_latest/tokenizer/tokenizer.json",
+   "bytes": 3583325,
+   "sha256": "0b3214f8efe1327290428b84e5d344ff3f2442686c1b89fb7b42c13a79ce6779",
+   "mtime": 1794413579
+  },
+  {
+   "path": "checkpoint_latest/tokenizer/tokenizer_config.json",
+   "bytes": 378,
+   "sha256": "68acf857b869285d8c3ac2757ddd26e6f8030fb275d6800131521eb736084608",
+   "mtime": 1794413579
+  },
+  {
+   "path": "encoder/config.json",
+   "bytes": 2083,
+   "sha256": "f5cfcdd1dadae989439bd02173cb68244dd630de020cf8d940c30b492b533fff",
+   "mtime": 1794413580
+  },
+  {
+   "path": "tokenizer/tokenizer.json",
+   "bytes": 3583325,
+   "sha256": "0b3214f8efe1327290428b84e5d344ff3f2442686c1b89fb7b42c13a79ce6779",
+   "mtime": 1794413580
+  },
+  {
+   "path": "tokenizer/tokenizer_config.json",
+   "bytes": 336,
+   "sha256": "bd3408343458ce0434909fb1eceb99c1c8ca6b833610c04d08160f3d3c792a87",
+   "mtime": 1794414829
+  }
+ ],
+ "raw_documents": {
+  "questions.json": {
+   "_bytes": 3425,
+   "_sha256": "08cebca416bac4944eace26e75fdf39c5a2d9adbb326672127cd0009675a99ea",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "route_decision": {
+     "type": "choice",
+     "instructions": "Select the model and native effort for the next agent generation. Prioritize task quality; among adequate candidates, prefer lower cost.",
+     "criteria": {
+      "glm-5.3-flash:high": "colink/glm-5.3-flash (effort=high)",
+      "gpt-6-luna:high": "codegoai/gpt-6-luna (effort=high)",
+      "gpt-6-luna:low": "codegoai/gpt-6-luna (effort=low)",
+      "gpt-6-luna:xhigh": "codegoai/gpt-6-luna (effort=xhigh)",
+      "gpt-6.1-terra:high": "jiji/gpt-6.1-terra (effort=high)",
+      "gpt-6.1-terra:low": "jiji/gpt-6.1-terra (effort=low)",
+      "gpt-6.1-terra:max": "jiji/gpt-6.1-terra (effort=max)"
+     },
+     "label": "gpt-6.1-terra:high"
     },
-    "score": {
-     "items": 0,
-     "temperature": 1.0,
-     "issues": []
+    "observed_action": {
+     "type": "choice",
+     "instructions": "Predict the observed action category for this record. This is an observed action, not an optimal model choice.",
+     "criteria": {
+      "bash": "Execute shell command",
+      "str_replace_editor": "Inspect or edit file",
+      "submit": "Submit patch",
+      "other": "Other observed action"
+     },
+     "label": "bash"
     },
-    "noul": {
-     "items": 0,
-     "temperature": 1.0,
-     "issues": []
+    "trajectory_resolved": {
+     "type": "noul",
+     "instructions": "Predict the observed trajectory outcome category for this record. This is an observed outcome, not an optimal model choice.",
+     "criteria": {
+      "false": "Task not resolved",
+      "true": "Task resolved"
+     },
+     "label": false
+    },
+    "physical_cache_hit": {
+     "type": "noul",
+     "instructions": "Predict the observed auxiliary measurement category for this record. It is not a model choice.",
+     "criteria": {
+      "false": "No reported provider cache read",
+      "true": "Reported provider cache read"
+     },
+     "label": true
+    },
+    "observed_response_token_tier": {
+     "type": "score",
+     "instructions": "Predict the observed auxiliary measurement category for this record. It is not a model choice.",
+     "criteria": [
+      "Brief response (<= 64 tokens)",
+      "Standard response (65 to 256 tokens)",
+      "Detailed response (257 to 1024 tokens)",
+      "Long-form response (> 1024 tokens)"
+     ],
+     "label": 2
+    },
+    "observed_quota_tier": {
+     "type": "score",
+     "instructions": "Predict the observed auxiliary measurement category for this record. It is not a model choice.",
+     "criteria": [
+      "Low gateway quota consumption (<= 2000 quota units)",
+      "Moderate gateway quota consumption (2001 to 5000 quota units)",
+      "High gateway quota consumption (5001 to 15000 quota units)",
+      "Very high gateway quota consumption (> 15000 quota units)"
+     ],
+     "label": 1
+    },
+    "observed_output_token_tier": {
+     "type": "score",
+     "instructions": "Predict the observed auxiliary measurement category for this record. It is not a model choice.",
+     "criteria": [
+      "Short output (<= 128 tokens)",
+      "Medium output (129 to 512 tokens)",
+      "Long output (513 to 2048 tokens)",
+      "Extended output (> 2048 tokens)"
+     ],
+     "label": 1
+    },
+    "historical_prefix_reuse_tier": {
+     "type": "score",
+     "instructions": "Predict the historical prefix reuse category for this record. Historical prefix reuse is not a physical provider cache hit.",
+     "criteria": [
+      "0% historical prefix reuse (no block match)",
+      "1% to 49% partial historical prefix reuse",
+      "50% to 79% moderate historical prefix reuse",
+      "80% to 100% high historical prefix reuse"
+     ],
+     "label": 1
     }
-   },
-   "abstention_thresholds": {},
-   "training": {
-    "epochs": 1,
-    "micro_batch": 1,
-    "grad_accum": 1,
-    "encoder_lr": 2.5e-05,
-    "head_lr": 0.0001,
-    "min_lr": 1e-06,
-    "weight_decay": 0.01,
-    "grad_clip": 1.0,
-    "loss": "soft-ce",
-    "rl_samples": 4,
-    "sigma_start": 0.4,
-    "sigma_end": 0.1,
-    "w_sph": 0.75,
-    "w_rps": 1.0,
-    "shuffle_options": [],
-    "option_layout": null,
-    "freeze_encoder": true,
-    "calib_max": 400,
-    "calib_frac": 0,
-    "calib_seed": 20260922,
-    "seed": 42,
+   }
+  },
+  "rl_agent_config.json": {
+   "_bytes": 3335,
+   "_sha256": "2f0c1c41ebac2a0ae6fe8a4ed6a61bd90af92131f70cd97630954f25c1316c58",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "encoder": "answerdotai/ModernBERT-large",
+    "head_layers": 2,
     "max_len": 8192,
     "head_max_len": 512,
-    "amp": null,
-    "gradient_checkpointing": null,
-    "log_every": 1,
-    "label_smoothing": 0.0,
-    "text_column": "text",
-    "label_column": "label",
-    "question_id": "label",
-    "instructions": null,
-    "eval_data": null,
-    "target_error": 0.1,
-    "min_abstain_n": 10
+    "max_prefixes": 6,
+    "act_costs": {
+     "escalate": 0.5
+    },
+    "cost_wrong_act": 3.0,
+    "amp_dtype": "bf16",
+    "model_name": "rl-agent",
+    "temperature": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "training": {
+     "updates": 7313,
+     "epochs_completed": 1,
+     "hours": 1.96,
+     "world_size": 1,
+     "fine_tuned_from_checkpoint": true,
+     "laya_train": {
+      "epochs": 1,
+      "micro_batch": 1,
+      "grad_accum": 1,
+      "encoder_lr": 2.5e-05,
+      "head_lr": 0.0001,
+      "min_lr": 1e-06,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "loss": "soft-ce",
+      "rl_samples": 4,
+      "sigma_start": 0.4,
+      "sigma_end": 0.1,
+      "w_sph": 0.75,
+      "w_rps": 1.0,
+      "shuffle_options": [],
+      "option_layout": null,
+      "freeze_encoder": true,
+      "calib_max": 400,
+      "calib_frac": 0,
+      "calib_seed": 20260922,
+      "seed": 42,
+      "max_len": 8192,
+      "head_max_len": 512,
+      "amp": null,
+      "gradient_checkpointing": null,
+      "log_every": 1,
+      "label_smoothing": 0.0,
+      "text_column": "text",
+      "label_column": "label",
+      "question_id": "label",
+      "instructions": null,
+      "eval_data": null,
+      "target_error": 0.1,
+      "min_abstain_n": 10
+     },
+     "laya_train_calibration": {
+      "choice": {
+       "items": 0,
+       "temperature": 1.0,
+       "issues": []
+      },
+      "score": {
+       "items": 0,
+       "temperature": 1.0,
+       "issues": []
+      },
+      "noul": {
+       "items": 0,
+       "temperature": 1.0,
+       "issues": []
+      }
+     },
+     "train_report": {
+      "eval_source": null,
+      "eval_mode": null,
+      "is_held_out": false,
+      "eval_items": 0,
+      "note": "No evaluation performed (0 calibration items and no --eval set was provided).",
+      "before": null,
+      "after": null,
+      "comparison": null,
+      "calibration": {
+       "choice": {
+        "items": 0,
+        "temperature": 1.0,
+        "issues": []
+       },
+       "score": {
+        "items": 0,
+        "temperature": 1.0,
+        "issues": []
+       },
+       "noul": {
+        "items": 0,
+        "temperature": 1.0,
+        "issues": []
+       }
+      },
+      "abstention_thresholds": {},
+      "training": {
+       "epochs": 1,
+       "micro_batch": 1,
+       "grad_accum": 1,
+       "encoder_lr": 2.5e-05,
+       "head_lr": 0.0001,
+       "min_lr": 1e-06,
+       "weight_decay": 0.01,
+       "grad_clip": 1.0,
+       "loss": "soft-ce",
+       "rl_samples": 4,
+       "sigma_start": 0.4,
+       "sigma_end": 0.1,
+       "w_sph": 0.75,
+       "w_rps": 1.0,
+       "shuffle_options": [],
+       "option_layout": null,
+       "freeze_encoder": true,
+       "calib_max": 400,
+       "calib_frac": 0,
+       "calib_seed": 20260922,
+       "seed": 42,
+       "max_len": 8192,
+       "head_max_len": 512,
+       "amp": null,
+       "gradient_checkpointing": null,
+       "log_every": 1,
+       "label_smoothing": 0.0,
+       "text_column": "text",
+       "label_column": "label",
+       "question_id": "label",
+       "instructions": null,
+       "eval_data": null,
+       "target_error": 0.1,
+       "min_abstain_n": 10
+      }
+     }
+    },
+    "fine_tuned": true
+   }
+  },
+  "train_report.json": {
+   "_bytes": 1371,
+   "_sha256": "435b89ba2be41efff9a46dd80b6aee562e378124662986db34a101df688e4b58",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "eval_source": null,
+    "eval_mode": null,
+    "is_held_out": false,
+    "eval_items": 0,
+    "note": "No evaluation performed (0 calibration items and no --eval set was provided).",
+    "before": null,
+    "after": null,
+    "comparison": null,
+    "calibration": {
+     "choice": {
+      "items": 0,
+      "temperature": 1.0,
+      "issues": []
+     },
+     "score": {
+      "items": 0,
+      "temperature": 1.0,
+      "issues": []
+     },
+     "noul": {
+      "items": 0,
+      "temperature": 1.0,
+      "issues": []
+     }
+    },
+    "abstention_thresholds": {},
+    "training": {
+     "epochs": 1,
+     "micro_batch": 1,
+     "grad_accum": 1,
+     "encoder_lr": 2.5e-05,
+     "head_lr": 0.0001,
+     "min_lr": 1e-06,
+     "weight_decay": 0.01,
+     "grad_clip": 1.0,
+     "loss": "soft-ce",
+     "rl_samples": 4,
+     "sigma_start": 0.4,
+     "sigma_end": 0.1,
+     "w_sph": 0.75,
+     "w_rps": 1.0,
+     "shuffle_options": [],
+     "option_layout": null,
+     "freeze_encoder": true,
+     "calib_max": 400,
+     "calib_frac": 0,
+     "calib_seed": 20260922,
+     "seed": 42,
+     "max_len": 8192,
+     "head_max_len": 512,
+     "amp": null,
+     "gradient_checkpointing": null,
+     "log_every": 1,
+     "label_smoothing": 0.0,
+     "text_column": "text",
+     "label_column": "label",
+     "question_id": "label",
+     "instructions": null,
+     "eval_data": null,
+     "target_error": 0.1,
+     "min_abstain_n": 10
+    }
+   }
+  },
+  "checkpoint_latest/questions.json": {
+   "_bytes": 3425,
+   "_sha256": "08cebca416bac4944eace26e75fdf39c5a2d9adbb326672127cd0009675a99ea",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "route_decision": {
+     "type": "choice",
+     "instructions": "Select the model and native effort for the next agent generation. Prioritize task quality; among adequate candidates, prefer lower cost.",
+     "criteria": {
+      "glm-5.3-flash:high": "colink/glm-5.3-flash (effort=high)",
+      "gpt-6-luna:high": "codegoai/gpt-6-luna (effort=high)",
+      "gpt-6-luna:low": "codegoai/gpt-6-luna (effort=low)",
+      "gpt-6-luna:xhigh": "codegoai/gpt-6-luna (effort=xhigh)",
+      "gpt-6.1-terra:high": "jiji/gpt-6.1-terra (effort=high)",
+      "gpt-6.1-terra:low": "jiji/gpt-6.1-terra (effort=low)",
+      "gpt-6.1-terra:max": "jiji/gpt-6.1-terra (effort=max)"
+     },
+     "label": "gpt-6.1-terra:high"
+    },
+    "observed_action": {
+     "type": "choice",
+     "instructions": "Predict the observed action category for this record. This is an observed action, not an optimal model choice.",
+     "criteria": {
+      "bash": "Execute shell command",
+      "str_replace_editor": "Inspect or edit file",
+      "submit": "Submit patch",
+      "other": "Other observed action"
+     },
+     "label": "bash"
+    },
+    "trajectory_resolved": {
+     "type": "noul",
+     "instructions": "Predict the observed trajectory outcome category for this record. This is an observed outcome, not an optimal model choice.",
+     "criteria": {
+      "false": "Task not resolved",
+      "true": "Task resolved"
+     },
+     "label": false
+    },
+    "physical_cache_hit": {
+     "type": "noul",
+     "instructions": "Predict the observed auxiliary measurement category for this record. It is not a model choice.",
+     "criteria": {
+      "false": "No reported provider cache read",
+      "true": "Reported provider cache read"
+     },
+     "label": true
+    },
+    "observed_response_token_tier": {
+     "type": "score",
+     "instructions": "Predict the observed auxiliary measurement category for this record. It is not a model choice.",
+     "criteria": [
+      "Brief response (<= 64 tokens)",
+      "Standard response (65 to 256 tokens)",
+      "Detailed response (257 to 1024 tokens)",
+      "Long-form response (> 1024 tokens)"
+     ],
+     "label": 2
+    },
+    "observed_quota_tier": {
+     "type": "score",
+     "instructions": "Predict the observed auxiliary measurement category for this record. It is not a model choice.",
+     "criteria": [
+      "Low gateway quota consumption (<= 2000 quota units)",
+      "Moderate gateway quota consumption (2001 to 5000 quota units)",
+      "High gateway quota consumption (5001 to 15000 quota units)",
+      "Very high gateway quota consumption (> 15000 quota units)"
+     ],
+     "label": 1
+    },
+    "observed_output_token_tier": {
+     "type": "score",
+     "instructions": "Predict the observed auxiliary measurement category for this record. It is not a model choice.",
+     "criteria": [
+      "Short output (<= 128 tokens)",
+      "Medium output (129 to 512 tokens)",
+      "Long output (513 to 2048 tokens)",
+      "Extended output (> 2048 tokens)"
+     ],
+     "label": 1
+    },
+    "historical_prefix_reuse_tier": {
+     "type": "score",
+     "instructions": "Predict the historical prefix reuse category for this record. Historical prefix reuse is not a physical provider cache hit.",
+     "criteria": [
+      "0% historical prefix reuse (no block match)",
+      "1% to 49% partial historical prefix reuse",
+      "50% to 79% moderate historical prefix reuse",
+      "80% to 100% high historical prefix reuse"
+     ],
+     "label": 1
+    }
+   }
+  },
+  "checkpoint_latest/rl_agent_config.json": {
+   "_bytes": 3335,
+   "_sha256": "2f0c1c41ebac2a0ae6fe8a4ed6a61bd90af92131f70cd97630954f25c1316c58",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "encoder": "answerdotai/ModernBERT-large",
+    "head_layers": 2,
+    "max_len": 8192,
+    "head_max_len": 512,
+    "max_prefixes": 6,
+    "act_costs": {
+     "escalate": 0.5
+    },
+    "cost_wrong_act": 3.0,
+    "amp_dtype": "bf16",
+    "model_name": "rl-agent",
+    "temperature": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "training": {
+     "updates": 7313,
+     "epochs_completed": 1,
+     "hours": 1.96,
+     "world_size": 1,
+     "fine_tuned_from_checkpoint": true,
+     "laya_train": {
+      "epochs": 1,
+      "micro_batch": 1,
+      "grad_accum": 1,
+      "encoder_lr": 2.5e-05,
+      "head_lr": 0.0001,
+      "min_lr": 1e-06,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "loss": "soft-ce",
+      "rl_samples": 4,
+      "sigma_start": 0.4,
+      "sigma_end": 0.1,
+      "w_sph": 0.75,
+      "w_rps": 1.0,
+      "shuffle_options": [],
+      "option_layout": null,
+      "freeze_encoder": true,
+      "calib_max": 400,
+      "calib_frac": 0,
+      "calib_seed": 20260922,
+      "seed": 42,
+      "max_len": 8192,
+      "head_max_len": 512,
+      "amp": null,
+      "gradient_checkpointing": null,
+      "log_every": 1,
+      "label_smoothing": 0.0,
+      "text_column": "text",
+      "label_column": "label",
+      "question_id": "label",
+      "instructions": null,
+      "eval_data": null,
+      "target_error": 0.1,
+      "min_abstain_n": 10
+     },
+     "laya_train_calibration": {
+      "choice": {
+       "items": 0,
+       "temperature": 1.0,
+       "issues": []
+      },
+      "score": {
+       "items": 0,
+       "temperature": 1.0,
+       "issues": []
+      },
+      "noul": {
+       "items": 0,
+       "temperature": 1.0,
+       "issues": []
+      }
+     },
+     "train_report": {
+      "eval_source": null,
+      "eval_mode": null,
+      "is_held_out": false,
+      "eval_items": 0,
+      "note": "No evaluation performed (0 calibration items and no --eval set was provided).",
+      "before": null,
+      "after": null,
+      "comparison": null,
+      "calibration": {
+       "choice": {
+        "items": 0,
+        "temperature": 1.0,
+        "issues": []
+       },
+       "score": {
+        "items": 0,
+        "temperature": 1.0,
+        "issues": []
+       },
+       "noul": {
+        "items": 0,
+        "temperature": 1.0,
+        "issues": []
+       }
+      },
+      "abstention_thresholds": {},
+      "training": {
+       "epochs": 1,
+       "micro_batch": 1,
+       "grad_accum": 1,
+       "encoder_lr": 2.5e-05,
+       "head_lr": 0.0001,
+       "min_lr": 1e-06,
+       "weight_decay": 0.01,
+       "grad_clip": 1.0,
+       "loss": "soft-ce",
+       "rl_samples": 4,
+       "sigma_start": 0.4,
+       "sigma_end": 0.1,
+       "w_sph": 0.75,
+       "w_rps": 1.0,
+       "shuffle_options": [],
+       "option_layout": null,
+       "freeze_encoder": true,
+       "calib_max": 400,
+       "calib_frac": 0,
+       "calib_seed": 20260922,
+       "seed": 42,
+       "max_len": 8192,
+       "head_max_len": 512,
+       "amp": null,
+       "gradient_checkpointing": null,
+       "log_every": 1,
+       "label_smoothing": 0.0,
+       "text_column": "text",
+       "label_column": "label",
+       "question_id": "label",
+       "instructions": null,
+       "eval_data": null,
+       "target_error": 0.1,
+       "min_abstain_n": 10
+      }
+     }
+    },
+    "fine_tuned": true
+   }
+  },
+  "checkpoint_latest/train_report.json": {
+   "_bytes": 1371,
+   "_sha256": "435b89ba2be41efff9a46dd80b6aee562e378124662986db34a101df688e4b58",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "eval_source": null,
+    "eval_mode": null,
+    "is_held_out": false,
+    "eval_items": 0,
+    "note": "No evaluation performed (0 calibration items and no --eval set was provided).",
+    "before": null,
+    "after": null,
+    "comparison": null,
+    "calibration": {
+     "choice": {
+      "items": 0,
+      "temperature": 1.0,
+      "issues": []
+     },
+     "score": {
+      "items": 0,
+      "temperature": 1.0,
+      "issues": []
+     },
+     "noul": {
+      "items": 0,
+      "temperature": 1.0,
+      "issues": []
+     }
+    },
+    "abstention_thresholds": {},
+    "training": {
+     "epochs": 1,
+     "micro_batch": 1,
+     "grad_accum": 1,
+     "encoder_lr": 2.5e-05,
+     "head_lr": 0.0001,
+     "min_lr": 1e-06,
+     "weight_decay": 0.01,
+     "grad_clip": 1.0,
+     "loss": "soft-ce",
+     "rl_samples": 4,
+     "sigma_start": 0.4,
+     "sigma_end": 0.1,
+     "w_sph": 0.75,
+     "w_rps": 1.0,
+     "shuffle_options": [],
+     "option_layout": null,
+     "freeze_encoder": true,
+     "calib_max": 400,
+     "calib_frac": 0,
+     "calib_seed": 20260922,
+     "seed": 42,
+     "max_len": 8192,
+     "head_max_len": 512,
+     "amp": null,
+     "gradient_checkpointing": null,
+     "log_every": 1,
+     "label_smoothing": 0.0,
+     "text_column": "text",
+     "label_column": "label",
+     "question_id": "label",
+     "instructions": null,
+     "eval_data": null,
+     "target_error": 0.1,
+     "min_abstain_n": 10
+    }
+   }
+  },
+  "checkpoint_latest/encoder/config.json": {
+   "_bytes": 2083,
+   "_sha256": "f5cfcdd1dadae989439bd02173cb68244dd630de020cf8d940c30b492b533fff",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "architectures": [
+     "ModernBertForMaskedLM"
+    ],
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 50281,
+    "classifier_activation": "gelu",
+    "classifier_bias": false,
+    "classifier_dropout": 0.0,
+    "classifier_pooling": "mean",
+    "cls_token_id": 50281,
+    "decoder_bias": true,
+    "deterministic_flash_attn": false,
+    "dtype": "float32",
+    "embedding_dropout": 0.0,
+    "eos_token_id": 50282,
+    "global_attn_every_n_layers": 3,
+    "gradient_checkpointing": false,
+    "hidden_activation": "gelu",
+    "hidden_size": 1024,
+    "initializer_cutoff_factor": 2.0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2624,
+    "layer_norm_eps": 1e-05,
+    "layer_types": [
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention"
+    ],
+    "local_attention": 128,
+    "max_position_embeddings": 8192,
+    "mlp_bias": false,
+    "mlp_dropout": 0.0,
+    "model_type": "modernbert",
+    "norm_bias": false,
+    "norm_eps": 1e-05,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 28,
+    "pad_token_id": 50283,
+    "position_embedding_type": "absolute",
+    "repad_logits_with_grad": false,
+    "rope_parameters": {
+     "full_attention": {
+      "rope_theta": 160000.0,
+      "rope_type": "default"
+     },
+     "sliding_attention": {
+      "rope_theta": 10000.0,
+      "rope_type": "default"
+     }
+    },
+    "sep_token_id": 50282,
+    "sparse_pred_ignore_index": -100,
+    "sparse_prediction": false,
+    "tie_word_embeddings": true,
+    "transformers_version": "5.8.0",
+    "vocab_size": 50368
+   }
+  },
+  "checkpoint_latest/tokenizer/tokenizer_config.json": {
+   "_bytes": 378,
+   "_sha256": "68acf857b869285d8c3ac2757ddd26e6f8030fb275d6800131521eb736084608",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "backend": "tokenizers",
+    "clean_up_tokenization_spaces": true,
+    "cls_token": "[CLS]",
+    "is_local": true,
+    "local_files_only": true,
+    "mask_token": "[MASK]",
+    "model_input_names": [
+     "input_ids",
+     "attention_mask"
+    ],
+    "model_max_length": 8192,
+    "pad_token": "[PAD]",
+    "sep_token": "[SEP]",
+    "tokenizer_class": "TokenizersBackend",
+    "unk_token": "[UNK]"
+   }
+  },
+  "encoder/config.json": {
+   "_bytes": 2083,
+   "_sha256": "f5cfcdd1dadae989439bd02173cb68244dd630de020cf8d940c30b492b533fff",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "architectures": [
+     "ModernBertForMaskedLM"
+    ],
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "bos_token_id": 50281,
+    "classifier_activation": "gelu",
+    "classifier_bias": false,
+    "classifier_dropout": 0.0,
+    "classifier_pooling": "mean",
+    "cls_token_id": 50281,
+    "decoder_bias": true,
+    "deterministic_flash_attn": false,
+    "dtype": "float32",
+    "embedding_dropout": 0.0,
+    "eos_token_id": 50282,
+    "global_attn_every_n_layers": 3,
+    "gradient_checkpointing": false,
+    "hidden_activation": "gelu",
+    "hidden_size": 1024,
+    "initializer_cutoff_factor": 2.0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2624,
+    "layer_norm_eps": 1e-05,
+    "layer_types": [
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention",
+     "sliding_attention",
+     "sliding_attention",
+     "full_attention"
+    ],
+    "local_attention": 128,
+    "max_position_embeddings": 8192,
+    "mlp_bias": false,
+    "mlp_dropout": 0.0,
+    "model_type": "modernbert",
+    "norm_bias": false,
+    "norm_eps": 1e-05,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 28,
+    "pad_token_id": 50283,
+    "position_embedding_type": "absolute",
+    "repad_logits_with_grad": false,
+    "rope_parameters": {
+     "full_attention": {
+      "rope_theta": 160000.0,
+      "rope_type": "default"
+     },
+     "sliding_attention": {
+      "rope_theta": 10000.0,
+      "rope_type": "default"
+     }
+    },
+    "sep_token_id": 50282,
+    "sparse_pred_ignore_index": -100,
+    "sparse_prediction": false,
+    "tie_word_embeddings": true,
+    "transformers_version": "5.8.0",
+    "vocab_size": 50368
+   }
+  },
+  "tokenizer/tokenizer_config.json": {
+   "_bytes": 336,
+   "_sha256": "bd3408343458ce0434909fb1eceb99c1c8ca6b833610c04d08160f3d3c792a87",
+   "_nan_tokens": 0,
+   "_inf_tokens": 0,
+   "_nan_fields": [],
+   "data": {
+    "clean_up_tokenization_spaces": true,
+    "cls_token": "[CLS]",
+    "local_files_only": true,
+    "mask_token": "[MASK]",
+    "model_input_names": [
+     "input_ids",
+     "attention_mask"
+    ],
+    "model_max_length": 8192,
+    "pad_token": "[PAD]",
+    "sep_token": "[SEP]",
+    "tokenizer_class": "PreTrainedTokenizerFast",
+    "unk_token": "[UNK]"
    }
   }
  },
- "history_entry": null,
- "epoch_metrics_present": false,
- "recovery_state_present": false,
- "weights_sha256": "93b9760703411e944cd0e3536326ee30d1d8a1d87d7d4a03277d6e9f33d84c97",
- "weight_file_inventory": "model.safetensors",
- "logical_size_bytes": 842609220,
- "file_count": 14,
- "validation_metrics": {}
+ "run_record": null,
+ "lineage": {
+  "parent_checkpoint_id": "",
+  "base_model_id": "answerdotai/ModernBERT-large"
+ },
+ "unresolved": [
+  "no run.json for this entity (Kev candidates use training_config.json instead)"
+ ]
 }

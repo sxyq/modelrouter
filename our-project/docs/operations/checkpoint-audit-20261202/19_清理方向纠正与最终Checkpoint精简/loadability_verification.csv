@@ -1,0 +1,13 @@
+checkpoint_id,status,path,evidence
+KEV-BASE-ADAPTER,LOADABLE_VERIFIED_WITH_LOCAL_BASE,models/kev-4b-adapter,"r=16 alpha=32 targets=12; base Qwen/Qwen3.5-4B-Base exists=False; 496 tensors 全量可读; torch.load 成功，15 项; tokenizer tokenizer.json,tokenizer_config.json; adapter_config 声明 HF id Qwen/Qwen3.5-4B-Base；本地同架构基座存在，12/12 target module 可解析"
+LAYA-BASE-421M,LOADABLE_VERIFIED,models/laya-421m,"modernbert hidden=1024; 206 tensors / 842609210 B 全量可读; tokenizer tokenizer.json,tokenizer_config.json"
+QWEN35-4B-BASE,LOADABLE_VERIFIED,models/qwen3.5-4b-base,index 2 shards；738 tensors / 9319828056 B 与台账一致
+F05-e01,LOADABLE_VERIFIED,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F05/checkpoints/epoch_01,"modernbert hidden=1024; 206 tensors / 842609220 B 全量可读; tokenizer tokenizer.json,tokenizer_config.json"
+F11-e01,LOADABLE_VERIFIED,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F11/checkpoints/epoch_01,"modernbert hidden=1024; 206 tensors / 842609220 B 全量可读; tokenizer tokenizer.json,tokenizer_config.json"
+F15-e01,LOADABLE_VERIFIED,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F15/checkpoints/epoch_01,"modernbert hidden=1024; 206 tensors / 842609220 B 全量可读; tokenizer tokenizer.json,tokenizer_config.json; optimizer 状态 5 组可读"
+V9_LAYA_STEP_010-e03,LOADABLE_VERIFIED,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_010/checkpoints/epoch_03,"modernbert hidden=1024; 206 tensors / 842609220 B 全量可读; tokenizer tokenizer.json,tokenizer_config.json"
+KEV-V8-R11,LOADABLE_VERIFIED,runs/KEV-V8-COVERAGE-R11/checkpoint,"r=16 alpha=32 targets=12; base <PROJECT_ROOT>/models/qwen3.5-4b-base exists=True; 496 tensors 全量可读; torch.load 成功，14 项; tokenizer chat_template.jinja,tokenizer.json,tokenizer_config.json"
+V9-K3-GLM-KEV-20261108,LOADABLE_VERIFIED,runs/V9-K3-GLM-KEV-20261108,"r=16 alpha=32 targets=12; base models/qwen3.5-4b-base exists=True; 496 tensors 全量可读; torch.load 成功，14 项; tokenizer chat_template.jinja,tokenizer.json,tokenizer_config.json"
+V9-K3-GLM-KEV-20261111,LOADABLE_VERIFIED,runs/V9-K3-GLM-KEV-20261111,"r=16 alpha=32 targets=12; base models/qwen3.5-4b-base exists=True; 496 tensors 全量可读; torch.load 成功，14 项; tokenizer chat_template.jinja,tokenizer.json,tokenizer_config.json"
+V9-K3-GLM-LAYA-20261108,LOADABLE_VERIFIED,runs/V9-K3-GLM-LAYA-20261108,"modernbert hidden=1024; 206 tensors / 842609220 B 全量可读; tokenizer tokenizer.json,tokenizer_config.json"
+V9-K3-GLM-LAYA-20261111,LOADABLE_VERIFIED,runs/V9-K3-GLM-LAYA-20261111,"modernbert hidden=1024; 206 tensors / 842609220 B 全量可读; tokenizer tokenizer.json,tokenizer_config.json"

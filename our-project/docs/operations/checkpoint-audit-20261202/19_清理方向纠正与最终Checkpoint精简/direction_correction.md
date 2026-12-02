@@ -61,3 +61,20 @@ ModelRouter 的 43 个实体 checkpoint，目标 8–12 个，最终定为 **11 
 - 仍然要求科研记录完整归档（见 `research_archive/`）；
 - 仍然禁止 Docker 清理、Git GC、历史重写；
 - 仍然需要独立审查 Agent 复核后再由用户批准。
+
+## 6. 第 3 版修正（2026-12-03，独立审查意见）
+
+| 项 | 第 2 版 | 第 3 版 |
+|---|---|---|
+| 保留实体 | 11 | **12**（新增 `KEV-V8-R11`） |
+| 精简实体 | 32 | **31** |
+| 删除文件 | 254（含 211 个非二进制） | **41（仅权重/优化器）** |
+| 释放 | 21.30 GiB | **20.755 GiB** |
+| 科研归档 | 43 份，Kev 字段多为空 | 43 份，嵌入 250 份原始文档 |
+
+`KEV-V8-R11` 改为保留的依据：`training_research.md` 第 33、75、137、151、175 行将其与 `F11-e01` 并列为
+"历史固定验证集 + 接续科研代表"；其 `val_metrics.json` 记录的协议为 `KEV_FIXED_VAL_JSONL`，
+`training_metrics.json` 记录 4,269 条样本 / 1,068 步 / 8,181 s，是本项目唯一保留完整 Kev V8 验证链的实体。
+
+`delete_files.csv` 的 254 行清单已作废：其中 211 行是 JSON / JSONL / Markdown / Tokenizer / 日志，
+按审查意见不得删除。旧清单保留为 `delete_files_superseded_254_rows.csv`（`executable=NO`）仅作留档。
