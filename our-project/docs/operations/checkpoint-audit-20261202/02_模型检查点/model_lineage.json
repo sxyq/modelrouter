@@ -1,0 +1,327 @@
+{
+ "generated_from": "checkpoint_inventory.csv + run_index.csv + training_research.json(project_inventory_current)",
+ "families": {
+  "laya": {
+   "base": "models/laya-421m",
+   "architecture": "Laya-421M (answerdotai/ModernBERT-large encoder + pointer head)",
+   "training_regime": "full fine-tune（freeze_encoder=false）",
+   "formal_entities": [
+    "V9-K3-GLM-LAYA-20261108",
+    "V9-K3-GLM-LAYA-20261111"
+   ],
+   "serving_entity": "F05-e01"
+  },
+  "kev": {
+   "base": "models/qwen3.5-4b-base + models/kev-4b-adapter (LoRA r16)",
+   "architecture": "Qwen3.5-4B + LoRA adapter + pointer head",
+   "formal_entities": [
+    "V9-K3-GLM-KEV-20261108",
+    "V9-K3-GLM-KEV-20261111"
+   ],
+   "serving_entity": "models/kev-4b-adapter"
+  }
+ },
+ "edges": [
+  {
+   "checkpoint_id": "KEV-BASE-ADAPTER",
+   "parent": "models/qwen3.5-4b-base",
+   "family": "kev",
+   "stage": "pretrained_adapter",
+   "path": "models/kev-4b-adapter"
+  },
+  {
+   "checkpoint_id": "LAYA-BASE-421M",
+   "parent": "answerdotai/ModernBERT-large",
+   "family": "laya",
+   "stage": "pretrained_base",
+   "path": "models/laya-421m"
+  },
+  {
+   "checkpoint_id": "QWEN35-4B-BASE",
+   "parent": "UNKNOWN",
+   "family": "shared_base",
+   "stage": "shared_backbone",
+   "path": "models/qwen3.5-4b-base"
+  },
+  {
+   "checkpoint_id": "KEV-V8-R01",
+   "parent": "models/qwen3.5-4b-base",
+   "family": "kev",
+   "stage": "adapter",
+   "path": "runs/KEV-V8-COVERAGE-R01/checkpoint"
+  },
+  {
+   "checkpoint_id": "KEV-V8-R11",
+   "parent": "models/qwen3.5-4b-base",
+   "family": "kev",
+   "stage": "adapter",
+   "path": "runs/KEV-V8-COVERAGE-R11/checkpoint"
+  },
+  {
+   "checkpoint_id": "KEV-V8-R12",
+   "parent": "models/qwen3.5-4b-base",
+   "family": "kev",
+   "stage": "adapter",
+   "path": "runs/KEV-V8-COVERAGE-R12/checkpoint"
+  },
+  {
+   "checkpoint_id": "KEV-V8-EXT-01-CHECKPOINT",
+   "parent": "models/qwen3.5-4b-base",
+   "family": "kev",
+   "stage": "adapter_partial",
+   "path": "runs/KEV-V8-EXT-01/checkpoint"
+  },
+  {
+   "checkpoint_id": "KEV-V8-EXT-01",
+   "parent": "models/qwen3.5-4b-base",
+   "family": "kev",
+   "stage": "adapter",
+   "path": "runs/KEV-V8-EXT-01/formal_run"
+  },
+  {
+   "checkpoint_id": "KEV-V8-HOMO-e02",
+   "parent": "models/qwen3.5-4b-base",
+   "family": "kev",
+   "stage": "adapter",
+   "path": "runs/KEV-V8-HOMO-e02/checkpoint"
+  },
+  {
+   "checkpoint_id": "KEV-V8-HOMO-e01",
+   "parent": "models/qwen3.5-4b-base",
+   "family": "kev",
+   "stage": "adapter",
+   "path": "runs/KEV-V8-HOMOLOGOUS-20261018/formal_run"
+  },
+  {
+   "checkpoint_id": "KEV-V8-HOMOLOGOUS-smoke",
+   "parent": "models/qwen3.5-4b-base",
+   "family": "kev",
+   "stage": "adapter_smoke",
+   "path": "runs/KEV-V8-HOMOLOGOUS-20261018/smoke_run"
+  },
+  {
+   "checkpoint_id": "KEV-V8-HOMOLOGOUS-test",
+   "parent": "models/qwen3.5-4b-base",
+   "family": "kev",
+   "stage": "adapter_test",
+   "path": "runs/KEV-V8-HOMOLOGOUS-20261018/test_run"
+  },
+  {
+   "checkpoint_id": "KEV-V9-001",
+   "parent": "models/qwen3.5-4b-base",
+   "family": "kev",
+   "stage": "adapter",
+   "path": "runs/KEV-V9-001/checkpoint"
+  },
+  {
+   "checkpoint_id": "F05-e01",
+   "parent": "models/laya-421m",
+   "family": "laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F05/checkpoints/epoch_01"
+  },
+  {
+   "checkpoint_id": "F11-e01",
+   "parent": "models/laya-421m",
+   "family": "laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F11/checkpoints/epoch_01"
+  },
+  {
+   "checkpoint_id": "F12-e01",
+   "parent": "models/laya-421m",
+   "family": "laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F12/checkpoints/epoch_01"
+  },
+  {
+   "checkpoint_id": "F12-e02",
+   "parent": "models/laya-421m",
+   "family": "laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F12/checkpoints/epoch_02"
+  },
+  {
+   "checkpoint_id": "F13-e01",
+   "parent": "models/laya-421m",
+   "family": "laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F13/checkpoints/epoch_01"
+  },
+  {
+   "checkpoint_id": "F13-e02",
+   "parent": "models/laya-421m",
+   "family": "laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F13/checkpoints/epoch_02"
+  },
+  {
+   "checkpoint_id": "F14-e01",
+   "parent": "models/laya-421m",
+   "family": "laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F14/checkpoints/epoch_01"
+  },
+  {
+   "checkpoint_id": "F14-e02",
+   "parent": "models/laya-421m",
+   "family": "laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F14/checkpoints/epoch_02"
+  },
+  {
+   "checkpoint_id": "F14-TEMP-RECOVERY",
+   "parent": "models/laya-421m",
+   "family": "laya",
+   "stage": "temp_recovery",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F14/failed_attempt_0001/checkpoints/_temp_recovery"
+  },
+  {
+   "checkpoint_id": "F15-e01",
+   "parent": "models/laya-421m",
+   "family": "laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F15/checkpoints/epoch_01"
+  },
+  {
+   "checkpoint_id": "P0_B01_C01_QB_PB-e02",
+   "parent": "models/laya-421m",
+   "family": "laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/P0_B01_C01_QB_PB/checkpoints/epoch_02"
+  },
+  {
+   "checkpoint_id": "P0_B03_C01_QB_PB-e02",
+   "parent": "models/laya-421m",
+   "family": "laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/P0_B03_C01_QB_PB/checkpoints/epoch_02"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_001-e02",
+   "parent": "F11-e01",
+   "family": "v9_laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_001/checkpoints/epoch_02"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_002-e01",
+   "parent": "F11-e01",
+   "family": "v9_laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_002/checkpoints/epoch_01"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_003-e01",
+   "parent": "V9_LAYA_STEP_002-e01",
+   "family": "v9_laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_003/checkpoints/epoch_01"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_004-e03",
+   "parent": "V9_LAYA_STEP_003-e01",
+   "family": "v9_laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_004/checkpoints/epoch_03"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_006-e03",
+   "parent": "V9_LAYA_STEP_004-e03",
+   "family": "v9_laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_006/checkpoints/epoch_03"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_007-e03",
+   "parent": "V9_LAYA_STEP_006-e03",
+   "family": "v9_laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_007/checkpoints/epoch_03"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_008-e03",
+   "parent": "V9_LAYA_STEP_007-e03",
+   "family": "v9_laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_008/checkpoints/epoch_03"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_009-e03",
+   "parent": "V9_LAYA_STEP_008-e03",
+   "family": "v9_laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_009/checkpoints/epoch_03"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_010-e03",
+   "parent": "V9_LAYA_STEP_009-e03",
+   "family": "v9_laya",
+   "stage": "epoch",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_010/checkpoints/epoch_03"
+  },
+  {
+   "checkpoint_id": "R1-e01",
+   "parent": "models/laya-421m",
+   "family": "laya",
+   "stage": "epoch",
+   "path": "runs/OVERNIGHT-LAYA-TRAINING/R1/checkpoints/epoch_01"
+  },
+  {
+   "checkpoint_id": "R2-e01",
+   "parent": "R1-e01",
+   "family": "laya",
+   "stage": "epoch",
+   "path": "runs/OVERNIGHT-LAYA-TRAINING/R2/checkpoints/epoch_01"
+  },
+  {
+   "checkpoint_id": "V9-K3-GLM-KEV-20261108",
+   "parent": "UNKNOWN",
+   "family": "v9_kev",
+   "stage": "merged_export",
+   "path": "runs/V9-K3-GLM-KEV-20261108"
+  },
+  {
+   "checkpoint_id": "V9-K3-GLM-KEV-20261111",
+   "parent": "UNKNOWN",
+   "family": "v9_kev",
+   "stage": "merged_export",
+   "path": "runs/V9-K3-GLM-KEV-20261111"
+  },
+  {
+   "checkpoint_id": "V9-K3-GLM-LAYA-20261108",
+   "parent": "answerdotai/ModernBERT-large",
+   "family": "v9_laya",
+   "stage": "merged_export",
+   "path": "runs/V9-K3-GLM-LAYA-20261108"
+  },
+  {
+   "checkpoint_id": "V9-K3-GLM-LAYA-20261111",
+   "parent": "answerdotai/ModernBERT-large",
+   "family": "v9_laya",
+   "stage": "merged_export",
+   "path": "runs/V9-K3-GLM-LAYA-20261111"
+  },
+  {
+   "checkpoint_id": "V9-K3-GLM-LAYA-20261111-latest",
+   "parent": "answerdotai/ModernBERT-large",
+   "family": "v9_laya",
+   "stage": "duplicate_copy",
+   "path": "runs/V9-K3-GLM-LAYA-20261111/checkpoint_latest"
+  },
+  {
+   "checkpoint_id": "V9-K3-KEV-20261107",
+   "parent": "UNKNOWN",
+   "family": "v9_kev",
+   "stage": "merged_export",
+   "path": "runs/V9-K3-KEV-20261107"
+  },
+  {
+   "checkpoint_id": "V9-K3-LAYA-20261107",
+   "parent": "answerdotai/ModernBERT-large",
+   "family": "v9_laya",
+   "stage": "merged_export",
+   "path": "runs/V9-K3-LAYA-20261107"
+  }
+ ]
+}

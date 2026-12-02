@@ -1,0 +1,11 @@
+id,item,status,impact,next_step
+M001,"全量逐文件清单 431,144 行",仅在 A6000 /tmp/audit/all_files.csv（95 MB），未入库,MEDIUM,按需分片导出
+M002,Docker VM 内部文件级占用,qcow2 未挂载，只能看到 Docker API 层,LOW,本轮不启动/挂载
+M003,各 checkpoint 的 training_data_sha256,run.json 未记录数据哈希,HIGH,需从数据 manifest 反查
+M004,各 checkpoint 的 training_source_commit,run.json 未记录 commit；training_research.json 仅记 40932a7,HIGH,需逐 run 对照部署源码
+M005,V9_LAYA_STEP_009/010 的 loadable 字段,run.json history 无该字段,MEDIUM,需实际加载验证（本轮不执行）
+M006,R1/R2 的 loadable 字段,run.json history 无该字段,MEDIUM,需实际加载验证
+M007,F05-e01 的 PRUNED_LOW_SCORE 与实体存在矛盾,freed_bytes=0，实体 803.6 MB 且 loadable=true,HIGH,需确认历史 retention 写入逻辑
+M008,V9-K3-* 的 epoch/global_step,merged export 无 epoch 语义,LOW,以 train_report.training.updates 代替
+M009,Kev V8 R02-R10/R13-R16 实体,目录未见，仅候选账本有指标,MEDIUM,按 METADATA_ONLY 处理
+M010,STEP_001-e01 删除发起者,training_research.md 记“发起者未知”,LOW,保留原表述

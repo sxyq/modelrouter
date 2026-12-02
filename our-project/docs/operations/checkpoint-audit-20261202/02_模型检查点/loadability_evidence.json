@@ -1,0 +1,494 @@
+{
+ "note": "loadability_status 仅在 run.json 明确给出 loadable 字段时才判定；缺失一律 UNKNOWN，不以目录存在推断可加载。",
+ "items": [
+  {
+   "checkpoint_id": "KEV-BASE-ADAPTER",
+   "path": "models/kev-4b-adapter",
+   "files_present": [
+    "adapter_model.safetensors",
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "LAYA-BASE-421M",
+   "path": "models/laya-421m",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "QWEN35-4B-BASE",
+   "path": "models/qwen3.5-4b-base",
+   "files_present": [
+    "model.safetensors-00001-of-00002.safetensors",
+    "model.safetensors-00002-of-00002.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "KEV-V8-R01",
+   "path": "runs/KEV-V8-COVERAGE-R01/checkpoint",
+   "files_present": [
+    "adapter_model.safetensors",
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "KEV-V8-R11",
+   "path": "runs/KEV-V8-COVERAGE-R11/checkpoint",
+   "files_present": [
+    "adapter_model.safetensors",
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "KEV-V8-R12",
+   "path": "runs/KEV-V8-COVERAGE-R12/checkpoint",
+   "files_present": [
+    "adapter_model.safetensors",
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "KEV-V8-EXT-01-CHECKPOINT",
+   "path": "runs/KEV-V8-EXT-01/checkpoint",
+   "files_present": [
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": false,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "KEV-V8-EXT-01",
+   "path": "runs/KEV-V8-EXT-01/formal_run",
+   "files_present": [
+    "adapter_model.safetensors",
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "KEV-V8-HOMO-e02",
+   "path": "runs/KEV-V8-HOMO-e02/checkpoint",
+   "files_present": [
+    "adapter_model.safetensors",
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "KEV-V8-HOMO-e01",
+   "path": "runs/KEV-V8-HOMOLOGOUS-20261018/formal_run",
+   "files_present": [
+    "adapter_model.safetensors",
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "KEV-V8-HOMOLOGOUS-smoke",
+   "path": "runs/KEV-V8-HOMOLOGOUS-20261018/smoke_run",
+   "files_present": [
+    "adapter_model.safetensors",
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "KEV-V8-HOMOLOGOUS-test",
+   "path": "runs/KEV-V8-HOMOLOGOUS-20261018/test_run",
+   "files_present": [
+    "adapter_model.safetensors",
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "KEV-V9-001",
+   "path": "runs/KEV-V9-001/checkpoint",
+   "files_present": [
+    "adapter_model.safetensors",
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "F05-e01",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F05/checkpoints/epoch_01",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "F11-e01",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F11/checkpoints/epoch_01",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "F12-e01",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F12/checkpoints/epoch_01",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "F12-e02",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F12/checkpoints/epoch_02",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "F13-e01",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F13/checkpoints/epoch_01",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "F13-e02",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F13/checkpoints/epoch_02",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "F14-e01",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F14/checkpoints/epoch_01",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "F14-e02",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F14/checkpoints/epoch_02",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "F14-TEMP-RECOVERY",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F14/failed_attempt_0001/checkpoints/_temp_recovery",
+   "files_present": [
+    "model.safetensors",
+    "optim_state.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "F15-e01",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F15/checkpoints/epoch_01",
+   "files_present": [
+    "model.safetensors",
+    "optim_state.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "P0_B01_C01_QB_PB-e02",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/P0_B01_C01_QB_PB/checkpoints/epoch_02",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "P0_B03_C01_QB_PB-e02",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/P0_B03_C01_QB_PB/checkpoints/epoch_02",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_001-e02",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_001/checkpoints/epoch_02",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_002-e01",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_002/checkpoints/epoch_01",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_003-e01",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_003/checkpoints/epoch_01",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_004-e03",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_004/checkpoints/epoch_03",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "LOADABLE",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_006-e03",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_006/checkpoints/epoch_03",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_007-e03",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_007/checkpoints/epoch_03",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_008-e03",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_008/checkpoints/epoch_03",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_009-e03",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_009/checkpoints/epoch_03",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9_LAYA_STEP_010-e03",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_010/checkpoints/epoch_03",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "R1-e01",
+   "path": "runs/OVERNIGHT-LAYA-TRAINING/R1/checkpoints/epoch_01",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "R2-e01",
+   "path": "runs/OVERNIGHT-LAYA-TRAINING/R2/checkpoints/epoch_01",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "run.json:history",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9-K3-GLM-KEV-20261108",
+   "path": "runs/V9-K3-GLM-KEV-20261108",
+   "files_present": [
+    "adapter_model.safetensors",
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9-K3-GLM-KEV-20261111",
+   "path": "runs/V9-K3-GLM-KEV-20261111",
+   "files_present": [
+    "adapter_model.safetensors",
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9-K3-GLM-LAYA-20261108",
+   "path": "runs/V9-K3-GLM-LAYA-20261108",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "train_report.json",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9-K3-GLM-LAYA-20261111",
+   "path": "runs/V9-K3-GLM-LAYA-20261111",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "train_report.json",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9-K3-GLM-LAYA-20261111-latest",
+   "path": "runs/V9-K3-GLM-LAYA-20261111/checkpoint_latest",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "train_report.json",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9-K3-KEV-20261107",
+   "path": "runs/V9-K3-KEV-20261107",
+   "files_present": [
+    "adapter_model.safetensors",
+    "head.pt"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "filesystem",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  },
+  {
+   "checkpoint_id": "V9-K3-LAYA-20261107",
+   "path": "runs/V9-K3-LAYA-20261107",
+   "files_present": [
+    "model.safetensors"
+   ],
+   "has_config_or_tokenizer": true,
+   "run_json_loadable": "UNKNOWN",
+   "evidence": "train_report.json",
+   "runtime_verification": "NOT_RUN（本轮不加载模型，避免占用 GPU/显存）"
+  }
+ ]
+}

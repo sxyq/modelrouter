@@ -1,0 +1,30 @@
+checkpoint_id,model_family,project_relative_path,logical_size_bytes,serving_references,benchmark_references,downstream_dependencies,reason
+KEV-BASE-ADAPTER,kev,models/kev-4b-adapter,135173823,router_serving:8000,RQ1-20261108-v9-rq1-glm|RQ1-20261111-v9-joint-followup,Serving 进程 327621（/health 验证 laya+kev 已加载）,Kev 原始 Adapter，Serving 正在加载
+LAYA-BASE-421M,laya,models/laya-421m,842609210,,RQ1-20261108-v9-rq1-glm|RQ1-20261111-v9-joint-followup,,Laya 原始模型，全部实验的基座
+QWEN35-4B-BASE,shared_base,models/qwen3.5-4b-base,9319828056,router_serving:8000,,Serving 进程 327621（/health 验证 laya+kev 已加载）,Kev 共享基座，Serving 以 mmap 打开
+KEV-V8-R01,kev,runs/KEV-V8-COVERAGE-R01/checkpoint,135173085,,,,R01 完成/已评价候选
+KEV-V8-R11,kev,runs/KEV-V8-COVERAGE-R11/checkpoint,135173085,,,,R11，内部评分最高候选（106.749）
+KEV-V8-R12,kev,runs/KEV-V8-COVERAGE-R12/checkpoint,135173085,,,,R12 完成/已评价候选
+KEV-V8-EXT-01,kev,runs/KEV-V8-EXT-01/formal_run,135173085,,,,C09 正式产物
+KEV-V8-HOMO-e02,kev,runs/KEV-V8-HOMO-e02/checkpoint,135173085,,,,C04 正式完成候选
+KEV-V8-HOMO-e01,kev,runs/KEV-V8-HOMOLOGOUS-20261018/formal_run,135173021,,,,C03 正式完成候选
+KEV-V9-001,kev,runs/KEV-V9-001/checkpoint,135173085,,,,旧 Kev V9 导入对象
+F05-e01,laya,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F05/checkpoints/epoch_01,842609220,router_serving:8000,,Serving 进程 327621（/health 验证 laya+kev 已加载）,Port 8000 Serving 实际加载（经 best 软链），run.json 记 PRUNED_LOW_SCORE 但 freed_bytes=0，状态与实体矛盾
+F11-e01,laya,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F11/checkpoints/epoch_01,842609220,,,,RETAINED_BEST，旧固定 Val 参考
+F15-e01,laya,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F15/checkpoints/epoch_01,4211022153,,,Laya 断点续训（epoch_01/61180）,文档记载可恢复 epoch_01/61180，是当前唯一 Laya 断点续训依赖
+P0_B01_C01_QB_PB-e02,laya,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/P0_B01_C01_QB_PB/checkpoints/epoch_02,842609220,,,,旧核心池 TOP5 之一
+P0_B03_C01_QB_PB-e02,laya,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/P0_B03_C01_QB_PB/checkpoints/epoch_02,842609220,,,,旧核心池 TOP5 之一
+V9_LAYA_STEP_002-e01,v9_laya,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_002/checkpoints/epoch_01,842609220,,,,STEP_001 实体缺失后按原 Trainer 复现的替代版本，不得当作 STEP_001
+V9_LAYA_STEP_003-e01,v9_laya,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_003/checkpoints/epoch_01,842609220,,,,PINNED_PARENT，V9 步骤链中间节点
+V9_LAYA_STEP_004-e03,v9_laya,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_004/checkpoints/epoch_03,842609220,,,,PINNED_PARENT，early_stopped Run 的最终 epoch
+V9_LAYA_STEP_006-e03,v9_laya,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_006/checkpoints/epoch_03,842609220,,,,PINNED_PARENT（EXPLICIT_PIN）
+V9_LAYA_STEP_009-e03,v9_laya,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_009/checkpoints/epoch_03,842609220,,,,STEP 链末端之前的正式节点
+V9_LAYA_STEP_010-e03,v9_laya,runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/V9_LAYA_STEP_010/checkpoints/epoch_03,842609220,,,,STEP 链当前末端，最新 V9 步骤代表
+R1-e01,laya,runs/OVERNIGHT-LAYA-TRAINING/R1/checkpoints/epoch_01,842609220,,,,课程训练父权重（PINNED_PARENT 默认保护）
+R2-e01,laya,runs/OVERNIGHT-LAYA-TRAINING/R2/checkpoints/epoch_01,842609220,,,,课程训练父权重（PINNED_PARENT 默认保护）
+V9-K3-GLM-KEV-20261108,v9_kev,runs/V9-K3-GLM-KEV-20261108,135172863,,RQ1-20261108-v9-rq1-glm,,正式 RQ1 11-08 批次 Kev 实体（17 updates）
+V9-K3-GLM-KEV-20261111,v9_kev,runs/V9-K3-GLM-KEV-20261111,135172927,,RQ1-20261111-v9-joint-followup,,正式 RQ1 11-11 批次 Kev 实体（18 updates）
+V9-K3-GLM-LAYA-20261108,v9_laya,runs/V9-K3-GLM-LAYA-20261108,842609220,,RQ1-20261108-v9-rq1-glm,,正式 RQ1 11-08 批次 Laya 实体（17 updates）
+V9-K3-GLM-LAYA-20261111,v9_laya,runs/V9-K3-GLM-LAYA-20261111,842609220,,RQ1-20261111-v9-joint-followup,,正式 RQ1 11-11 批次 Laya 实体（18 updates）
+V9-K3-KEV-20261107,v9_kev,runs/V9-K3-KEV-20261107,135172927,,,,HY4 历史池 Kev 代表
+V9-K3-LAYA-20261107,v9_laya,runs/V9-K3-LAYA-20261107,842609220,,,,HY4 历史池代表，非 GLM 池

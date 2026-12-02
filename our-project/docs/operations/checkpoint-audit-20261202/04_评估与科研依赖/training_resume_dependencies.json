@@ -1,0 +1,26 @@
+{
+ "verified_at": "2026-12-02T23:45:00+08:00",
+ "items": [
+  {
+   "run": "MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F15",
+   "checkpoint": "F15-e01",
+   "path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F15/checkpoints/epoch_01",
+   "evidence": "training_research.md L51/L157 记载 F15 可恢复 epoch_01/61180；epoch_01 含 optim_state.pt 3.1 GB",
+   "risk_if_removed": "Laya 队列唯一可续训断点丢失"
+  },
+  {
+   "run": "V9-K3-GLM-LAYA-20261108/20261111",
+   "checkpoint": "merged_export",
+   "path": "runs/V9-K3-GLM-LAYA-2026111x",
+   "evidence": "train_report.training.fine_tuned_from_checkpoint=true",
+   "risk_if_removed": "无法重跑 17/18-update 增量训练链"
+  },
+  {
+   "run": "OVERNIGHT-LAYA-TRAINING/R1,R2",
+   "checkpoint": "R1-e01,R2-e01",
+   "path": "runs/OVERNIGHT-LAYA-TRAINING/{R1,R2}/checkpoints/epoch_01",
+   "evidence": "checkpoint_inventory_and_pruner.py 默认 pinned_checkpoint_ids={R1-e01,R2-e01}",
+   "risk_if_removed": "课程训练父权重复现链断裂"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "filesystem": {
+  "mount": "/",
+  "device": "/dev/nvme0n1p2",
+  "total_bytes": 3778190245888,
+  "used_bytes": 3105617264640,
+  "available_bytes": 480574889984,
+  "used_pct": 87.0,
+  "inode_used_pct": 5.0,
+  "observed_at": "2026-12-02T23:39:00+08:00"
+ },
+ "modelrouter_roots": [
+  {
+   "path": "<PROJECT_ROOT>",
+   "bytes": 358556614656,
+   "gib": 334.0,
+   "source": "du -sh"
+  },
+  {
+   "path": "<PROJECT_ROOT>/.runtime",
+   "bytes": 228707631104,
+   "gib": 213.0,
+   "note": "非训练资产，详见 breakdown"
+  },
+  {
+   "path": "<PROJECT_ROOT>/.runtime/docker-vm",
+   "bytes": 211527139328,
+   "gib": 197.0,
+   "note": "运行中的 qcow2，qemu 自 2026-11-15 起持续运行"
+  },
+  {
+   "path": "<PROJECT_ROOT>/our-project",
+   "bytes": 48963567616,
+   "gib": 45.6,
+   "note": "其中 results/benchmark 约 45 GiB（429k 个小文件）"
+  },
+  {
+   "path": "<PROJECT_ROOT>/runs",
+   "bytes": 42415800320,
+   "gib": 39.5
+  },
+  {
+   "path": "<PROJECT_ROOT>/data",
+   "bytes": 25020301312,
+   "gib": 23.3,
+   "note": "公开数据 23 GiB，可重下载"
+  },
+  {
+   "path": "<PROJECT_ROOT>/models",
+   "bytes": 10307765248,
+   "gib": 9.6
+  },
+  {
+   "path": "<PROJECT_ROOT>/external",
+   "bytes": 1395864371,
+   "gib": 1.3
+  }
+ ],
+ "checkpoint_assets": {
+  "entities": 43,
+  "bytes": 41412346248,
+  "gib": 38.568,
+  "share_of_project_runs_models": 78.5
+ },
+ "docker_inventory": {
+  "engine": "user-space VM (<PROJECT_ROOT>/.runtime/docker-vm/docker.sock)",
+  "images": 101,
+  "image_bytes": 144703488000,
+  "reclaimable_bytes": 128849018880,
+  "containers": 0,
+  "volumes": 0,
+  "note": "134.7 GB 镜像 / 119.5 GB 可回收，是 400 GB 说法的主要来源之一；本轮禁止清理"
+ },
+ "public_datasets": {
+  "path": "<PROJECT_ROOT>/data/公开数据",
+  "gib": 23,
+  "note": "公开可重下载，非唯一资产"
+ },
+ "explain_400gb": {
+  "claim": "用户口径约 400+ GB",
+  "reproduced": false,
+  "closest_boundaries": [
+   "路由全部内容 = 334 GiB（含 213 GiB .runtime，其中 197 GiB Docker VM）",
+   "训练相关 = runs 39.5 + models 9.6 + data 23.3 + our-project 45.6 = 118.0 GiB",
+   "Docker 镜像层 = 134.7 GB（119.5 GB 可回收）"
+  ],
+  "likely_reason": "历史快照：2026-10-13 top5 manifest 已记录一次 95.74 GiB 清理；在此之前 checkpoint 实体更多。当前任何单一统计边界都无法复现 400 GiB。"
+ }
+}

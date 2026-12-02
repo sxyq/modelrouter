@@ -1,0 +1,49 @@
+{
+ "scan_window": {
+  "start_local": "2026-12-02T23:33:00+08:00",
+  "end_local": "2026-12-02T23:39:00+08:00",
+  "host": "A6000 / <A6000_HOSTNAME> (<A6000_HOST>)"
+ },
+ "roots_scanned": [
+  "<PROJECT_ROOT>/models",
+  "<PROJECT_ROOT>/runs",
+  "<PROJECT_ROOT>/our-project/results"
+ ],
+ "roots_enumerated_not_deep_scanned": [
+  "<PROJECT_ROOT>/data",
+  "<PROJECT_ROOT>/.runtime",
+  "<PROJECT_ROOT>/external"
+ ],
+ "excluded": [
+  {
+   "path": "<PROJECT_ROOT>/.runtime/docker-vm",
+   "reason": "197 GiB qcow2 单文件，内容经 Docker API 单独统计"
+  },
+  {
+   "path": "<PROJECT_ROOT>/data/公开数据",
+   "reason": "可重新下载的公开数据集，仅统计体积"
+  },
+  {
+   "path": "<HOME>/other-users",
+   "reason": "/home/{lc,wsy,wy,jack,lhy,lyk,ncz} 无读权限"
+  }
+ ],
+ "counts": {
+  "files_walked": 431144,
+  "weight_files": 59,
+  "checkpoint_entities": 43,
+  "runs_indexed": 129,
+  "history_rows": 254,
+  "historical_missing_rows": 234
+ },
+ "coverage_pct_estimate": {
+  "models_runs_results": "100%（三个根目录全walk）",
+  "data_runtime_external": "仅顶层体积，未逐文件",
+  "docker_vm": "仅 Docker API 层（images/containers/volumes），未挂载 qcow2"
+ },
+ "not_covered": [
+  "Docker VM 内文件级明细",
+  "其他用户 home",
+  "ai-serving 大模型目录（非 ModelRouter 训练产物，仅引用关系）"
+ ]
+}

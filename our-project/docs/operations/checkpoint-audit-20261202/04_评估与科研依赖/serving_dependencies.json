@@ -1,0 +1,42 @@
+{
+ "verified_at": "2026-12-02T23:45:00+08:00",
+ "process": {
+  "pid": 327621,
+  "cmd": "<PROJECT_ROOT>/.venv/bin/python -m uvicorn experiments.router_serving.server:app --host 0.0.0.0 --port 8000",
+  "health": {
+   "status": "healthy",
+   "uptime_seconds": 2861104,
+   "models_loaded": {
+    "laya": true,
+    "kev": true
+   },
+   "weights_loaded": {
+    "laya": true,
+    "kev": true
+   },
+   "gpu_memory_used_mb": 1207
+  }
+ },
+ "weights": [
+  {
+   "entity": "F05-e01",
+   "path": "<PROJECT_ROOT>/runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F05/checkpoints/best",
+   "evidence": "runs/router_serving/server.log: 'Loading Laya RLAgent from .../F05/checkpoints/best' + 'ckpt=epoch_01'"
+  },
+  {
+   "entity": "KEV-BASE-ADAPTER",
+   "path": "<PROJECT_ROOT>/models/kev-4b-adapter",
+   "evidence": "server.log: 'Loading Kev checkpoint from <PROJECT_ROOT>/models/kev-4b-adapter'"
+  },
+  {
+   "entity": "QWEN35-4B-BASE",
+   "path": "<PROJECT_ROOT>/models/qwen3.5-4b-base",
+   "evidence": "lsof -p 327621: 两个 model.safetensors 分片处于打开状态"
+  }
+ ],
+ "protected_by_serving": [
+  "F05-e01",
+  "KEV-BASE-ADAPTER",
+  "QWEN35-4B-BASE"
+ ]
+}
