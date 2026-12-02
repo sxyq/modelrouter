@@ -6,9 +6,11 @@
 
 | 论文 | 时间 / 来源 | 研究对象 | 核心做法 | 与你的方案的关系 |
 |---|---|---|---|---|
-| [Whose turn is it? Context-guided model routing for stateful agents](https://arxiv.org/abs/2610.19292) | 2026-10 / arXiv v1 | 状态化多轮表格 Agent；用户轮次级、二候选 | 零样本路由比较有/无历史、升级/降级；按缓存价差与模型切换方向分析回本；实验含模型、Provider、Effort 配对 | **直接先例**：已明确提出缓存切换不对称和历史感知；不等同于 Mini-SWE-agent 每次生成前可训练 K=3/5/7 联合 Model×Native Effort 路由，也未证明我们的完整 Episode 结果。[中文详细笔记](notes/whose-turn-is-it-2610.19292.zh.md) / [原版 PDF](https://arxiv.org/pdf/2610.19292) |
+| [Whose turn is it? Context-guided model routing for stateful agents](https://arxiv.org/abs/2610.19292) | 2026-10 / arXiv v1 | 状态化表格 Agent；在用户轮次开始前从二候选中选择整轮模型 | 零样本比较有/无历史、升级/降级与固定模型；候选对覆盖模型规模、Provider 和同模型 Opus high/low effort | **直接先例**：已验证用户轮次级历史路由，并含同模型不同 effort 对照；不能据此主张历史状态或原生 effort 配对是首次涉及，也不能外推为 Harbor 代码 Agent 的逐生成路由结果。正文证据、成本口径与边界见下节。共享库 `L0356/v01`（79/A）：[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/d06a8835cfa8db1b78219af3aaee4e21fdc298db/论文与汇报/参考文献/PDF/A_高贡献/阶段三路由/L0356_WhoseTurn_arxiv-v1.pdf)；原文 [arXiv v1 PDF](https://arxiv.org/pdf/2610.19292v1)。 |
 | [Unified AI Gateway: A Framework for Joint Model Routing and KV Cache Management](https://arxiv.org/abs/2609.06940) | 2026-09 / arXiv | 端—边—云 AI Gateway | 请求级联合选择模型、执行位置和 KV 缓存动作；覆盖直接复用、跨模型映射、传输、压缩、边缘 prefill 和重新 prefill；用解析仿真评估 TTFT 与输入成本 | 最接近的系统框架。它把缓存状态和模型选择放在一起，但目标是延迟/输入成本/资源约束下的系统联合决策；没有建立“预计完成轨迹数 × 单次成本 × 成功概率”的任务级路由，也没有验证在线模型路由器 |
 | [InfraMind: Infrastructure-Aware Multi-Agent Orchestration](https://arxiv.org/abs/2606.11440) | 2026-06 / arXiv | 多 Agent 编排 | 在 Agent step 观测模型队列、KV cache 利用率和延迟，再决定模型与推理深度；采用分层受限 MDP 与强化学习 | 与你的缓存状态路由和 Agent 场景相邻；它偏基础设施状态与在线编排，你偏任务完成成本、调用轨迹和质量—成本权衡 |
+| [MTRouter: Cost-Aware Multi-Turn LLM Routing with History-Model Joint Embeddings](https://arxiv.org/abs/2604.23530) | 2026-04 / ACL 2026 | 多轮任务的逐轮模型选择 | 固定成本预算下联合编码交互历史与候选模型，从日志轨迹学习逐轮效用 | 已覆盖历史—候选模型联合表示和学习型多轮路由；其决策单位为 turn，与本文逐次生成前的单 Agent 决策不同 |
+| [JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs](https://arxiv.org/abs/2610.21412) | 2026-10 / arXiv | Agent Harness 决策委派 | 评测并训练决策模型处理 Agent 运行中的工具选择等决策，并按置信阈值交还 LLM | 已覆盖软件 Agent Harness 内的轻量决策模型协同；研究对象是动作/工具决策，不等同于完整 Model×Native Effort 的模型路由 |
 | [Serving agentic workloads at scale with vLLM x Mooncake](https://vllm.ai/blog/2026-05-06-mooncake-store) | 2026-05 / 工程报告 | 长程 Agent 服务 | 分离 prefill/decode，并利用 Mooncake Store 管理长上下文 KV 状态 | 为你的缓存实验提供系统背景和长程 Agent 场景；没有提出任务级模型选择方法 |
 
 ## 二、模型路由与任务级成本
@@ -16,6 +18,7 @@
 | 论文 | 时间 / 来源 | 研究对象 | 核心做法 | 与你的方案的关系 |
 |---|---|---|---|---|
 | [AutoMix: Automatically Mixing Language Models](https://arxiv.org/abs/2310.12963) | 2023-10 / NeurIPS 2024 | 查询级模型选择 | 先用小模型生成，再依据自验证结果决定是否调用大模型 | 代表“查询难度/置信度”路由；缺少完成任务所需调用次数和缓存状态 |
+| [HyDRA: Hybrid Dynamic Routing Architecture for Heterogeneous LLM Pools](https://aclanthology.org/2026.emnlp-industry.82/) | 2026-10 / EMNLP 2026 Industry | 异构模型池按能力需求路由 | 预测 query 的推理、代码、调试与工具需求，选择满足需求的最低成本模型；能力预测器与模型目录解耦 | 已有动态能力匹配及模型目录扩展方案；在 SWE-bench Verified 上报告相对 always-strong 的成本节省，不能把异构池或 K=5 本身作为独立创新 |
 | [Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing](https://arxiv.org/abs/2404.14618) | 2024-04 / ICLR 2024 | 查询级路由 | 估计不同模型的质量差距，在质量约束下分配查询 | 与你的质量—成本约束相近；粒度仍是单次查询，未刻画长程任务轨迹 |
 | [FrugalGPT: How to Use Large Language Models While Reducing Cost](https://arxiv.org/abs/2305.05176) | 2023-05 / 论文 | 级联与模型组合 | 通过模型级联、提示优化和选择器降低调用费用 | 说明成本感知路由已有成熟主线；你的差异要落在任务完成成本和轨迹预测，而不是再做一个普通选择器 |
 | [RouteLLM: Learning to Route LLMs with Preference Data](https://arxiv.org/abs/2406.18665) | 2024-06 / 论文 | 偏好驱动路由 | 用人类偏好数据训练路由器，在质量与费用之间切换模型 | 代表偏好/质量信号路由；没有显式建模调用次数、失败重试和任务总成本 |
@@ -43,6 +46,7 @@
 | [Mooncake: Trading More Storage for Less Computation](https://www.usenix.org/conference/fast25/presentation/qin) | 2025 / FAST 2025 | KV-centric 服务架构 | 以分布式 KV 存储换取更少的重复计算 | 支撑长上下文服务与缓存复用；你的方案可把它作为缓存可观测实验底座 |
 | [KVFlow: Efficient Prefix Caching for Large Language Model Serving](https://arxiv.org/abs/2507.07400) | 2025-07 / arXiv | 前缀缓存调度 | 管理请求与缓存块的调度关系，提高复用率和服务效率 | 解决缓存生命周期与调度问题；不回答缓存状态如何改变模型选择 |
 | [TokenDance: Unified KV Cache Management for Multi-Agent Workflows](https://arxiv.org/abs/2604.03143) | 2026-04 / arXiv | 多 Agent 缓存生命周期 | 面向多 Agent 工作流进行 KV 缓存保存、传输和复用 | 与你的补充场景有关；关注缓存管理，不以任务级成功成本为核心目标 |
+| [Session-Aware Agentic Routing (SAAR)](https://vllm.ai/blog/2026-06-02-session-aware-agentic-routing) | 2026-06 / vLLM 工程报告 | 长程 Agent 会话级连续性 | 跟踪会话路由状态；工具循环和不可迁移 Provider 状态期间锁定模型，在安全边界重新选择并估价前缀缓存切换 | 已覆盖工具循环安全切换边界、会话记忆和 prefix-cache-aware 计价；其核心是服务连续性，不等同于 ModelRouter 的任务成功—完整费用实验 |
 | [CacheGen: KV Cache Compression and Streaming](https://arxiv.org/) | 2024 / 论文条目待补 | KV 压缩与传输 | 压缩并流式传送 KV 状态，降低移动开销 | 可用于估计切换和缓存准备费用；当前本地材料未保留完整出处，正式引用前需补全 |
 
 ## 五、对你的论文定位的直接启示
@@ -54,6 +58,14 @@
 | 关键机制 | 成本反转：标价更高的模型可能凭借更高成功率或更短轨迹降低每个已解决任务的平均费用 |
 | 与华为论文的边界 | 华为工作关注模型、执行位置和 KV 缓存动作的系统联合；你的主线关注任务完成成本的动态模型选择。缓存可以作为条件变量或补充实验，不宜继续承担全部论文主张 |
 | 需要避免的表述 | 在未完成系统检索前，不宜直接写“首篇”“完全没人做过”；应写成限定范围的差异，并逐项给出实验依据 |
+
+## 《Whose turn is it?》arXiv v1 正文证据
+
+作者在每个用户请求开始前选定模型，由该模型完成该轮的模型调用与工具循环；策略为零样本二候选比较。候选差异包括模型规模、Provider，以及同一 Opus 模型的 high/low effort。会话状态含先前请求、Agent 回复、工具调用与观察、错误和既有路由决定。
+
+SheetCopilot 上，在 cheap-turn 比例相近时，使用历史的策略通过率为 28.3%，无历史为 25.0%；112 个 SheetCopilot 案例平均 2.88 个用户轮次，SpreadsheetBench 2 的 221 条工作流平均 4.76 轮。Haiku 相对 Sol 的每任务费用优势在两个不同 benchmark 中分别为 6.8× 和 3.2×，不能将两项差异解释为单一轨迹长度的因果效应。
+
+论文按 Provider prompt-cache 输入计费分析切换成本；指定价格与调用假设下，Sol→Luna/Haiku 降级切换的收支平衡约为 1.25 次后续调用。该价格推导不是跨模型物理 KV 共享证据；附录执行费用表另注明未计路由器调用费。实验为表格 Agent 用户轮次决策，不是软件工程 Agent 每次生成前路由的任务成功率或完整 Episode 费用结果。
 
 ## 华为论文的本地证据
 

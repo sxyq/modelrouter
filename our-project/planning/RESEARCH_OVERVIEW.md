@@ -4,9 +4,11 @@
 
 本批新训练Laya ON与Kev OFF/ON均2/2，相对固定Terra High参考费降低15.13%–34.25%，相对固定Luna High增加225.67%–320.35%。Laya ON训练后更省参考费但更慢；Kev ON从1/2升至2/2却更贵，新Kev主组全选Terra Medium。六个有效教师对未增加通过数；原始Laya教师参考费下降7.42%。RQ1整体净收益继续缺完整实收与资源USD；RQ4后续重点为两个验证截止之外的阶段监督及可重复贡献。RQ2精确返回/AA缺项、RQ3真实子任务边界与RQ5跨机制工作负载分别继续，单Agent范围保持。
 
+**2026-12-03 文献边界更新**：[《Whose turn is it?》原文证据](../literature/related-papers.md#whose-turn-is-it-arxiv-v1-正文证据)已合并到相关工作，统一文献编号为 `L0356/v01`、79/A。论文采用用户轮次开始前的零样本二候选选择，并在轮内固定模型；候选对包含同一 Opus 的 high/low effort。SheetCopilot 历史路由通过率为28.3%、无历史为25.0%，SpreadsheetBench 2 的221条工作流平均4.76轮。其1.25次调用收支平衡来自特定 Provider prompt-cache 定价，不是异构模型物理 KV 共享结果；附录模型费用未计路由器调用。该文是历史路由和 effort 配对的直接先例，不等同于本研究单 Agent 每次生成前的 Model×Native Effort 决策。现行 RQ2 仍是固定目标池 K=3；11-08 留存的 K=5/7 仅为历史拟议范围。
+
 **2026-11-11正式RQ1**：[Terminal-Bench 2.0完整批次](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)的89题×17策略×seed42全部结束，614位置有官方评分、899缺评分；固定四并发、Router两并发，原Harbor/Verifier、4096输出、AA v7与原GPU锁。事前确定的两原始实体和11-08各17更新GLM研究代表保持。同题且费用齐全的13/19题中，固定Terra High通过10/14题、训练Kev OFF/ON通过7/11题，后者参考费均更高。完整现金净收益仍缺供应商实收与资源单价。原4条H截断保存输入已沿唯一Serializer完成原生编码，丢失Token为0；该收尾编码尚无新训练及完整Episode。后续补多任务合法联合监督、单Agent阶段/子任务边界/粒度、T/M/H消融和独立工作负载，不以本批结果挑权重。
 
-**2026-11-08 · 新增近邻文献与研究方向讨论（未变更正式 RQ）**：[Whose turn is it? 中文技术笔记](../literature/notes/whose-turn-is-it-2610.19292.zh.md) 已核对并登记 [官方原 PDF 链接](https://arxiv.org/pdf/2610.19292) 和中文解读。该文实证研究零样本、二候选、**用户轮次级**表格 Agent 路由、历史依赖、缓存切换方向与回本成本；这些概念不能作为我们 V9 的首创声明。V9 保留真实 Harbor 单 Agent 每次生成机会可选 Model×Native Effort、Laya/Kev、T/M/H、Provider 缓存 Usage、教师和终局账本；候选差异化集中在独立任务验证过的**缓存机会成本×实际质量/恢复×完整 Episode 净收益**，而非堆输入或新建 KV Infra 服务。用户重新提出 K=3/5/7 与同 K 不同池组成作为 RQ2 拟议恢复范围；**当前正式 RQ2 仍为固定 K=3**，本次仅记研究讨论，尚未批准替换正式五 RQ/图表或声称 K=5/7 已可用。论文 PDF 二进制尚未导入仓库；链接归档见 [论文库条目](../external/research/papers/59_Whose_Turn_Is_It_PDF_LINK.md)。
+**2026-11-08 · 新增近邻文献与研究方向讨论（未变更正式 RQ）**：当时按用户轮次级、二候选的表格 Agent 路由评估缓存切换与历史依赖；这些概念不能作为 V9 首创声明。V9 保留真实 Harbor 单 Agent 每次生成机会可选 Model×Native Effort、Laya/Kev、T/M/H、Provider 缓存 Usage、教师和终局账本。用户当时提出 K=3/5/7 与同 K 不同池组成作为 RQ2 拟议恢复范围，正式 RQ2 当时仍为固定 K=3；这一建议不是当前实验或批准的新 RQ。
 
 
 **当前研究方法与证据（2026-11-08）**：唯一Harbor→ModelRouterMiniSweAgent→DefaultAgent与原Evaluator、共享T/M/H、Laya/Kev原生前向、Luna教师和Model×Native Effort继续复用。11-07[完整报告](../results/iterations/20261107-v9-full-method/review.md)属于旧HY4池。新GLM池已有1条五候选联合偏好+16辅助；Laya/Kev各17更新已保存，两个代表在独立评价终局前确定。
