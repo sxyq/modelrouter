@@ -20,6 +20,8 @@ Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然�
 
 Model-only `rstan-to-pystan/43`的`laya_original_on_model_only_max`及`laya_trained_on_model_only_max`本轮已结束：Trial分别为`467eac75-c0f6-4b40-8194-f46576e169dd`／`5a30eb7d-b26b-4891-a04c-1b5c66c33b1c`，均`OFFICIAL_ARTIFACT_VERIFIED`、原始Reward0、有效Reward null、`AgentTimeoutError`及`ROUTER_BEFORE_GENERATION_TIMEOUT`。两项均在12-03 00:39:34进入首个Router、01:09:34按原1800秒期限取消，无`ROUTER_END`、Teacher或Provider事件；01:09:58写入Harbor终态，原CLI／前台session `4263`随后自然exit0。00:29:39的外部Blender WRITE等待早于本次Agent阶段；本轮未保存worker的socket接收、GPU锁、迁移或前向阶段记录，具体等待原因未知。两项移出本轮剩余范围，原始技术0及全部Trial保留。
 
+阶段日志补丁`c2c870015`已推送`main`，并于2026-12-03 02:23:24 +08部署A6000；原`checkpoint.py`与`harbor_agent.py`远端已读回、AST解析通过。复用同一Episode `events.jsonl`记录请求接收、adapter初始化、GPU等待／锁取得、cuda／cpu迁移及前向起止，携带`episode_id`、`decision_id`、`worker_pid`。原controller `1023214`与worker `1023255`继续旧进程生命周期，阶段事件在后续自然启动的worker生效；旧RStan具体等待原因仍未知，三批正式`source_revision`标签及统计沿原版本。
+
 Huygens于12-03 01:50:40 +08回报，下一组`mteb-leaderboard/43`四项已沿原CLI接续：controller `1023214`、credential holder `1023183`、前台session `38900`。`laya_trained_off_model_only_high`的Trial `ca8087b4-6da0-49d8-8007-9ff1ce78c026`于01:48:22.064244进入`ROUTER_START`，`laya_trained_on_model_only_low`的Trial `d626d1fb-a239-4b85-8f61-8767dd02aa5f`于01:48:21.958651进入该事件；训练ON High／Max尚无本轮新Trial。本组两项运行、两项待创建，均仍在65项范围内，其余61项待接续；该现场回执晚于页首正式包，不写入正式包运行列。
 
 本轮沿`d1068770c`拆分重复decision_id请求，`63fdff292`归类中断响应；报告历史源码标识保持。Provider `33345cd8d`已于2026-11-30 21:52:44 +08部署读回一致，`c40cdda21`的3行恢复筛选已部署；`401ad712d`识别镜像拉取连接重置，`888214c02`于12-01 07:39 +08部署读回一致，保留完整错误JSON并按实际SSE读取事实识别断流。本轮源码提交`cb536cb5d`处理`get_channel_failed`共享重试条件，`fa584e34b`复用共享解析器处理采集JSON。首次请求加最多100次额外重试沿原模型、档位、参数及任务期限；显式`--restored-provider gpt-6-luna`复用`PROVIDER_ACCESS_RESTORED`及原正式CLI。
