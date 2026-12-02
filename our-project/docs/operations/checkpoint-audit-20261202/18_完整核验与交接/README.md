@@ -5,7 +5,7 @@
 | 文件 | 内容 |
 |---|---|
 | `evidence_index.csv` | 17 条证据来源（原始文件 + 扫描输出），含 sha256 |
-| `source_file_manifest.csv` | 本次交付全部文件的路径、字节数、sha256（175 行，不含本清单自身） |
+| `source_file_manifest.csv` | 本次交付全部文件的路径、字节数、sha256（178 行，不含本清单自身） |
 | `missing_evidence.csv` | 20 项无法核实的证据与下一步 |
 | `audit_corrections.md` | 对上一轮 3 处参数错误的纠正 |
 | `privacy_review.md` | 隐私与发布审查 |
