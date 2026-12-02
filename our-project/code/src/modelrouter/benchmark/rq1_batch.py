@@ -177,7 +177,8 @@ def recovery_reason(path, restored_providers=()):
     if kind == "EnvironmentStartTimeoutError":
         return kind
     if kind == "RuntimeError" and (any(s in message for s in ("failed to fetch anonymous token", "connection refused", "502 Bad Gateway"))
-            or "failed to resolve reference" in message and any(s in message for s in ("EOF", "connection reset by peer"))):
+            or "failed to resolve reference" in message and any(s in message for s in ("EOF", "connection reset by peer"))
+            or all(s in message for s in ("apt-get update", "InRelease", "NOSPLIT"))):
         return "ENVIRONMENT_NETWORK"
     return None
 

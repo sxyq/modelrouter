@@ -122,8 +122,15 @@ class A6000DockerEnvironment(DockerEnvironment):
             else:
                 apt_command = ("cp -a /opt/modelrouter-verifier/apt/lists/. /var/lib/apt/lists/ "
                                "&& apt-get install -y " + apt_packages[self.environment_name])
+            apt_env = []
+            for name in ("http_proxy", "https_proxy", "no_proxy", "NO_PROXY"):
+                value = self._persistent_env[name]
+                if name.lower() == "no_proxy":
+                    value = ",".join(host for host in value.split(",")
+                                     if host != "mirrors.ustc.edu.cn")
+                apt_env.extend(("-e", f"{name}={value}"))
             await self._run_docker_compose_command([
-                "exec", "-T", "main", "sh", "-ec",
+                "exec", "-T", *apt_env, "main", "sh", "-ec",
                 "cp -a /opt/modelrouter-verifier/apt/archives/. /var/cache/apt/archives/ "
                 "&& echo 'DPkg::Lock::Timeout \"-1\";' > /etc/apt/apt.conf.d/99modelrouter-lock "
                 "&& " + apt_command])
