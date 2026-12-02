@@ -63,7 +63,7 @@ RouterBench 用 40 万+ 预生成结果 + 美元成本评估路由器，指出�
 | TACIT-Switch [4] | 在线自适应一次性永久 handoff | max 成功 s.t. 成本预算 | 约束方向与本 idea 相反；需 teacher 删失标注 |
 | TRACE-Router [5] | admission 一次选模型并 pin 整条轨迹 | contextual bandit，延迟 reward=(acc, latency) | **不预测**成功/token/$；latency 代理成本 |
 | EvoRoute / Gated-Memory / ProgRouter [6–8] | 每步/子任务 | 动态选 backbone，报降本 | 不联合预测整任务总账单 |
-| Budget-Aware Agentic Routing [7'] | 每步 cheap/expensive | 逐步 RL + 严格 per-task 预算 | 在线顺序策略，非 ex-ante 预测后选择 |
+| [Budget-Aware Agentic Routing [7']](https://github.com/sxyq/Project-Code-Generation/blob/c019ef0479c214cd1f1fa10dd7fb1e1cffaff6af/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0306_BAAR_arxiv-v1.pdf) | 长程 Agent 每步在 small/large 间选择，含 AppWorld 编码任务 | BoSFT/BoPO、成功—累计费用前沿与 per-task 硬预算 | 没有 admission 前逐配置价值/费用预测；成本按公开价且主指标排除路由器 |
 | TwinRouterBench [2] | 步级前缀 | 四档 tier 分类 + live $×resolve 基准 | 标签来自执行回放；非事前总成本预测 |
 
 **判断**：**“Agent 任务上的多模型路由”本身不再新**；“失败后升级”“步级选型”“任务级 bandit”都已有代表工作 [推断，基于上表原文]。
@@ -466,12 +466,11 @@ TRACE-Router、TwinRouterBench、SWE-Router、TACIT-Switch、Route-to-Reason（+
 
 ## 十六、Open questions
 
-1. Budget-Aware Agentic Routing（2602.21227）方法节是否含任何 per-task 事前价值头？（F7 仅摘要级，**未最终排除**）[7']  
-2. CASTER（2602.19793）是否触碰事前成本预测？  
-3. WISERouter 在 SWE 上是否报告 per-task 美元还是仅总预算曲线？  
-4. 开源 effort 近似（max tokens/思考开关）与闭源 reasoning.effort 的可比性。  
-5. CodeRescue 撤稿后 ByteDance 是否以新 ID 重发（recovery 路由线需跟踪）[32]。  
-6. 本环境 Web Search 插件不可用，广域引文图受限；已用 arXiv 站内 + 多代理交叉缓解，仍可能漏 2026 未索引预印本。
+1. CASTER（2602.19793）是否触碰事前成本预测？  
+2. WISERouter 在 SWE 上是否报告 per-task 美元还是仅总预算曲线？  
+3. 开源 effort 近似（max tokens/思考开关）与闭源 reasoning.effort 的可比性。  
+4. CodeRescue 撤稿后 ByteDance 是否以新 ID 重发（recovery 路由线需跟踪）[32]。  
+5. 本环境 Web Search 插件不可用，广域引文图受限；已用 arXiv 站内 + 多代理交叉缓解，仍可能漏 2026 未索引预印本。
 
 ---
 
@@ -485,7 +484,7 @@ TRACE-Router、TwinRouterBench、SWE-Router、TACIT-Switch、Route-to-Reason（+
 6. EvoRoute — https://arxiv.org/abs/2601.02695  
 7. Gated-Memory Routing — https://arxiv.org/abs/2609.00237  
 8. ProgRouter — https://arxiv.org/abs/2608.25992  
-7'. Budget-Aware Agentic Routing — https://arxiv.org/abs/2602.21227  
+7'. Budget-Aware Agentic Routing — [固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/c019ef0479c214cd1f1fa10dd7fb1e1cffaff6af/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0306_BAAR_arxiv-v1.pdf)；[arXiv](https://arxiv.org/abs/2602.21227)  
 9. ZIP-RC — https://arxiv.org/abs/2512.01457  
 10. RouteGuard — https://arxiv.org/abs/2608.07583  
 11. Task- and Session-Level Model Routing（混评） — https://arxiv.org/abs/2608.14641  

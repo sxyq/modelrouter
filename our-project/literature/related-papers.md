@@ -7,6 +7,7 @@
 | 论文 | 时间 / 来源 | 研究对象 | 核心做法 | 与你的方案的关系 |
 |---|---|---|---|---|
 | [Agent-as-a-Router: Agentic Model Routing for Coding Tasks](https://arxiv.org/abs/2606.22902v3) | 2026-06 / arXiv v3 | 编码任务流中的模型选择 | C-A-F 将已验证的任务反馈写入记忆，供后续到达任务选择模型；ACRouter 组合微调策略、验证器与向量近邻记忆 | **直接先例**：在编码 Agent 场景研究任务流反馈与模型路由；其 action 是每个到达任务选一个模型，不是同一任务内部逐次模型调用，也不含 Native Effort 联合动作。代码路由结果与本研究 Harbor 完整任务结果分开；正文证据及数据口径见下节。共享库 `L0354/v01`（91/S；[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/7ea39b7e6867b3181c475b157fba34597acf1520/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0354_Agent-as-a-Router_arxiv-v3.pdf)）。 |
+| [Budget-Aware Agentic Routing via Boundary-Guided Training](https://arxiv.org/abs/2602.21227v1) | 2026-02 / arXiv v1 | 含 AppWorld 的长程交互 Agent；逐步在 small/large 间选模 | 双边界难度剖分、BoSFT、BoPO 与硬预算解码；用成功率—公开价费用衡量 | **直接先例**：AppWorld 编码 Agent 上的逐步模型路由和每任务预算已被研究；不含 Native Effort/KV 联合动作，美元结果排除路由器费用，也不是 admission 前成本预测器。共享库 `L0306/v01`（90/S）：[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/c019ef0479c214cd1f1fa10dd7fb1e1cffaff6af/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0306_BAAR_arxiv-v1.pdf)；[arXiv v1](https://arxiv.org/pdf/2602.21227v1)。 |
 | [Whose turn is it? Context-guided model routing for stateful agents](https://arxiv.org/abs/2610.19292) | 2026-10 / arXiv v1 | 状态化表格 Agent；在用户轮次开始前从二候选中选择整轮模型 | 零样本比较有/无历史、升级/降级与固定模型；候选对覆盖模型规模、Provider 和同模型 Opus high/low effort | **直接先例**：已验证用户轮次级历史路由，并含同模型不同 effort 对照；不能据此主张历史状态或原生 effort 配对是首次涉及，也不能外推为 Harbor 代码 Agent 的逐生成路由结果。正文证据、成本口径与边界见下节。共享库 `L0356/v01`（79/A）：[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/d06a8835cfa8db1b78219af3aaee4e21fdc298db/论文与汇报/参考文献/PDF/A_高贡献/阶段三路由/L0356_WhoseTurn_arxiv-v1.pdf)；原文 [arXiv v1 PDF](https://arxiv.org/pdf/2610.19292v1)。 |
 | [Unified AI Gateway: A Framework for Joint Model Routing and KV Cache Management](https://arxiv.org/abs/2609.06940) | 2026-09 / arXiv | 端—边—云 AI Gateway | 请求级联合选择模型、执行位置和 KV 缓存动作；覆盖直接复用、跨模型映射、传输、压缩、边缘 prefill 和重新 prefill；用解析仿真评估 TTFT 与输入成本 | 最接近的系统框架。它把缓存状态和模型选择放在一起，但目标是延迟/输入成本/资源约束下的系统联合决策；没有建立“预计完成轨迹数 × 单次成本 × 成功概率”的任务级路由，也没有验证在线模型路由器 |
 | [InfraMind: Infrastructure-Aware Multi-Agent Orchestration](https://arxiv.org/abs/2606.11440) | 2026-06 / arXiv | 多 Agent 编排 | 在 Agent step 观测模型队列、KV cache 利用率和延迟，再决定模型与推理深度；采用分层受限 MDP 与强化学习 | 与你的缓存状态路由和 Agent 场景相邻；它偏基础设施状态与在线编排，你偏任务完成成本、调用轨迹和质量—成本权衡 |
@@ -75,6 +76,14 @@ SheetCopilot 上，在 cheap-turn 比例相近时，使用历史的策略通过�
 ScienceWorld test 的平均分为 53.8±3.2，GPT-5 为 48.4±2.1；整组评测费用为 `$5.7` 与 `$13.9`。HLE test 准确率为 26.0±2.3% 与 25.1±1.6%，整组费用为 `$35.0` 与 `$61.8`。作者还报告 ScienceWorld/HLE OOD 费用分别下降 65.8%/52.3%。结果来自每项三次运行；Table 3 费用是评测集累计值，不是单任务费用或供应商实收。Figures 3–5 显示成功轨迹中切换次数较少、错误后较少立即切换以及任务阶段相关的模型使用；Table 4 移除路由历史后结果下降，但生成模型仍收到完整对话历史。
 
 论文限制包括离线训练、采集成本高、ScienceWorld/HLE 最长 50/30 turns。作者讨论频繁切换可能损失 prompt cache，但没有独立测量缓存命中、切换的真实开销或物理 KV 跨模型复用。该文已明确覆盖长程 Agent 的逐调用模型路由和质量—费用权衡；ModelRouter 的研究边界须落在原生 Effort 联合动作及真实代码任务证据，且不得把本论文结果外推为编码 Agent 实验。
+
+## Budget-Aware Agentic Routing arXiv v1 正文证据
+
+§3 以交互历史、既有动作和工具结果定义逐步状态，每一步在 cost-efficient small 与 high-capability large 间选择；软预算优化成功率—累计轨迹成本，硬预算限制每个任务的总成本（PDF pp.3–4）。§4 先用 always-small/large 五次运行分为 Easy/Hard/Intractable，再用 20 档大模型调用概率采样 Hard 任务的成功轨迹，选最低成本轨迹作 BoSFT；BoPO 用边界奖励与参考轨迹优势进行在线优化；BCD 在越限时屏蔽 large（PDF pp.4–5）。
+
+实验用 Qwen2.5-1.5B 路由器在 GPT-4.1 mini/GPT-4.1 间逐步选模，含 SciWorld、ALFWorld 与 AppWorld 三个环境；AppWorld 为主要交互式编码环境，105/168 train/test、40 步上限。三随机种子和超参见 Appendix D；Figures 1–5、Table 1 及 Table 3 已对照原文（PDF pp.6–8、11–16）。
+
+结果已占据“Agent 内逐步模型路由 + per-task 预算”方向，不能将逐步选模作为本文首创。论文的预算动作为二元 Model，没有原生 Effort 或 KV 动作；费用依公开价且不含路由器调用，延迟为吞吐估算；作者称代码将在录用后发布，当前没有可确认的仓库、commit、许可证或本地适配。统一记录为 `L0306/v01`（90/S；[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/c019ef0479c214cd1f1fa10dd7fb1e1cffaff6af/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0306_BAAR_arxiv-v1.pdf)；[arXiv v1 PDF](https://arxiv.org/pdf/2602.21227v1)）。
 
 ## Agent-as-a-Router arXiv v3 正文证据
 
