@@ -113,3 +113,18 @@ MR-ALLDATA-PREP、虚拟环境、HF 缓存、serving tmp、回收站。
 - Docker 宿主回收需停机 shrink，估算 100–140 GiB；
 - `ai-serving/models` 269.3 GiB 永久排除；
 - 采样时 `20261112-v9-model-only` benchmark 正在运行，相关资产已排除。
+## 12. 执行完成后的最终档案结构（2026-12-03）
+
+| 最终档案 | 位置 |
+|---|---|
+| 最终保护清单 | `19_/ai_serving_protection.csv`、`19_/keep_list.csv` |
+| 科研资料归档 | `19_/research_archive/`、`02_模型检查点/`、`03_原始训练资料/`、`13_模型资产专项/` |
+| 实际删除记录 | `19_/delete_weights_only.csv`（executable=EXECUTED）、`19_/execution_record_20261203.csv` |
+| 压缩及恢复记录 | `20_/alldata_index_compression_manifest.csv`、`20_/data_compression_record.json`、`20_/benchmark_archive_record.json`、`20_/hf_deleted_revisions.csv` |
+| 清理前后空间对照 | `20_/storage_before_after.json`、`20_/execution_record_20261203.csv` |
+| 必要安全修复 | `18_完整核验与交接/security_patch/` |
+| 未完成事项 | `20_/README.md` 第 7 节 |
+
+已删除的过时目录：`11_用户空间总览`、`12_逐项目存储资产`、`15_数据缓存与历史资产`、
+`16_逐文件资产清单`、`17_全用户空间清理预案`（S1–S4 已被 19/20 取代；其中唯一证据
+——文件级清单与目录统计——已并入 `19_`/`20_` 的执行记录与 02 台账）。

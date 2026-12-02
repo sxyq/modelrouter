@@ -1,0 +1,12 @@
+batch,action,target,before_gib,after_gib,freed_gib,status,note
+B2,delete,codellama-lora/.venv,7.54,0,7.54,DONE,147 包 freeze 已在 14_/rebuild_evidence；事后发现 路由/.venv 符号链接指向此处，已重建（见 incident）
+B2,delete,.cache/pip,0.52,0,0.52,DONE,
+B2,delete,.Trash 全部内容,1.25,0,1.15,DONE,用户指令：彻底删除、不进回收站；trash-kept 留存项随后一并彻底删除
+B2,delete,sxyq-demo-seedvr venv+python-packages,0.15,0,0.15,DONE,models/SEEDVR2 权重与 output/ mp4 保留
+B2,delete,HF hub datasets--*（7 个）,6.22,0,2.6,DONE,revision 已记录于 hf_deleted_revisions.csv；部分 blob 与 data/ 硬链接共享，实际释放以 df 为准
+B3,compress,MR-ALLDATA by_variable + by_source,6.45,0.08,6.37,DONE,24 文件 zstd -3 解压校验 sha256 后删除原件；1 组字节级重复只留一份（Provider_Availability -> Agent_Coordination.jsonl.zst）
+B4,compress,benchmark 3 个历史批次 .private -> tar.zst,24.97,1.35,25.12,DONE,条目数/字节和/15 抽样 sha256 全部通过；metrics、config、manifest 原地保留
+B5,compress,清洗/原始 jsonl csv pkl（16 个文件）,9.0,0.35,15.06,DONE,含 ROUTE-001 解压目录 6.51 GiB 删除（tar.gz 校验后保留）；parquet/.gz 跳过
+B6,delete,verifier-dependencies/cache（uv 缓存）,31.05,0,14.1,DONE,apt/python/bin 保留；缓存与 venv 硬链接共享，实际释放以 df 为准
+B7,skip,Docker VM 回收,196.8,196.8,0,SKIPPED,benchmark 仍在运行（2 容器 Up 43+ 分钟），不满足空闲条件
+SUM,,B2-B6,,,68.29,,df 链条核验；不含 B1 的 20.755

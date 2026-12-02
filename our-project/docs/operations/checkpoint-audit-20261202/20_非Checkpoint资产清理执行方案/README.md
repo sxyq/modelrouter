@@ -182,3 +182,38 @@ MAAD 4.61 / ArchBench-Diagram 4.52 / R2ABench 3.21 / 整理 2.12 GiB。2026-12 �
 | `by_variable` 变量归属规则 | 目录内无映射文件 | 压缩保留，不删除 |
 | benchmark `.private` 归档后是否仍被脚本读取 | 读取逻辑在 `controller` 内部 | 归档前抽检 3 个脚本引用 |
 | Docker 宿主实际可释放量 | 取决于删除后 VM 内实际占用 | 停机窗口内 `qemu-img info` 复测 |
+
+---
+
+## 7. 执行记录（2026-12-03 02:04–02:45）
+
+| 批次 | 动作 | 释放（df） | 状态 |
+|---|---|---:|---|
+| B2 环境/缓存 | codellama venv、pip、Trash、SEEDVR2 venv、HF 数据集 | 10.81 GiB | 完成 |
+| B3 MR-ALLDATA | 24 个索引 zstd -3 + 1 组去重 | 6.37 GiB | 完成 |
+| B4 Benchmark | 3 个批次 `.private` → tar.zst | 25.12 GiB | 完成 |
+| B5 数据 | 16 个 jsonl/csv/pkl 压缩 + ROUTE-001 解压目录删除 | 15.06 GiB | 完成 |
+| B6 Verifier | uv 缓存 cache/ 删除 | 14.10 GiB | 完成 |
+| B7 Docker | — | 0 | **跳过**：benchmark 运行中（2 容器） |
+
+**B1–B6 合计释放 88.51 GiB（df 链条核验）。**
+
+### 事故与修复（必须记录）
+
+删除 `codellama-lora/.venv` 后发现 `路由/.venv` 是指向它的**符号链接**（2026-10-09 建立），
+且 `benchmark-venv` 的 `shared_modelrouter_dependencies.pth` 也把 sys.path 指向该 venv——
+**正在运行的 benchmark controller 与 benchmark-venv 的 torch/transformers/peft 全部经由这条链路加载。**
+
+- 处置：立即用归档的 `pip_codellama.csv`（136 项）在原路径重建 venv（清华镜像）；
+- 运行中的进程（已加载入内存的模块）未受影响，controller 与 benchmark 驱动全程存活、无新增 Traceback；
+- 结果：02:57 重建完成（136 项，6.6 GiB；torch 2.14.0+cu130，驱动 580 兼容），
+  `路由/.venv` 与 `benchmark-venv` 的 `import torch/transformers/peft` 全部恢复；
+- 12 个保留实体完整性复验：7×206 tensors + 4×496 tensors + 738 tensors，全部通过；
+  `ai-serving/models` 37/37 记录文件在位；运行中任务全程存活、无新增 Traceback；
+- 教训：删除 venv 前必须 `find -type l` 检查指向它的符号链接，本轮已在执行记录中固化该检查。
+
+### 未完成事项
+
+1. B7 Docker 回收：等待 benchmark 结束后的空闲窗口；
+2. benchmark-venv 若仍有缺失包，待运行结束后 `uv sync`/pip 补齐并快照 freeze；
+3. 审计临时文件与 worktree 清理在最终推送核验后进行。
