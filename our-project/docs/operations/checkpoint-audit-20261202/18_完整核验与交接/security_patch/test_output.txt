@@ -1,0 +1,8 @@
+PASS serving weight protected despite PRUNED label  [protected_serving_weight]
+PASS benchmark entity protected  [protected_formal_benchmark_weight]
+PASS old core pool protected  [protected_old_core_pool]
+PASS cleanup invoked in dry_run mode only  [dry_run_flags=[True]]
+PASS run not allowed under 12.7% free  [STOPPED_DISK_LOW_SPACE_REQUIRES_CONFIRMATION]
+PASS status requires explicit confirmation  [STOPPED_DISK_LOW_SPACE_REQUIRES_CONFIRMATION]
+PASS no dry_run=False in patched functions
+{"total": 7, "failed": 0, "result": "PASS"}

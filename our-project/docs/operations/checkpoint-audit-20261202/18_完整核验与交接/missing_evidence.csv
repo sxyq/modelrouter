@@ -1,0 +1,21 @@
+id,item,status,impact,next_step
+M001,全量逐文件清单（113 万行）,"仅保留 ≥10 MB 的 1,608 行；<10 MB 只到目录级",MEDIUM,按需从 A6000 导出分片
+M002,Docker VM 内文件级占用,qcow2 未挂载，只有 Docker API 层,LOW,本轮不启动/挂载
+M003,checkpoint 的 training_data_sha256,run.json 无该字段,HIGH,从数据 manifest 反查
+M004,checkpoint 的 training_source_commit,仅 training_research.json 记 40932a7,HIGH,逐 run 对照部署源码
+M005,V9_LAYA_STEP_009/010 loadable,history 无该字段,MEDIUM,需实际加载验证
+M006,R1/R2 loadable,history 无该字段,MEDIUM,需实际加载验证
+M007,F05-e01 状态矛盾,PRUNED_LOW_SCORE 但实体在且在服务,HIGH,修 retention 写入逻辑
+M008,V9 epoch/global_step,merged export 无 epoch 语义,LOW,用 updates 代替
+M009,Kev R02-R10/R13-R16 实体,目录未见,MEDIUM,按 METADATA_ONLY 处理
+M010,STEP_001 删除发起者,文档记“未知”,LOW,保留原表述
+M011,ai-serving/models 各文件的原始来源 URL,多数无下载记录；Krea/TripoSG 无来源,HIGH,删前必须先确认仓库名
+M012,Docker 镜像的 Dockerfile 路径,仅有镜像，未见全部构建脚本,MEDIUM,从 label/history 反查
+M013,qcow2 内文件系统实际使用量,VM 运行中，未挂载,MEDIUM,停机窗口内测
+M014,其他 7 个用户的占用,无读权限,LOW,需管理员
+M015,已删除仍打开的文件,需 root lsof,LOW,可忽略
+M016,MiniMax image 变体是否被 image 服务使用,grep 未命中，但服务为动态加载,MEDIUM,查 image 服务启动参数
+M017,PCG/桥梁项目的当前用途,无进程、无 README 说明,MEDIUM,问项目负责人
+M018,Kev C03/C04 的 source_git_sha,recipe 为 null,HIGH,从训练日志/部署快照反查
+M019,DeepSeek/PCG 未提交改动内容,仅统计 dirty 数，未读 diff,MEDIUM,如需保留需单独导出
+M020,pip freeze 中本地 -e 安装的源路径,已过滤，无法还原私有 wheel,MEDIUM,需保留 wheel 或源码

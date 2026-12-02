@@ -1,0 +1,10 @@
+model_id,family,path,allocated_gib,logical_gib,file_count,weight_files,largest_file_gib,current_use,retention_class,reclaimable_gib,recoverability
+MiniMax-H3,MiniMax,ai-serving/models/MiniMax-H3,198.95,255.84,24,13,47.97,video 服务（默认 ref2va 变体）,PARTIAL_KEEP,0,可重下载（HuggingFace）
+Krea-2,Krea,ai-serving/models/Krea-2,33.42,33.42,4,4,24.48,未被任何 services/configs 引用,REBUILDABLE_DROP,0,可重下载
+Drama3,Drama3,ai-serving/models/Drama3,22.35,22.35,29,12,1.87,drama3-studio 服务,KEEP,0,可重下载
+TripoSG,TripoSG,ai-serving/models/TripoSG,7.4,7.4,9,3,5.36,仅 runtime 代码，无服务进程,REBUILDABLE_DROP,0,可重下载
+Breeze-TTS-2,Breeze,ai-serving/models/Breeze-TTS-2,7.16,7.16,52,3,4.62,video/drama3 UI 引用,KEEP,0,可重下载
+Qwen-Image-2.1-LoRAs,Qwen,ai-serving/models/Qwen-Image-2.1-LoRAs,0.06,0.06,1,0,0.0,image 服务 LoRA,KEEP,0,可重下载
+laya-421m,laya,路由/models/laya-421m,0.79,0.79,38,,,Serving Laya 基座 + 所有 Laya 训练,KEEP,0,公开权重，可重下载
+kev-4b-adapter,kev,路由/models/kev-4b-adapter,0.15,0.15,51,,,Serving Kev 基座 Adapter,KEEP,0,自训练产物，需归档
+qwen3.5-4b-base,kev,路由/models/qwen3.5-4b-base,8.7,8.7,42,,,Kev 共享基座（mmap 打开）,KEEP,0,公开权重，可重下载

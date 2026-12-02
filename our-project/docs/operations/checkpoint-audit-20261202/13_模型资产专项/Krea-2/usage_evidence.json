@@ -1,0 +1,18 @@
+{
+ "model": "Krea-2",
+ "path": "ai-serving/models/Krea-2",
+ "allocated_gib": 33.42,
+ "usage": "未被任何 services/configs 引用",
+ "retention_class": "REBUILDABLE_DROP",
+ "evidence": [
+  "services/configs grep",
+  "ps -ef",
+  "lsof"
+ ],
+ "variants": [
+  "krea2_turbo_bf16.safetensors",
+  "qwen3vl_4b_bf16.safetensors",
+  "krea2_darkbrush.safetensors",
+  "qwen_image_vae.safetensors"
+ ]
+}

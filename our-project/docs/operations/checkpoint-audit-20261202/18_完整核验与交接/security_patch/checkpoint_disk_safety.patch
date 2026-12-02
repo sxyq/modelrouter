@@ -1,0 +1,37 @@
+--- checkpoint_disk.py.orig	2026-11-07 20:01:55
++++ checkpoint_disk.py	2026-12-03 00:18:04
+@@ -45,6 +45,14 @@
+     run_status: Optional[str] = None,
+ ) -> Tuple[bool, Optional[str]]:
+     """Return (True, reason) if this checkpoint is mandatory to retain and must NEVER be pruned or evicted."""
++    # 0. Explicitly pinned by serving / formal benchmark (see serving_dependencies.json)
++    serving_pinned = getattr(manager, "serving_pinned", None) or set()
++    benchmark_pinned = getattr(manager, "benchmark_pinned", None) or set()
++    if cid in serving_pinned:
++        return True, "protected_serving_weight"
++    if cid in benchmark_pinned:
++        return True, "protected_formal_benchmark_weight"
++
+     # 1. Active in-flight running run
+     if run_status not in ("completed", "early_stopped") or (node and node.get("run_status") not in ("completed", "early_stopped")):
+         return True, "protected_active_running_run"
+@@ -467,7 +475,9 @@
+     )
+     cleanup_result = None
+     if needs_cleanup:
+-        cleanup_result = manager.two_phase_cleanup(manifest=manifest, allow_legacy_cleanup=False, dry_run=False)
++        # SAFETY: never delete automatically. Produce a plan only; real deletion requires an
++        # explicit operator command (`manage.py cleanup --execute --plan <file>`).
++        cleanup_result = manager.two_phase_cleanup(manifest=manifest, allow_legacy_cleanup=False, dry_run=True)
+         # If simulated_statvfs was supplied, credit freed bytes back to simulated avail_bytes
+         if simulated_statvfs is not None and cleanup_result["phase2_freed_bytes"] > 0:
+             simulated_statvfs = dict(simulated_statvfs)
+@@ -492,7 +502,7 @@
+ 
+     if after["stop_triggered"] or after_projected_free < manager.stop_free_bytes or after_projected_free_pct < manager.stop_free_pct:
+         allowed = False
+-        status = "STOPPED_DISK_LOW_SPACE"
++        status = "STOPPED_DISK_LOW_SPACE_REQUIRES_CONFIRMATION"
+         reason = (
+             f"Disk free space below hard stop threshold: avail={round(after['root_avail_bytes']/GIB, 2)} GiB "
+             f"({after['root_avail_pct']}%), required >= {round(manager.stop_free_bytes/GIB, 1)} GiB and >= {manager.stop_free_pct}%"

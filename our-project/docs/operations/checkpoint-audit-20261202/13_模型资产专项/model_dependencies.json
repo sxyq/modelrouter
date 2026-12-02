@@ -1,0 +1,92 @@
+{
+ "MiniMax-H3": {
+  "path": "ai-serving/models/MiniMax-H3",
+  "gib": "198.95",
+  "use": "video 服务（默认 ref2va 变体）",
+  "referenced_by": [
+   "services/video/start_h3_ref2va_a6000.sh",
+   "services/video/h3_ref2va_gateway.py",
+   "configs/video/video-service.example.yaml"
+  ],
+  "process": [
+   "video service (seedvr2 gateway :8189 家族)"
+  ]
+ },
+ "Krea-2": {
+  "path": "ai-serving/models/Krea-2",
+  "gib": "33.42",
+  "use": "未被任何 services/configs 引用",
+  "referenced_by": [],
+  "process": []
+ },
+ "Drama3": {
+  "path": "ai-serving/models/Drama3",
+  "gib": "22.35",
+  "use": "drama3-studio 服务",
+  "referenced_by": [
+   "services/drama3-studio/tools/*",
+   "services/drama3-studio/ui/*"
+  ],
+  "process": [
+   "drama3-studio UI :8879 (PID 2403657)"
+  ]
+ },
+ "TripoSG": {
+  "path": "ai-serving/models/TripoSG",
+  "gib": "7.4",
+  "use": "仅 runtime 代码，无服务进程",
+  "referenced_by": [
+   "ai-serving/runtime/TripoSG/scripts/*"
+  ],
+  "process": []
+ },
+ "Breeze-TTS-2": {
+  "path": "ai-serving/models/Breeze-TTS-2",
+  "gib": "7.16",
+  "use": "video/drama3 UI 引用",
+  "referenced_by": [
+   "services/video/h3_ref2va_gateway.py",
+   "services/drama3-studio/ui/app.js"
+  ],
+  "process": []
+ },
+ "Qwen-Image-2.1-LoRAs": {
+  "path": "ai-serving/models/Qwen-Image-2.1-LoRAs",
+  "gib": "0.06",
+  "use": "image 服务 LoRA",
+  "referenced_by": [
+   "services/image/server.py",
+   "services/image/model_manager.py"
+  ],
+  "process": [
+   "image service :8011 (PID 682018)"
+  ]
+ },
+ "laya-421m": {
+  "path": "路由/models/laya-421m",
+  "gib": "0.79",
+  "use": "Serving Laya 基座 + 所有 Laya 训练",
+  "referenced_by": [],
+  "process": [
+   "router_serving :8000 (Laya 基座)"
+  ]
+ },
+ "kev-4b-adapter": {
+  "path": "路由/models/kev-4b-adapter",
+  "gib": "0.15",
+  "use": "Serving Kev 基座 Adapter",
+  "referenced_by": [],
+  "process": [
+   "router_serving :8000 (Kev Adapter)"
+  ]
+ },
+ "qwen3.5-4b-base": {
+  "path": "路由/models/qwen3.5-4b-base",
+  "gib": "8.7",
+  "use": "Kev 共享基座（mmap 打开）",
+  "referenced_by": [],
+  "process": [
+   "router_serving :8000 (mmap 打开)"
+  ]
+ }
+}

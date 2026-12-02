@@ -1,0 +1,27 @@
+{
+ "model": "MiniMax-H3",
+ "path": "ai-serving/models/MiniMax-H3",
+ "allocated_gib": 198.95,
+ "usage": "video 服务（默认 ref2va 变体）",
+ "retention_class": "PARTIAL_KEEP",
+ "evidence": [
+  "services/configs grep",
+  "ps -ef",
+  "lsof"
+ ],
+ "variants": [
+  "qwen3vl_32b_minimax_h3_bf16.safetensors",
+  "minimax_h3_fl2va_int8_convrot.safetensors",
+  "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+  "minimax_h3_image_pruned_int8_convrot.safetensors",
+  "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+  "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+  "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+  "qwen3.5_9b_w4a8_gptq.safetensors",
+  "minimax_h3_video_vae_fp16.safetensors",
+  "minimax_h3_fl2va_bf16.safetensors",
+  "minimax_h3_video_vae_int8_convrot.safetensors",
+  "minimax_h3_image_vae_fp16.safetensors",
+  "minimax_h3_audio_vae_fp32.safetensors"
+ ]
+}

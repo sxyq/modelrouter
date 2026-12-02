@@ -1,0 +1,17 @@
+{
+ "model": "TripoSG",
+ "path": "ai-serving/models/TripoSG",
+ "allocated_gib": 7.4,
+ "usage": "仅 runtime 代码，无服务进程",
+ "retention_class": "REBUILDABLE_DROP",
+ "evidence": [
+  "services/configs grep",
+  "ps -ef",
+  "lsof"
+ ],
+ "variants": [
+  "diffusion_pytorch_model.safetensors",
+  "model.safetensors",
+  "diffusion_pytorch_model.safetensors"
+ ]
+}

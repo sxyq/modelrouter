@@ -1,0 +1,18 @@
+evidence_id,path,type,bytes,sha256,note
+EV001,our-project/results/training/training_research.md,source,703185,ab040bd24d4229e957536adfd44847cb7b730d8ce5a907bbf0ce13097779d00e,上轮已读，sha256 见下
+EV002,our-project/results/training/training_research.json,source,8928273,7a5d6bcdfe95b8b3dc351f933bee79dcc8029ada2ede480d0020725f3ecaa9f1,上轮已读
+EV003,our-project/planning/CANDIDATE_PROGRESSION_MATRIX.md,source,14867,d386b462eb0cc72830b6720669334572e031b27402bf331db8302de4334408b5,上轮已读
+EV004,our-project/results/training/kev/candidate_ledger.json,source,1219396,0bb2a21bd46f2789aea1418a2a1eef48adb67139bd86331775a2c9343a1dabd9,本轮修正指标来源
+EV005,our-project/results/iterations/20261108-v9-k3-training/laya_training.json,source,2330,3504f689832b27f09abead8c3fef161561aca40e9d5d9b0b23d3d92ec81873de,V9 17 updates 证据
+EV006,our-project/results/iterations/20261108-v9-k3-training/kev_training.json,source,1085,06df2efe80120b4a78d8cae1752cdb4a8045bd8c9df6486302abf831af69fa2d,Kev 17 steps 证据
+EV007,our-project/code/src/modelrouter/training/common/checkpoint_disk.py,source,23891,22950937c2ab4823eff1ccf0091dbf2ccff23596833727fdeaef25d1c6060c3e,安全补丁目标
+EV008,our-project/code/src/modelrouter/training/common/checkpoint_inventory_and_pruner.py,source,17712,3371cd8f009d07905a299292b22184a8d52c0e9be859821b883d81f184076e32,高危清理脚本
+EV009,our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/model_entities.json,source,47720,6adeae5c99c55c9f14c3908831f9e67d37bf95d8f917da85019de075bff562c9,正式 RQ 实体
+EV010,our-project/results/benchmark/rq1/terminal-bench-2.0/20261111-v9-joint-followup/model_entities.json,source,4984,7f538790b791e28e484cf09df910a684a809c745df7a360703c8983d20f88fd6,正式 RQ 实体
+EV011,<A6000>/tmp/audit2/home_dirs.csv,scan_output,,,本轮 HOME 扫描，未入库
+EV012,<A6000>/tmp/audit2/big_files.csv,scan_output,,,≥100MB 文件
+EV013,<A6000>/tmp/audit2/files_10mb.tsv,scan_output,,,"≥10MB 文件 1,608 行"
+EV014,<A6000>/tmp/audit2/docker_images.csv,scan_output,,,Docker 101 镜像
+EV015,<A6000>/tmp/audit2/docker_inspect.txt,scan_output,,,镜像层信息
+EV016,<A6000>/tmp/audit2/model_hashes.csv,scan_output,,,模型权重 sha256，生成中
+EV017,<A6000>/tmp/audit/pipfreeze/*.txt,scan_output,,,5 个环境依赖快照

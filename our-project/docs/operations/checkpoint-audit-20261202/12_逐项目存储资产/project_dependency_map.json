@@ -1,0 +1,67 @@
+{
+ "ai-serving": {
+  "depends_on": [
+   "models/MiniMax-H3",
+   "models/Drama3",
+   "models/Breeze-TTS-2",
+   "env/*"
+  ],
+  "depended_by": [],
+  "evidence": "目录内配置/进程/文档"
+ },
+ "modelrouter": {
+  "depends_on": [
+   "路由/.runtime/docker-vm (benchmark 沙箱)"
+  ],
+  "depended_by": [
+   "Serving :8000 (laya+kev)",
+   "RQ1 benchmark batches"
+  ],
+  "evidence": "目录内配置/进程/文档"
+ },
+ "pcg": {
+  "depends_on": [],
+  "depended_by": [],
+  "evidence": "目录内配置/进程/文档"
+ },
+ "codellama": {
+  "depends_on": [],
+  "depended_by": [],
+  "evidence": "目录内配置/进程/文档"
+ },
+ "bridge": {
+  "depends_on": [],
+  "depended_by": [],
+  "evidence": "目录内配置/进程/文档"
+ },
+ "jinghe": {
+  "depends_on": [],
+  "depended_by": [],
+  "evidence": "目录内配置/进程/文档"
+ },
+ "mengoo": {
+  "depends_on": [],
+  "depended_by": [],
+  "evidence": "目录内配置/进程/文档"
+ },
+ "hy4": {
+  "depends_on": [],
+  "depended_by": [],
+  "evidence": "目录内配置/进程/文档"
+ },
+ "home-cache": {
+  "depends_on": [],
+  "depended_by": [],
+  "evidence": "目录内配置/进程/文档"
+ },
+ "trash": {
+  "depends_on": [],
+  "depended_by": [],
+  "evidence": "目录内配置/进程/文档"
+ },
+ "local": {
+  "depends_on": [],
+  "depended_by": [],
+  "evidence": "目录内配置/进程/文档"
+ }
+}
