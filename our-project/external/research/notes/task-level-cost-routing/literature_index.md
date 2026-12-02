@@ -1,6 +1,5 @@
 | 编号 | 论文标题 | 作者 | 年月 | 链接 | 状态 |
 |---|---|---|---|---|---|
-| [1] | Cost-Aware Multi-Turn LLM Routing with History-Model Joint Embeddings | Zhang et al. | 2026-07 | [Official PDF](https://aclanthology.org/2026.acl-long.2045.pdf) / [Page](https://aclanthology.org/2026.acl-long.2045/) / [Local PDF](pdfs/01_Cost-Aware_Multi-Turn_LLM_Routing_with_History-Model_Joint_Embeddings.pdf) | candidate |
 | [2] | Bi-Level Cross-System Routing for Utility-Aware LLM Inference | Mao et al. | 2026-07 | [Official PDF](https://aclanthology.org/2026.findings-acl.947.pdf) / [Page](https://aclanthology.org/2026.findings-acl.947/) / [Local PDF](pdfs/02_Bi-Level_Cross-System_Routing_for_Utility-Aware_LLM_Inference.pdf) | candidate |
 | [3] | SWE-Router: Routing in Multi-turn Agentic Software Engineering Tasks | Son et al. | 2026-06 | [Official PDF](https://arxiv.org/pdf/2607.00053) / [Page](https://arxiv.org/abs/2607.00053) / [Local PDF](pdfs/03_SWE-Router_Routing_in_Multi-turn_Agentic_Software_Engineering_Tasks.pdf) | candidate |
 | [4] | EvoRoute: Experience-Driven Self-Routing LLM Agent Systems | Zhang et al. | 2026-07 | [Official PDF](https://aclanthology.org/2026.acl-long.1771.pdf) / [Page](https://aclanthology.org/2026.acl-long.1771/) / [Local PDF](pdfs/04_EvoRoute_Experience-Driven_Self-Routing_LLM_Agent_Systems.pdf) | candidate |

@@ -9,7 +9,7 @@
 | [Whose turn is it? Context-guided model routing for stateful agents](https://arxiv.org/abs/2610.19292) | 2026-10 / arXiv v1 | 状态化表格 Agent；在用户轮次开始前从二候选中选择整轮模型 | 零样本比较有/无历史、升级/降级与固定模型；候选对覆盖模型规模、Provider 和同模型 Opus high/low effort | **直接先例**：已验证用户轮次级历史路由，并含同模型不同 effort 对照；不能据此主张历史状态或原生 effort 配对是首次涉及，也不能外推为 Harbor 代码 Agent 的逐生成路由结果。正文证据、成本口径与边界见下节。共享库 `L0356/v01`（79/A）：[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/d06a8835cfa8db1b78219af3aaee4e21fdc298db/论文与汇报/参考文献/PDF/A_高贡献/阶段三路由/L0356_WhoseTurn_arxiv-v1.pdf)；原文 [arXiv v1 PDF](https://arxiv.org/pdf/2610.19292v1)。 |
 | [Unified AI Gateway: A Framework for Joint Model Routing and KV Cache Management](https://arxiv.org/abs/2609.06940) | 2026-09 / arXiv | 端—边—云 AI Gateway | 请求级联合选择模型、执行位置和 KV 缓存动作；覆盖直接复用、跨模型映射、传输、压缩、边缘 prefill 和重新 prefill；用解析仿真评估 TTFT 与输入成本 | 最接近的系统框架。它把缓存状态和模型选择放在一起，但目标是延迟/输入成本/资源约束下的系统联合决策；没有建立“预计完成轨迹数 × 单次成本 × 成功概率”的任务级路由，也没有验证在线模型路由器 |
 | [InfraMind: Infrastructure-Aware Multi-Agent Orchestration](https://arxiv.org/abs/2606.11440) | 2026-06 / arXiv | 多 Agent 编排 | 在 Agent step 观测模型队列、KV cache 利用率和延迟，再决定模型与推理深度；采用分层受限 MDP 与强化学习 | 与你的缓存状态路由和 Agent 场景相邻；它偏基础设施状态与在线编排，你偏任务完成成本、调用轨迹和质量—成本权衡 |
-| [MTRouter: Cost-Aware Multi-Turn LLM Routing with History-Model Joint Embeddings](https://arxiv.org/abs/2604.23530) | 2026-04 / ACL 2026 | 多轮任务的逐轮模型选择 | 固定成本预算下联合编码交互历史与候选模型，从日志轨迹学习逐轮效用 | 已覆盖历史—候选模型联合表示和学习型多轮路由；其决策单位为 turn，与本文逐次生成前的单 Agent 决策不同 |
+| [MTRouter: Cost-Aware Multi-Turn LLM Routing with History–Model Joint Embeddings](https://aclanthology.org/2026.acl-long.2045/) | 2026-07 / ACL 2026（arXiv 于 2026-04 提交） | 长程 Agent episode；一个 turn 是一次模型调用与动作 | 六模型候选下，以离线 history–model 联合编码估计终局表现；按预算逐调用选择模型 | **最直接先例**：已覆盖任务内逐调用模型路由与终局质量—累计费用目标；共享库 `L0298/v01`（94/S）。缺原生 Effort 联合动作且非代码修复评测。[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/e79a64350034eae53a2f33ed317c4f447651ca3b/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0298_MTRouter_ACL2026.pdf) |
 | [JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs](https://arxiv.org/abs/2610.21412) | 2026-10 / arXiv | Agent Harness 决策委派 | 评测并训练决策模型处理 Agent 运行中的工具选择等决策，并按置信阈值交还 LLM | 已覆盖软件 Agent Harness 内的轻量决策模型协同；研究对象是动作/工具决策，不等同于完整 Model×Native Effort 的模型路由 |
 | [Serving agentic workloads at scale with vLLM x Mooncake](https://vllm.ai/blog/2026-05-06-mooncake-store) | 2026-05 / 工程报告 | 长程 Agent 服务 | 分离 prefill/decode，并利用 Mooncake Store 管理长上下文 KV 状态 | 为你的缓存实验提供系统背景和长程 Agent 场景；没有提出任务级模型选择方法 |
 
@@ -66,6 +66,14 @@
 SheetCopilot 上，在 cheap-turn 比例相近时，使用历史的策略通过率为 28.3%，无历史为 25.0%；112 个 SheetCopilot 案例平均 2.88 个用户轮次，SpreadsheetBench 2 的 221 条工作流平均 4.76 轮。Haiku 相对 Sol 的每任务费用优势在两个不同 benchmark 中分别为 6.8× 和 3.2×，不能将两项差异解释为单一轨迹长度的因果效应。
 
 论文按 Provider prompt-cache 输入计费分析切换成本；指定价格与调用假设下，Sol→Luna/Haiku 降级切换的收支平衡约为 1.25 次后续调用。该价格推导不是跨模型物理 KV 共享证据；附录执行费用表另注明未计路由器调用费。实验为表格 Agent 用户轮次决策，不是软件工程 Agent 每次生成前路由的任务成功率或完整 Episode 费用结果。
+
+## MTRouter ACL 2026 正文证据
+
+论文把一个 turn 定义为一次被选模型调用、解析动作并取得下一观察；因此它是模型调用级决策，不是《Whose turn?》覆盖完整模型/工具循环的用户轮次。其方法在固定 episode 费用预算和步数上限内，根据离线交互轨迹训练 history–model outcome estimator，并按预测终局表现逐 turn 选择六模型之一；错误按严重度与轨迹进度加入训练目标。历史由冻结 Qwen3-Embedding-0.6B 编码，模型侧使用价格、上下文等元数据和可学习残差；模型池覆盖约 20 倍价格跨度，单 episode 上限 `$2`。
+
+ScienceWorld test 的平均分为 53.8±3.2，GPT-5 为 48.4±2.1；整组评测费用为 `$5.7` 与 `$13.9`。HLE test 准确率为 26.0±2.3% 与 25.1±1.6%，整组费用为 `$35.0` 与 `$61.8`。作者还报告 ScienceWorld/HLE OOD 费用分别下降 65.8%/52.3%。结果来自每项三次运行；Table 3 费用是评测集累计值，不是单任务费用或供应商实收。Figures 3–5 显示成功轨迹中切换次数较少、错误后较少立即切换以及任务阶段相关的模型使用；Table 4 移除路由历史后结果下降，但生成模型仍收到完整对话历史。
+
+论文限制包括离线训练、采集成本高、ScienceWorld/HLE 最长 50/30 turns。作者讨论频繁切换可能损失 prompt cache，但没有独立测量缓存命中、切换的真实开销或物理 KV 跨模型复用。该文已明确覆盖长程 Agent 的逐调用模型路由和质量—费用权衡；ModelRouter 的研究边界须落在原生 Effort 联合动作及真实代码任务证据，且不得把本论文结果外推为编码 Agent 实验。
 
 ## 华为论文的本地证据
 

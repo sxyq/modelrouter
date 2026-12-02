@@ -4,7 +4,7 @@
 
 本批新训练Laya ON与Kev OFF/ON均2/2，相对固定Terra High参考费降低15.13%–34.25%，相对固定Luna High增加225.67%–320.35%。Laya ON训练后更省参考费但更慢；Kev ON从1/2升至2/2却更贵，新Kev主组全选Terra Medium。六个有效教师对未增加通过数；原始Laya教师参考费下降7.42%。RQ1整体净收益继续缺完整实收与资源USD；RQ4后续重点为两个验证截止之外的阶段监督及可重复贡献。RQ2精确返回/AA缺项、RQ3真实子任务边界与RQ5跨机制工作负载分别继续，单Agent范围保持。
 
-**2026-12-03 文献边界更新**：[《Whose turn is it?》原文证据](../literature/related-papers.md#whose-turn-is-it-arxiv-v1-正文证据)已合并到相关工作，统一文献编号为 `L0356/v01`、79/A。论文采用用户轮次开始前的零样本二候选选择，并在轮内固定模型；候选对包含同一 Opus 的 high/low effort。SheetCopilot 历史路由通过率为28.3%、无历史为25.0%，SpreadsheetBench 2 的221条工作流平均4.76轮。其1.25次调用收支平衡来自特定 Provider prompt-cache 定价，不是异构模型物理 KV 共享结果；附录模型费用未计路由器调用。该文是历史路由和 effort 配对的直接先例，不等同于本研究单 Agent 每次生成前的 Model×Native Effort 决策。现行 RQ2 仍是固定目标池 K=3；11-08 留存的 K=5/7 仅为历史拟议范围。
+**2026-12-03 文献边界更新**：[《Whose turn?》](../literature/related-papers.md#whose-turn-is-it-arxiv-v1-正文证据)统一编号 `L0356/v01`、79/A，研究用户轮次开始前的零样本二候选选择；[MTRouter](../literature/related-papers.md#mtrouter-acl-2026-正文证据)统一编号 `L0298/v01`、94/S，把一个 turn 定义为一次模型调用，在 episode 预算内逐调用选择模型。二者已覆盖用户轮次级路由、模型调用级路由、历史条件和质量—费用目标；MTRouter 的核心结果来自 ScienceWorld/HLE，成本为指定 OpenRouter 价格下的整组评测费用。二者都不含本研究的 Provider 原生 Effort 联合动作，也不能替代 Harbor 编码任务证据。现行 RQ2 仍是固定目标池 K=3；11-08 留存的 K=5/7 仅为历史拟议范围。
 
 **2026-11-11正式RQ1**：[Terminal-Bench 2.0完整批次](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)的89题×17策略×seed42全部结束，614位置有官方评分、899缺评分；固定四并发、Router两并发，原Harbor/Verifier、4096输出、AA v7与原GPU锁。事前确定的两原始实体和11-08各17更新GLM研究代表保持。同题且费用齐全的13/19题中，固定Terra High通过10/14题、训练Kev OFF/ON通过7/11题，后者参考费均更高。完整现金净收益仍缺供应商实收与资源单价。原4条H截断保存输入已沿唯一Serializer完成原生编码，丢失Token为0；该收尾编码尚无新训练及完整Episode。后续补多任务合法联合监督、单Agent阶段/子任务边界/粒度、T/M/H消融和独立工作负载，不以本批结果挑权重。
 
