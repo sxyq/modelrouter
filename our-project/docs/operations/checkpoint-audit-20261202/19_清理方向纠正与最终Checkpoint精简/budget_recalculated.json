@@ -1,0 +1,56 @@
+{
+ "voided": "原 S2/S3/S4 中所有涉及 ai-serving/models 的条目（Krea-2 33.4、TripoSG 7.4、MiniMax 备选变体 123.2）全部作废",
+ "blocks": {
+  "A_checkpoint_prune": {
+   "gib": 21.3,
+   "entities_dropped": 32,
+   "note": "43 -> 11 个实体，含 KEEP 实体内的重复副本"
+  },
+  "B_system_cleanup": {
+   "gib": 52.58,
+   "items": {
+    "trash": 1.2,
+    "cache": 7.0,
+    "serving_tmp": 4.1,
+    "verifier_cache": 31.4,
+    "idle_envs": 8.88
+   },
+   "note": "不含 ai-serving 模型"
+  },
+  "C_docker_vm": {
+   "gib": 111.3,
+   "note": "VM 内释放；宿主需停机 shrink"
+  },
+  "D_research_archive_then_drop": {
+   "gib": 69.6,
+   "items": {
+    "benchmark": 46.3,
+    "public_data": 23.3
+   },
+   "note": "必须先完成归档"
+  }
+ },
+ "tiers": {
+  "S1": {
+   "gib": 33.6,
+   "scope": "checkpoint 精简 + 回收站/缓存/临时"
+  },
+  "S2": {
+   "gib": 73.88,
+   "scope": "S1 + verifier 缓存 + 闲置环境"
+  },
+  "S3": {
+   "gib": 143.48,
+   "scope": "S2 + 归档后清 benchmark/公开数据"
+  },
+  "S4": {
+   "gib": 254.78,
+   "scope": "S3 + Docker VM shrink（需停机）"
+  }
+ },
+ "context": {
+  "home_gib": 701.71,
+  "ai_serving_models_gib": 269.3,
+  "frozen": true
+ }
+}

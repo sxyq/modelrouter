@@ -1,10 +1,10 @@
 model_id,gib,retention_class,action,reason
-MiniMax-H3,198.95,PARTIAL_KEEP,KEEP_DEFAULT_VARIANT_DROP_ALTERNATES,video 服务（默认 ref2va 变体）
-Krea-2,33.42,REBUILDABLE_DROP,DROP_AFTER_CONFIRM,未被任何 services/configs 引用
-Drama3,22.35,KEEP,KEEP,drama3-studio 服务
-TripoSG,7.4,REBUILDABLE_DROP,DROP_AFTER_CONFIRM,仅 runtime 代码，无服务进程
-Breeze-TTS-2,7.16,KEEP,KEEP,video/drama3 UI 引用
-Qwen-Image-2.1-LoRAs,0.06,KEEP,KEEP,image 服务 LoRA
+MiniMax-H3,198.95,ABSOLUTE_PROTECTED,FORBIDDEN_TO_DELETE,2026-12-03 方向纠正：ai-serving 全量冻结（见 19 号目录）
+Krea-2,33.42,ABSOLUTE_PROTECTED,FORBIDDEN_TO_DELETE,2026-12-03 方向纠正：ai-serving 全量冻结（见 19 号目录）
+Drama3,22.35,ABSOLUTE_PROTECTED,FORBIDDEN_TO_DELETE,2026-12-03 方向纠正：ai-serving 全量冻结（见 19 号目录）
+TripoSG,7.4,ABSOLUTE_PROTECTED,FORBIDDEN_TO_DELETE,2026-12-03 方向纠正：ai-serving 全量冻结（见 19 号目录）
+Breeze-TTS-2,7.16,ABSOLUTE_PROTECTED,FORBIDDEN_TO_DELETE,2026-12-03 方向纠正：ai-serving 全量冻结（见 19 号目录）
+Qwen-Image-2.1-LoRAs,0.06,ABSOLUTE_PROTECTED,FORBIDDEN_TO_DELETE,2026-12-03 方向纠正：ai-serving 全量冻结（见 19 号目录）
 laya-421m,0.79,KEEP,KEEP,Serving Laya 基座 + 所有 Laya 训练
 kev-4b-adapter,0.15,KEEP,KEEP,Serving Kev 基座 Adapter
 qwen3.5-4b-base,8.7,KEEP,KEEP,Kev 共享基座（mmap 打开）

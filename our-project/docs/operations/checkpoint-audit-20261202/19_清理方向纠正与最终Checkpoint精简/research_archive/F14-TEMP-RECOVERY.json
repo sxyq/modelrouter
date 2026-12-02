@@ -1,0 +1,67 @@
+{
+ "checkpoint_id": "F14-TEMP-RECOVERY",
+ "decision": "DROP",
+ "project_relative_path": "runs/MR-FULL-GRADED-P0-DATA-REPAIR-20261012/F14/failed_attempt_0001/checkpoints/_temp_recovery",
+ "run_id": "F14",
+ "protocol_version": "MR-FULL-GRADED-P0-DATA-REPAIR-v1",
+ "base_model": "models/laya-421m",
+ "seed": 42,
+ "status": "failed",
+ "layers": [
+  "L1",
+  "L2",
+  "L3",
+  "L4"
+ ],
+ "supervision_classes": [
+  "S1",
+  "S2",
+  "S3"
+ ],
+ "total_eligible_items": 3436908,
+ "config": {
+  "micro_batch": 8,
+  "grad_accum": 8,
+  "encoder_lr": 2.5e-05,
+  "head_lr": 0.0001,
+  "weight_decay": 0.01,
+  "loss": "soft-ce",
+  "freeze_encoder": false
+ },
+ "rl_agent_config_training": null,
+ "history_entry": null,
+ "epoch_metrics_present": true,
+ "recovery_state_present": true,
+ "weights_sha256": "dc3e483904e4d83964ae6139f19cf3ed45ef570d22221c6a6432208b16ecef6c",
+ "weight_file_inventory": "model.safetensors|optim_state.pt",
+ "logical_size_bytes": 4211022153,
+ "file_count": 7,
+ "validation_metrics": {
+  "S1": {
+   "loss": NaN,
+   "accuracy": 0.4742,
+   "ece": 0.0,
+   "brier": NaN
+  },
+  "S2": {
+   "loss": NaN,
+   "accuracy": 0.5519,
+   "ece": 0.0,
+   "brier": NaN
+  },
+  "S3": {
+   "loss": NaN,
+   "accuracy": 0.2495,
+   "ece": 0.0,
+   "brier": NaN
+  },
+  "all": {
+   "loss": NaN,
+   "accuracy": 0.2895,
+   "ece": 0.0,
+   "brier": NaN
+  },
+  "S1_by_source": {},
+  "S3_by_source_target": {}
+ }
+}
