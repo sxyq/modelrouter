@@ -9,4 +9,4 @@ B4,compress,benchmark 3 个历史批次 .private -> tar.zst,24.97,1.35,25.12,DON
 B5,compress,清洗/原始 jsonl csv pkl（16 个文件）,9.0,0.35,15.06,DONE,含 ROUTE-001 解压目录 6.51 GiB 删除（tar.gz 校验后保留）；parquet/.gz 跳过
 B6,delete,verifier-dependencies/cache（uv 缓存）,31.05,0,14.1,DONE,apt/python/bin 保留；缓存与 venv 硬链接共享，实际释放以 df 为准
 B7,skip,Docker VM 回收,196.8,196.8,0,SKIPPED,benchmark 仍在运行（2 容器 Up 43+ 分钟），不满足空闲条件
-SUM,,B2-B6,,,68.29,,df 链条核验；不含 B1 的 20.755
+SUM,,B2-B6,,,71.46,,df 链条核验；B1-B6 合计 92.21 GiB

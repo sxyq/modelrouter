@@ -196,7 +196,7 @@ MAAD 4.61 / ArchBench-Diagram 4.52 / R2ABench 3.21 / 整理 2.12 GiB。2026-12 �
 | B6 Verifier | uv 缓存 cache/ 删除 | 14.10 GiB | 完成 |
 | B7 Docker | — | 0 | **跳过**：benchmark 运行中（2 容器） |
 
-**B1–B6 合计释放 88.51 GiB（df 链条核验）。**
+**B1–B6 合计释放 92.21 GiB（df 链条核验）；根分区净减 79.62 GiB，差额约 12.6 GiB 为运行中 benchmark 的正常写入。**
 
 ### 事故与修复（必须记录）
 
