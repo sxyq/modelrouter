@@ -1,6 +1,6 @@
 # Terminal-Bench 2.0 · Joint selection paired continuation
 
-官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：b194ba214ee8f0a014e6802db6243ff0e46f163e。
+官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：d939fe096676335357b74fa64b529933a9ebb0f1。
 
 **Single-Agent；Luna/GLM-5.3-Flash/Terra；Model×Native Effort；完整T/M/H；AA精确档位能力；缓存连续性；Luna教师；Laya/Kev原始与最终训练版；A6000原Harbor；完整任务质量—总成本净收益。**
 
@@ -133,7 +133,7 @@ Provider报告输出超过请求额度58次；其中4个额度终止位置单列
 | fixed_vs_router | glm_low → laya_trained_on_model_only_high | 38 | 25/21 | 11 | 10/8 | 0.08823407 / 0.04314608 |
 | fixed_vs_router | glm_low → laya_trained_on_model_only_max | 42 | 23/23 | 8 | 8/6 | 0.06277511 / 0.13119777 |
 | fixed_vs_router | glm_low → kev_original_off_model_only_low | 49 | 29/12 | 18 | 16/7 | 0.19943043 / 0.09734545 |
-| fixed_vs_router | glm_low → kev_original_off_model_only_high | 48 | 29/24 | 18 | 16/14 | 0.18398479 / 0.13679858 |
+| fixed_vs_router | glm_low → kev_original_off_model_only_high | 49 | 30/25 | 18 | 16/14 | 0.18398479 / 0.13679858 |
 | fixed_vs_router | glm_low → kev_original_off_model_only_max | 40 | 28/23 | 13 | 12/9 | 0.14197535 / 0.13016612 |
 | fixed_vs_router | glm_low → kev_original_on_model_only_low | 50 | 31/14 | 15 | 14/9 | 0.15455554 / 0.04115970 |
 | fixed_vs_router | glm_low → kev_original_on_model_only_high | 53 | 33/30 | 12 | 11/9 | 0.11412703 / 0.07390806 |
@@ -165,7 +165,7 @@ Provider报告输出超过请求额度58次；其中4个额度终止位置单列
 | fixed_vs_router | luna_high → laya_trained_on_model_only_high | 42 | 24/23 | 2 | 2/2 | 0.00297224 / 0.00377197 |
 | fixed_vs_router | luna_high → laya_trained_on_model_only_max | 44 | 27/24 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_high → kev_original_off_model_only_low | 55 | 27/13 | 2 | 2/2 | 0.00378666 / 0.00538690 |
-| fixed_vs_router | luna_high → kev_original_off_model_only_high | 54 | 27/26 | 3 | 3/3 | 0.00565940 / 0.00857048 |
+| fixed_vs_router | luna_high → kev_original_off_model_only_high | 55 | 27/27 | 3 | 3/3 | 0.00565940 / 0.00857048 |
 | fixed_vs_router | luna_high → kev_original_off_model_only_max | 42 | 23/24 | 1 | 1/1 | 0.00187274 / 0.00180800 |
 | fixed_vs_router | luna_high → kev_original_on_model_only_low | 55 | 27/15 | 1 | 1/1 | 0.00187274 / 0.00171380 |
 | fixed_vs_router | luna_high → kev_original_on_model_only_high | 57 | 27/31 | 1 | 1/1 | 0.00187274 / 0.00348850 |
@@ -197,7 +197,7 @@ Provider报告输出超过请求额度58次；其中4个额度终止位置单列
 | fixed_vs_router | terra_high → laya_trained_on_model_only_high | 42 | 31/23 | 11 | 10/8 | 0.76604340 / 0.04221460 |
 | fixed_vs_router | terra_high → laya_trained_on_model_only_max | 44 | 33/24 | 8 | 7/6 | 1.09001120 / 0.16772572 |
 | fixed_vs_router | terra_high → kev_original_off_model_only_low | 55 | 39/13 | 17 | 14/6 | 1.80001040 / 0.09438181 |
-| fixed_vs_router | terra_high → kev_original_off_model_only_high | 54 | 38/26 | 17 | 14/13 | 1.79134080 / 0.14534996 |
+| fixed_vs_router | terra_high → kev_original_off_model_only_high | 55 | 39/27 | 17 | 14/13 | 1.79134080 / 0.14534996 |
 | fixed_vs_router | terra_high → kev_original_off_model_only_max | 42 | 32/24 | 11 | 10/7 | 1.41500920 / 0.13488274 |
 | fixed_vs_router | terra_high → kev_original_on_model_only_low | 55 | 41/15 | 14 | 12/7 | 1.67018820 / 0.04644650 |
 | fixed_vs_router | terra_high → kev_original_on_model_only_high | 57 | 41/31 | 11 | 9/8 | 1.35389240 / 0.13928944 |
