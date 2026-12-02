@@ -1,6 +1,6 @@
 # 直接相关论文证据表
 
-本表只收录当前课题最直接的 19 篇工作。每条证据来自本地 PDF 的正文首页、引言或方法页；论文 PDF 位于同目录下的 `../pdfs/`。表中的“差异判断”是基于正文内容的研究定位，不等同于论文作者的原话。
+本表只收录当前课题最直接的 20 篇工作。每条证据来自论文正文；标注共享库的条目通过稳定文献编号定位，其余本地材料位于同目录下的 `../pdfs/`。表中的“差异判断”是基于正文内容的研究定位，不等同于论文作者的原话。
 
 | 编号 | 论文 | 正文证据（页码） | 已覆盖的能力 | 我们仍可能研究的差异 | 本地 PDF |
 |---:|---|---|---|---|---|
@@ -23,6 +23,7 @@
 | 17 | Dynamic Model Routing and Cascading for Efficient LLM Inference: A Survey | p.3 提出按决策时点、路由对象和反馈组织动态路由设计空间 | 路由与级联的统一术语和分类 | 为 Agent 整轨迹资源预测补充专门测量协议 | [PDF](../pdfs/17_Dynamic_Model_Routing_and_Cascading_A_Survey.pdf) |
 | 18 | RouteGuard: Certifying Routing Gain in LLM Multi-Agent Systems When Complementarity Is Not Enough | p.3 定义 router、advisor correctness 和 routing gain，并给出有限样本认证框架 | 路由收益评估；任务聚类与采样敏感性 | 将认证指标扩展到成本、成功率和整任务费用 | [PDF](../pdfs/18_RouteGuard_Certifying_Routing_Gain_in_LLM_Multi-Agent_Systems_When_Complementarity_Is_Not_Enough.pdf) |
 | 19 | Task- and Session-Level Model Routing: A Common-Interface Hybrid Evaluation of Four Open-Source Routers Across Four Benchmarks | p.2 要求统一接口、跨领域基准和多指标；p.3 报告按内容匹配的路由器未必超过固定层级 | 统一评测、固定层级和内容盲分配对照 | 将同样的 share-matched 对照用于任务成本路由，避免把层级比例差异误认成路由收益 | [PDF](../pdfs/19_Task-_and_Session-Level_Model_Routing_A_Common-Interface_Hybrid_Evaluation_of_Four_Open-Source_Routers_Across_Four_Bench.pdf) |
+| 20 | Agent-as-a-Router: Agentic Model Routing for Coding Tasks | pp.4–6: 每个已完成任务的验证反馈写入记忆供后续任务选模；pp.9–11、27–28: C-A-F、ID/OOD 路由结果与限制 | 编码任务流中的模型路由、执行反馈、记忆和累计 regret | 与跨任务反馈直接相关；不是同一任务内逐调用路由，也不包含原生 Effort；OOD 费用为参考估算 | [共享库 L0354/v01（91/S）PDF](https://github.com/sxyq/Project-Code-Generation/blob/7ea39b7e6867b3181c475b157fba34597acf1520/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0354_Agent-as-a-Router_arxiv-v3.pdf)；[arXiv v3](https://arxiv.org/abs/2606.22902v3) |
 
 ## 证据边界
 

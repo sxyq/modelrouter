@@ -6,10 +6,11 @@
 
 | 论文 | 时间 / 来源 | 研究对象 | 核心做法 | 与你的方案的关系 |
 |---|---|---|---|---|
+| [Agent-as-a-Router: Agentic Model Routing for Coding Tasks](https://arxiv.org/abs/2606.22902v3) | 2026-06 / arXiv v3 | 编码任务流中的模型选择 | C-A-F 将已验证的任务反馈写入记忆，供后续到达任务选择模型；ACRouter 组合微调策略、验证器与向量近邻记忆 | **直接先例**：在编码 Agent 场景研究任务流反馈与模型路由；其 action 是每个到达任务选一个模型，不是同一任务内部逐次模型调用，也不含 Native Effort 联合动作。代码路由结果与本研究 Harbor 完整任务结果分开；正文证据及数据口径见下节。共享库 `L0354/v01`（91/S；[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/7ea39b7e6867b3181c475b157fba34597acf1520/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0354_Agent-as-a-Router_arxiv-v3.pdf)）。 |
 | [Whose turn is it? Context-guided model routing for stateful agents](https://arxiv.org/abs/2610.19292) | 2026-10 / arXiv v1 | 状态化表格 Agent；在用户轮次开始前从二候选中选择整轮模型 | 零样本比较有/无历史、升级/降级与固定模型；候选对覆盖模型规模、Provider 和同模型 Opus high/low effort | **直接先例**：已验证用户轮次级历史路由，并含同模型不同 effort 对照；不能据此主张历史状态或原生 effort 配对是首次涉及，也不能外推为 Harbor 代码 Agent 的逐生成路由结果。正文证据、成本口径与边界见下节。共享库 `L0356/v01`（79/A）：[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/d06a8835cfa8db1b78219af3aaee4e21fdc298db/论文与汇报/参考文献/PDF/A_高贡献/阶段三路由/L0356_WhoseTurn_arxiv-v1.pdf)；原文 [arXiv v1 PDF](https://arxiv.org/pdf/2610.19292v1)。 |
 | [Unified AI Gateway: A Framework for Joint Model Routing and KV Cache Management](https://arxiv.org/abs/2609.06940) | 2026-09 / arXiv | 端—边—云 AI Gateway | 请求级联合选择模型、执行位置和 KV 缓存动作；覆盖直接复用、跨模型映射、传输、压缩、边缘 prefill 和重新 prefill；用解析仿真评估 TTFT 与输入成本 | 最接近的系统框架。它把缓存状态和模型选择放在一起，但目标是延迟/输入成本/资源约束下的系统联合决策；没有建立“预计完成轨迹数 × 单次成本 × 成功概率”的任务级路由，也没有验证在线模型路由器 |
 | [InfraMind: Infrastructure-Aware Multi-Agent Orchestration](https://arxiv.org/abs/2606.11440) | 2026-06 / arXiv | 多 Agent 编排 | 在 Agent step 观测模型队列、KV cache 利用率和延迟，再决定模型与推理深度；采用分层受限 MDP 与强化学习 | 与你的缓存状态路由和 Agent 场景相邻；它偏基础设施状态与在线编排，你偏任务完成成本、调用轨迹和质量—成本权衡 |
-| [MTRouter: Cost-Aware Multi-Turn LLM Routing with History–Model Joint Embeddings](https://aclanthology.org/2026.acl-long.2045/) | 2026-07 / ACL 2026（arXiv 于 2026-04 提交） | 长程 Agent episode；一个 turn 是一次模型调用与动作 | 六模型候选下，以离线 history–model 联合编码估计终局表现；按预算逐调用选择模型 | **最直接先例**：已覆盖任务内逐调用模型路由与终局质量—累计费用目标；共享库 `L0298/v01`（94/S）。缺原生 Effort 联合动作且非代码修复评测。[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/e79a64350034eae53a2f33ed317c4f447651ca3b/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0298_MTRouter_ACL2026.pdf) |
+| [MTRouter: Cost-Aware Multi-Turn LLM Routing with History–Model Joint Embeddings](https://aclanthology.org/2026.acl-long.2045/) | 2026-07 / ACL 2026（arXiv 于 2026-04 提交） | 长程 Agent episode；一个 turn 是一次模型调用与动作 | 六模型候选下，以离线 history–model 联合编码估计终局表现；按预算逐调用选择模型 | **模型调用级直接先例**：已覆盖任务内逐调用模型路由与终局质量—累计费用目标；共享库 `L0298/v01`（94/S）。缺原生 Effort 联合动作且非代码修复评测。[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/e79a64350034eae53a2f33ed317c4f447651ca3b/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0298_MTRouter_ACL2026.pdf) |
 | [JevAgentHarness: Benchmarking, Deploying and Training Decision Models That Share Control with LLMs](https://arxiv.org/abs/2610.21412) | 2026-10 / arXiv | Agent Harness 决策委派 | 评测并训练决策模型处理 Agent 运行中的工具选择等决策，并按置信阈值交还 LLM | 已覆盖软件 Agent Harness 内的轻量决策模型协同；研究对象是动作/工具决策，不等同于完整 Model×Native Effort 的模型路由 |
 | [Serving agentic workloads at scale with vLLM x Mooncake](https://vllm.ai/blog/2026-05-06-mooncake-store) | 2026-05 / 工程报告 | 长程 Agent 服务 | 分离 prefill/decode，并利用 Mooncake Store 管理长上下文 KV 状态 | 为你的缓存实验提供系统背景和长程 Agent 场景；没有提出任务级模型选择方法 |
 
@@ -74,6 +75,14 @@ SheetCopilot 上，在 cheap-turn 比例相近时，使用历史的策略通过�
 ScienceWorld test 的平均分为 53.8±3.2，GPT-5 为 48.4±2.1；整组评测费用为 `$5.7` 与 `$13.9`。HLE test 准确率为 26.0±2.3% 与 25.1±1.6%，整组费用为 `$35.0` 与 `$61.8`。作者还报告 ScienceWorld/HLE OOD 费用分别下降 65.8%/52.3%。结果来自每项三次运行；Table 3 费用是评测集累计值，不是单任务费用或供应商实收。Figures 3–5 显示成功轨迹中切换次数较少、错误后较少立即切换以及任务阶段相关的模型使用；Table 4 移除路由历史后结果下降，但生成模型仍收到完整对话历史。
 
 论文限制包括离线训练、采集成本高、ScienceWorld/HLE 最长 50/30 turns。作者讨论频繁切换可能损失 prompt cache，但没有独立测量缓存命中、切换的真实开销或物理 KV 跨模型复用。该文已明确覆盖长程 Agent 的逐调用模型路由和质量—费用权衡；ModelRouter 的研究边界须落在原生 Effort 联合动作及真实代码任务证据，且不得把本论文结果外推为编码 Agent 实验。
+
+## Agent-as-a-Router arXiv v3 正文证据
+
+论文的 C-A-F 在连续到达的任务之间累积“所选模型—验证结果—参考费用”；下一任务能看到之前已完成任务的结果。ACRouter 的 Orchestrator 结合微调 Qwen3.5-0.8B、DimensionBest 先验和 top-10 kNN，Verifier 汇总 AST、沙箱、题内测试及规则信号，Memory 以任务向量检索并限制 FIFO 20K 项（pp.4–6、15–16；Figures 1–2）。这与 MTRouter 的同一 Agent episode 内逐次 model call 选择、以及 WhoseTurn 的整用户轮次选择属于不同决策单位。
+
+CodeRouterBench 报告 9 个单轮编码维度和 176 个 OOD Agent 编程任务；ID 由 7,080 个 probing 和 2,919 个 held-out task 组成，OOD 使用 Docker、mini-swe-agent 与 SWE-bench harness，限制 40 步（pp.7–9、17；Figure 3）。报告中总量 10,111 与分组和 10,175 不一致。Table 3 的 ACRouter ID 结果为 49.98%/205.5 regret/3.79 Perf/$，OOD 为 62.50%/17.0/1.18；附录同时报告同一 OOD 集上的 GPT-5.4 更新单模型 75% resolved（pp.9–11、27–28；Figures 5–6、Tables 3、13–14）。
+
+成本按公开 API 单价与 token 使用量估算；自托管路由器按 H100 吞吐折算。作者说明 Provider cache hit 未观测、成本仅作相对参考，OOD 限 40 步（pp.11、18–19）。论文与代码均列为直接相关研究，但报告的任务流结果不能当成本项目同任务内每次请求的 Model×Native Effort 评测。统一题录和原文证据见共享库 `L0354/v01`（91/S；[arXiv v3](https://arxiv.org/abs/2606.22902v3)）。
 
 ## 华为论文的本地证据
 

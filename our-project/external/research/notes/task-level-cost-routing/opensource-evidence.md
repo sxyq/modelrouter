@@ -1,9 +1,10 @@
 # 开源实现证据
 
-以下判断来自已拉取的 Git 仓库、许可证文件、README 和入口代码。许可证是代码仓库的证据，不代表论文数据、模型权重或供应商服务可以按同一条件使用。
+以下判断区分已拉取的 Git 仓库与官方页面证据。许可证是代码仓库的证据，不代表论文数据、模型权重或供应商服务可以按同一条件使用。
 
 | 项目 | 官方仓库 | 许可证证据 | 入口与可复用代码 | 当前判断 |
 |---|---|---|---|---|
+| Agent-as-a-Router / ACRouter | [LanceZPF/agent-as-a-router](https://github.com/LanceZPF/agent-as-a-router) | [`pyproject.toml`](https://github.com/LanceZPF/agent-as-a-router/blob/main/pyproject.toml) 声明 MIT；commit 未取得 | README 列出 `scripts/run_id.py`、`scripts/run_acrouter_ood176.py`、`scripts/run_baselines_ood176.py` 和 CodeRouterBench 数据 | 官方索引快照显示 OOD176 离线重放；其 README 示例结果与 arXiv v3 不同。本地未发现 ACRouter 实现或适配，不记为复现结果 |
 | MTRouter | [ZhangYiqun018/MTRouter](https://github.com/ZhangYiqun018/MTRouter) | [`LICENSE.md`](https://github.com/ZhangYiqun018/MTRouter/blob/main/LICENSE.md)，MIT | `scripts/train_q_function.py`、`scripts/train_per_model_xgboost.py`、`scripts/collect_data.py`、`tests/` | 最适合拿来做 Agent 采集和预测器对照；逐 turn 选择需要改成 admission 模式 |
 | BEST-Route / HybridLLM | [microsoft/best-route-llm](https://github.com/microsoft/best-route-llm) | [`LICENSE.md`](https://github.com/microsoft/best-route-llm/blob/main/LICENSE.md)，MIT | `train_router.py`、`hybrid_llm/` | 可复用模型与 test-time compute 联合选择；任务轨迹字段需要自行增加 |
 | TwinRouterBench | [CommonstackAI/TwinRouterBench](https://github.com/CommonstackAI/TwinRouterBench) | [`LICENSE`](https://github.com/CommonstackAI/TwinRouterBench/blob/main/LICENSE)，Apache-2.0 | `swerouter/router.py`、`swerouter/usage.py`、`swerouter/trace_cost_audit.py`、`main/pricing.py` | 最适合复用费用、缓存和动态评测接口 |
@@ -18,4 +19,5 @@
 - CASTER PDF 没有找到随论文给出的可确认代码仓库，因此不能把 CASTER 声称为可复用实现。
 - `inphotoo/earlyeval` 的当前 README 题目是 RouterBench，内容与 EarlyEval 论文不一致；本地没有把它列为 EarlyEval 的官方代码。
 - Route-to-Reason 的 README 提供了代码仓库，但本轮没有发现许可证文件，因此商用整合前需要单独确认许可。
+- Agent-as-a-Router 的 GitHub 搜索索引可读到 `README.md` 与 `pyproject.toml`，但本轮 GitHub API 返回 404，未取得远端 commit；本地 `git ls-remote` 也因当前认证配置未连通。索引中的 README 示例 ID 指标为 `50.14/202.0/$22.31`、OOD 为 `73.30/15.9/$86.72`，与 arXiv v3 表 3/13 的 `49.98/205.5/$13.21`、`62.50/17.0/$52.97` 不同；两者版本对应关系未知，本文数字仅以 arXiv v3 为准。
 - 论文 PDF 与代码仓库的版本日期可能不同；复现实验要记录 commit、模型版本、价格版本和运行配置。
