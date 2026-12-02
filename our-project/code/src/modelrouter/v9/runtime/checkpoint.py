@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import fcntl
+import os
 import re
 import select
 import socket
@@ -15,17 +16,19 @@ from contextlib import nullcontext
 from uuid import uuid4
 
 from modelrouter.agent.router_clients import RouterDecision
+from modelrouter.benchmark.iterations import event
 from modelrouter.serving.schemas import LegalAction, PreDecisionState, route_questions
 
 
 class CheckpointRouterClient:
-    def __init__(self, config):
+    def __init__(self, config, record_dir):
         self.checkpoint = config["router_checkpoint"]
+        self.record_dir = str(record_dir)
         self.family = self.checkpoint.get("family", "laya")
         self.timeout = config.get("router_timeout_sec", 20.0)
         self.process = None
 
-    def route(self, *, pre_decision_state, legal_actions, **_):
+    def route(self, *, pre_decision_state, legal_actions, episode_id, decision_id, **_):
         limits = [value for value in (self.timeout, pre_decision_state.get("time_remaining_sec"))
                   if value is not None]
         timeout = min(limits) if limits else None
@@ -35,6 +38,8 @@ class CheckpointRouterClient:
                    for action in map(LegalAction.model_validate, legal_actions)}
         target = "route_decision"
         payload = {
+            "episode_id": episode_id, "decision_id": decision_id,
+            "record_dir": self.record_dir,
             "checkpoint_path": self.checkpoint["path"],
             "device": self.checkpoint.get("device", "cpu"),
             "router_family": self.family,
@@ -123,11 +128,16 @@ def load_adapter(payload, adapters):
 
 
 def answer(payload, adapters):
-    import os
     import resource
     import torch
+    record_dir = Path(payload["record_dir"])
+    identity = {"episode_id": payload["episode_id"], "decision_id": payload["decision_id"],
+                "worker_pid": os.getpid()}
     cpu_started = resource.getrusage(resource.RUSAGE_SELF)
+    event(record_dir, "ROUTER_NATIVE_ADAPTER_START", **identity)
     adapter, initialization_ms, reused = load_adapter(payload, adapters)
+    event(record_dir, "ROUTER_NATIVE_ADAPTER_END", initialization_ms=initialization_ms,
+          process_reused=reused, **identity)
     checkpoint = Path(payload["checkpoint_path"]).resolve()
     device = payload.get("device", "cpu")
     gpu_wait_ms, transfer_ms, gpu_oom_retries = 0.0, 0.0, 0
@@ -140,12 +150,19 @@ def answer(payload, adapters):
         while True:
             if device == "cuda":
                 before = time.perf_counter()
+                event(record_dir, "ROUTER_GPU_WAIT_START", required_bytes=required_bytes, **identity)
+                lock_recorded = False
                 while True:
                     if payload.get("deadline") is not None and time.monotonic() >= payload["deadline"]:
                         raise TimeoutError("Original task Router deadline reached while waiting for shared GPU")
                     try:
                         fcntl.flock(lock_file, fcntl.LOCK_SH | fcntl.LOCK_NB)
-                        if torch.cuda.mem_get_info()[0] >= required_bytes:
+                        free_bytes = torch.cuda.mem_get_info()[0]
+                        if not lock_recorded:
+                            event(record_dir, "ROUTER_GPU_LOCK_ACQUIRED", free_bytes=free_bytes,
+                                  required_bytes=required_bytes, **identity)
+                            lock_recorded = True
+                        if free_bytes >= required_bytes:
                             break
                         fcntl.flock(lock_file, fcntl.LOCK_UN)
                     except BlockingIOError:
@@ -155,6 +172,7 @@ def answer(payload, adapters):
             try:
                 if device == "cuda":
                     before = time.perf_counter()
+                    event(record_dir, "ROUTER_NATIVE_TRANSFER_START", target_device="cuda", **identity)
                     if payload["router_family"] == "kev":
                         adapter.model.to("cuda")
                         adapter.model.device = "cuda"
@@ -166,8 +184,11 @@ def answer(payload, adapters):
                         adapter.agent.dtype = _cuda_amp_dtype(adapter.agent.cfg.get("amp_dtype", "fp16"))
                         adapter.agent.amp_enabled = True
                     transfer_ms += (time.perf_counter() - before) * 1000
+                    event(record_dir, "ROUTER_NATIVE_TRANSFER_END", target_device="cuda", **identity)
+                event(record_dir, "ROUTER_NATIVE_FORWARD_START", **identity)
                 with torch.inference_mode():
                     answers, latency, usage = adapter.system_one(payload["state"], payload["questions"])
+                event(record_dir, "ROUTER_NATIVE_FORWARD_END", inference_latency_ms=latency, **identity)
                 break
             except torch.cuda.OutOfMemoryError as exc:
                 allocation = re.search(r"Tried to allocate ([\d.]+) ([KMG]iB)", str(exc))
@@ -183,6 +204,7 @@ def answer(payload, adapters):
             finally:
                 if device == "cuda":
                     before = time.perf_counter()
+                    event(record_dir, "ROUTER_NATIVE_TRANSFER_START", target_device="cpu", **identity)
                     if payload["router_family"] == "kev":
                         adapter.model.to("cpu")
                         adapter.model.device = "cpu"
@@ -195,6 +217,7 @@ def answer(payload, adapters):
                     torch.cuda.empty_cache()
                     fcntl.flock(lock_file, fcntl.LOCK_UN)
                     transfer_ms += (time.perf_counter() - before) * 1000
+                    event(record_dir, "ROUTER_NATIVE_TRANSFER_END", target_device="cpu", **identity)
     cpu_end = resource.getrusage(resource.RUSAGE_SELF)
     return {"answers": answers, "decision_latency_ms": latency, "usage": usage,
             "initialization_latency_ms": initialization_ms, "process_reused": reused,
@@ -225,6 +248,9 @@ def main():
             def handle(self):
                 payload = json.loads(self.rfile.readline())
                 try:
+                    event(Path(payload["record_dir"]), "ROUTER_NATIVE_REQUEST_RECEIVED",
+                          episode_id=payload["episode_id"], decision_id=payload["decision_id"],
+                          worker_pid=os.getpid())
                     if payload.get("deadline") is not None and time.monotonic() >= payload["deadline"]:
                         raise TimeoutError("Original task Router deadline reached in request queue")
                     response = answer(payload, adapters)

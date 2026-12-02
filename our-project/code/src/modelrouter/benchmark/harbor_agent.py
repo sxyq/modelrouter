@@ -200,7 +200,7 @@ class PolicyModel(LitellmModel):
                 "router_timeout_sec", 60.0 if self.policy.client.router_family == "kev" else 20.0)
             if v9_config.get("router_checkpoint"):
                 from modelrouter.v9.runtime.checkpoint import CheckpointRouterClient
-                self.policy.client = CheckpointRouterClient(v9_config)
+                self.policy.client = CheckpointRouterClient(v9_config, self.record_dir)
         self.teacher_metrics = self.v9_hook.teacher_metrics
         self.action_validation = {action["action_id"]: "REAL_API_NOT_OBSERVED" for action in self.actions}
 
