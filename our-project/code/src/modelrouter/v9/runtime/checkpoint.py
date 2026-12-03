@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import fcntl
 import os
 import re
 import select
@@ -12,7 +11,6 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from contextlib import nullcontext
 from uuid import uuid4
 
 from modelrouter.agent.router_clients import RouterDecision
@@ -49,8 +47,6 @@ class CheckpointRouterClient:
             "questions": route_questions([LegalAction.model_validate(a) for a in actions.values()]),
             "deadline": time.monotonic() + timeout if timeout is not None else None,
         }
-        if payload["device"] == "cuda":
-            payload["gpu_lock_path"] = self.checkpoint["gpu_lock_path"]
         started = time.perf_counter()
         if self.checkpoint.get("socket_path"):
             with socket.socket(socket.AF_UNIX) as connection:
@@ -141,83 +137,72 @@ def answer(payload, adapters):
     checkpoint = Path(payload["checkpoint_path"]).resolve()
     device = payload.get("device", "cpu")
     gpu_wait_ms, transfer_ms, gpu_oom_retries = 0.0, 0.0, 0
-    lock = open(payload["gpu_lock_path"], "a") if device == "cuda" else nullcontext()
-    with lock as lock_file:
+    if device == "cuda":
+        model = adapter.model if payload["router_family"] == "kev" else adapter.agent.model
+        required_bytes = sum(t.numel() * t.element_size()
+                             for t in (*model.parameters(), *model.buffers()))
+    while True:
         if device == "cuda":
-            model = adapter.model if payload["router_family"] == "kev" else adapter.agent.model
-            required_bytes = sum(t.numel() * t.element_size()
-                                 for t in (*model.parameters(), *model.buffers()))
-        while True:
+            before = time.perf_counter()
+            event(record_dir, "ROUTER_GPU_WAIT_START", required_bytes=required_bytes, **identity)
+            while True:
+                if payload.get("deadline") is not None and time.monotonic() >= payload["deadline"]:
+                    raise TimeoutError("Original task Router deadline reached while waiting for GPU memory")
+                free_bytes = torch.cuda.mem_get_info()[0]
+                if free_bytes >= required_bytes:
+                    event(record_dir, "ROUTER_GPU_MEMORY_READY", free_bytes=free_bytes,
+                          required_bytes=required_bytes, **identity)
+                    break
+                time.sleep(.1)
+            gpu_wait_ms += (time.perf_counter() - before) * 1000
+        try:
             if device == "cuda":
                 before = time.perf_counter()
-                event(record_dir, "ROUTER_GPU_WAIT_START", required_bytes=required_bytes, **identity)
-                lock_recorded = False
-                while True:
-                    if payload.get("deadline") is not None and time.monotonic() >= payload["deadline"]:
-                        raise TimeoutError("Original task Router deadline reached while waiting for shared GPU")
-                    try:
-                        fcntl.flock(lock_file, fcntl.LOCK_SH | fcntl.LOCK_NB)
-                        free_bytes = torch.cuda.mem_get_info()[0]
-                        if not lock_recorded:
-                            event(record_dir, "ROUTER_GPU_LOCK_ACQUIRED", free_bytes=free_bytes,
-                                  required_bytes=required_bytes, **identity)
-                            lock_recorded = True
-                        if free_bytes >= required_bytes:
-                            break
-                        fcntl.flock(lock_file, fcntl.LOCK_UN)
-                    except BlockingIOError:
-                        pass
-                    time.sleep(.1)
-                gpu_wait_ms += (time.perf_counter() - before) * 1000
-            try:
-                if device == "cuda":
-                    before = time.perf_counter()
-                    event(record_dir, "ROUTER_NATIVE_TRANSFER_START", target_device="cuda", **identity)
-                    if payload["router_family"] == "kev":
-                        adapter.model.to("cuda")
-                        adapter.model.device = "cuda"
-                        adapter.model.lm.set_attn_implementation("sdpa")
-                    else:
-                        from laya.agent import _cuda_amp_dtype
-                        adapter.agent.model.to("cuda")
-                        adapter.agent.device = torch.device("cuda")
-                        adapter.agent.dtype = _cuda_amp_dtype(adapter.agent.cfg.get("amp_dtype", "fp16"))
-                        adapter.agent.amp_enabled = True
-                    transfer_ms += (time.perf_counter() - before) * 1000
-                    event(record_dir, "ROUTER_NATIVE_TRANSFER_END", target_device="cuda", **identity)
-                event(record_dir, "ROUTER_NATIVE_FORWARD_START", **identity)
-                with torch.inference_mode():
-                    answers, latency, usage = adapter.system_one(payload["state"], payload["questions"])
-                event(record_dir, "ROUTER_NATIVE_FORWARD_END", inference_latency_ms=latency, **identity)
-                break
-            except torch.cuda.OutOfMemoryError as exc:
-                allocation = re.search(r"Tried to allocate ([\d.]+) ([KMG]iB)", str(exc))
-                if device != "cuda" or allocation is None or payload.get("deadline") is None:
-                    raise
-                requested = float(allocation[1]) * 1024 ** {"KiB": 1, "MiB": 2, "GiB": 3}[allocation[2]]
-                required_bytes = max(required_bytes, torch.cuda.memory_reserved()) + int(requested)
-                gpu_oom_retries += 1
-                print(json.dumps({"event": "ROUTER_GPU_ALLOCATION_WAIT", "error": str(exc),
-                                  "checkpoint_path": str(checkpoint), "required_bytes": required_bytes,
-                                  "attempt": gpu_oom_retries, "deadline": payload.get("deadline")}),
-                      file=sys.stderr, flush=True)
-            finally:
-                if device == "cuda":
-                    before = time.perf_counter()
-                    event(record_dir, "ROUTER_NATIVE_TRANSFER_START", target_device="cpu", **identity)
-                    if payload["router_family"] == "kev":
-                        adapter.model.to("cpu")
-                        adapter.model.device = "cpu"
-                        adapter.model.lm.set_attn_implementation("eager")
-                    else:
-                        adapter.agent.model.to("cpu")
-                        adapter.agent.device = torch.device("cpu")
-                        adapter.agent.dtype = torch.float32
-                        adapter.agent.amp_enabled = False
-                    torch.cuda.empty_cache()
-                    fcntl.flock(lock_file, fcntl.LOCK_UN)
-                    transfer_ms += (time.perf_counter() - before) * 1000
-                    event(record_dir, "ROUTER_NATIVE_TRANSFER_END", target_device="cpu", **identity)
+                event(record_dir, "ROUTER_NATIVE_TRANSFER_START", target_device="cuda", **identity)
+                if payload["router_family"] == "kev":
+                    adapter.model.to("cuda")
+                    adapter.model.device = "cuda"
+                    adapter.model.lm.set_attn_implementation("sdpa")
+                else:
+                    from laya.agent import _cuda_amp_dtype
+                    adapter.agent.model.to("cuda")
+                    adapter.agent.device = torch.device("cuda")
+                    adapter.agent.dtype = _cuda_amp_dtype(adapter.agent.cfg.get("amp_dtype", "fp16"))
+                    adapter.agent.amp_enabled = True
+                transfer_ms += (time.perf_counter() - before) * 1000
+                event(record_dir, "ROUTER_NATIVE_TRANSFER_END", target_device="cuda", **identity)
+            event(record_dir, "ROUTER_NATIVE_FORWARD_START", **identity)
+            with torch.inference_mode():
+                answers, latency, usage = adapter.system_one(payload["state"], payload["questions"])
+            event(record_dir, "ROUTER_NATIVE_FORWARD_END", inference_latency_ms=latency, **identity)
+            break
+        except torch.cuda.OutOfMemoryError as exc:
+            allocation = re.search(r"Tried to allocate ([\d.]+) ([KMG]iB)", str(exc))
+            if device != "cuda" or allocation is None or payload.get("deadline") is None:
+                raise
+            requested = float(allocation[1]) * 1024 ** {"KiB": 1, "MiB": 2, "GiB": 3}[allocation[2]]
+            required_bytes = max(required_bytes, torch.cuda.memory_reserved()) + int(requested)
+            gpu_oom_retries += 1
+            print(json.dumps({"event": "ROUTER_GPU_ALLOCATION_WAIT", "error": str(exc),
+                              "checkpoint_path": str(checkpoint), "required_bytes": required_bytes,
+                              "attempt": gpu_oom_retries, "deadline": payload.get("deadline")}),
+                  file=sys.stderr, flush=True)
+        finally:
+            if device == "cuda":
+                before = time.perf_counter()
+                event(record_dir, "ROUTER_NATIVE_TRANSFER_START", target_device="cpu", **identity)
+                if payload["router_family"] == "kev":
+                    adapter.model.to("cpu")
+                    adapter.model.device = "cpu"
+                    adapter.model.lm.set_attn_implementation("eager")
+                else:
+                    adapter.agent.model.to("cpu")
+                    adapter.agent.device = torch.device("cpu")
+                    adapter.agent.dtype = torch.float32
+                    adapter.agent.amp_enabled = False
+                torch.cuda.empty_cache()
+                transfer_ms += (time.perf_counter() - before) * 1000
+                event(record_dir, "ROUTER_NATIVE_TRANSFER_END", target_device="cpu", **identity)
     cpu_end = resource.getrusage(resource.RUSAGE_SELF)
     return {"answers": answers, "decision_latency_ms": latency, "usage": usage,
             "initialization_latency_ms": initialization_ms, "process_reused": reused,
