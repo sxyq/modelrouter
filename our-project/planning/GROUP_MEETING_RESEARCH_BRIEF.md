@@ -121,7 +121,7 @@ Stage 1 Choice 的 Regime A/B/C 分别是 **39,716 人类偏好 / 4,039 质量�
 
 1. **请求级成本路由**：[FrugalGPT](https://arxiv.org/abs/2305.05176)、[RouteLLM](https://arxiv.org/abs/2406.18665)、[RouterBench](https://arxiv.org/abs/2403.12031)：为 Stage 1 静态监督与基础基线提供背景。
 2. **Agent 多轮、历史与任务级路由**：[MTRouter](https://arxiv.org/abs/2604.23530)、[SWE-Router](https://arxiv.org/abs/2607.00053)、[TRACE-Router](https://arxiv.org/abs/2607.22465)、[PROGROUTER](https://arxiv.org/abs/2608.25992)、[EvoRoute](https://arxiv.org/abs/2604.14840)、[Harness-Native Agentic Routing](https://arxiv.org/abs/2607.11399)、[TwinRouterBench](https://arxiv.org/abs/2605.18859)：是必须正面比较的近邻，尤其不能宣称首次逐步状态路由。
-3. **模型×推理策略/计算预算**：[Route-to-Reason](https://arxiv.org/abs/2505.19435)、[BEST-Route](https://proceedings.mlr.press/v267/ding25d.html)、[R2-Router](https://arxiv.org/abs/2602.02823)：已有联合计算分配，但“reasoning strategy / token budget”不必然等同各 Provider 原生 reasoning_effort。
+3. **模型×推理策略/计算预算**：[Route-to-Reason](https://arxiv.org/abs/2505.19435)、[BEST-Route](https://proceedings.mlr.press/v267/ding25d.html)、[R2-Router](https://proceedings.mlr.press/v306/xue26h.html)：R2-Router 在单次查询上联合选择模型与提示式输出长度预算；这类 token budget 不等同各 Provider 原生 reasoning_effort。
 4. **缓存与基础设施**：[Unified AI Gateway](https://arxiv.org/abs/2609.06940)、[INFRAMIND](https://arxiv.org/abs/2606.11440)、[LMCache](https://arxiv.org/abs/2510.09665)、[Mooncake](https://www.usenix.org/conference/fast25/presentation/qin)：用于界定缓存状态与系统侧成本的先例。
 
 正式写论文前回到 PDF 正文核实图号、公式、发表状态与数字。新增报告中的“首次”“25% 降本”“毫秒级必达”和未验证的 BibTeX/图号不应直接写成我们的方法事实。
