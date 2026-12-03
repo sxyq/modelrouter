@@ -22,6 +22,7 @@ from typing import Optional, List
 
 from .official_artifacts import audit_job
 from . import iterations
+from . import docker_lifecycle as docker_gc
 
 
 def _runtime_config() -> dict:
@@ -233,10 +234,31 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--once", action="store_true")
     p.add_argument("--interval", type=float, default=10.0)
     p.add_argument("--output", type=Path, help="Optional progress JSON file for the dashboard")
+    p = sub.add_parser("docker-status", help="Report Docker image inventory grouped by origin")
+    p.add_argument("--docker-host", help="Docker endpoint for this command")
+    p = sub.add_parser("docker-gc", help="Collect idle benchmark images; never a blanket prune")
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--min-age", type=int, default=1800, help="Seconds an image must be untouched before collection")
+    p.add_argument("--include-public", action="store_true",
+                   help="Also reclaim public task images not owned by a watched unit (forces a re-pull next run)")
+    p.add_argument("--only", action="append", default=None,
+                   help="Restrict to a repo prefix or an image kind (public/self_built/dangling)")
+    p.add_argument("--docker-host", help="Docker endpoint for this command")
     for command in ("summarize", "export"):
         p = sub.add_parser(command, help="Compute results from original official trials")
         p.add_argument("job_dir", type=Path, nargs="?")
     args = parser.parse_args(argv)
+
+    if args.command in ("docker-status", "docker-gc"):
+        if args.docker_host:
+            os.environ["DOCKER_HOST"] = args.docker_host
+        if args.command == "docker-status":
+            print(json.dumps(docker_gc.status(), ensure_ascii=False, indent=2))
+            return 0
+        report = docker_gc.collect(dry_run=args.dry_run, min_age=args.min_age,
+                                   include_public=args.include_public, only=args.only)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 0
 
     if args.command == "preflight":
         result = preflight(args.environment, args.docker_host)
@@ -393,11 +415,68 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 130
 
 
+def _gc_enabled() -> bool:
+    """Docker image lifecycle management is on unless explicitly disabled."""
+    return os.environ.get("MODELROUTER_DOCKER_GC", "auto").strip().lower() not in ("off", "0", "false", "no")
+
+
+def _gc_lease_start(path: Path, unit: dict, config: dict):
+    """Pin the images this unit needs and remember the current inventory.
+
+    A lease is the protection contract with the collector: while it exists the
+    images it names can never be removed, which closes the race where a task is
+    about to start a container from an image another task just finished with.
+    """
+    if not _gc_enabled():
+        return None
+    try:
+        refs = list(docker_gc.unit_declared_images(config, [unit]).values())
+        lease = docker_gc.acquire(path, unit, refs)
+        return lease, docker_gc.snapshot()
+    except Exception as exc:  # never block a benchmark on housekeeping
+        iterations.event(path, "ERROR", category="DOCKER_GC", error=f"lease: {exc}")
+        return None
+
+
+def _gc_lease_finish(path: Path, unit: dict, state, config=None, units=None) -> None:
+    """Attribute images created by this unit, drop the lease, then collect."""
+    if not state:
+        return
+    if config is not None and units is not None:
+        try:
+            docker_gc.register_queue(path, config, units)
+        except Exception as exc:
+            iterations.event(path, "ERROR", category="DOCKER_GC", error=f"queue: {exc}")
+    lease, before = state
+    try:
+        docker_gc.record_new(before, path, unit)
+    except Exception as exc:
+        iterations.event(path, "ERROR", category="DOCKER_GC", error=f"ownership: {exc}")
+    try:
+        docker_gc.release(lease)
+    except Exception:
+        pass
+    try:
+        report = docker_gc.collect(scope=str(path))
+        iterations.event(path, "DOCKER_GC",
+                         removed=len(report.get("removed") or []),
+                         held=len(report.get("held") or []),
+                         skipped=len(report.get("skipped") or []),
+                         freed_bytes=report.get("freed_bytes", 0))
+    except Exception as exc:
+        iterations.event(path, "ERROR", category="DOCKER_GC", error=f"collect: {exc}")
+
+
 def run_iteration(path: Path, resume=False, docker_host: Optional[str] = None) -> int:
     config = json.loads((path / "run_config.json").read_text())
     state = json.loads((path / "resume_state.json").read_text())
     runtime = _runtime_config()
     docker_host = docker_host if docker_host is not None else config.get("docker_host", runtime.get("docker_host"))
+    if _gc_enabled():
+        try:
+            docker_gc.register_queue(path, config, state["units"])
+        except Exception as exc:
+            iterations.event(path, "ERROR", category="DOCKER_GC", error=f"queue: {exc}")
     if not state["units"]:
         print("No pending benchmark units; retain this development iteration and its next plan")
         return 2
@@ -454,6 +533,7 @@ def run_iteration(path: Path, resume=False, docker_host: Optional[str] = None) -
         state.update(status="RUNNING", updated_at=iterations.now())
         iterations.write_atomic(path / "resume_state.json", state)
         iterations.event(path, "JOB_START", **unit)
+        gc_state = _gc_lease_start(path, unit, config)
         try:
             code = iterations.execute(path, cmd, env=env, label=unit["job_name"])
         except KeyboardInterrupt:
@@ -472,6 +552,7 @@ def run_iteration(path: Path, resume=False, docker_host: Optional[str] = None) -
         unit["exit_code"] = code
         iterations.write_atomic(path / "resume_state.json", state)
         iterations.event(path, "JOB_END", **unit)
+        _gc_lease_finish(path, unit, gc_state, config, state["units"])
         if unit["status"] != "EVALUATED":
             reason = f"Harbor exit={code}; official verifier result absent in {job_path}"
             logs = sorted((path / "commands").glob(unit["job_name"] + "-*.log"))
