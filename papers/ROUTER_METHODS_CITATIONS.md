@@ -98,3 +98,14 @@ This directory records external routing papers, upstream repository versions/lic
 - **License**: the held-out-100 dataset page does not list a separate dataset license and says task content retains the original SWE-bench and source-repository licenses.
 - **Paper Scope**: one permanent handoff at a selected turn/step. The primary 35B-start direct-router comparison establishes no later-handoff utility gain on BFCL or MultiWOZ; the 8B/BFCL secondary result is positive. Router computation is excluded from paper costs, and provider prompt-cache discounts are not physical cross-model KV reuse.
 - **Local ModelRouter Integration**: no Handoff Curves adapter was found under `our-project/code`; keep the paper, benchmark scorer, Hugging Face run package, and any future local adapter as separate sources.
+
+---
+
+## 5. Agentic Routing / OpenSquilla
+
+- **Paper**: *Agentic Routing: The Harness-Native Data Flywheel*, arXiv:2607.11399v1, submitted 2026-07-13; arXiv lists 15 authors.
+- **Official Paper**: [arXiv v1 page](https://arxiv.org/abs/2607.11399v1) · [official PDF](https://github.com/sxyq/Project-Code-Generation/blob/55fa4fb5a897b722264209a4a8fc9372420f728f/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0372_Agentic_Routing_arxiv-v1.pdf)
+- **Code**: the arXiv record links [OpenSquilla](https://github.com/TokenRhythm/opensquilla); current LICENSE is Apache-2.0. Current main is `96ad3e4017253f3791f343b508b886942e877e8d` (observed 2026-12-03); the paper does not pin an experiment commit.
+- **Evidence**: DRACO singleton routing reports 52.33/$0.3729 versus same-harness Opus 4.8 at 52.36/$0.6559. The selected DRACO ensemble reports 60.82/$0.3766 versus Fable 5 at 59.80/$1.2122 and 94/100 coverage; proposer composition is fixed in Tables 3–6, while dynamic assembly appears in Table 7.
+- **Scope and limits**: step-level harness-state routing and execution-labeled training records are direct system-design precedents. Results are aggregate DRACO/PinchBench points, not repository-generation tests; the report defers route-level analysis. It does not evaluate Native Effort, and the arena corpus and high-accuracy router remain unavailable.
+- **Local ModelRouter Integration**: no OpenSquilla adapter was found under `our-project/code/src/modelrouter`; the prior local PDF has been migrated to shared library `L0372/v01`.

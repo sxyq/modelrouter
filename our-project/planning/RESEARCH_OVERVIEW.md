@@ -14,6 +14,8 @@
 
 **2026-12-03 Handoff Curves 边界补充**：[Handoff Curves](../literature/related-papers.md#handoff-curves-arxiv-v1-正文证据)为共享库 `L0371/v01`（85/S），在相同预测器下比较 initial selection 与至多一次永久 later handoff。35B 主比较在 BFCL/MultiWOZ 未建立后续切换效用收益；主要 34,204 次执行来自工具使用、零售和对话状态任务。TwinRouterBench 的40题 SWE 子集为静态标签结果；独立 dynamic SWE-Verified-100 包报告79/100，不是论文的34,204条 handoff 数据。该研究直接约束 RQ1/RQ3/RQ4 的比较设计，不含 Native Effort、当前 Coding Agent 逐生成策略或物理 KV 复用证据；不改变现行五 RQ 与方法。[统一库固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/97ce1a35bc49c1caceb7c5586681f3ae1d30fefc/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0371_Handoff_Curves_arxiv-v1.pdf)。
 
+**2026-12-03 Harness-Native Agentic Routing 边界补充**：[Agentic Routing](../literature/related-papers.md#harness-native-agentic-routing-arxiv-v1-正文证据)为共享库 `L0372/v01`（87/S），在 Harness 状态下逐步选择模型或互补模型组，并将预测、动作与执行结果分开记录。DRACO 单模型组同 Harness 为52.33/$0.3729，固定 Opus为52.36/$0.6559；多模型组60.82/$0.3766，但其Fable对照覆盖94/100且Tables 3–6预先固定proposer。动态组装结果仅在Table 7。报告以聚合点为主，未给route-level分析；数据飞轮、arena corpus和后续高准确率router未公开。该文是RQ1/RQ3/RQ4/RQ5系统设计近邻，不是代码项目生成基准，不含 Native Effort；不改变现行五 RQ 与方法。[统一库固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/55fa4fb5a897b722264209a4a8fc9372420f728f/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0372_Agentic_Routing_arxiv-v1.pdf)。
+
 **2026-11-11正式RQ1**：[Terminal-Bench 2.0完整批次](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)的89题×17策略×seed42全部结束，614位置有官方评分、899缺评分；固定四并发、Router两并发，原Harbor/Verifier、4096输出、AA v7与原GPU锁。事前确定的两原始实体和11-08各17更新GLM研究代表保持。同题且费用齐全的13/19题中，固定Terra High通过10/14题、训练Kev OFF/ON通过7/11题，后者参考费均更高。完整现金净收益仍缺供应商实收与资源单价。原4条H截断保存输入已沿唯一Serializer完成原生编码，丢失Token为0；该收尾编码尚无新训练及完整Episode。后续补多任务合法联合监督、单Agent阶段/子任务边界/粒度、T/M/H消融和独立工作负载，不以本批结果挑权重。
 
 **2026-11-08 · 新增近邻文献与研究方向讨论（未变更正式 RQ）**：当时按用户轮次级、二候选的表格 Agent 路由评估缓存切换与历史依赖；这些概念不能作为 V9 首创声明。V9 保留真实 Harbor 单 Agent 每次生成机会可选 Model×Native Effort、Laya/Kev、T/M/H、Provider 缓存 Usage、教师和终局账本。用户当时提出 K=3/5/7 与同 K 不同池组成作为 RQ2 拟议恢复范围，正式 RQ2 当时仍为固定 K=3；这一建议不是当前实验或批准的新 RQ。
@@ -603,7 +605,7 @@ Provenance: source, schema_version, model_revision, privacy_flags
 | RouteLLM | https://arxiv.org/abs/2406.18665 | 强弱模型请求路由 | 缺真实长程状态与任务后续影响 |
 | Route-to-Reason | https://arxiv.org/abs/2505.19435 | 模型与推理策略联合选择 | Model × Effort 近邻，需对照 Agent 状态与任务级成本 |
 | TwinRouterBench | https://arxiv.org/abs/2605.18859 | 静态前缀 + 动态 SWE-bench 任务级路由评测 | **重要评测基线**；已覆盖真实 Agent 逐步路由，不能声称这一点新 |
-| Harness-Native Agentic Routing | https://arxiv.org/abs/2607.11399 | Harness 状态、数据飞轮、冷启动 ranker | **最直接问题近邻之一**；本项目须证明 Kev + effort + cache/cost-to-go 的额外价值 |
+| Harness-Native Agentic Routing | https://arxiv.org/abs/2607.11399 | Harness 状态、LightGBM 冷启动、预测/动作/结果记录与单模型/ensemble | `L0372/v01` 87/S；DRACO 单模型省费且分数近似，但动态 proposer 证据仅见 Table 7；非代码生成与 Native Effort 研究 |
 | ProgRouter | https://arxiv.org/abs/2608.25992 | 多 Agent 进度驱动的在线选择 | 已覆盖状态/进度/成本；需正面比较 |
 | HM-ROUTER | https://arxiv.org/abs/2609.32213 | 联合选择模型与 Harness，组合泛化 | 本项目不是 Harness 路由；但可借鉴候选组合泛化评测 |
 | Unified AI Gateway | https://arxiv.org/abs/2609.06940 | 模型、位置、KV 处理联合系统决策 | 系统/请求级 KV 优化；本项目是任务级 Agent 模型决策 |
@@ -633,7 +635,7 @@ Provenance: source, schema_version, model_revision, privacy_flags
 | [Route-to-Reason](https://arxiv.org/abs/2505.19435) (WWW 2026) | 共同学习 model 与 reasoning strategy 表征，预测成功/Token，按预算选动作 | **Model×Effort/推理策略联合选择直接近邻**，本项目须证明 Agent/Harness/cache 的新增效果 |
 | [Budget-Aware Agentic Routing](https://github.com/sxyq/Project-Code-Generation/blob/c019ef0479c214cd1f1fa10dd7fb1e1cffaff6af/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0306_BAAR_arxiv-v1.pdf) ([arXiv v1](https://arxiv.org/html/2602.21227v1)) (`L0306/v01`, 90/S；2026 arXiv v1) | 逐步二选一；always-small/large 五次 profiling → 难度分类 → BoSFT → BoPO → hard-budget decoding；含 AppWorld | 动态 Agent 步骤路由和任务级硬预算的直接先例；仅 binary Model，无 Native Effort/KV；公开价费用排除 router。可用于方法对照，不能将其称为 admission 前配置价值预测；是否采用 RL 仍是项目方法选择 |
 | [TwinRouterBench](https://arxiv.org/html/2605.18859) (2026) | 强模型成功 Agent 轨迹→调用前缀→greedy sequential-locking 降档实验→执行验证 tier 标签→静态离线/动态真实执行两轨评测 | **标签构造近邻**；目标 tier 为固定 pool/协议下的局部估计，非任何 model×effort 的全局最优；静态 train 与正式 held-out 要隔离 |
-| [OpenSquilla / Harness-Native Agentic Routing](https://arxiv.org/html/2607.11399) (2026 preprint) | Harness 状态→LightGBM 冷启动→日志 (q,h,action,trace,outcome,cost)→覆盖采样→离线/校正估计与下一代路由器；某些场景扩展 ensemble | 最直接系统设计近邻；[当前仓库 SquillaRouter docs](https://github.com/TokenRhythm/opensquilla/blob/main/docs/features/squilla-router.md) **已移除历史 self-learning/反馈提交 API**，不能把论文愿景当公开可运行训练流程 |
+| [OpenSquilla / Harness-Native Agentic Routing](https://arxiv.org/html/2607.11399v1) (`L0372/v01`, 87/S) | Harness 状态→LightGBM 冷启动→环境标记路由记录→后续 router-model 迭代；ensemble 另含互补度正则与聚合器 | DRACO单模型52.33/$0.3729 vs 固定Opus52.36/$0.6559；论文未给 route-level分析或置信区间，arena corpus/高准确率router未公开。上游当前main `96ad3e4`（2026-12-03）未由论文固定；不能外推为代码项目或 Native Effort 实证 |
 | [ProgRouter](https://arxiv.org/abs/2608.25992) (2026) | 多 Agent progress scoring、subtask 进展预测与动态选择机制，考虑任务时间/费用 | 强对照，状态/协作/进度并非创新空白 |
 | [HM-Router](https://arxiv.org/abs/2609.32213) (2026 preprint) | 联合选择 model+harness、可迁移候选表示/稀疏组合训练 | Harness 应先固定并记录，未批准训练时选择 Harness 作为新动作维度 |
 
