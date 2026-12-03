@@ -3,12 +3,12 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import fcntl
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from copy import deepcopy
 from dataclasses import asdict
 from datetime import datetime
 from importlib.metadata import version
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -21,6 +21,7 @@ import tomllib
 from . import iterations
 from .harbor_agent import legal_actions, mini_configuration
 from .official_artifacts import audit_job
+from . import docker_lifecycle as docker_gc
 from modelrouter.providers.registry import MODEL_REGISTRY, V9_MODEL_IDS
 from modelrouter.v9.capabilities.features import load_current
 from modelrouter.providers.base import ProviderResponseError
@@ -290,6 +291,13 @@ def main(argv=None):
              and u["task_id"] not in args.exclude_task
              and (not args.strategy or u["strategy_id"] in args.strategy)
              and (not args.unit or u["unit_id"] in args.unit)]
+    # Pin every image the remaining units declare, so a collection triggered by one
+    # finishing episode can never delete an image a queued episode still needs.
+    if os.environ.get("MODELROUTER_DOCKER_GC", "auto").strip().lower() not in ("off", "0", "false", "no"):
+        try:
+            docker_gc.register_queue(root, config, units)
+        except Exception as exc:  # housekeeping must never break a batch
+            iterations.event(root, "ERROR", category="DOCKER_GC", error=f"queue: {exc}")
     from .rq1_analysis import export_batch_results
     if args.watch_pids:
         destination = args.export_dir or Path(tempfile.mkdtemp(prefix="rq1-watch-export.", dir=iterations.ROOT / ".runtime"))
