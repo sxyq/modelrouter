@@ -501,7 +501,11 @@ def capture_evidence(docker: Docker, image_id: str, ref: Optional[str],
         "dockerfile_text": dockerfile.read_text(encoding="utf-8", errors="replace")
         if dockerfile else None,
     }
-    evidence["rebuildable"] = bool(dockerfile) or bool(evidence["history"])
+    # A history log alone is not a rebuild recipe: it proves how the image was
+    # assembled but not which base digest or build context was used.  Only an
+    # on-disk Dockerfile or a task definition that names the image counts.
+    evidence["rebuildable"] = bool(dockerfile) or bool(
+        task_source and task_id and declared_image(task_source, str(task_id)))
     _atomic_write(EVIDENCE / f"{image_id.replace('sha256:', '')[:16]}.json", evidence)
     return evidence
 

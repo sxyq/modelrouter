@@ -158,7 +158,8 @@ def test_self_built_is_held_and_evidence_written(monkeypatch):
                                                   "status": "owned"}})
         report = dl.collect(min_age=60)
         assert fake.removed == []
-        assert any(h["why"] == "self_built_requires_approval" for h in report["held"])
+        assert any(h["why"] in ("no_rebuild_evidence", "self_built_requires_approval")
+                   for h in report["held"])
         files = list((dl.EVIDENCE).glob("*.json"))
         assert files, "evidence must be persisted before any self-built image is considered"
 
