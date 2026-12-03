@@ -2,13 +2,13 @@
 
 ## 本轮恢复与正式汇总
 
-**2026-12-03接续回执（+08）。** 精确并行入口`06a821368`已推送，15:07 A6000两源码部署读回一致，支持`--unit`、`--router-workers`及`--reuse-proxy`；计划M／J各Router 1、全局2。实际M选中42项（38项依赖＋4项Kev Provider），控制器`1215206`于15:53:50仍为`WAITING_FOR_GPU`，尚无新Trial，当前是M单路等待。
+**2026-12-04 03:56接续回执（+08）。** M控制器`1411157`与J控制器`1411162`均存活，各1个Router worker并行接续，`17898`转发正常；当时M `compile-compcert/laya_original_off_model_only_max/43`及J `vulnerable-secret/kev_original_on/43`均记录GPU等待。原61个精确位置为M42（38项依赖＋4项Kev Provider）及J19；M原控制器`1215206`已结束30位置，其余12项转由`1411157`接续。新运行进度尚待组末正式导出。
 
-J实际选中0项，`1216211`／`1216216`已退出。远端正式批次`.private/episodes`不存在，现存`.runtime/rq1-joint-collect.wAgWOn`只有公开结果；本机定向查找也未找到可用原件。J19仍缺19份`resume_state.json`及对应`official_trials.jsonl`／`jobs`原件，等待找回保存位置。
+J19已从批次根目录265,341,464字节的`.private.tar.zst`找回19／19位置及21个真实旧Trial，19份`resume_state.json`及旧Trial的`result.json`齐全、ID一致；03:56回执确认当前位置均有`official_trials.jsonl`／`jobs/`。12-03的`1216211`／`1216216`因原件缺失选中0并退出、`.runtime/rq1-joint-collect.wAgWOn`仅含公开结果，属于恢复前历史记录。
 
-GPU WRITE锁持有者为`1187780`，子进程Blender `1187781`执行其他项目的`/home/syy/jinghe-bridge/outputs/泾河大桥/render_presentation.py`，当前任务未接管。误选并等待、但未建新Trial的`crack-7z-hash/43`两项`kev_original_off_model_only_low`／`kev_original_off_model_only_high`已于15:44沿既有jobs追加`CANCELLED`／`OUT_OF_SCOPE_BEFORE_TRIAL`，保留旧记录，不纳入本轮61个精确位置。以下正式成绩、费用及比较继续采用现存快照，尚无本轮新导出。
+12-03历史回执：精确入口`06a821368`于15:07 A6000两源码部署读回一致，支持`--unit`、`--router-workers`及`--reuse-proxy`；15:53:50的M单路等待及GPU WRITE `1187780`／Blender `1187781`为当时状态，后者执行其他项目的`/home/syy/jinghe-bridge/outputs/泾河大桥/render_presentation.py`，当时本任务未接管。误选并等待、但未建新Trial的`crack-7z-hash/43`两项`kev_original_off_model_only_low`／`kev_original_off_model_only_high`已于15:44沿既有jobs追加`CANCELLED`／`OUT_OF_SCOPE_BEFORE_TRIAL`，保留旧记录，不纳入本轮精确范围。以下正式成绩、费用及比较继续采用现存快照。
 
-本轮采用本地正式review mtime（2026年 +08）：Model-only 12-03 06:06:58、联合12-02 23:53:57、历史12-02 02:54:58。Model-only `sqlite-with-gcov/kev_original_off_model_only_high/43`新增有效官方1，已移出恢复范围；`mteb-retrieve/43`八个位置及raman六项本轮尝试已结束。本轮`mteb-leaderboard/43`训练OFF High及训练ON Low／High／Max四项尝试均已结束、无有效评分；余61个待接续位置为M38项Verifier依赖、M4四项Kev Provider及Joint 19项Kev，由Huygens沿原CLI处理。具体范围见第8节。原8项Laya本轮尝试、历史Windows两项有效0及RStan两项生成前Router超时记录保留。
+本轮采用本地正式review mtime（2026年 +08）：Model-only 12-03 06:06:58、联合12-02 23:53:57、历史12-02 02:54:58。Model-only `sqlite-with-gcov/kev_original_off_model_only_high/43`新增有效官方1，已移出恢复范围；`mteb-retrieve/43`八个位置及raman六项本轮尝试已结束。本轮`mteb-leaderboard/43`训练OFF High及训练ON Low／High／Max四项尝试均已结束、无有效评分。具体范围见第8节。原8项Laya本轮尝试、历史Windows两项有效0及RStan两项生成前Router超时记录保留。
 
 Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然结束：原始OFF有效1，训练OFF／ON均`NOT_EVALUATED`、Reward null、末次HTTP401；原8项Laya本轮尝试均已结束；历史`install-windows-3.11/42`原始ON／训练OFF两项最新有效Reward均0，已纳入12-02 02:54:58正式输出。
 
@@ -26,7 +26,7 @@ Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然�
 | [联合 · Seed43](rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／12-02 23:53:57 | 957（11组×87题） | 957 | 0 | 0 | 283／197 | 477 | 0 | 1162 | 28.434888 | 1386 | 3643 | 205／170 |
 | [历史 · Seed42](rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／12-02 02:54:58 | 1513（17组×89题） | 1513 | 0 | 0 | 504／539 | 470 | 0 | 3611 | 77.453024 | 2397 | 7553 | 1278／877 |
 
-表内为2026年本地review文件mtime，时区+08；公开文件无本轮`generated_at`字段。Model-only七文件mtime为12-03 06:06:58，Joint及历史分别沿用12-02 23:53:57／02:54:58。三批合计4606个位置：2833个有效评分（1508个1、1325个0）、1735个其他缺分、38个Verifier依赖失败；正式快照中运行与PENDING均0，共8345个Trial。按三批`cost_breakdown.csv`原精度累计，生成与教师已知参考费显示六位为 **$189.896220**；按`per_strategy.csv`的`subset=all`累计费用未知请求为 **7777** 次，供应商实收及资源美元价仍未知。Model-only相对12-03 03:06:27新增2个Trial，有效评分保持721／589，普通缺分786→788、Verifier依赖40→38；参考费及3994次费用未知请求未变。M比较mtime为06:06:58，仍272条；本轮两项无有效评分，已列质量配对及费用齐全子集保持，Joint及历史比较沿各自版本。本轮`mteb-leaderboard/43`训练OFF High及训练ON Low／High／Max四项尝试均已结束、无有效评分；余61个待接续位置为M38项Verifier依赖、M4四项Kev Provider及Joint 19项Kev，由Huygens沿原CLI处理。
+表内为2026年本地review文件mtime，时区+08；公开文件无本轮`generated_at`字段。Model-only七文件mtime为12-03 06:06:58，Joint及历史分别沿用12-02 23:53:57／02:54:58。三批合计4606个位置：2833个有效评分（1508个1、1325个0）、1735个其他缺分、38个Verifier依赖失败；正式快照中运行与PENDING均0，共8345个Trial。按三批`cost_breakdown.csv`原精度累计，生成与教师已知参考费显示六位为 **$189.896220**；按`per_strategy.csv`的`subset=all`累计费用未知请求为 **7777** 次，供应商实收及资源美元价仍未知。Model-only相对12-03 03:06:27新增2个Trial，有效评分保持721／589，普通缺分786→788、Verifier依赖40→38；参考费及3994次费用未知请求未变。M比较mtime为06:06:58，仍272条；本轮两项无有效评分，已列质量配对及费用齐全子集保持，Joint及历史比较沿各自版本。
 
 评分按每个任务／策略／Seed最后有效Trial；没有有效评分才列最新Trial。原始`official_reward`、有效`reward`、技术缺分及Verifier依赖失败分别保存；累计费用与时长包含全部尝试，`latest_trial_*`仅表示最后一次运行。有效通过率分母为Reward1+Reward0，缺分及依赖失败另列。下列配对只用同题、同Seed、两侧有效官方评分；费用齐全对为独立子集。
 

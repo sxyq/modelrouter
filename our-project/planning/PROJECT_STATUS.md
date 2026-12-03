@@ -2,11 +2,13 @@
 
 ## 本轮状态
 
-**2026-12-03接续回执（+08）。** `06a821368`已推送，15:07 A6000两源码部署读回一致；原入口支持`--unit`、`--router-workers`、`--reuse-proxy`，计划M／J各Router 1、全局2。实际仅M选中42项（38项依赖＋4项Kev Provider），控制器`1215206`于15:53:50仍`WAITING_FOR_GPU`，尚无新Trial。GPU WRITE由`1187780`及其Blender子进程`1187781`用于其他项目的`/home/syy/jinghe-bridge/outputs/泾河大桥/render_presentation.py`，当前任务未接管；M／J尚未并行计算。
+**2026-12-04 03:56接续回执（+08）。** M控制器`1411157`与J控制器`1411162`均存活，各1个Router worker并行接续，`17898`转发正常；当时M `compile-compcert/laya_original_off_model_only_max/43`及J `vulnerable-secret/kev_original_on/43`均记录GPU等待。原61个精确位置为M42（38项依赖＋4项Kev Provider）及J19；M原控制器`1215206`已结束30位置，其余12项转由`1411157`接续。新运行进度尚待组末正式导出。
 
-J选中0项，`1216211`／`1216216`已退出；远端正式`.private/episodes`不存在，`.runtime/rq1-joint-collect.wAgWOn`仅含公开结果，本机也未找到可用原件。J19缺19份`resume_state.json`及对应`official_trials.jsonl`／`jobs`。误选的`crack-7z-hash/43`两项`kev_original_off_model_only_low`／`kev_original_off_model_only_high`均无新Trial，15:44已沿既有jobs追加`CANCELLED`／`OUT_OF_SCOPE_BEFORE_TRIAL`，旧记录保留，不纳入原61个位置。以下正式成绩、费用及比较沿现存快照，等待后续真实导出。
+J19已从批次根目录265,341,464字节的`.private.tar.zst`找回19／19位置及21个真实旧Trial，19份`resume_state.json`及旧Trial的`result.json`齐全、ID一致；03:56回执确认当前位置均有`official_trials.jsonl`／`jobs/`。12-03的`1216211`／`1216216`因原件缺失选中0并退出、`.runtime/rq1-joint-collect.wAgWOn`仅含公开结果，属于恢复前历史记录。
 
-本轮采用本地正式review mtime（2026年 +08）：Model-only 12-03 06:06:58、联合12-02 23:53:57、历史12-02 02:54:58。[Benchmark正式README](../results/benchmark/README.md)沿原目标第八节汇总结果。SQLite有效官方1已移出恢复范围；mteb-retrieve八项及raman六项本轮尝试已结束。本轮`mteb-leaderboard/43`训练OFF High及训练ON Low／High／Max四项尝试均已结束、无有效评分；余61个待接续位置为M38项Verifier依赖、M4四项Kev Provider及Joint 19项Kev，由Huygens沿原CLI处理。原8项Laya、历史Windows两项有效0及RStan两项生成前Router超时记录保留。
+12-03历史回执：`06a821368`于15:07部署读回一致，支持`--unit`、`--router-workers`、`--reuse-proxy`；15:53:50的M单路等待及其他项目Blender `1187780`／`1187781`持有GPU WRITE为当时状态。误选的`crack-7z-hash/43`两项`kev_original_off_model_only_low`／`kev_original_off_model_only_high`均无新Trial，15:44已沿既有jobs追加`CANCELLED`／`OUT_OF_SCOPE_BEFORE_TRIAL`，旧记录保留，不纳入本轮精确范围。以下正式成绩、费用及比较沿现存快照。
+
+本轮采用本地正式review mtime（2026年 +08）：Model-only 12-03 06:06:58、联合12-02 23:53:57、历史12-02 02:54:58。[Benchmark正式README](../results/benchmark/README.md)沿原目标第八节汇总结果。SQLite有效官方1已移出恢复范围；mteb-retrieve八项及raman六项本轮尝试已结束。本轮`mteb-leaderboard/43`训练OFF High及训练ON Low／High／Max四项尝试均已结束、无有效评分。原8项Laya、历史Windows两项有效0及RStan两项生成前Router超时记录保留。
 
 Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然结束：原始OFF有效1，训练OFF／ON均`NOT_EVALUATED`、Reward null、末次HTTP401；原8项Laya本轮尝试均已结束；历史`install-windows-3.11/42`原始ON／训练OFF两项最新有效Reward均0，已纳入12-02 02:54:58正式输出。
 
@@ -24,7 +26,7 @@ Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然�
 | [联合 · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)／12-02 23:53:57 | 957（11×87） | 957 | 0 | 0 | 283／197 | 477 | 0 | 1162 | 28.434888 | 1386 | 3643 | 205／170 |
 | [历史 · Seed42](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)／12-02 02:54:58 | 1513（17×89） | 1513 | 0 | 0 | 504／539 | 470 | 0 | 3611 | 77.453024 | 2397 | 7553 | 1278／877 |
 
-表内为2026年本地review文件mtime，时区+08；公开文件无本轮`generated_at`字段。Model-only七文件mtime为12-03 06:06:58，Joint及历史分别沿用12-02 23:53:57／02:54:58。三批合计4606个位置：2833个有效评分（1508个1、1325个0）、1735个其他缺分、38个Verifier依赖失败；正式快照中运行与PENDING均0，共8345个Trial。按三批`cost_breakdown.csv`原精度累计，生成与教师已知参考费显示六位为 **$189.896220**；按`per_strategy.csv`的`subset=all`累计费用未知请求为 **7777** 次，供应商实收及资源美元价仍未知。Model-only相对12-03 03:06:27新增2个Trial，有效评分保持721／589，普通缺分786→788、Verifier依赖40→38；参考费及3994次费用未知请求未变。M比较mtime为06:06:58，仍272条；本轮两项无有效评分，已列质量配对及费用齐全子集保持，Joint及历史比较沿各自版本。本轮`mteb-leaderboard/43`训练OFF High及训练ON Low／High／Max四项尝试均已结束、无有效评分；余61个待接续位置为M38项Verifier依赖、M4四项Kev Provider及Joint 19项Kev，由Huygens沿原CLI处理。
+表内为2026年本地review文件mtime，时区+08；公开文件无本轮`generated_at`字段。Model-only七文件mtime为12-03 06:06:58，Joint及历史分别沿用12-02 23:53:57／02:54:58。三批合计4606个位置：2833个有效评分（1508个1、1325个0）、1735个其他缺分、38个Verifier依赖失败；正式快照中运行与PENDING均0，共8345个Trial。按三批`cost_breakdown.csv`原精度累计，生成与教师已知参考费显示六位为 **$189.896220**；按`per_strategy.csv`的`subset=all`累计费用未知请求为 **7777** 次，供应商实收及资源美元价仍未知。Model-only相对12-03 03:06:27新增2个Trial，有效评分保持721／589，普通缺分786→788、Verifier依赖40→38；参考费及3994次费用未知请求未变。M比较mtime为06:06:58，仍272条；本轮两项无有效评分，已列质量配对及费用齐全子集保持，Joint及历史比较沿各自版本。
 
 同题同Seed结果：训练Kev High OFF原始→训练50对通过24→37；联合trained Kev OFF→Model-only High为63对46→43，ON为58对39→44，方向随教师状态变化。固定Terra High→Model-only trained Kev ON High为74对55→56；费用齐全15对14→15，参考费$1.03117900→$0.67982400。完整现金费用仍缺供应商实收及资源美元价；费用齐全对的范围与质量配对分别列在README。
 
