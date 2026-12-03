@@ -8,6 +8,8 @@
 
 **2026-12-03 文献边界补充**：[Prompt-Induced Waste in Coding Agents](../literature/related-papers.md#prompt-induced-waste-in-coding-agents-arxiv-v6-正文证据)为 `L0355/v01`、93/S，已在编码 Agent 任务中实测 model、effort、prompt 与 Harness 对成功及每成功任务费用的交互；§8 自适应控制器未评估。它不是路由方法，研究范围须写为对候选 `(model, native_effort)` 的真实路由与任务级评价，不能把 effort 成本或 Harness 交互本身说成首次。
 
+**2026-12-03 成本行为边界补充**：[Analyzing and Mitigating Cost-Inefficient Behaviors in Coding Agents](https://arxiv.org/abs/2609.30725v3)为 `L0360/v01`、81/A，基于 300 个 SWE-bench Verified 任务和 1,200 条轨迹分析重复检索、相似脚本生成、重复测试；三类行为合计占每任务 LLM 货币费用 6.86–22.75%。技能合成费用计入后，多数节省消失。论文没有评估模型路由或 Model×Native Effort 选择，费用不含执行时间和硬件；这项证据补充编码 Agent 的成本行为边界，不改变现行五 RQ 或研究方法。[统一库固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/a9bef2f940a83dda661df776512d0565bf4ef437/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0360_Cost-Inefficient_Behaviors_arxiv-v3.pdf)；[全文笔记](https://github.com/sxyq/Project-Code-Generation/blob/a9bef2f940a83dda661df776512d0565bf4ef437/论文与汇报/参考文献/证据与笔记/L0360.md)。
+
 **2026-11-11正式RQ1**：[Terminal-Bench 2.0完整批次](../results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)的89题×17策略×seed42全部结束，614位置有官方评分、899缺评分；固定四并发、Router两并发，原Harbor/Verifier、4096输出、AA v7与原GPU锁。事前确定的两原始实体和11-08各17更新GLM研究代表保持。同题且费用齐全的13/19题中，固定Terra High通过10/14题、训练Kev OFF/ON通过7/11题，后者参考费均更高。完整现金净收益仍缺供应商实收与资源单价。原4条H截断保存输入已沿唯一Serializer完成原生编码，丢失Token为0；该收尾编码尚无新训练及完整Episode。后续补多任务合法联合监督、单Agent阶段/子任务边界/粒度、T/M/H消融和独立工作负载，不以本批结果挑权重。
 
 **2026-11-08 · 新增近邻文献与研究方向讨论（未变更正式 RQ）**：当时按用户轮次级、二候选的表格 Agent 路由评估缓存切换与历史依赖；这些概念不能作为 V9 首创声明。V9 保留真实 Harbor 单 Agent 每次生成机会可选 Model×Native Effort、Laya/Kev、T/M/H、Provider 缓存 Usage、教师和终局账本。用户当时提出 K=3/5/7 与同 K 不同池组成作为 RQ2 拟议恢复范围，正式 RQ2 当时仍为固定 K=3；这一建议不是当前实验或批准的新 RQ。

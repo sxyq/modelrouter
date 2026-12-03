@@ -7,6 +7,8 @@
 
 [Prompt-Induced Waste in Coding Agents](https://arxiv.org/abs/2608.01347v6)（L0355/v01，93/S）已报告编码 Agent 中模型、effort、prompt、Harness 与每成功任务费用的交互证据；本文未评估路由器，其 §8 自适应控制器只是提案。相关结论与对照已并入 §1、§2 和 §15，原始检索日期与历史判断保留。
 
+[Analyzing and Mitigating Cost-Inefficient Behaviors in Coding Agents](https://arxiv.org/abs/2609.30725v3)（L0360/v01，81/A）分析 300 个 SWE-bench Verified 任务的 1,200 条轨迹，报告重复检索、相似脚本生成和重复测试合计占每任务 LLM 货币费用 6.86–22.75%。论文测量已发生行为及缓解效果，没有评估路由或 Model×Effort 事前预测；费用不含执行时间和硬件成本。该边界已补入 §2、§15 与 Sources。
+
 ---
 
 ## 一页结论（先读这里）
@@ -80,7 +82,7 @@ F7 精读 TRACE / TwinRouterBench / EarlyEval / SWE-Router / TACIT / UniScale / 
 
 **回答 Q1**：查询级已充分研究；Agent 运行时路由高度拥挤但目标函数与决策时点仍分散；**ex-ante 任务级成本预测路由未被充分研究，但窗口在收窄**。
 
-**回答 Q2**：L0355 已按模型、effort、prompt 与 Harness 报告编码 Agent 的每成功任务费用；它没有计算标价排序反转率或评估路由策略。覆盖多个模型对、多任务集并提供反转率区间的系统研究仍待补。其他边界证据包括 RouterBench 的 2–5× 成本差 [21]、Switchcraft 对 reasoning token 费用的分析 [24]、Together DeepSWE 的 solves/$ 结果 [厂商,25]、SWE-Router 中更强模型的 $/success 反向结果 [1]、AgentOpt 的等精度节省 [26]。方向不一致，支持开展系统测量。
+**回答 Q2**：L0355 已按模型、effort、prompt 与 Harness 报告编码 Agent 的每成功任务费用；L0360 将重复检索、相似脚本生成与重复测试的推理费用拆开测量，但两篇都没有评估路由策略。L0360 的 Table 1 报告三类行为合计占每任务货币成本 6.86–22.75%，仅计 LLM 推理费用。L0355 没有计算标价排序反转率。覆盖多个模型对、多任务集并提供反转率区间的系统研究仍待补。其他边界证据包括 RouterBench 的 2–5× 成本差 [21]、Switchcraft 对 reasoning token 费用的分析 [24]、Together DeepSWE 的 solves/$ 结果 [厂商,25]、SWE-Router 中更强模型的 $/success 反向结果 [1]、AgentOpt 的等精度节省 [26]。方向不一致，支持开展系统测量。
 
 **回答 Q3**：同时预测成功 + 调用数 + token + 失败重试 + 质量的**任务级**预测器未见完整方案。最接近：RTR 预测 performance + token（query 级、模型×策略）[27]；ZIP-RC 联合预测 reward 与 remaining length（单模型 TTS）[9]；TACIT 预测“可救概率×进度”（在线 handoff）[4]；BAGEN 做预算区间 [13]。
 
@@ -462,6 +464,7 @@ def route(x):
 | 18 | [Together DeepSWE](https://www.together.ai/blog/deepseek-v4-pro-0813-vs-gpt-5-6-sol-on-deepswe-cost-coding-and-routing) | 厂商 | DeepSWE | rollout/task | — | 测试套件升级 | — | **$/task, solves/$100** | 级联 | 2 | solves/$ | 便宜 35×/rollout；级联 83%@$3.35 | 任务级反转数字 | 无 CI；厂商自测 | 非论文 |
 | 19 | [RouteGuard](https://arxiv.org/abs/2608.07583) | 2026 | 路由评测 | 部署级认证 | 结果×信号矩阵 | πΔ_E | — | 低 | — | 多 advisor | 认证 bracket | AUC≠增益 | 评测协议 | 非选模算法 | accuracy-only |
 | 20 | [Prompt-Induced Waste in Coding Agents](https://arxiv.org/abs/2608.01347v6) | Weinberger & Hozez 2026 | 编码 Agent | prompt/effort/Harness 条件比较 | 配置因素与任务条件 | 否 | 不预测；记录实际调用和使用量 | 是；含 $/resolved | 否 | 6 个开放模型 + Sonnet 5 | 成功、成本、单位成功费用 | effort 与 Harness 效应因模型和任务而异 | Agent effort/Harness 费用实测 | 没有模型路由或事前配置预测 | 24 个核心任务；自适应控制器未评估 |
+| 21 | [Analyzing and Mitigating Cost-Inefficient Behaviors in Coding Agents](https://arxiv.org/abs/2609.30725v3) | Hu et al. 2026 | 编码 Agent | 已执行轨迹成本行为分析 | 轨迹与已发生行为 | 否 | 否；统计行为费用，不作事前预测 | 是；报告三类行为的 LLM 货币费用份额 | 否 | 四种 Agent 配置 | 行为发生率、每任务成本份额、干预成本 | 三类行为合计占 6.86–22.75%；技能摊销后多数节省消失 | 编码 Agent 重复行为的成本分解 | 非模型路由，无 Model×Effort 选择 | 300 个 SWE-bench Verified 任务、1,200 条轨迹；费用不含执行时间和硬件 |
 
 ### 最直接相关 5 篇（深读）
 
@@ -529,6 +532,7 @@ TRACE-Router、TwinRouterBench、SWE-Router、TACIT-Switch、Route-to-Reason（+
 45. InfraMind — https://arxiv.org/abs/2606.11440  
 46. MASS — https://arxiv.org/abs/2502.02533  
 47. Prompt-Induced Waste in Coding Agents — https://arxiv.org/abs/2608.01347v6
+48. Analyzing and Mitigating Cost-Inefficient Behaviors in Coding Agents — https://arxiv.org/abs/2609.30725v3
 
 访问日：2026-09-15。厂商来源已在正文标注。
 

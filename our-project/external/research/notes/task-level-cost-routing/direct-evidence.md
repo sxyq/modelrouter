@@ -34,3 +34,7 @@
 ## 邻接的 effort 与 Harness 成本实证
 
 **Prompt-Induced Waste in Coding Agents**（arXiv v6；统一库 `L0355/v01`，93/S）以 24 个确定性编码任务、6 个开放模型和 Sonnet 5、18 种 prompt 变体开展 4,644 次有效核心实验。结果显示，effort 增加与否对成功和每成功任务成本的影响会随模型、任务、prompt 与 Harness 改变；§8 的自适应控制器未在本文评估。该文提供编码 Agent 成本实测，不属于路由方法，不能用于证明 admission 前预测有效。[arXiv v6](https://arxiv.org/abs/2608.01347v6)；[统一库正文 PDF](https://github.com/sxyq/Project-Code-Generation/blob/c9d66f777987cf574415b20725ddd221b2ffbe0e/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0355_Prompt-Induced_Waste_arxiv-v6.pdf)。
+
+## 邻接的成本行为证据（非路由方法）
+
+**Analyzing and Mitigating Cost-Inefficient Behaviors in Coding Agents**（arXiv v3；统一库 `L0360/v01`，81/A）分析 300 个 SWE-bench Verified 任务的 1,200 条轨迹，识别重复检索、相似脚本生成和重复测试；Table 1 报告三类行为合计占每任务 LLM 货币费用 6.86–22.75%。Table 3 显示缓解效果依配置变化；Table 15 显示计入技能合成成本后多数节省消失。论文只计 LLM 推理货币费用，不含执行时间和硬件费用，也没有评估模型路由或 Model×Effort 事前预测。[arXiv v3](https://arxiv.org/abs/2609.30725v3)；[统一库正文 PDF](https://github.com/sxyq/Project-Code-Generation/blob/a9bef2f940a83dda661df776512d0565bf4ef437/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0360_Cost-Inefficient_Behaviors_arxiv-v3.pdf)；[全文证据笔记](https://github.com/sxyq/Project-Code-Generation/blob/a9bef2f940a83dda661df776512d0565bf4ef437/论文与汇报/参考文献/证据与笔记/L0360.md)。
