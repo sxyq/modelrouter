@@ -7,30 +7,35 @@ This directory tracks the official paper references, bibtex records, and upstrea
 ## 1. RouteLLM (LMSYS / UC Berkeley)
 
 - **Paper Title**: RouteLLM: Learning to Route LLMs with Preference Data
-- **Authors**: Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph E. Gonzalez, Mosharaf Chowdhury, Ion Stoica
-- **Affiliation**: UC Berkeley, LMSYS Org
-- **arXiv**: [arXiv:2406.18665](https://arxiv.org/abs/2406.18665) (June 2024)
-- **Repository**: https://github.com/lm-sys/RouteLLM.git
+- **Authors**: Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph E. Gonzalez, M Waleed Kadous, Ion Stoica
+- **Publication**: ICLR 2025, pp. 34433–34448; published 2025-05
+- **Official Paper**: [ICLR page](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html) · [ICLR PDF](https://github.com/sxyq/Project-Code-Generation/blob/c64f6103beae75e905c16f1d5f3c73a6047dfa69/论文与汇报/参考文献/PDF/A_高贡献/阶段三路由/L0369_RouteLLM_ICLR-2025.pdf)
+- **Title Variant**: The official PDF uses “with Preference Data”; the ICLR page metadata uses “from Preference Data”. The citation follows the PDF title.
+- **Preprint**: [arXiv:2406.18665](https://arxiv.org/abs/2406.18665); its v4 body text matches the ICLR PDF on pp.2–16, while p.1 retains the preprint footer.
+- **Upstream Repository**: https://github.com/lm-sys/RouteLLM
 - **Upstream Git SHA**: `0b64fdafe049e596a3f5657c219329f24af24198`
-- **Local Path**: `external/router_methods/RouteLLM/`
+- **Upstream License**: Apache-2.0 (`external/router_methods/RouteLLM/LICENSE`); this is code licensing, separate from the paper.
+- **Local Upstream Checkout**: `external/router_methods/RouteLLM/`
 - **Algorithm Description**:
-  RouteLLM formalizes LLM routing as a binary or multiclass classification problem over query representations. Given a calibrated threshold $\theta$, it evaluates whether a lightweight/cheap model can satisfy the user request or if routing to a flagship/reasoning model is required.
-  Four core routing algorithms are proposed:
-  1. **Matrix Factorization (MF)**: Maps queries and models to a shared latent embedding space.
-  2. **BERT Classifier**: Supervised classification head over BERT-base/modern BERT embeddings.
-  3. **Causal LLM (LLM-as-Router)**: Few-shot prompting or fine-tuned decoder evaluating prompt difficulty.
-  4. **k-Nearest Neighbor (kNN)**: Semantic similarity against preference-annotated exemplars.
+  The paper defines binary query-level routing between one strong and one weak model. A preference predictor estimates $P(\mathrm{wins}\mid q)$; threshold $\alpha$ chooses one model for that query. It evaluates the quality/cost curve using CPT and APGR. Four router approaches are evaluated:
+  1. **Similarity-weighted ranking**: embedding-weighted Bradley–Terry comparison, solved at inference time.
+  2. **Matrix factorization**: query/model latent scoring trained on preference data.
+  3. **BERT classifier**: fine-tuned binary preference predictor.
+  4. **Causal LLM classifier**: fine-tuned Llama 3 8B predicting preference labels.
 - **ModelRouter Integration Status**:
-  - Adapter implementation: `experiments/agent_pilot/baselines/routellm_adapter.py`
-  - Policy class: `RouteLLMPolicy` in `experiments/agent_pilot/policy.py`
-  - Upstream Status: `PROB_THRESHOLD_CALIBRATED` (Domain-specific weights for Terminal-Bench agent states are isolated from Mac weights constraint; adapter implements the official threshold-probability classifier with latency calibration).
+  - Current config: `experiments/agent_pilot/configs/routellm.json` describes threshold routing between Fast and Strong pools.
+  - `experiments/agent_pilot/policy.py` re-exports `RouteLLMPolicy` from `modelrouter.baselines.policy`, but the current source tree contains neither that class definition nor the previously cited `experiments/agent_pilot/baselines/routellm_adapter.py`.
+  - The existing checkout and config do not establish that the local baseline reproduces the ICLR paper; no code change was made in this literature update.
 
 ```bibtex
-@article{ong2024routellm,
+@inproceedings{ong2025routellm,
   title={RouteLLM: Learning to Route LLMs with Preference Data},
-  author={Ong, Isaac and Almahairi, Amjad and Wu, Vincent and Chiang, Wei-Lin and Wu, Tianhao and Gonzalez, Joseph E and Chowdhury, Mosharaf and Stoica, Ion},
-  journal={arXiv preprint arXiv:2406.18665},
-  year={2024}
+  author={Ong, Isaac and Almahairi, Amjad and Wu, Vincent and Chiang, Wei-Lin and Wu, Tianhao and Gonzalez, Joseph E. and Kadous, M Waleed and Stoica, Ion},
+  booktitle={The Thirteenth International Conference on Learning Representations},
+  pages={34433--34448},
+  year={2025},
+  month={May},
+  url={https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html}
 }
 ```
 
