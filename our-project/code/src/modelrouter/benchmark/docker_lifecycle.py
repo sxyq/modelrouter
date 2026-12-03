@@ -1225,6 +1225,14 @@ def verify_protected() -> Dict[str, Any]:
         result["checked"].append(ref)
         if docker.image_inspect(ref) is None:
             result["missing"].append(ref)
+    # Images explicitly held by policy (self-built without rebuild evidence) are
+    # necessary too: a VM restart must not silently lose them.
+    for image_id, record in ownership().items():
+        if record.get("status") != "held":
+            continue
+        result["checked"].append(image_id)
+        if docker.image_inspect(image_id) is None:
+            result["missing"].append(image_id)
     result["ok"] = not result["missing"]
     return result
 

@@ -236,6 +236,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--output", type=Path, help="Optional progress JSON file for the dashboard")
     p = sub.add_parser("docker-status", help="Report Docker image inventory grouped by origin")
     p.add_argument("--docker-host", help="Docker endpoint for this command")
+    p = sub.add_parser("docker-verify", help="Confirm leased, queued and held images still exist")
+    p.add_argument("--docker-host", help="Docker endpoint for this command")
     p = sub.add_parser("docker-gc", help="Collect idle benchmark images; never a blanket prune")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--min-age", type=int, default=1800, help="Seconds an image must be untouched before collection")
@@ -253,12 +255,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         p.add_argument("job_dir", type=Path, nargs="?")
     args = parser.parse_args(argv)
 
-    if args.command in ("docker-status", "docker-gc"):
+    if args.command in ("docker-status", "docker-gc", "docker-verify"):
         if args.docker_host:
             os.environ["DOCKER_HOST"] = args.docker_host
         if args.command == "docker-status":
             print(json.dumps(docker_gc.status(), ensure_ascii=False, indent=2))
             return 0
+        if args.command == "docker-verify":
+            result = docker_gc.verify_protected()
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result["ok"] else 3
         report = docker_gc.collect(dry_run=args.dry_run, min_age=args.min_age,
                                    allow_public=not args.no_public,
                                    only=args.only,

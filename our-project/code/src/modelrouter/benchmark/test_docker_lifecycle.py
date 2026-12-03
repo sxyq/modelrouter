@@ -408,6 +408,18 @@ def test_dry_run_reports_without_deleting(monkeypatch):
         assert report["removed"] and report["freed_bytes"] == 1024
 
 
+def test_verify_protected_checks_held_images(monkeypatch):
+    with tempfile.TemporaryDirectory() as tmp:
+        with_state(Path(tmp))
+        fake = FakeDocker([row("sha256:held", "modelrouter-v9-global", "t1")])
+        install(fake, monkeypatch)
+        dl._atomic_write(dl.OWNERS, {"sha256:held": {
+            "status": "held", "why": "no_rebuild_evidence"}})
+        result = dl.verify_protected()
+        assert result["ok"] is True
+        assert "sha256:held" in result["checked"]
+
+
 def test_task_start_waits_for_exclusive_maintenance_lock(monkeypatch):
     """A unit cannot start between maintenance's idle check and its VM restart."""
     with tempfile.TemporaryDirectory() as tmp:
