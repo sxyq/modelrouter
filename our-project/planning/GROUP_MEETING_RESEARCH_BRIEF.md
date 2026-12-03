@@ -20,7 +20,7 @@
 | 论文 | 已做到的事 | 不能替它宣称的事 | 对我们的影响 |
 | --- | --- | --- | --- |
 | [Unified AI Gateway (2026)](https://arxiv.org/abs/2609.06940) | 在请求级联合选择**模型、执行位置、KV Cache 处理动作**；考虑命中、映射、迁移、重前充的代价；八类负载的解析仿真 | 不是实际 Agent 沙箱中逐步验证任务成功与失败恢复的实验；跨模型 KV 映射不等于所有后端已可直接互通 | 仅以“缓存命中影响模型选择”为卖点已经不够 |
-| [INFRAMIND (2026)](https://arxiv.org/abs/2606.11440) | 在多 Agent 编排中使用**队列深度、KV-cache pressure/utilization、延迟和预算**等实时系统信号；逐步选模型与推理深度，关注质量、时延与 SLO | 不能等同于显式前缀命中最大化或跨模型 KV 转换；也不以单个 Coding 任务的完整费用/验证恢复为主目标 | “基础设施状态 + Agent 逐步路由 + 推理深度”本身已有近邻，必须正面比较 |
+| [INFRAMIND (2026)](https://arxiv.org/abs/2606.11440) | v2 在请求到达时选协作图，并在每次调用前根据队列、KV cache、时延与剩余预算联合选模型和提示策略；模型内采用固定 EDF 排序 | 不等同显式前缀命中最大化、跨模型 KV 转换、服务商原生 reasoning_effort 或单个 Coding 任务完整费用优化 | “基础设施状态 + Agent 逐步模型/提示策略选择”已有近邻；不能把 v1 图示当作 v2 图 |
 
 补充背景：[LMCache](https://arxiv.org/abs/2510.09665)、[Mooncake](https://www.usenix.org/conference/fast25/presentation/qin)、[TokenDance](https://arxiv.org/abs/2604.03143) 主要是缓存基础设施/生命周期；它们不应被错误当作与 ModelRouter 完全同粒度的模型选择算法。
 

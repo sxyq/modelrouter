@@ -10,7 +10,7 @@
 
 ## 要裁的图
 
-1. **P0 INFRAMIND Fig.2**｜https://arxiv.org/pdf/2606.11440｜Traditional MAS vs InfraMind 架构；预计 PDF 物理 p.2，**必须核实**。
+1. **P0 INFRAMIND Fig.2**｜已有 `inframind_fig2_p02.png`，源自 arXiv v1 PDF p.2，已核对图号、图注并目视确认；v2 的 Fig.2 已更换，不要把旧图当作 v2 图示或覆盖旧资产。
 2. **P0 TwinRouterBench Fig.1**｜https://arxiv.org/pdf/2605.18859｜Static Track vs Live Dynamic Track；预计 PDF 物理 p.2，**必须核实**。
 3. **P1 PROGROUTER Fig.2**｜https://arxiv.org/pdf/2608.25992｜Progress-guided workflow / routing；物理页未知，**必须查 Figure caption**。这张图在 10 页主讲中为附录备用，不阻塞正文制作。
 

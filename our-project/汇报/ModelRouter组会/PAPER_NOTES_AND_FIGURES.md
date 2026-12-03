@@ -15,13 +15,12 @@
 
 ## 2. INFRAMIND｜基础设施感知的多 Agent 编排
 
-- **问题**：Agent 级编排若忽略队列、cache pressure、延迟和预算，会把质量和服务 SLO 目标割裂。
-- **方法**：planner 选择 topology/roles；executor 在每步观察 queue depths、cache utilization、response latency 来选模型与推理深度；scheduler 做预算感知队列调度。
-- **结果**：仓库 F2 记载论文在低负载下最高 +7.6pp 准确率与最多 7× 延迟改善，高负载 SLO compliance 最高 99.9%；这些是**论文原条件**，不能当作我们的结果。
-- **图**：**待新增** `inframind_fig2_p02.png`，官方 PDF 物理 p.2 Fig.2（传统 MAS vs InfraMind）；p.5 Fig.3 备用。不能从旧 Gateway 图片伪造。
-- **PPT P04**：与 Gateway 并列，强调“基础设施状态 + 逐步选模型/深度”已有先例。
-- **重要差异**：文中 Flash/Concise/DeepThink 为 prompting/strategy 级设置，**不等于 provider 原生 reasoning_effort 参数**。
-- PDF：`.../pdfs/39_InfraMind_Infrastructure-Aware_Multi-Agent_Orchestration.pdf`；https://arxiv.org/abs/2606.11440
+- **当前依据**：arXiv v2（20 页，2026-10-28）；作者为 Ahasan Kabir、Mengxin Zheng、Qian Lou。v1 为 12 页，另含 Jiaqi Xue。
+- **方法**：请求到达时规划协作图、Agent 数与角色；每次调用前根据实时队列、KV cache 利用率、端到端时延及剩余预算联合选择模型和提示策略。模型内队列使用固定 EDF。
+- **结果**：五项基准低负载准确率最高提升 7.6 个百分点；匹配 EDF 的 MATH 500 题按时正确率 20.4%→33.8%；15 模型 Azure 到达轨迹回放交付准确率 11.6%→54.8%（对照 MasRouter）。这些是论文数据，不是本地实测。
+- **图**：现有 `inframind_fig2_p02.png` 取自 v1 p.2；v2 Fig.2 已改为延迟预算下模型与提示策略切换示意。旧图保留版本标注，不代表 v2 Figure 2。
+- **研究边界**：Flash/Concise/DeepThink 是提示模板策略，不等于 provider 原生 `reasoning_effort`；论文优化延迟预算下正确性，不优化代码任务整轨迹美元成本。
+- **规范 PDF**：[v1](https://github.com/sxyq/Project-Code-Generation/blob/e5f6383f921261a3c483ae026cb5024428a6b761/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0336_INFRAMIND_arxiv-v1.pdf) · [v2](https://github.com/sxyq/Project-Code-Generation/blob/e5f6383f921261a3c483ae026cb5024428a6b761/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0336_INFRAMIND_arxiv-v2.pdf) · [arXiv](https://arxiv.org/abs/2606.11440)
 
 ## 3. MTRouter｜History–Model 联合表示
 

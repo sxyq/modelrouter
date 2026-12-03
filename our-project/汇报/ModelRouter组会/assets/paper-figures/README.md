@@ -2,7 +2,7 @@
 
 > 这些 PNG 通过 Git blob 原样复用仓库已有的原论文截图，没有 AI 重绘、没有重新编码；路径相对本目录。**本轮未能打开用户的《汇报二.zip》**。个别图名无 Fig. 号，保留待核实标记。
 >
-> **2026-10-12 更新**：原"待新增"三张图（INFRAMIND Fig.2 / PROGROUTER Fig.2 / TwinRouterBench Fig.1）已按官方 PDF 实际核对并裁剪入库，见下表新增三行与文件；核对记录（来源 URL、完整图注、DPI、裁剪框）见 `汇报/汇报二/论文原图提取清单.md` 与 `汇报/汇报二/ModelRouter组会` 说明历史。三张图均从仓库内 `research/task-level-cost-routing/literature/pdfs/` 对应 PDF 原始渲染（PyMuPDF，300/400 DPI），保留完整图注，未拉伸、无 AI 生成。
+> **2026-12-03 更新**：INFRAMIND 既有裁图源自 arXiv v1 的 Figure 2（p.2）；v2 Figure 2 已换成另一张预算示意图，不能混作同一版本。INFRAMIND v1/v2 PDF 现存于统一文献库；其他裁图来源及裁剪信息见 `汇报/汇报二/论文原图提取清单.md`。
 
 | 文件 | 来源论文 / 旧 PDF 物理页 | 目标 PPT 页 | 状态 |
 |---|---|---|---|
@@ -21,7 +21,7 @@
 | `tacit_switch_flow.png` | TACIT-Switch 原论文流程局部（旧裁剪文件未标 Fig.） | 06 | 已保存；Fig.号待核实 |
 | `trace_router_key.png` | TRACE-Router 论文局部（旧裁剪文件未标 Fig.） | 09 备用 | 已保存；Fig.号待核实 |
 | `evo_route_trilemma.png` | EvoRoute 论文局部（旧裁剪文件未标 Fig.） | 09 备用 | 已保存；Fig.号待核实 |
-| `inframind_fig2_p02.png` | INFRAMIND p.2 Fig.2（arXiv 2606.11440） | **03 必需**（v7 P0） | 已保存真实 crop；物理页与图注已核对，视觉检查通过（300 DPI，含图注） |
+| `inframind_fig2_p02.png` | INFRAMIND arXiv v1 p.2 Fig.2（2606.11440v1） | 03（版本标注后使用） | v1 原图裁剪；图号、图注及清晰度已核对；不可标为 v2 图 |
 | `progrouter_fig2_p04.png` | PROGROUTER p.4 Fig.2（arXiv 2608.25992v2；物理页实测 p.4） | 附录/备用（v7 P1，正文 P04 仅引用） | 已保存真实 crop；物理页与图注已核对，视觉检查通过（400 DPI，含图注） |
 | `twinrouterbench_fig1_p02.png` | TwinRouterBench p.2 Fig.1（arXiv 2605.18859v2；已排除页眉） | **09 必需**（v7 P0） | 已保存真实 crop；物理页与图注已核对，视觉检查通过（300 DPI，含图注） |
 

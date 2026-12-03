@@ -34,4 +34,5 @@
 - PPT v7：[`../../../planning/GROUP_MEETING_PPT_OUTLINE.md`](../../../planning/GROUP_MEETING_PPT_OUTLINE.md)
 - 旧汇报播放器：`汇报/汇报一/PPT/deck.html`；旧图片在 `汇报/汇报一/PPT/assets/deck-images/`。
 - 三张新增已裁剪：INFRAMIND Fig.2 p.2 / PROGROUTER Fig.2 p.4 / TwinRouterBench Fig.1 p.2。
+- INFRAMIND crop 源自 arXiv v1；v2 的 Figure 2 内容不同。若沿用旧 crop，须标出 v1，研究结论引用 v2 原文。
 - **当前制作状态**：仅已准备素材与版式规范；若后续使用外部生成工具，必须记录其输出位置，不能把生成任务已启动当作 PNG 已完成。

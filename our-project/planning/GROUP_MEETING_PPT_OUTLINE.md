@@ -12,7 +12,7 @@
 |---:|---|---|---:|
 | **01** | **ModelRouter：面向长程 Agent 的状态感知 (model, native effort) 路由**。目标是成功约束下减少完整任务成本。 | 原创 Agent 轨迹封面，两个终点指标 Success / Total USD。 | 0:35 |
 | **02** | **便宜的一次调用，不一定带来便宜的完整任务**。必须沿 episode 计入重试、工具、验证与缓存相关成本。 | `cats_cost_definition_p04.png` + 原创两条任务轨迹对比（标注“概念示意，非实测”）。Price Reversal 公式可作小脚注。 | 1:15 |
-| **03** | **基础设施、缓存与模型/深度联合调度已有先例**。新意不能写成“首次 cache-aware”。 | 双原图：`gateway_fig2_p03.png` vs 已裁 INFRAMIND Fig.2；底部短注说明 infra depth 不必等同 provider native effort。 | 1:45 |
+| **03** | **基础设施、缓存与模型/提示策略联合选择已有先例**。新意不能写成“首次 cache-aware”。 | Gateway Fig.2 与 INFRAMIND 图示并列；底注说明提示策略不等同服务商原生推理档位。当前 INFRAMIND crop 源自 arXiv v1；v2 Fig.2 已更换，引用结果以 v2 原文为准。 | 1:45 |
 | **04** | **Agent 的历史、进度和升级时机也早有人研究**。区分 partial-trajectory escalation 与永久 handoff。 | 双原图：`swe_router_flow.png` vs `tacit_switch_flow.png`；底部两枚小引文 MTRouter（history）、PROGROUTER（progress）。两图 Fig. 号待 PDF 核对。 | 1:40 |
 | **05** | **模型×推理策略不是首次联合选择；我们要验证的是动态 Agent 原生 effort**。 | 左 `rtr_fig1_p02.png`；右原创 provider-valid `(model, native effort)` 候选矩阵。短注 Route-to-Reason / UniScale 的动作语义不同；下方一句研究缺口。 | 1:50 |
 | **06** | **核心系统：每个合法 LLM-call 边界选一次 (model, effort)**。这是全场唯一主流程页。 | 原创 4 盒+反馈环：Harness → State Snapshot + Valid Filter → Kev **或** Laya → Generative LLM → Tool/Verifier/History → 下一步；右下 episode success/total USD。 | 2:10 |
@@ -49,7 +49,7 @@
 
 | 优先级 | 原图 | 状态 | v7 用途 |
 |---|---|---|---|
-| **P0** | INFRAMIND Fig.2，https://arxiv.org/pdf/2606.11440 | **已裁并核对 p.2** | P03 必需 |
+| **P0** | INFRAMIND Fig.2，https://arxiv.org/pdf/2606.11440 | 现有裁图源自 v1 p.2；v2 图示不同，PPT 标明来源版本 | P03 |
 | **P0** | TwinRouterBench Fig.1，https://arxiv.org/pdf/2605.18859 | **未裁，物理页待核对** | P09 必需 |
 | **P1** | PROGROUTER Fig.2，https://arxiv.org/pdf/2608.25992 | **已裁并核对 p.4** | 附录/备用，正文 P04 只引用论文 |
 
