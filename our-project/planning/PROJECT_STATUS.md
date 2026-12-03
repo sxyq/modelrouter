@@ -2,6 +2,10 @@
 
 ## 本轮状态
 
+**2026-12-03接续回执（+08）。** `06a821368`已推送，15:07 A6000两源码部署读回一致；原入口支持`--unit`、`--router-workers`、`--reuse-proxy`，计划M／J各Router 1、全局2。实际仅M选中42项（38项依赖＋4项Kev Provider），控制器`1215206`于15:53:50仍`WAITING_FOR_GPU`，尚无新Trial。GPU WRITE由`1187780`及其Blender子进程`1187781`用于其他项目的`/home/syy/jinghe-bridge/outputs/泾河大桥/render_presentation.py`，当前任务未接管；M／J尚未并行计算。
+
+J选中0项，`1216211`／`1216216`已退出；远端正式`.private/episodes`不存在，`.runtime/rq1-joint-collect.wAgWOn`仅含公开结果，本机也未找到可用原件。J19缺19份`resume_state.json`及对应`official_trials.jsonl`／`jobs`。误选的`crack-7z-hash/43`两项`kev_original_off_model_only_low`／`kev_original_off_model_only_high`均无新Trial，15:44已沿既有jobs追加`CANCELLED`／`OUT_OF_SCOPE_BEFORE_TRIAL`，旧记录保留，不纳入原61个位置。以下正式成绩、费用及比较沿现存快照，等待后续真实导出。
+
 本轮采用本地正式review mtime（2026年 +08）：Model-only 12-03 06:06:58、联合12-02 23:53:57、历史12-02 02:54:58。[Benchmark正式README](../results/benchmark/README.md)沿原目标第八节汇总结果。SQLite有效官方1已移出恢复范围；mteb-retrieve八项及raman六项本轮尝试已结束。本轮`mteb-leaderboard/43`训练OFF High及训练ON Low／High／Max四项尝试均已结束、无有效评分；余61个待接续位置为M38项Verifier依赖、M4四项Kev Provider及Joint 19项Kev，由Huygens沿原CLI处理。原8项Laya、历史Windows两项有效0及RStan两项生成前Router超时记录保留。
 
 Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然结束：原始OFF有效1，训练OFF／ON均`NOT_EVALUATED`、Reward null、末次HTTP401；原8项Laya本轮尝试均已结束；历史`install-windows-3.11/42`原始ON／训练OFF两项最新有效Reward均0，已纳入12-02 02:54:58正式输出。

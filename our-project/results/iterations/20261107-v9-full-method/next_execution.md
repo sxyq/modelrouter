@@ -2,6 +2,12 @@
 
 ## 本轮执行范围
 
+**2026-12-03接续回执（+08）。** 精确并行入口`06a821368`已推送，15:07 A6000两源码部署读回一致，支持`--unit`、`--router-workers`、`--reuse-proxy`；计划M／J各Router 1、全局2。实际M选中42项（38项Verifier依赖＋4项Kev Provider），控制器`1215206`于15:53:50仍`WAITING_FOR_GPU`、尚无新Trial，当前只有M单路等待。
+
+J19实际选中0项，`1216211`／`1216216`已退出；远端正式`.private/episodes`不存在，`.runtime/rq1-joint-collect.wAgWOn`仅有公开结果，本机定向查找也未找到可用原件。仍缺19份`resume_state.json`及对应`official_trials.jsonl`／`jobs`原件，等待找回保存位置。
+
+GPU WRITE持有者为`1187780`，子进程Blender `1187781`执行`/home/syy/jinghe-bridge/outputs/泾河大桥/render_presentation.py`，属于其他项目渲染，当前任务未接管。误选的`crack-7z-hash/43`两项`kev_original_off_model_only_low`／`kev_original_off_model_only_high`仅等待、无新Trial，15:44已沿既有jobs追加`CANCELLED`／`OUT_OF_SCOPE_BEFORE_TRIAL`；旧记录保留，两项不纳入原61个精确位置。原正式成绩、费用、配对及源码标签沿下列现存快照，等待本轮实际导出。
+
 接续中断记录已补终态：历史`install-windows-3.11/42`原始ON／训练OFF选中及最新Trial分别为`c94b2bb2-609e-474a-99d0-d3de7ebe1a11`／`c254f088-4285-4e16-b52e-18f760f8d7cb`，Huygens回执结束于12-02 02:09:04.370997／02:53:08.910706 +08；正式CSV均为原始及有效Reward0、`OFFICIAL_ARTIFACT_VERIFIED`、`technical_fault`空，训练OFF保留`AgentTimeoutError`。原控制器`643205`已不存活，两项终态已纳入02:54:58七文件并移出恢复范围；本次16条固定模型对Router比较各新增1个同题评分对，累计费用齐全子集保持。
 
 历史中断回执保留：Huygens曾因`Fatal error: application network permission was revoked`退出，线程接口同时返回`Codex app tool request failed`，当时确认推送为`e9b9c50f5`；随后已按正式close/resume回到pending_init，Windows两项终态已同步。Model-only mteb-retrieve八项及raman六项本轮尝试已结束；SQLite有效1已排除。本轮`mteb-leaderboard/43`训练OFF High及训练ON Low／High／Max四项尝试均已结束、无有效评分；余61个待接续位置为M38项Verifier依赖、M4四项Kev Provider及Joint 19项Kev，由Huygens沿原CLI处理。

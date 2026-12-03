@@ -2,6 +2,12 @@
 
 ## 本轮恢复与正式汇总
 
+**2026-12-03接续回执（+08）。** 精确并行入口`06a821368`已推送，15:07 A6000两源码部署读回一致，支持`--unit`、`--router-workers`及`--reuse-proxy`；计划M／J各Router 1、全局2。实际M选中42项（38项依赖＋4项Kev Provider），控制器`1215206`于15:53:50仍为`WAITING_FOR_GPU`，尚无新Trial，当前是M单路等待。
+
+J实际选中0项，`1216211`／`1216216`已退出。远端正式批次`.private/episodes`不存在，现存`.runtime/rq1-joint-collect.wAgWOn`只有公开结果；本机定向查找也未找到可用原件。J19仍缺19份`resume_state.json`及对应`official_trials.jsonl`／`jobs`原件，等待找回保存位置。
+
+GPU WRITE锁持有者为`1187780`，子进程Blender `1187781`执行其他项目的`/home/syy/jinghe-bridge/outputs/泾河大桥/render_presentation.py`，当前任务未接管。误选并等待、但未建新Trial的`crack-7z-hash/43`两项`kev_original_off_model_only_low`／`kev_original_off_model_only_high`已于15:44沿既有jobs追加`CANCELLED`／`OUT_OF_SCOPE_BEFORE_TRIAL`，保留旧记录，不纳入本轮61个精确位置。以下正式成绩、费用及比较继续采用现存快照，尚无本轮新导出。
+
 本轮采用本地正式review mtime（2026年 +08）：Model-only 12-03 06:06:58、联合12-02 23:53:57、历史12-02 02:54:58。Model-only `sqlite-with-gcov/kev_original_off_model_only_high/43`新增有效官方1，已移出恢复范围；`mteb-retrieve/43`八个位置及raman六项本轮尝试已结束。本轮`mteb-leaderboard/43`训练OFF High及训练ON Low／High／Max四项尝试均已结束、无有效评分；余61个待接续位置为M38项Verifier依赖、M4四项Kev Provider及Joint 19项Kev，由Huygens沿原CLI处理。具体范围见第8节。原8项Laya本轮尝试、历史Windows两项有效0及RStan两项生成前Router超时记录保留。
 
 Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然结束：原始OFF有效1，训练OFF／ON均`NOT_EVALUATED`、Reward null、末次HTTP401；原8项Laya本轮尝试均已结束；历史`install-windows-3.11/42`原始ON／训练OFF两项最新有效Reward均0，已纳入12-02 02:54:58正式输出。
