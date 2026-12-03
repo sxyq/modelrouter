@@ -1,6 +1,6 @@
 # External Router Methods Paper Citations and Upstream Lineage
 
-This directory tracks the official paper references, bibtex records, and upstream repository metadata for external router baselines used in ModelRouter V8 benchmarking.
+This directory records external routing papers, upstream repository versions/licenses, and the distinct local integration status used to interpret ModelRouter research and baselines.
 
 ---
 
@@ -74,3 +74,16 @@ This directory tracks the official paper references, bibtex records, and upstrea
   year={2024}
 }
 ```
+
+---
+
+## 3. Scrouting / SuperScout
+
+- **Paper**: *Scrouting: Cost-Aware Routing of Coding Agents by Scouting the Repository First*, arXiv:2608.04804v2, 2026-11-18. The PDF author block lists Mukunda NS, Adithyan Krishnan, Ishaan Bhola, and Dhruv Jaglan; arXiv metadata uses a different order, with the same four authors.
+- **Official Paper**: [arXiv v2 page](https://arxiv.org/abs/2608.04804v2) · [official PDF](https://github.com/sxyq/Project-Code-Generation/blob/6d500f6b7a/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0370_Scrouting_arxiv-v2.pdf)
+- **Upstream Repository**: [TransformerOptimus/superscout](https://github.com/TransformerOptimus/superscout)
+- **Upstream Git SHA**: `af038e15f5ba7eabe9fcdd1ec683b368b1d4bd13` (`main`, observed 2026-12-03; the paper does not pin this commit).
+- **Licenses**: repository code and paper source use Apache-2.0; `data/` uses CC-BY-4.0. These licenses do not alter the paper's authorship or publication record.
+- **Released Materials**: router specification and weights, verify-then-strip gate, 266-task benchmark receipts and trajectories. The repository README says the Figure 4 decoding run and Figure 5 multilingual run are not included; the model, training corpus and router features are hosted separately on Hugging Face.
+- **Paper Scope**: one route to a fixer after repository scouting, using task text and searcher hidden states. On SWE-bench Pro Python-266, the router and fixed cheapest Kimi-plus-handoff both solve 159 tasks; the no-router arm has slightly lower reported cost per solve ($0.227 vs. $0.230). This is a coding-agent task-level comparison, not recurring per-generation Model×Native Effort evidence.
+- **Local ModelRouter Integration**: no SuperScout implementation was found under `our-project/code`; the upstream project is recorded as a method/reproduction source, not as an existing local adapter.

@@ -8,6 +8,7 @@
 |---|---|---|---|---|
 | [Agent-as-a-Router: Agentic Model Routing for Coding Tasks](https://arxiv.org/abs/2606.22902v3) | 2026-06 / arXiv v3 | 编码任务流中的模型选择 | C-A-F 将已验证的任务反馈写入记忆，供后续到达任务选择模型；ACRouter 组合微调策略、验证器与向量近邻记忆 | **直接先例**：在编码 Agent 场景研究任务流反馈与模型路由；其 action 是每个到达任务选一个模型，不是同一任务内部逐次模型调用，也不含 Native Effort 联合动作。代码路由结果与本研究 Harbor 完整任务结果分开；正文证据及数据口径见下节。共享库 `L0354/v01`（91/S；[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/7ea39b7e6867b3181c475b157fba34597acf1520/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0354_Agent-as-a-Router_arxiv-v3.pdf)）。 |
 | [Budget-Aware Agentic Routing via Boundary-Guided Training](https://arxiv.org/abs/2602.21227v1) | 2026-02 / arXiv v1 | 含 AppWorld 的长程交互 Agent；逐步在 small/large 间选模 | 双边界难度剖分、BoSFT、BoPO 与硬预算解码；用成功率—公开价费用衡量 | **直接先例**：AppWorld 编码 Agent 上的逐步模型路由和每任务预算已被研究；不含 Native Effort/KV 联合动作，美元结果排除路由器费用，也不是 admission 前成本预测器。共享库 `L0306/v01`（90/S）：[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/c019ef0479c214cd1f1fa10dd7fb1e1cffaff6af/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0306_BAAR_arxiv-v1.pdf)；[arXiv v1](https://arxiv.org/pdf/2602.21227v1)。 |
+| [Scrouting: Cost-Aware Routing of Coding Agents by Scouting the Repository First](https://arxiv.org/abs/2608.04804v2) | 2026-08 / arXiv v2 | SWE-bench Pro 仓库修复；先 scout 再选 fixer | 7B searcher 输出经沙箱处理的 handoff；résumé router 用任务文本和 searcher 隐状态挑选首个达阈值的 fixer | **直接近邻**：SWE-bench Pro Python 266 题上路由系统解 159 题、$0.230/solve；固定最便宜 Kimi + 同一 handoff 也解 159 题、$0.227/solve，未显示路由增益。单次选择发生在 scout 后，不是同一 Agent 逐生成路由，也不含 Native Effort。共享库 `L0370/v01`（88/S；[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/6d500f6b7a/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0370_Scrouting_arxiv-v2.pdf)）。 |
 | [Whose turn is it? Context-guided model routing for stateful agents](https://arxiv.org/abs/2610.19292) | 2026-10 / arXiv v1 | 状态化表格 Agent；在用户轮次开始前从二候选中选择整轮模型 | 零样本比较有/无历史、升级/降级与固定模型；候选对覆盖模型规模、Provider 和同模型 Opus high/low effort | **直接先例**：已验证用户轮次级历史路由，并含同模型不同 effort 对照；不能据此主张历史状态或原生 effort 配对是首次涉及，也不能外推为 Harbor 代码 Agent 的逐生成路由结果。正文证据、成本口径与边界见下节。共享库 `L0356/v01`（79/A）：[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/d06a8835cfa8db1b78219af3aaee4e21fdc298db/论文与汇报/参考文献/PDF/A_高贡献/阶段三路由/L0356_WhoseTurn_arxiv-v1.pdf)；原文 [arXiv v1 PDF](https://arxiv.org/pdf/2610.19292v1)。 |
 | [Unified AI Gateway: A Framework for Joint Model Routing and KV Cache Management](https://arxiv.org/abs/2609.06940) | 2026-09 / arXiv | 端—边—云 AI Gateway | 请求级联合选择模型、执行位置和 KV 缓存动作；覆盖直接复用、跨模型映射、传输、压缩、边缘 prefill 和重新 prefill；用解析仿真评估 TTFT 与输入成本 | 最接近的系统框架。它把缓存状态和模型选择放在一起，但目标是延迟/输入成本/资源约束下的系统联合决策；没有建立“预计完成轨迹数 × 单次成本 × 成功概率”的任务级路由，也没有验证在线模型路由器 |
 | [InfraMind: Infrastructure-Aware Multi-Agent Orchestration](https://arxiv.org/abs/2606.11440) | 2026-06 / arXiv | 多 Agent 编排 | 在 Agent step 观测模型队列、KV cache 利用率和延迟，再决定模型与推理深度；采用分层受限 MDP 与强化学习 | 与你的缓存状态路由和 Agent 场景相邻；它偏基础设施状态与在线编排，你偏任务完成成本、调用轨迹和质量—成本权衡 |
@@ -102,6 +103,16 @@ ScienceWorld test 的平均分为 53.8±3.2，GPT-5 为 48.4±2.1；整组评测
 CodeRouterBench 报告 9 个单轮编码维度和 176 个 OOD Agent 编程任务；ID 由 7,080 个 probing 和 2,919 个 held-out task 组成，OOD 使用 Docker、mini-swe-agent 与 SWE-bench harness，限制 40 步（pp.7–9、17；Figure 3）。报告中总量 10,111 与分组和 10,175 不一致。Table 3 的 ACRouter ID 结果为 49.98%/205.5 regret/3.79 Perf/$，OOD 为 62.50%/17.0/1.18；附录同时报告同一 OOD 集上的 GPT-5.4 更新单模型 75% resolved（pp.9–11、27–28；Figures 5–6、Tables 3、13–14）。
 
 成本按公开 API 单价与 token 使用量估算；自托管路由器按 H100 吞吐折算。作者说明 Provider cache hit 未观测、成本仅作相对参考，OOD 限 40 步（pp.11、18–19）。论文与代码均列为直接相关研究，但报告的任务流结果不能当成本项目同任务内每次请求的 Model×Native Effort 评测。统一题录和原文证据见共享库 `L0354/v01`（91/S；[arXiv v3](https://arxiv.org/abs/2606.22902v3)）。
+
+## Scrouting arXiv v2 正文证据
+
+§4（PDF p.4）中 SuperScout-7B 先浏览仓库、产出结构化 handoff；沙箱重放复现声明并移除未通过内容，然后 résumé router 从四个 fixer 中选择模型。路由器按便宜到昂贵的顺序，以任务文本和 searcher 隐状态估计成功率，阈值为 0.30。
+
+主实验为 SWE-bench Pro Python 全部 266 题、3 个仓库。Table IV（p.7）中 SuperScout 为 159/266、59.77%、总成本 $0.137/task 与 $0.230/solve；Claude Opus 4.6 单独运行 158/266、59.40%、$0.757/task 与 $1.274/solve。SuperScout 的系统成本包括 searcher 和验证基础设施，solo 行只有 fixer API 费用。固定 Kimi K2.5 并使用同一 handoff 的 no-router 臂为 159/266、$0.227/solve；路由实际把 263/266 题发给 Kimi，未增加解题数。
+
+§8（pp.9、14）99 个配对校准任务的各 fixer 增减均未达统计显著。只用任务文本的校准成本节省为 30.5%，加入 searcher 隐状态为 34.3%，但二者差异仅 3/5 折稳定；加入 handoff 文本后降为 8.0% 和 9.4%。§9（p.10）指出完整系统仅测一个 Python 基准子集、涵盖三个仓库，缺少其他基准复现；供应商标价随时间变化，路由和 solo 成本口径不同。该文实证支持仓库 scout 与 handoff 的系统价值，但不能把收益归于路由决策本身，也未评价同一 Agent 的逐生成路由或 Native Effort。
+
+代码仓库 `TransformerOptimus/superscout` 的当前 main（2026-12-03）为 `af038e15f5ba7eabe9fcdd1ec683b368b1d4bd13`；代码许可 Apache-2.0，数据许可 CC-BY-4.0。仓库公开主实验 receipts、router spec 和 266 条轨迹；Figure 4 解码实验与 Figure 5 多语言实验材料未包含在仓库，模型/训练语料/路由特征另置 Hugging Face。本地 ModelRouter 执行链中未找到 SuperScout 适配。题录、原文和复现来源分别记录于共享库 `L0370/v01`、[单篇证据笔记](https://github.com/sxyq/Project-Code-Generation/blob/6d500f6b7a/论文与汇报/参考文献/证据与笔记/L0370.md)与上游仓库。
 
 ## 华为论文的本地证据
 
