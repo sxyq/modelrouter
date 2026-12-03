@@ -265,6 +265,8 @@ def main(argv=None):
     parser.add_argument("--task", action="append", help="Select existing task IDs without changing the matrix")
     parser.add_argument("--exclude-task", action="append", default=[], help="Leave selected task IDs unexecuted; retain their existing results")
     parser.add_argument("--strategy", action="append", help="Select existing strategy IDs without changing the matrix")
+    parser.add_argument("--unit", action="append", help="Select an exact existing task/strategy/seed unit ID")
+    parser.add_argument("--router-workers", type=int, help="Router concurrency for this invocation")
     parser.add_argument("--after-pids", type=int, nargs="+", help="Wait for existing batches before executing this batch")
     parser.add_argument("--then-config", type=Path, action="append", help="Continue with another saved batch after this one")
     args = parser.parse_args(argv)
@@ -280,11 +282,14 @@ def main(argv=None):
                 await asyncio.sleep(20)
         asyncio.run(await_batches())
     root, config = prepare(args.config, args.source_revision)
+    if args.router_workers is not None:
+        config["concurrency"]["router"] = args.router_workers
     config["router_socket"] = str(iterations.ROOT / ".runtime" / (config["run_id"] + "-router.sock"))
     units = json.loads((root / "manifest.json").read_text())["units"]
     units = [u for u in units if (not args.task or u["task_id"] in args.task)
              and u["task_id"] not in args.exclude_task
-             and (not args.strategy or u["strategy_id"] in args.strategy)]
+             and (not args.strategy or u["strategy_id"] in args.strategy)
+             and (not args.unit or u["unit_id"] in args.unit)]
     from .rq1_analysis import export_batch_results
     if args.watch_pids:
         destination = args.export_dir or Path(tempfile.mkdtemp(prefix="rq1-watch-export.", dir=iterations.ROOT / ".runtime"))
@@ -312,12 +317,15 @@ def main(argv=None):
                 continue
             saved_units = json.loads((path / "resume_state.json").read_text())["units"]
             attempted_recovery = any(u.get("provider_retry_limit") == 100 for u in saved_units)
-            if attempted_recovery and not (args.task or args.restored_provider):
+            if attempted_recovery and not (args.task or args.unit or args.restored_provider):
                 continue
             reason = recovery_reason(path, args.restored_provider)
             if reason and (not args.restored_provider or reason == "PROVIDER_ACCESS_RESTORED"):
                 selected.append(unit)
         units = selected
+    if args.unit:
+        print(json.dumps({"run_id": config["run_id"], "selected_units": [u["unit_id"] for u in units],
+                          "concurrency": config["concurrency"]}), flush=True)
     worker = None
     unavailable = {r["strategy_id"]: r["unit_id"] for r in iterations.rows(root / "jobs.jsonl") if r.get("unsupported_effort")}
     try:

@@ -45,6 +45,10 @@ for index, config_path in enumerate(payload['configs']):
         command += ['--task', task]
     for strategy in payload['strategies']:
         command += ['--strategy', strategy]
+    for unit in payload['units']:
+        command += ['--unit', unit]
+    if payload['router_workers'] is not None:
+        command += ['--router-workers', str(payload['router_workers'])]
     export = Path(tempfile.mkdtemp(prefix='rq1-watch-export.', dir=root / '.runtime'))
     def observe(pid):
         return subprocess.Popen(command + ['--watch-pids', str(pid), '--watch-interval',
@@ -92,6 +96,9 @@ def main():
     parser.add_argument('--exclude-task', action='append', default=[], help='Leave these tasks out of resumed batches')
     parser.add_argument('--task', action='append', default=[], help='Include a task in the batch command')
     parser.add_argument('--strategy', action='append', default=[], help='Include a strategy in the batch command')
+    parser.add_argument('--unit', action='append', default=[], help='Include an exact existing task/strategy/seed unit ID')
+    parser.add_argument('--router-workers', type=int, help='Router concurrency for this invocation')
+    parser.add_argument('--reuse-proxy', action='store_true', help='Use the existing remote 17898 forwarding')
     parser.add_argument('--proxy-for-pid', type=int, nargs='+', help='Reconnect the proxy; exit when all these existing batches end')
     parser.add_argument('--proxy-after-pid', type=int, help='Let the current local proxy finish before reconnecting')
     parser.add_argument('--proxy-worker', action='store_true', help=argparse.SUPPRESS)
@@ -104,7 +111,7 @@ def main():
                '-o', 'IdentitiesOnly=yes', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8',
                '-o', 'ExitOnForwardFailure=yes', '-o', 'ServerAliveInterval=30',
                '-o', 'ServerAliveCountMax=3']
-    if not args.attach_pid:
+    if not args.attach_pid and not args.reuse_proxy:
         command += ['-R', f'127.0.0.1:17898:127.0.0.1:{proxy_port}']
     if args.proxy_for_pid:
         if not args.proxy_worker:
@@ -145,10 +152,13 @@ def main():
         resources = runpy.run_path(str(Path.home() / '.agents/skills/task-resources/scripts/task_resources.py'))
         history = Path(resources['DEFAULT_HISTORY']).expanduser()
         configs = [json.loads((root / path).read_text()) for path in args.configs]
-        selected = [[s for s in c['strategies'] if not args.strategy or s['id'] in args.strategy]
+        unit_strategies = {unit.rsplit('--', 2)[1] for unit in args.unit}
+        selected = [[s for s in c['strategies'] if (not args.strategy or s['id'] in args.strategy)
+                     and (not args.unit or s['id'] in unit_strategies)]
                     for c in configs]
-        workers = max(c['concurrency'][s['stage']] for c, group in zip(configs, selected) for s in group)
-        amount = sum(len(args.task) * len(group) * len(c['seeds'])
+        workers = max(args.router_workers if s['stage'] == 'router' and args.router_workers is not None
+                      else c['concurrency'][s['stage']] for c, group in zip(configs, selected) for s in group)
+        amount = len(args.unit) if args.unit else sum(len(args.task) * len(group) * len(c['seeds'])
                      for c, group in zip(configs, selected)) if args.task else len(configs)
         plan = resources['allocate']({
             'task': {'project': 'ModelRouter', 'tool': 'Harbor-RQ1', 'tool_version': revision,
@@ -160,7 +170,7 @@ def main():
                         'identity_file': str(Path.home() / '.ssh/id_ed25519_remote_server')},
                 'profiles': [{'workers': workers, 'threads': 40, 'cpu_cores': None, 'memory_gib': None,
                               'variant': json.dumps({'configs': args.configs, 'tasks': args.task,
-                                                     'strategies': args.strategy}, sort_keys=True),
+                                                     'strategies': args.strategy, 'units': args.unit}, sort_keys=True),
                               'argv': ['/home/syy/路由/.runtime/benchmark-venv/bin/python', '-c', REMOTE]}]}]
         }, history)
         print(json.dumps({'task_resources': {k: plan.get(k) for k in
@@ -179,6 +189,8 @@ def main():
                             'recover_infrastructure': args.recover_infrastructure,
                             'restored_providers': args.restored_provider, 'excluded_tasks': args.exclude_task,
                             'tasks': args.task, 'strategies': args.strategy,
+                            'units': args.unit,
+                            'router_workers': args.router_workers,
                             'revision': revision, 'credentials': credentials}), text=True,
                             stderr=subprocess.PIPE if plan else None)
     code = result.returncode
