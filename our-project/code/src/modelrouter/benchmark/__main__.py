@@ -239,8 +239,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     p = sub.add_parser("docker-gc", help="Collect idle benchmark images; never a blanket prune")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--min-age", type=int, default=1800, help="Seconds an image must be untouched before collection")
-    p.add_argument("--include-public", action="store_true",
-                   help="Also reclaim public task images not owned by a watched unit (forces a re-pull next run)")
+    p.add_argument("--no-public", action="store_true",
+                   help="Keep public task images even when no task references them")
+    p.add_argument("--archive-dir", default=None,
+                   help="Verified docker-save destination for self-built images without rebuild evidence")
+    p.add_argument("--verify-timeout", type=int, default=45,
+                   help="Seconds allowed for one remote manifest check")
     p.add_argument("--only", action="append", default=None,
                    help="Restrict to a repo prefix or an image kind (public/self_built/dangling)")
     p.add_argument("--docker-host", help="Docker endpoint for this command")
@@ -256,9 +260,12 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(json.dumps(docker_gc.status(), ensure_ascii=False, indent=2))
             return 0
         report = docker_gc.collect(dry_run=args.dry_run, min_age=args.min_age,
-                                   include_public=args.include_public, only=args.only)
+                                   allow_public=not args.no_public,
+                                   only=args.only,
+                                   archive_dir=Path(args.archive_dir) if args.archive_dir else None,
+                                   verify_timeout=args.verify_timeout)
         print(json.dumps(report, ensure_ascii=False, indent=2))
-        return 0
+        return 2 if report.get("aborted") else 0
 
     if args.command == "preflight":
         result = preflight(args.environment, args.docker_host)
@@ -449,7 +456,8 @@ def _gc_lease_finish(path: Path, unit: dict, state, config=None, units=None) -> 
             iterations.event(path, "ERROR", category="DOCKER_GC", error=f"queue: {exc}")
     lease, before = state
     try:
-        docker_gc.record_new(before, path, unit)
+        docker_gc.record_new(before, path, unit,
+                             task_source=(config or {}).get("task_source"))
     except Exception as exc:
         iterations.event(path, "ERROR", category="DOCKER_GC", error=f"ownership: {exc}")
     try:

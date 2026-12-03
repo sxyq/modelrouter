@@ -2,24 +2,27 @@
 
 本轮只解决两件事：**镜像/容器用完不回收**，以及 **qcow2 只涨不缩**。模型权重、共享 Python 环境、科研数据不在范围内。
 
-## 1 当前实测占用（2026-12-04 00:26）
+## 1 当前实测占用（2026-12-04 03:36）
 
 | 项 | 值 |
 |---|---|
-| 根分区 | 3,778,190,245,888 B，已用 3,014,028,627,968 B（85%），可用 572,163,526,656 B |
-| HOME | 698,358,475,367 B |
-| `路由/.runtime` | 213,898,652,194 B |
-| `路由/our-project` | 30,973,011,168 B |
-| `路由/runs` | 13,252,197,083 B |
-| `路由/models` | 10,348,874,339 B |
-| `路由/data` | 8,808,733,686 B |
-| `docker.qcow2` | 211,176,980,480 B（197 GiB），qcow2 虚拟容量 200 GiB |
-| 客户机内 `/` | 196.0 G，已用 125.8 G，可用 61.3 G（67%） |
-| Docker 镜像 | 101 → 99（本轮清掉 2 个悬空层） |
-| 容器 / Volume / Build Cache | 0 / 0 / 3（24.58 kB） |
-| 活动任务 | 2 个 RQ1 批次（`20261112-v9-model-only` 9h14m、`20261112-v9-joint-paired` 19m） |
+| 根分区 | 3,778,190,245,888 B，已用 3,014,668,132,352 B（85%），可用 571,524,022,272 B |
+| HOME（`du -s -B1`，实占） | 640,313,831,424 B（清理 1.67 GB 临时导出后 638,722,285,568 B） |
+| HOME（`du -sb`，表观） | 698,982,541,141 B |
+| `路由/.runtime` | 214,129,274,880 B |
+| `路由/our-project` | 31,900,418,048 B |
+| `路由/runs` | 13,259,632,640 B |
+| `路由/models` | 10,349,268,992 B |
+| `路由/data` | 8,809,684,992 B |
+| `docker.qcow2` 逻辑大小 | 211,176,980,480 B |
+| `docker.qcow2` 分配块 | 211,178,471,424 B（`stat -c %b × %B`，与 `du` 一致） |
+| 客户机内 `/` | 210,467,737,600 B，已用 135,437,869,056 B，可用 65,367,191,552 B（67%） |
+| Docker 镜像 | 99 个 tag / 99 个唯一 ID |
+| 容器 / Volume / Build Cache | 2 个运行中 / 0 / 3（24.58 kB） |
 
-镜像按来源分组：**93 个公共任务镜像**（89 个 `alexgshaw/*:20251031` + 4 个 `swerebenchv2/*`）、**6 个自建镜像**（`modelrouter-v9-global:*`、`modelrouter-v9-joint-*:20261107`）、2 个悬空层（已清）。
+镜像按来源分组：**93 个公共任务镜像**（89 个 `alexgshaw/*:20251031` + 4 个 `swerebenchv2/*`）、**6 个自建镜像**（`modelrouter-v9-global:*`、`modelrouter-v9-joint-*`）。
+
+按唯一 rootfs 层计算：公共镜像 **81.2 GiB**，自建镜像 **7.7 GiB**。同一镜像的多个 tag 共享层只计一次，不按 tag 数量重复计算。
 
 ## 2 Docker 实例核查
 
@@ -29,9 +32,8 @@
 | 宿主机系统 Docker | `/var/run/docker.sock` | dockerd PID 1383596（root） | `/var/lib/docker` | 系统服务，`syy` 无 docker 组、无 sudo 免密 | 不动 |
 | rootless Docker | — | 无 | 无 | — | 不存在 |
 
-- 只有 **1 个 qcow2**、**1 个 VM**（`qemu.pid` 对应 PID 3832028，已运行 18 天），无旧 VM、无镜像备份文件。
-- 跨 daemon 无重复镜像：宿主机 Docker 未运行任何本项目镜像（无权限读取，但从无法连接与项目运行方式可判定；如需确认须由 root 执行 `docker images`）。
-- 同一镜像多标签不等于多副本：`modelrouter-v9-joint-hikari-py-hikari-2224` 与其 `-continued` 变体 **12 层完全相同**，只是两个 tag，物理只有一份。
+- 只有 **1 个 qcow2**、**1 个 VM**，无旧 VM、无镜像备份文件。
+- 同一镜像多标签不等于多副本：`modelrouter-v9-joint-hikari-py-hikari-2224` 与其 `-continued` 变体 12 层完全相同，只是两个 tag，物理只有一份。
 
 ## 3 旧机制为什么留镜像
 
@@ -50,63 +52,131 @@ await self._run_docker_compose_command(["down", "--rmi", "local", "--volumes", "
 
 所以容器每轮都被删干净（容器数长期为 0），镜像一个都不会走。项目侧也没有任何补充回收逻辑——这就是"容器 0、镜像 99"的原因。
 
-另外 `docker system df` 报的"119.5 GB reclaimable"具有误导性：它只表示"当前没有容器在用"，而这些镜像正是尚未执行的 89 个 TB2.0 任务的运行环境，删掉就要重拉。
+`docker system df` 报的"119.1 GB reclaimable"只表示"当前没有容器在用"，并不等于可以安全删除；新回收器按引用、来源和远端摘要逐项判断。
 
 ## 4 新机制
 
-新增 `modelrouter/benchmark/docker_lifecycle.py`，四个部件：
+新增 `modelrouter/benchmark/docker_lifecycle.py`，核心部件：
 
-**lease（引用保护）** — 每个 unit 开始前，把该 unit 声明需要的镜像写进 `.runtime/docker-lifecycle/leases/<id>.json`，含 pid 与 `/proc/<pid>/stat` 的启动时刻（防 pid 复用）。只要持有者进程活着，这些镜像永不回收。写入时持共享锁。
+**lease（引用保护）** — 每个 unit 开始前，把该 unit 声明需要的镜像写进 `.runtime/docker-lifecycle/leases/<id>.json`，含 pid 与 `/proc/<pid>/stat` 的启动时刻（防 pid 复用）。**存活进程的 lease 不设墙钟有效期**：跑 24 小时以上的 Benchmark 仍持有保护；只有记录本身没有可用 pid 时才用 24 小时兜底 TTL。
 
-**queue（排队保护）** — 批次启动时把尚未完成的 unit 所声明的镜像登记到 `queued/<iter>.json`。同一 task 的多个策略/种子共用一个镜像，若只按当前 unit 加锁，下一个 unit 就得重拉几 GB。
+**queue（排队保护）** — 批次启动和每个 unit 结束时，把尚未完成的 unit 所声明的镜像登记到 `queued/<iter>.json`。注册、更新、回收全部使用同一把 `gc.lock`；进程存活即保护，不因 12 小时过期。
 
-**ownership（归属）** — unit 结束前后各取一次镜像清单，新出现的镜像归属到该 unit。这样可以精确知道"这个镜像是这次跑出来的"，不靠命名猜测。
+**ownership（归属）** — unit 结束前后各取一次镜像清单，新出现的镜像归属到该 unit，并记录 `task_id`/`task_source`，供重建依据判断。
 
-**evidence（重建依据）** — 自建镜像在被考虑删除前，先落盘 `inspect` + `history` + Dockerfile 全文到 `evidence/`。没有重建依据的自建镜像一律 `HELD`，不删。
+**evidence（重建依据）** — 自建镜像在被考虑删除前，先落盘 `inspect` + `history` + Dockerfile 全文到 `evidence/`。`rebuildable` 只认磁盘上的 Dockerfile 或任务定义中声明的镜像，**不把 history 当日志当重建配方**。
 
-回收器 `collect()` 的判定顺序：容器在用 → 跳过；被 lease 或 queue 引用 → 跳过；镜像年龄小于 `--min-age`（默认 30 分钟）→ 跳过；来源未知 / 自建 → 保留；公共镜像但非本次 run 产生且未显式 `--include-public` → 保留；其余才 `docker rmi`。**全程不用 `docker system prune -a`**，只按精确 ref 删除。
+**回收器 `collect()`** 的判定顺序：
 
-并发安全：`collect` 持 `gc.lock` 排他锁，`acquire` 持共享锁，删除前在锁内重新确认镜像仍未被引用，因此不会出现"某任务刚准备用就被删掉"。任何回收异常只记 `DOCKER_GC` 事件，不阻断 benchmark。
+1. Docker 不可查询或 `docker images`/`docker ps` 失败 → **立即中止，不删任何东西**（绝不把失败当成 0 个容器）；
+2. 容器在用、被 lease/queue 引用 → 跳过；
+3. 镜像年龄小于 `--min-age`（默认 30 分钟）→ 跳过；
+4. 来源未知 → 保留；
+5. 公共镜像：**必须等整批 Benchmark 结束且队列为空**（`host_idle`），且每个 tag 的 `Docker-Content-Digest` 与本地 `RepoDigests` 真实匹配，才删除；
+6. 自建镜像：`rebuildable=true` 才删；不能精确重建的默认 `HELD`，可用 `--archive-dir` 先做**校验过的** `docker save`（tar 内 config 的 SHA-256 必须等于 image id）再删；
+7. 删除时同一 image id 的所有 tag 一次性删除，不单独删 tag，不破坏任务引用；容量按唯一 rootfs 层累计，共享层只算一次。
 
-触发点：`run_iteration` 每个 unit 结束后 `record_new` → `release` → `collect`；`rq1_batch.main` 启动时 `register_queue`。环境变量 `MODELROUTER_DOCKER_GC=off` 可整体关闭。
+**并发安全**：`collect` 与维护脚本持 `gc.lock` 排他锁；`acquire`、`register_queue` 持共享锁。维护在锁内再次确认空闲后才停 VM，新 unit 的 `acquire` 会阻塞到维护结束，因此不会出现"检查空闲后突然启动新任务"。
 
-## 5 使用
+触发点：`run_iteration` 每个 unit 结束后 `record_new` → `release` → `collect`；`rq1_batch.main` 与 `run_iteration` 启动时 `register_queue`。环境变量 `MODELROUTER_DOCKER_GC=off` 可整体关闭。
+
+## 5 远端摘要核验
+
+`RepoDigests` 非空只说明"曾经从仓库拉过"，不能证明 tag 现在仍可获取。新实现同时检查：
+
+- 本地 `RepoDigests` 中的 `sha256:…`；
+- 注册表 HTTP `HEAD /v2/<repo>/manifests/<tag>` 返回的 `Docker-Content-Digest`；
+- 两者交集非空才算 `remote_verified`。
+
+Docker Hub 的 HTTP 检查约 1 秒/镜像；`docker manifest inspect --verbose` 在本机经代理需要 39–61 秒，只作为非 Docker Hub 的兜底。直连 `registry-1.docker.io` 在本机解析到 `::1`，因此自动回退到 `127.0.0.1:7890` 代理（可用 `MODELROUTER_REGISTRY_PROXY` 覆盖）。核验失败一律视为"不可重新获取"，保留镜像。
+
+2026-12-04 实测：93 个公共 tag 全部与远端摘要匹配（耗时 192 秒）。但**摘要可达不等于守护进程能拉取**：本机 DNS 把 `registry-1.docker.io` 解析到 `127.0.0.1`/`::1`，VM 内没有镜像站或代理，`docker pull hello-world:latest` 直接返回 `EOF`。因此回收器在删除公共镜像前还会执行一次真实拉取探测（`pull_probe`）；探测失败时 `pull=unavailable`，所有公共镜像保持 `HELD`，不会为了腾空间而让下一批实验无法启动。拉取通路恢复后，下一次空闲窗口会自动按摘要匹配结果回收，无需改代码。
+
+## 6 使用
 
 ```bash
 cd /home/syy/路由
 .venv/bin/python -m modelrouter.benchmark docker-status            # 按来源分组盘点
-.venv/bin/python -m modelrouter.benchmark docker-gc --dry-run      # 只报告
-.venv/bin/python -m modelrouter.benchmark docker-gc                # 回收本次 run 产生的空闲镜像
-.venv/bin/python -m modelrouter.benchmark docker-gc --include-public   # 追加回收闲置公共任务镜像（下次运行需重拉）
-.venv/bin/python -m modelrouter.benchmark docker-gc --only dangling    # 只清悬空层
+.venv/bin/python -m modelrouter.benchmark docker-gc --dry-run      # 只报告，不删除
+.venv/bin/python -m modelrouter.benchmark docker-gc                # 批次空闲时回收公共+可重建镜像
+.venv/bin/python -m modelrouter.benchmark docker-gc --no-public    # 保留公共镜像
+.venv/bin/python -m modelrouter.benchmark docker-gc --only dangling # 只清悬空层
+.venv/bin/python -m modelrouter.benchmark docker-verify            # 校验 lease/queue 镜像仍存在
 ```
 
-## 6 qcow2 修复
+`docker-gc` 在 Docker 查询失败时返回 2，调用方必须中止后续维护。
+
+## 7 qcow2 修复
 
 `start.sh` 的 `-drive` 原本没有 `discard=unmap`，客户机释放的块永远不会还给宿主。
 
-实测证据：客户机内 `fstrim -v /` 报告 `75416797184 bytes trimmed`（70.2 GiB，3.65 秒），宿主 `docker.qcow2` 前后均为 211,176,980,480 B，**一字节未减**。
+实测证据：客户机内 `fstrim -v /` 报告 `75,416,797,184 bytes trimmed`（70.2 GiB），宿主 `docker.qcow2` 前后均为 211,176,980,480 B，**一字节未减**。
 
 修复：`start.sh` 增加 `discard=unmap,detect-zeroes=unmap`（已写入，备份在 `start.sh.nodiscard`）。参数合法性已验证：`discard=bogus` 被 QEMU 拒绝并报 `Invalid discard option`，说明解析生效。
 
-执行脚本 `scripts/docker_maintenance.sh`，顺序与要求一致：
+`scripts/docker_maintenance.sh` 的顺序与安全约束：
 
-1. 校验无容器、无 `modelrouter.benchmark` 进程（否则拒绝，`--force` 可跳过）；
-2. `docker-gc` 回收空闲镜像（默认策略，不加 `--include-public`）；
-3. 客户机 `sync; poweroff` 优雅停机，180 秒未退出则 TERM/KILL；
-4. 用新配置启动；
-5. 300 秒内客户机未恢复 → **自动回滚**到 `start.sh.nodiscard` 并重启，退出码 4；
-6. `fstrim -v /`；
-7. 报告 qcow2 与 `/home` 可用空间前后值；
-8. 回收不足 1 GiB 时提示离线 `qemu-img convert -O qcow2 -c` 作为兜底（不自动执行）。
+1. 取 `gc.lock` 排他锁，校验 Docker 可查询；失败退出 6，不删不重启；
+2. 校验无容器、无 `modelrouter.benchmark` 进程；忙则退出 3；
+3. `docker-gc` 回收空闲镜像；失败退出 6，不碰 VM；
+4. `sync; poweroff` 优雅停机，180 秒未退出 → **取消维护并保留 VM 运行**（退出 5），**绝不 TERM/KILL QEMU**；
+5. 用 `discard=unmap,detect-zeroes=unmap` 启动；
+6. 300 秒内客户机未恢复 → 回滚到 `start.sh.nodiscard`；回滚时只对新启动失败的 QEMU 发 TERM，仍不退出则人工处理（退出 4）；
+7. `fstrim -v /`，报告逻辑大小、分配块、`du`、宿主可用空间四项前后值；
+8. 校验 Docker 服务与 lease/queue 镜像（`docker-verify`）；失败退出 7；
+9. 回收不足 1 GiB 才提示离线 `qemu-img convert -O qcow2 -c`，不自动执行；最终只保留唯一正式 qcow2。
 
-`scripts/docker_maintenance_watch.sh` 负责等窗口：连续 10 分钟无容器且无 benchmark 进程才动手，12 小时仍不空闲则放弃并留日志。
+`--force` 已移除，脚本明确拒绝该参数。`--trim-only` 只做 GC + fstrim，不重启 VM，供 discard 已启用后的每批收尾使用。
 
-预期回收：客户机已用 125.8 G，qcow2 占 197 G，差额约 **70 GiB** 是历史删除留下的僵尸块，启用 discard 后一次 TRIM 即可归还宿主。
+`scripts/docker_maintenance_watch.sh` 负责等窗口：
 
-## 7 长期约定
+- 连续 10 分钟无容器且无 benchmark 进程才动手；
+- Docker 查询失败视为"忙"，绝不当成 0 容器；
+- discard 未启用时做完整维护，已启用时只做 trim-only（默认 1 小时内不重复）；
+- **只有维护退出 0 才写 `.done`**；退出 4/5/6/7 写 `.failed` 并停止看护，避免反复尝试危险动作；
+- 连续 72 小时不空闲才放弃并留日志。
 
-- 每批实验结束后立刻 `docker-gc`；结果同步到 GitHub / Google Drive 后再清服务器冗余结果。
+预期回收：客户机已用 135.4 GB，qcow2 占 197 GiB；历史删除留下的僵尸块约 **70 GiB**，启用 discard 后一次 TRIM 即可归还宿主。公共镜像唯一层 81.2 GiB 只有在真实拉取探测通过后才会删除；当前拉取通路不可用，因此本轮不删公共镜像，避免下一批实验无法启动。若 TRIM 收益足够，不执行 qcow2 转换。
+
+## 8 HOME 容量对照
+
+前次 647,188,353,024 B 与当前 698,358,475,367 B 不是同一口径：
+
+| 口径 | 前次 | 当前（03:17） | 变化 |
+|---|---:|---:|---:|
+| `du -s -B1`（分配块，实际占用） | 647,188,353,024 | 640,313,831,424 | **-6,874,521,600** |
+| `du -sb`（表观大小） | — | 698,982,541,141 | — |
+
+表观与实占相差 **58,668,709,717 B**，其中 **61,094,799,816 B** 来自一个稀疏文件：
+
+```
+66,280,487,368 B  logical   /home/syy/ai-serving/models/MiniMax-H3/diffusion_models/minimax_h3_fl2va_bf16.safetensors
+ 5,185,687,552 B  allocated
+```
+
+其余目录的表观/实占差为负（小文件块对齐），抵消了约 2.4 GB。因此：
+
+- "HOME 又达到 698 GB"是 `du -sb` 把 66.28 GB 的稀疏模型按逻辑长度计入，**不是真实新增占用**；
+- 按实际分配块，HOME 反而比前次少 6.87 GB；迁出 16.9 GB PCG 历史数据后，新增写入约 10.0 GB；
+- 新增主要来自 ai-serving 模型文件（Krea-2 26.28 GB、MiniMax int8 20.98 GB、qwen3vl 8.88 GB 等，属保护范围）和 pip 缓存（5.97 GB，另一会话仍在使用，未清理）；
+- Benchmark 结果 `our-project/results` 30.76 GB，Verifier 依赖缓存 380 MB，服务器上没有 `.git`/LFS 对象；
+- 已清理 6 个 11 月的 `rq1-watch-export.*`/`rq1-history-*` 临时导出（源结果均存在，无缺失文件）和 `/tmp/ct_src.bin`，共释放 **1,666,371,584 B**；
+- 保留 `20261108-v9-rq1-glm/.private.tar.zst`（1.17 GB）：其解包目录已不存在，是 193,823 个私有文件的唯一副本，属未外部归档的科研原件。
+
+## 9 固定保护范围
+
+以下对象不在回收范围，任何脚本都不得触碰：
+
+- `ai-serving` 全部模型（含上述稀疏文件）；
+- 所有共享 Python 环境（`.runtime/benchmark-venv`、`ai-serving/env`、各项目 venv）；
+- ModelRouter 保留的 12 个模型实体；
+- 正在运行及仍需续跑的实验（lease/queue 保护）；
+- 尚未外部归档的科研原件；
+- 宿主机系统 Docker 及其他用户资产。
+
+## 10 长期约定
+
+- 每批实验结束后由看护进程自动 `docker-gc` + `fstrim`；结果同步到 GitHub / Google Drive 后再清服务器冗余结果。
 - 只保留一个正式 qcow2；不要把 `qemu-img convert` 的中间产物留在磁盘上。
-- 公共任务镜像按任务矩阵需要保留；只有确认某 task 不再进入实验矩阵时才 `--include-public` 清理。
-- 自建镜像删除前必须有 `evidence/` 记录，且 `rebuildable=true`。
+- 公共镜像默认在批次空闲且远端摘要匹配后自动回收；如需保留某批环境，用 `--no-public` 或临时 `MODELROUTER_DOCKER_GC=off`。
+- 自建镜像删除前必须有 `evidence/` 记录；不能精确重建的必须先做校验过的 `docker save` 归档，否则保持 `HELD`。
