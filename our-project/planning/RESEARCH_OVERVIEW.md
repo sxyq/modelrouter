@@ -615,6 +615,8 @@ Provenance: source, schema_version, model_revision, privacy_flags
 
 `our-project/literature/report.md`（2026-09-15）重点研究 **admission-time 事前预测总费用分布**；`IMPLEMENTATION_RESEARCH.md` 给出 GBDT/MLP MVP。它们仍是高价值的**历史证据和 admission-only 对照设计**。当前主方法已转向**运行时状态 + Kev-4B**。不要直接复制旧报告中“KV 缓存延后、动态 handoff 延后”作为最新方法决策；但可以保留其关于成本重尾、分位数、泄漏和评测偏差的警示。
 
+新增证据 L0353/v01（arXiv v3）在 500 个 SWE-bench Verified 任务上研究编码 Agent token 成本与事前自预测，相关最高约 0.39 且系统性低估；它没有评估路由，也不支持现行运行时方法的收益判断。现行研究范围和 RQ 不因此改变。
+
 ### 6.2 真实路由训练论文的方法链比较与后续学术写法（2026-10-09；仅研究建议）
 
 负责人追问：数据先选/清洗/微调是否合理，其他路由论文怎么训练，Kev 与生成式微调如何区分、论文图与外部 Harness 怎样组织。**结论**：数据选择→清洗→训练是必要但不充分的三步，之前还必须定义路由决策、动作可行域、标签的实际因果/观察语义，训练后仍需受控同状态数据与 Agent 端到端验证。Q-007 仍是数据源审议阶段，以下方法**未获负责人批准执行**。

@@ -5,6 +5,8 @@
 
 ## 后续文献边界增补（2026-12-03）
 
+[How Do AI Agents Spend Your Money?](https://arxiv.org/abs/2604.22750v3)（L0353/v01，81/A）分析 500 个 SWE-bench Verified 任务、8 个模型的 token 成本，并发现执行前自预测最高相关约 0.39 且系统性低估。它没有评估模型路由或 Model×Effort 选择，限定事前成本预测能力，不构成路由收益证据。
+
 [Prompt-Induced Waste in Coding Agents](https://arxiv.org/abs/2608.01347v6)（L0355/v01，93/S）已报告编码 Agent 中模型、effort、prompt、Harness 与每成功任务费用的交互证据；本文未评估路由器，其 §8 自适应控制器只是提案。相关结论与对照已并入 §1、§2 和 §15，原始检索日期与历史判断保留。
 
 [Analyzing and Mitigating Cost-Inefficient Behaviors in Coding Agents](https://arxiv.org/abs/2609.30725v3)（L0360/v01，81/A）分析 300 个 SWE-bench Verified 任务的 1,200 条轨迹，报告重复检索、相似脚本生成和重复测试合计占每任务 LLM 货币费用 6.86–22.75%。论文测量已发生行为及缓解效果，没有评估路由或 Model×Effort 事前预测；费用不含执行时间和硬件成本。该边界已补入 §2、§15 与 Sources。
@@ -82,7 +84,7 @@ F7 精读 TRACE / TwinRouterBench / EarlyEval / SWE-Router / TACIT / UniScale / 
 
 **回答 Q1**：查询级已充分研究；Agent 运行时路由高度拥挤但目标函数与决策时点仍分散；**ex-ante 任务级成本预测路由未被充分研究，但窗口在收窄**。
 
-**回答 Q2**：L0355 已按模型、effort、prompt 与 Harness 报告编码 Agent 的每成功任务费用；L0360 将重复检索、相似脚本生成与重复测试的推理费用拆开测量，但两篇都没有评估路由策略。L0360 的 Table 1 报告三类行为合计占每任务货币成本 6.86–22.75%，仅计 LLM 推理费用。L0355 没有计算标价排序反转率。覆盖多个模型对、多任务集并提供反转率区间的系统研究仍待补。其他边界证据包括 RouterBench 的 2–5× 成本差 [21]、Switchcraft 对 reasoning token 费用的分析 [24]、Together DeepSWE 的 solves/$ 结果 [厂商,25]、SWE-Router 中更强模型的 $/success 反向结果 [1]、AgentOpt 的等精度节省 [26]。方向不一致，支持开展系统测量。
+**回答 Q2**：L0353 测量编码 Agent 的 token 成本，并显示事前自预测相关最高约 0.39 且系统性低估；L0355 比较模型、effort、prompt 与 Harness 的每成功任务费用；L0360 拆分重复检索、相似脚本生成与重复测试的推理费用。三篇都没有评估路由策略；L0360 Table 1 的行为费用只计 LLM 推理。覆盖多个模型对、多任务集并提供反转率区间的系统研究仍待补。其他边界证据包括 RouterBench 的 2–5× 成本差 [21]、Switchcraft 对 reasoning token 费用的分析 [24]、Together DeepSWE 的 solves/$ 结果 [厂商,25]、SWE-Router 中更强模型的 $/success 反向结果 [1]、AgentOpt 的等精度节省 [26]。方向不一致，支持开展系统测量。
 
 **回答 Q3**：同时预测成功 + 调用数 + token + 失败重试 + 质量的**任务级**预测器未见完整方案。最接近：RTR 预测 performance + token（query 级、模型×策略）[27]；ZIP-RC 联合预测 reward 与 remaining length（单模型 TTS）[9]；TACIT 预测“可救概率×进度”（在线 handoff）[4]；BAGEN 做预算区间 [13]。
 
@@ -458,7 +460,7 @@ def route(x):
 | 12 | [UniScale](https://arxiv.org/abs/2605.30898) | ICML 2026 | 数学 QA | 单请求 | 语义 embedding | 线性 reward | eFLOPs | eFLOPs | 在线 UIS | Qwen3 系 | regret/Pareto | 全空间优势 | **model×TTS 联合动作** | 非美元、非 agent 任务 | 小题集 |
 | 13 | [Switchcraft](https://arxiv.org/abs/2605.07112) | 2026 | tool-call | 单请求 | 请求 | 正确性约束选价 | reasoning 成本注意 | 请求 $ | 否 | 多 | acc/cost | −84% 成本 | 单价≠总成本 | 非整任务 | 非 SWE 长程 |
 | 14 | [EarlyEval](https://arxiv.org/abs/2609.02783) | 2026 | SWE/TB/工具 | 运行中途 | 前缀 | 是（成败） | 省 token | 省评测算力 | 早停不换模型 | 多 agent 轨迹 | acc/省步省 token | 89–97% 预测准确 | 防泄露协议+轨迹池 | **不选模型** | k>0 |
-| 15 | [Early token 自预测](https://arxiv.org/abs/2604.22750) | 2026 | SWE | 事前自预测 | 任务+工具 | — | **相关≤0.39** | 低估 | — | 前沿 API | 相关/校准 | 事前 token 难 | 支撑分布预测必要性 | 非路由 | 负结果为主 |
+| 15 | [L0353 Agent token consumption](https://arxiv.org/abs/2604.22750v3) | 2026 | SWE-bench Verified | 事前自预测 | 任务+工具 | — | **相关≤0.39** | 系统性低估 | — | 8 个模型 | 相关/校准 | 事前 token 预测困难 | 成本上限证据 | 非路由 | 不含模型/effort 选择 |
 | 16 | [WISERouter](https://arxiv.org/abs/2607.23765) | 2026 | RouterBench+SWE | query→模型 | context | bandit 隐式 | 否 | workload 预算 | 在线 | 多 | 预算遵守 | O(√T) regret | 预算约束路由 | 非 per-task $/success 公式 | 见摘要级 |
 | 17 | [BudgetMLAgent](https://arxiv.org/abs/2411.07464) | 2024 | ML 工程 agent | 整 run | 任务 | 级联/专家 | 否 | **$/run** | 级联 | GPT-4/Gemini 等 | $/run+成功 | $0.93→$0.05 且成功率升 | 学术任务级 $ | 组合非预测器 | 基准较旧 |
 | 18 | [Together DeepSWE](https://www.together.ai/blog/deepseek-v4-pro-0813-vs-gpt-5-6-sol-on-deepswe-cost-coding-and-routing) | 厂商 | DeepSWE | rollout/task | — | 测试套件升级 | — | **$/task, solves/$100** | 级联 | 2 | solves/$ | 便宜 35×/rollout；级联 83%@$3.35 | 任务级反转数字 | 无 CI；厂商自测 | 非论文 |
@@ -496,7 +498,7 @@ TRACE-Router、TwinRouterBench、SWE-Router、TACIT-Switch、Route-to-Reason（+
 9. ZIP-RC — https://arxiv.org/abs/2512.01457  
 10. RouteGuard — https://arxiv.org/abs/2608.07583  
 11. Task- and Session-Level Model Routing（混评） — https://arxiv.org/abs/2608.14641  
-12. Pre-execution agent token prediction — https://arxiv.org/abs/2604.22750  
+12. L0353/v01 — [arXiv v3](https://arxiv.org/abs/2604.22750v3)；[固定 v2 PDF](https://github.com/sxyq/Project-Code-Generation/blob/0dee4338bc832f97825a6f17e8fe15a4eacafb27/论文与汇报/参考文献/PDF/A_高贡献/阶段三路由/L0353_Agent-Token-Consumption_arxiv-v3.pdf)  
 13. BAGEN — https://arxiv.org/abs/2606.00198  
 14. SWE-bench Verified（OpenAI） — https://openai.com/index/introducing-swe-bench-verified/ ；SWE-bench — https://arxiv.org/abs/2310.06770  
 15. SWE-Rebench — https://arxiv.org/abs/2505.20411  
