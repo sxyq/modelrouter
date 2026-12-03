@@ -21,6 +21,7 @@
 | --- | --- | --- | --- |
 | [Unified AI Gateway (2026)](https://arxiv.org/abs/2609.06940) | 在请求级联合选择**模型、执行位置、KV Cache 处理动作**；考虑命中、映射、迁移、重前充的代价；八类负载的解析仿真 | 不是实际 Agent 沙箱中逐步验证任务成功与失败恢复的实验；跨模型 KV 映射不等于所有后端已可直接互通 | 仅以“缓存命中影响模型选择”为卖点已经不够 |
 | [INFRAMIND (2026)](https://arxiv.org/abs/2606.11440) | v2 在请求到达时选协作图，并在每次调用前根据队列、KV cache、时延与剩余预算联合选模型和提示策略；模型内采用固定 EDF 排序 | 不等同显式前缀命中最大化、跨模型 KV 转换、服务商原生 reasoning_effort 或单个 Coding 任务完整费用优化 | “基础设施状态 + Agent 逐步模型/提示策略选择”已有近邻；不能把 v1 图示当作 v2 图 |
+| [SHADOWPREFILL (2026)](https://arxiv.org/abs/2611.13176v1) | 在目标模型实例利用闲置容量预填充历史前缀；含轨迹仿真及 SWE-bench 的 vLLM 原型回放 | 前缀由目标模型自行计算；完整控制器主要在仿真中评价，收益依赖服务端调度和价格假设 | 引用模型切换开销时区分预填充机制与黑盒 API 的可观测缓存费用 |
 
 补充背景：[LMCache](https://arxiv.org/abs/2510.09665)、[Mooncake](https://www.usenix.org/conference/fast25/presentation/qin)、[TokenDance](https://arxiv.org/abs/2604.03143) 主要是缓存基础设施/生命周期；它们不应被错误当作与 ModelRouter 完全同粒度的模型选择算法。
 
