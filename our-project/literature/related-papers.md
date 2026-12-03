@@ -38,7 +38,7 @@
 | [TRACE-Router](https://arxiv.org/abs/2607.22465) | 2026-07 / arXiv | 任务级在线路由 | admission 时 contextual UCB 选模型并 pin 整条轨迹；延迟 reward=(acc, latency) | **任务级粒度最近邻**；不做事前成功/token/$ 预测，无 effort 轴，质量以标量化偏好表达 |
 | [SWE-Router](https://arxiv.org/abs/2607.00053) | 2026-06 / arXiv | SWE Agent | 弱模型跑 K 步后按部分轨迹 continue/escalate；Route-AUC 0.780 | 非 k=0 事前；c_i 视为常数；Table 1 显示更强模型 $/success 更高（与“成本反转”方向相反的证据） |
 | [TACIT-Switch](https://arxiv.org/abs/2608.27911) | 2026-08 / arXiv | 多环境 Agent | 自适应时点一次性 cheap→strong handoff；max 成功 s.t. 预算 | 约束方向与“质量约束下最小成本”对偶；需 teacher 删失标注 |
-| [TwinRouterBench](https://arxiv.org/abs/2605.18859) | 2026-05 / arXiv | Agent 路由评测 | 步级前缀 tier 分类 + SWE-bench Verified 动态轨 realized spend | 最贴近的公开评测协议；标签来自执行回放，非事前总成本预测 |
+| [TwinRouterBench](https://arxiv.org/abs/2605.18859) | 2026-05 / arXiv v2、v5 | Agent 路由评测 | 步级前缀 tier 分类 + SWE-bench Verified 动态轨真实 API 费用 | 静态轨 970 步/520 实例；动态实验为固定 100 题，训练策略 75/100、$25.66，对照 74/100、$54.73；罚金单独计算。标签按固定模型池与历史前缀条件构造。共享库 `L0304/v02`（91/S；[v5 PDF](https://github.com/sxyq/Project-Code-Generation/blob/8b13376b45301a457a76daceafd9c5d3f453cb89/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0304_TwinRouterBench_arxiv-v5.pdf)）。 |
 | [Route-to-Reason](https://arxiv.org/abs/2505.19435) | 2025-05 / WWW 2026 | 推理任务 | 联合选模型×推理策略，预测 token 成本代理 | 与“模型×推理档位”直接相关；非 API reasoning.effort，无整任务美元 |
 
 ## 三、多 Agent 编排与模型分配
