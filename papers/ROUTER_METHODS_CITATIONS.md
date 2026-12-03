@@ -87,3 +87,14 @@ This directory records external routing papers, upstream repository versions/lic
 - **Released Materials**: router specification and weights, verify-then-strip gate, 266-task benchmark receipts and trajectories. The repository README says the Figure 4 decoding run and Figure 5 multilingual run are not included; the model, training corpus and router features are hosted separately on Hugging Face.
 - **Paper Scope**: one route to a fixer after repository scouting, using task text and searcher hidden states. On SWE-bench Pro Python-266, the router and fixed cheapest Kimi-plus-handoff both solve 159 tasks; the no-router arm has slightly lower reported cost per solve ($0.227 vs. $0.230). This is a coding-agent task-level comparison, not recurring per-generation Model×Native Effort evidence.
 - **Local ModelRouter Integration**: no SuperScout implementation was found under `our-project/code`; the upstream project is recorded as a method/reproduction source, not as an existing local adapter.
+
+---
+
+## 4. Handoff Curves
+
+- **Paper**: *Handoff Curves: Initial Selection, Later Handoff, and Supervision Targets in Multi-turn LLM Routing*, Daniel Matos, Lu Liu, and Yanfeng Zhang, arXiv:2610.15993v1 (2026-10-11).
+- **Official Paper**: [arXiv page](https://arxiv.org/abs/2610.15993v1) · [official PDF](https://github.com/sxyq/Project-Code-Generation/blob/97ce1a35bc49c1caceb7c5586681f3ae1d30fefc/论文与汇报/参考文献/PDF/S_核心/阶段三路由/L0371_Handoff_Curves_arxiv-v1.pdf)
+- **Paper Code/Data**: arXiv does not list an author code repository; the paper says its 34,204-execution handoff dataset will be released. A separate [Hugging Face dynamic SWE-100 package](https://huggingface.co/datasets/danmts/jiuwen-router-twinrouterbench-heldout100) provides the Jiuwen Router run referenced by the paper, not the full handoff-curve source data. Its scoring instructions pin TwinRouterBench commit `31bcac576fcf2b80794db2d0ed1c27f26929ebd2`; this is the benchmark scorer version, not the paper's model implementation.
+- **License**: the held-out-100 dataset page does not list a separate dataset license and says task content retains the original SWE-bench and source-repository licenses.
+- **Paper Scope**: one permanent handoff at a selected turn/step. The primary 35B-start direct-router comparison establishes no later-handoff utility gain on BFCL or MultiWOZ; the 8B/BFCL secondary result is positive. Router computation is excluded from paper costs, and provider prompt-cache discounts are not physical cross-model KV reuse.
+- **Local ModelRouter Integration**: no Handoff Curves adapter was found under `our-project/code`; keep the paper, benchmark scorer, Hugging Face run package, and any future local adapter as separate sources.
