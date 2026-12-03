@@ -462,6 +462,36 @@ def test_watcher_failure_does_not_write_done(monkeypatch):
         assert (root / ".runtime" / "docker-maintenance.failed").exists()
 
 
+def test_watcher_discard_checks_running_qemu(monkeypatch):
+    """start.sh may say discard=unmap while the running QEMU predates it."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        vm = root / ".runtime" / "docker-vm"
+        vm.mkdir(parents=True)
+        (vm / "start.sh").write_text("-drive file=x,discard=unmap,detect-zeroes=unmap\n")
+        env = {**os.environ, "MODELROUTER_ROOT": str(root)}
+        old = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(20)"])
+        try:
+            (vm / "qemu.pid").write_text(str(old.pid))
+            proc = subprocess.run(["/bin/sh", str(WATCHER), "status"], env=env,
+                                  capture_output=True, text=True, timeout=20)
+            assert "NOT enabled" in proc.stdout, proc.stdout
+        finally:
+            old.kill()
+            old.wait()
+        if Path("/proc/self/cmdline").exists():
+            new = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(20)",
+                                    "discard=unmap"])
+            try:
+                (vm / "qemu.pid").write_text(str(new.pid))
+                proc = subprocess.run(["/bin/sh", str(WATCHER), "status"], env=env,
+                                      capture_output=True, text=True, timeout=20)
+                assert "enabled on the running QEMU" in proc.stdout, proc.stdout
+            finally:
+                new.kill()
+                new.wait()
+
+
 def main() -> int:
     import pytest  # noqa: F401  (only used when present)
     return 0

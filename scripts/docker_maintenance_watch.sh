@@ -35,6 +35,7 @@ POLL=${POLL:-60}
 TRIM_COOLDOWN=${TRIM_COOLDOWN:-3600}
 SOCK="$ROOT/.runtime/docker-vm/docker.sock"
 START="$ROOT/.runtime/docker-vm/start.sh"
+QEMU_PIDFILE="$ROOT/.runtime/docker-vm/qemu.pid"
 MAINT=${MAINTENANCE_CMD:-$HERE/docker_maintenance.sh}
 
 mkdir -p "$ROOT/.runtime"
@@ -65,6 +66,24 @@ benchmarks() {
 }
 
 discard_enabled() {
+  # Check the *running* QEMU, not just the start script: a VM started before
+  # discard was added still has the old backend even though start.sh is fixed.
+  cmd=""
+  if [ -f "$QEMU_PIDFILE" ]; then
+    qpid=$(cat "$QEMU_PIDFILE" 2>/dev/null || true)
+    if [ -n "$qpid" ]; then
+      if [ -r "/proc/$qpid/cmdline" ]; then
+        cmd=$(tr '\0' ' ' <"/proc/$qpid/cmdline" 2>/dev/null || true)
+      else
+        cmd=$(ps -o args= -p "$qpid" 2>/dev/null || true)
+      fi
+      case "$cmd" in
+        *discard=unmap*) return 0 ;;
+        *) return 1 ;;
+      esac
+    fi
+  fi
+  # No running QEMU: the next start will use start.sh, so its config is what matters.
   [ -f "$START" ] && grep -q "discard=unmap" "$START"
 }
 
@@ -152,6 +171,9 @@ watch() {
     else
       [ -z "$idle_since" ] || say "activity resumed (containers=$c benchmarks=$b); idle timer reset"
       idle_since=""
+      # A batch with thousands of queued units can run for weeks; only a host
+      # that stays busy without any observed activity for MAX_HOURS is given up.
+      start=$(date +%s)
     fi
     sleep "$POLL"
   done
@@ -183,6 +205,7 @@ case "${1:-status}" in
     else
       echo "not running"
     fi
+    if discard_enabled; then echo "discard: enabled on the running QEMU"; else echo "discard: NOT enabled on the running QEMU"; fi
     if [ -f "$DONE" ]; then echo "last success: $(cat "$DONE")"; fi
     if [ -f "$FAILED" ]; then echo "last failure: $(cat "$FAILED")"; fi
     if [ -f "$LOG" ]; then tail -n 8 "$LOG"; fi
