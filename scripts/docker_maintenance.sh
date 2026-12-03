@@ -149,7 +149,7 @@ mkdir -p "$(dirname "$LOCK")"
 # The same lock the collector and task start use.  Holding it for the whole
 # maintenance closes the race where a task starts after the idle check.
 exec 9>"$LOCK"
-flock -w 60 -x 9 || abort 6 "another collection or maintenance holds $LOCK"
+flock -w 60 -x 9 || { say "another collection holds $LOCK; treating as busy"; exit 3; }
 
 # A failed Docker query must never be read as "zero containers".
 docker_ok || abort 6 "docker daemon unreachable; refusing to act"
