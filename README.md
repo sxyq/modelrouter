@@ -8,7 +8,7 @@ ModelRouter 是面向长程 Agent 任务的模型、推理档位与成本研究�
 
 文献唯一根目录位于 Project-Code-Generation v2；线上管理规则固定到 [v2 commit 8ef6dc21](https://github.com/sxyq/Project-Code-Generation/tree/8ef6dc21272c21c1482a5e926c820cef6cbf4f88/论文与汇报/参考文献)，正式记录使用 `library_id` 与 `version_id`。本仓库通过 `python3 scripts/literature.py L0038 v01` 解析共享 PDF；本机可设置 `LITERATURE_ROOT`，未设置时从共同父目录发现 v2 根。历史 PDF、Manifest 与笔记仍在迁移，不作为第二套现行库；独有方法论述和实现血统保留至证据迁入完成。
 
-**当前最终口径**：下方摘要采用 Model-only 2026-11-30 03:57:57 +08、联合 2026-11-30 08:41:57 +08 与历史 2026-11-30 13:15:36 +08 正式导出；三批计划位置均已结束。
+**当前进度与正式结果**见[Benchmark 汇总](our-project/results/benchmark/README.md)及[原队列接续](our-project/results/iterations/20261107-v9-full-method/next_execution.md)。[RQ2](our-project/results/benchmarks/rq2_review.md)、[RQ3](our-project/results/benchmark/rq3/review.md)、[RQ4](our-project/results/benchmarks/rq4_review.md)、[RQ5](our-project/results/benchmarks/rq5_review.md)复用四批真实记录。下方数字保留2026-11-30历史快照。
 
 **历史现场读数（2026-11-30 09:00:22 +08）**：Joint 控制器 PID `3864741`、凭据持有 PID `3864736` 已自然退出；ModelRouter 服务 PID `327621` 与状态页 PID `832433` 保持运行，`17898` 已关闭。A6000 为 1,588／49,140 MiB、0%、25°C、10.03 W。
 
