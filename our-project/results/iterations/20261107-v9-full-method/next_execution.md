@@ -2,7 +2,7 @@
 
 ## 本轮执行范围
 
-**2026-12-04接续回执（+08）。** 原61个精确位置为M42（原38项依赖＋4项Kev Provider）及J19；M原控制器`1215206`已结束30位置，其余12项由`1411157`接续，J19由`1411162`接续，各1个Router worker并行。03:56现场两控制器均存活、`17898`正常，M `compile-compcert/laya_original_off_model_only_max/43`及J `vulnerable-secret/kev_original_on/43`均GPU等待。后续现场回执为J14位置已有本轮新Trial、余5位置尚无，尚非组末终态；该进度不并入以下正式快照。批次入口前置GPU等待已移除，保留单次CUDA推理的既有共享协调。
+**2026-12-04接续回执（+08）。** 原61个精确位置为M42（原38项依赖＋4项Kev Provider）及J19；M原控制器`1215206`已结束30位置，其余12项由`1411157`接续，J19由`1411162`接续，各1个Router worker并行。08:06现场M本组结束9／12、运行1、待开始2，当前为`mteb-leaderboard/kev_original_off_model_only_low/43`；J本组结束18／19、运行1，当前为`sam-cell-seg/kev_original_off/43`。现场进度不并入以下正式快照。批次入口前置GPU等待已移除，原生推理去锁源码`2c9a5025c`于07:42:51部署读回一致；现有worker沿原生命周期，新建worker加载无GPU文件锁实现，按实际可用显存与原deadline运行。项目并行规则已随`93e5a51ca`推送。
 
 J19原件已齐全：从265,341,464字节原`.private.tar.zst`找回19份`resume_state.json`、19份`official_trials.jsonl`及19个`jobs/`目录，共57／57；21个真实旧Trial的`result.json`齐全、ID一致。归档复查新增文件0；03:56回执确认当前位置均有`official_trials.jsonl`／`jobs/`。12-03的`1216211`／`1216216`选中0并退出及公开暂存目录记录保留为恢复前历史。
 
