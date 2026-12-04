@@ -1,4 +1,15 @@
-# ModelRouter · 论文研究问题、实验与图表规划（V9｜2026-11-07 更新）
+# ModelRouter · 论文研究问题、实验与图表规划（V9｜四批正式结果更新）
+
+> **RQ2–RQ5当前事实来源**：[RQ2](../../our-project/results/benchmarks/rq2_review.md)、[RQ3](../../our-project/results/benchmark/rq3/review.md)、[RQ4](../../our-project/results/benchmarks/rq4_review.md)、[RQ5](../../our-project/results/benchmarks/rq5_review.md)已由原[research_results.py](../../our-project/code/src/modelrouter/benchmark/research_results.py)从以下四批公开CSV、比较和官方任务属性生成；报告文件mtime为2026-12-04 23:38:55–23:39:00 +08，源数据时点分别保留。
+
+| 原批次 | 源per_episode mtime（+08） | 位置 | 有效1／有效0／缺分 |
+|---|---|---:|---:|
+| 20261112-v9-model-only | 12-04 16:51:22 | 2136 | 735／592／809 |
+| 20261112-v9-joint-paired | 12-04 18:08:35 | 957 | 284／199／474 |
+| 20261108-v9-rq1-glm | 12-02 02:54:58 | 1513 | 504／539／470 |
+| 20261111-v9-joint-followup | 11-14 16:40:40 | 54 | 42／2／10 |
+
+> 评分沿有效`reward`，原始`official_reward`和技术缺分另列；比较限双方同题同Seed有效位置，费用另用双方费用齐全子集、累计全部尝试，供应商实收及资源费用未知继续留空。跨批重复任务不相加。当前接续沿原矩阵恢复技术缺分；两题follow-up原公开10个缺分中，已从原件找回`regex-log/glm_low`与`luna_xhigh`的历史有效0，其余8项按原配置与实际故障处理，新统计以正式导出为准。下方11月记录保留原时点身份。
 
 > **2026-11-09正式RQ1数据来源**：[Terminal-Bench 2.0批次](../../our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)，官方89题×17策略；原Harbor/Verifier、固定四并发、Router两并发、四实体Teacher OFF/ON、4096输出与AA v7事前确定。Fig.3质量—费用、Fig.4费用构成及Model×Effort/教师/训练对照从本批真实终局读取；图中无Reward与未运行留空，模型参考费不命名为完整现金费用。旧2.1及历史预填图表保持原身份，八图十二表结构不变。
 
@@ -190,7 +201,7 @@ flowchart LR
 | `capability_evidence[]` | `benchmark_id, version, metric, score_raw, score_normalized, harness, evaluator_revision, eval_split, evaluated_effort, sample_count, eval_date, source_url, evidence_status` | 每档 Effort 的实测分数仅在确有同协议结果时填；未测=NOT_MEASURED |
 | 模型映射与学习状态 | 逻辑 ID、实际 Provider/API 模型/端点/部署、`ALIAS_SMOKE`、`FEATURE_NOT_TRAINED` | Alias 不填正式三模型比较；API 前向不证明新特征已学习，9002 与 Parfit API 身份分开 |
 
-**Benchmark 能力维度**：M保存每个独立Benchmark的原分、单位、评测Effort、模型/AA身份、来源及版本。v7各实测动作有10项，GLM Low/High仅有其他档位Max参考；Coding/Agentic Index、revision和官方发布时间尚缺。Index版本5.0.1，能力先验与Terminal-Bench 2.1真实任务结果分别记录。TTL86400秒、force、STALE及同批固定snapshot_id已实现。
+**Benchmark 能力维度**：M保存每个独立Benchmark的原分、单位、评测Effort、模型/AA身份、来源及版本。v7各实测动作有10项，GLM Low/High仅有其他档位Max参考；Coding/Agentic Index、revision和官方发布时间尚缺。Index版本5.0.1，能力先验与本轮Terminal-Bench 2.0真实任务结果分别记录。TTL86400秒、force、STALE及同批固定snapshot_id已实现。
 
 **实验和安全边界**：Final 的未来轨迹、答案、最终 verifier 或结局不得进入教师、训练、选池和调参。无教师标 `NOT_USED`，调用失败标 `FAILED`；不把缺失或回退算有效评审。现有 F05/F06/C03 和当前服务权重尚无新特征学习证据，记 `FEATURE_NOT_TRAINED`。RQ4 比无评审/确定性摘要/独立教师、名称+Effort/能力分数、工具返回/真实行为进展；只有正式真实 Episode 才填任务效果。教师制作、权重编码/学习与 API 前向证据分别记录。
 
@@ -205,7 +216,7 @@ flowchart LR
 
 ### 1.5 成本边界
 
-完整任务 API USD 按真实 input/output/cache 用量乘所选逻辑目标身份价格，覆盖生成、在线教师及失败调用中已报告的 usage；同一调用只计一次。生成输出按 `completion + reasoning` 计一次，教师输出按 `completion` 计。离线教师制作费用归数据/训练，单独记录。映射实验真实请求后端为 Qwen3.8-27B；后端身份、后端价格和供应商实收另列，缺失不影响映射实验。教师按配置教师目标身份计价。Sol 使用 v2 已保存官方 `2/10/0.1/2.5`；Flash 使用原 snapshot `20261018` 的 OpenRouter 公开 USD 参考 `0.15/0.47/0.016`，阿里官方 v2 只有 CNY，USD 未确认，不换汇。Mac 不存 Laya/Kev 权重。缓存用量缺失保留 null，按普通输入价处理。当前不设 API 总 Token 或美元上限。真实 Luna 官方 Episode 与映射实验分开；完整金额需要相关 usage 齐备。
+当前四批按精确请求模型及已报告input/output/cache用量保留生成、在线教师参考费；失败调用已知用量计入一次，reasoning已含completion时不再相加。`generator_known_reference_usd`、`teacher_known_reference_usd`为已知小计；`reference_cost_usd`仅在该位置费用齐全时参与费用配对，`complete_cost_usd`、供应商实收及资源USD仍缺。Router/教师/生成耗时沿原CSV字段，缺字段不填0。离线教师制作归数据/训练另列；早期Sol/Flash→Qwen映射及其价格仅保留历史。Mac不存Laya/Kev权重，不设累计Token或默认美元总额上限。
 
 **历史实际单位与状态（旧金额保留，当前计费政策见上段）**：hcnsec `raw_usage.cost` 无 `currency/cost_currency`，新请求保留 `raw_reported_cost`、`reported_cost_unit=NOT_REPORTED`，仅明确 USD 才赋 `actual_billed_cost_usd`；未知单位不计美元、旧事件留版本。离线两请求 prompt 13,766+completion 949=14,715 Token，reasoning 678 已包含于 completion，cached 0 已报告、USD null，结果复用与物理缓存分开；这笔制作费用归数据/训练，不进入在线 Episode。单题 9 次生成/13 次 Bash/7 项 unittest 成功终局、Laya 全程 `fallback=false`、Checkpoint `epoch_01`，仍仅 Sol 逻辑选择的控制链证据；额外短 Provider 验证和 Native 回放不算新题。所有请求完整 prompt/completion/cache/USD 因失败 usage 缺失仍 null，不写零，正式表继续空白。390 行唯一材料、choice 目标 0、`GENERATED=4 / NOT_GENERATED=386`、AA 仍 0 条实测能力记录分别保留；AA 来源 Sol 404/Luna 200 解析失败/Flash 404、Key 缺失，不把响应成功或缺测数当能力分。原已知 Token/失败预留属历史时点，不推算最终余额，不报新训练已就绪。
 
@@ -254,11 +265,11 @@ flowchart LR
 
 **科学问题**：在用户选定的固定 K=3 目标池中，每个 Provider 实际支持哪些原生 Effort，组成怎样的联合候选集合？这些模型与档位的真实能力证据和终局效果如何记录？
 
-- 目标身份固定为 Luna、GLM-5.3-Flash、Terra；不开展扩 K、换成员或替换成其他池的对照。
-- 每批记录精确 Provider/model ID、真实原生 Effort、实际支持条件及合法 Model×Native Effort 数；15 是规划数，不补造缺失组合。
-- GLM 渠道尚未绑定，精确 ID/能力结果待 Provider `/models` 返回；不把 GLM 记为已可用或已实测。
-- AA 分数按精确 model×effort 保留实测来源；当前刷新进行中，未返回项目保持空白或 `NOT_MEASURED`。模型级指数不复制成逐档成绩。
-- 真实任务成功率、完整 Episode USD 与每个动作的覆盖在有 Harbor 执行结果后填入；固定目标池不是 3 个 Provider 已全部可用的声明。
+- 目标身份固定为`gpt-6-luna`、`glm-5.3-flash`、`gpt-6.1-terra`，保留原K=3池。
+- 15个登记动作与各批实际选择、生成请求、返回型号、返回档位分别记录；RQ2已汇总`generator_request_records`及`returned_effort_matched/different/not_reported`。
+- GLM已沿Colink及原Harbor执行low/high/max，历史固定三档均有有效0／1；返回档位全部未报告。Luna/Terra同时保留返回一致、不同及未报告的实际计数，物理后端仍未知。
+- AA沿原v7和同批固定snapshot_id；GLM Low/High逐档能力缺测继续`NOT_MEASURED`，不借用Max分数。
+- `fixed_position_*`记录固定动作整任务结果；`requesting_episode_*`记录含该请求的整任务结果。动态单动作费用和路由耗时归属仍空，完整现金净收益待实收及资源字段。
 
 ### 2.4 RQ3：单 Agent 阶段、真实子任务边界与生成决策粒度
 
@@ -268,6 +279,8 @@ flowchart LR
 - F 比较任务起点、实际阶段转折、实际子任务边界和每次模型生成等粒度；阶段标签本身不是任务拆分。
 - 在相同任务/工具/Router/候选动作/官方终局下比较；记录真实决策次数、成功率、完整费用和路由耗时，不增加 Agent 数/角色/handoff 变量。
 - Inspect、Modify、Verify、Recover 仅作阶段状态；不能单独作为 G，也不能从阶段名称推断任务需要多个步骤或多个决策。
+
+**已有结果**：原`20261111-v9-joint-followup`两题`openssl-selfsigned-cert`／`regex-log`、Seed43已产生task_start／phase／generation的6条有效配对，见T7和RQ3报告。原配置明确无上游子任务ID，真实G边界及其成对结果仍缺；不由阶段标签补造。本轮只接续该原矩阵中的技术缺分。
 
 ### 2.5 RQ4：哪些设计与训练信息真正决定 ModelRouter 的任务级效果？（系统消融）
 
@@ -281,14 +294,16 @@ flowchart LR
 - 每模型 Effort 档位必须来自 Provider 实际支持，不用人为设定统一 Low/Medium/High；明确行动空间变化可能带来上限变化，不把动作空间扩张误当路由器训练优势。
 
 **RQ4-B｜决策信息与组合贡献**（表 T4）：
-- 分组 T=任务需求/Agent 子任务（可含已知角色）；M=候选模型能力与经济性；H=决策前已有 Trace/上下文/KV/验证反馈/预算。
-- 最小矩阵：T、M、H、T+M、T+H、M+H、T+M+H（在合法过滤、官方价格/权限/工具/context 硬规则始终存在的条件下）；再对真实共现、允许训练的 KV/Trace/Agent role 等子字段开展有重点的单项剔除。
+- 分组T=任务需求／已有阶段与真实子任务资料；M=候选模型能力与经济性；H=决策前已有Trace／上下文／KV／验证反馈／预算。
+- 原follow-up已执行Full与`without_T/M/H`，共6条信息剔除配对：Laya每项2对，Kev分别2／1／2对，双方有效评分均为1。T-only／M-only／H-only、确定性摘要对独立教师、能力卡细分剔除仍无对应任务级结果；原研究目标保留，本轮不另造策略。
 - 信息组本身不是动作类别；当前大规模异构训练数据不具备完整八类状态同一条真实联合监督，无法把缺测字段硬填成“所有变量均可用”。允许无效变量从最终实现中删除，但已测负结果须保留记录。
 
 **RQ4-C｜训练数据与监督方式**（表 T8、附录 T11）：
 - 比较真实合法 S1 人类偏好、S2 已执行 Agent 轨迹、S3 缓存/调用辅助，以及**经许可、时间截断并实际进入输入编码的**组合；报告独立训练单元、样本覆盖、数据来源/许可证、固定训练预算、验证指标与最终任务级收益。
 - Laya / Kev 的不同训练阶段、代表性 Checkpoint/数据配比可在同条件下对照，但不能把异质数据行当独立决策标签，更不能由已执行轨迹生成未选动作的最优答案。
 - 训练配方本身与学习器架构差异应分开对照；若资源不足先做最能判别因果的重点对照，不为 92 种组合穷举而耗费大量 API。
+
+**已有结果与未完范围**：四批已汇总原始／训练权重、Teacher OFF／ON、固定档位及Joint／Model-only的同题比较。`table_8_supervision_ablation`仍空，固定模型动态Effort-only、分层Model→Effort及S1/S2/S3独立组合贡献仍缺结果；这些研究变量保留未完，本轮不重训。已有训练版本对照只回答已保存权重之间的差异。
 
 **RQ4-D｜净费用与必要性**（Fig.7）：
 - 汇总每个消融配置的 Task Success、完整 Episode USD、Cost/Resolved、Router 延迟与额外费用；真实 token、reasoning、cache、失败重试费用可从 T10 复用。
@@ -313,6 +328,8 @@ flowchart LR
 - **证伪情况**：收益与所选任务特征没有稳定关系，或样本过少以致无法可靠划定边界；必须如实报告。
 - **主图**：不同预定义工作负载（任务类型×复杂度/真实子任务结构）的`Full vs 强基线`净经济收益矩阵和分层置信区间。不要为了作图捏造任务类型覆盖。
 
+**已有结果**：RQ5已按上游`task.toml`的category／difficulty对原比较作描述性分层，保留`all`与`independent`及配对成功率差95%区间。Joint中Terra High→Kev trained OFF的独立软件工程层为23对、20／19个1；费用齐全12对、11／11个1，参考费$1.2307428／$0.6845843。完整现金、真实子任务边界分层和稳定适用边界仍缺；预设规模阈值及边界来源未定义，不另造任务层。
+
 ### 2.7 论文逻辑与必要数据
 
 - **数据优先**：RQ1–RQ5 均需要真实完整单 Agent Episode、终局成功标签、当时合法池及完整费用；**RQ4** 额外要求每种训练监督/信息组的真实覆盖、可比 Checkpoint 和合法输入编码证据；**RQ5** 要有预定义的独立任务工作负载分层。
@@ -324,20 +341,20 @@ flowchart LR
 
 ### 3.1 Benchmark 来源：先真实任务，后逐层扩大
 
-遵循已确认 Q-001=A：技术试跑选真实开发任务，不另造合成任务。mini-SWE-agent 是框架；SWE-bench Lite/Verified 与原 Terminal-Bench 2.1 + Harbor + mini-swe-agent 的任务、Evaluator、环境和成绩独立，TwinRouterBench 是另一评测资源，SWE-Gym 等是训练环境/轨迹源。Terminal 保留 **Canary 8 / Dev 24 / Final 57**；SWE 划分另按任务/repo/近重复内容登记。早期 10 个烟测、约 50 个开发任务、100+ 评测任务只留作预算讨论锚点，不替代当前 Terminal 划分或表示已执行；多策略/模型/seed 的调用费用照实累计。
+现有四批正式来源为Terminal-Bench 2.0及原Harbor／Mini-SWE／Evaluator；历史89题主批、Model-only 89题、Joint主87题与原两题follow-up各保留配置身份。早期Terminal-Bench 2.1及Canary 8／Dev 24／Final 57保留原规划，不套作四批独立样本划分；独立性沿每位置`independent_of_training_and_selection`等曝光字段。SWE-bench、TwinRouterBench和训练轨迹各保留原协议。
 
 - Split 单位：task/repo/近重复 issue；同一任务的轨迹前缀不能跨 Train/Val/Test。
 - Terminal outcome：可执行 evaluator、补丁/测试规则、timeout、环境版本、成功/失败/中断原因。
 - 模型池：商业 + 本地混合（Q-002=B），官方实际可用 Native Effort、上下文、工具、缓存计价和故障 fallback。
-- 用量与费用：用户明确从未设置 API 总 Token 或美元预算，按任务需要充分测试及部署，保留服务器资源规则；生成/教师/重试照实累计用量并按适用官方价核算。三逻辑身份已确定，当前 Provider 研究池只列 Luna，Sol/托管Flash未列出；实际供应商可用性不转写为等待人类批准。非劣容忍度仍待研究方案明确，bill 未知单列、不作执行条件。
-- Final 与训练/Dev 分开；仅作独立最终评测，不用于训练、选池、调参、教师输入或反复挑权重。本轮不运行 Final。
+- 用量与费用：Luna／GLM／Terra已有真实请求和官方任务结果，按各批原模型与参考价记录全部尝试。非劣容忍度尚未定义；供应商账单及资源费用未知单列。
+- 已有暴露任务与独立位置分列；本轮沿原矩阵恢复技术缺分，不以恢复后结果重选模型池、权重或研究变量。
 
 
 ### 3.2 V9 实验安排（以科研必要性排序）
 
 | 顺序 | 目的 | 对应 | 结果图表 |
 |---|---|---|---|
-| A | 对齐 Harbor `DefaultAgent` 与原 Evaluator、固定 K=3 目标身份、真实原生 Effort 和完整费用口径；GLM 授权确认前不启动新 K=3 实验 | Setup | Fig.1–2, T1–2 |
+| A | 复用已运行的Harbor `DefaultAgent`、原Evaluator及K=3池；按请求／返回身份与原费用字段报告 | Setup | Fig.1–2, T1–2 |
 | B | 同池同任务运行固定/随机混合/简单/可比 Agent Router/Full，完成主要任务级横向对照 | RQ1 | Fig.3–4, T3/T10 |
 | C | 固定池与任务做联合动作、T/M/H 信息单双三组合、训练数据/监督与费用开销的系统消融 | **RQ4** | **Fig.7, T4–5、T8、T10–11** |
 | D | 固定用户目标池 K=3，依实际 Provider 能力记录 Model×Native Effort 联合候选及真实覆盖 | RQ2 | Fig.5, T6 |
@@ -347,6 +364,8 @@ flowchart LR
 | H | 报告费用分解、真实训练证据和代表性任务轨迹；独立 Test 不用于事后挑池/变量 | 全部 | T10–12 |
 
 **讲述顺序**先 RQ1，再解释固定 K=3 池内的 Model×Native Effort 候选、单 Agent 生成粒度、系统消融和工作负载边界。实际采集可复用同一 Episode 与账本；不能将不同任务拼成假配对，Alias 前向/联调不能充当正式新池结果。
+
+**当前最小接续**：沿`our-project/code/cli/run_rq1_a6000.py`、原配置及精确`--unit task--strategy--s43 --recover-infrastructure`接续已有技术缺分，全Trial已有有效0／1的位置跳过。两题follow-up涉及`laya_trained_task_start`、`kev_trained_phase`、`kev_trained_without_M`等原策略；恢复后用原`research_results.py`刷新RQ2–RQ5，RQ5沿原`--task-metadata`输入。真实边界来源及训练配方的未定义变量继续保留。
 
 正式执行只沿 Harbor `DefaultAgent` 与原版 Evaluator；已删除的 `sandbox/canary_verifier.py`、`experiments/harbor` 同名 shim 和本地 Demo 均不是入口。旧 Mock 分数仅作历史记录，不提供 smoke 命令。原始报告中的 Mock 环境和分数不改名、不改写。正式 RQ1–RQ5 在真实身份/协议下另作比较，不重复建设底层 Router/Provider。
 
@@ -361,7 +380,7 @@ flowchart LR
 
 
 
-## 4. 八张图的 V9 设计（结果点全部留空）
+## 4. 八张图的 V9 设计（已有正式结果与未测部分分列）
 
 
 ### Fig.2 · 单 Agent 方法主图（当前可编辑图源）
@@ -374,7 +393,7 @@ flowchart LR
 
 
 
-> **逐页制作说明**：参见 [导师汇报 V8 详细提纲](汇报提纲.md)。建议只有封面与 Agent 工作流两张 AI 场景插画（另可选一张训练/证据概念插画）；**Fig.2 已采用中文生图方式制作初稿；投稿前须按本节完整语义修正小字、箭头和模型证据，不能把图像生成误差视为真实方法**；Fig.1、Fig.3–8 的统计图当前保留精确轴、对照组和空白结果区域。
+> **逐页制作说明**：参见 [导师汇报 V8 详细提纲](汇报提纲.md)。Fig.2已有中文初稿；Fig.3–8的数据沿正式报告中各自同题与费用子集，未测配置留空。本文更新数据依据和规划，不生成新图。
 
 | 图 | 对应 | 坐标/结构与最终要回答的问题 |
 |---|---|---|
@@ -384,17 +403,17 @@ flowchart LR
 | Fig.4 | RQ1 结果解释 | 完整 Episode 生成/缓存/在线教师/Router 费用分解及成功率—费用对照包络；失败重试是已计调用的子集，不重复相加，离线教师制作另列；不重复 Fig.7 消融 |
 | Fig.5 | RQ2 | 固定 K=3 目标池内各 Model×Native Effort 候选的真实覆盖与 Success–Episode Cost；标明 Provider 支持状态和合法动作数 |
 | Fig.6 | RQ3 | 分别展示 G（原任务/真实子任务边界）与 F（生成决策粒度），比较成功率/完整 Episode USD；阶段识别单独记录，不含角色、Agent 数或 handoff |
-| **Fig.7** | **RQ4 系统消融** | 三面板：A 固定/Model-only/Effort-only/分层/Joint；B T/M/H 单双三组与**外置 LLM 轨迹短评/候选分数**的有无及规则摘要对照；C S1/S2/S3 合法数据与监督配置；真实 Success/完整 USD（含教师费用）衡量，结果待测 |
+| **Fig.7** | **RQ4 系统消融** | A已有固定／Model-only／Joint；B已有without_T/M/H及Teacher OFF／ON；C已有原始／训练版本。Effort-only／分层、单组输入、规则摘要及S1/S2/S3监督贡献仍待实测，完整现金费用未知 |
 | **Fig.8** | **RQ5** | X=预定义单 Agent 任务属性/规模及真实子任务边界分层，Y=在可比成功率下 Full 相对强基线的**任务级费用改善**及不确定性；无收益区域同样保留 |
 
 **不得填假坐标点或预设正收益**。Case trajectory、Provider cached-read 细节和失败案例可作补充图；图 8 不得简单重复图 3 的总体平均数。
 
 
-## 5. 十二张空白结果表（V9）
+## 5. 十二张结果表（V9，已测与未测分列）
 
 > PPT 表格展示策略：P06 缩略展示 T1/T2 的 Benchmark/池/协议；P07 展示 T3；P08 展示 T4/T5/T10；P09–P12 分别展示 T6–T9；T11/T12 留在备用/附录页。各表行、列的口径与讲述逻辑见 [详细汇报提纲](汇报提纲.md)。
 
-**全部结果单元格空白，不意味着零。** 第一列只是计划对照条件，实际有没有该 benchmark/模型、能否运行需以之后的执行证据为准。数据采集只需一套共享 Episode/Agent/Decision 账本，结果表从同一事实派生；没有真实结果不填数字。
+表中已有记录从四批正式报告引用，未测单元格继续留空；有效0、技术缺分和费用未知分别保留。T4–T9各行保留自己的评分分母及费用齐全子集，不把整批总数填作每个对照的分母。
 
 ### Table 1 · 固定 K=3 目标池与 Provider 能力（Setup）
 
@@ -410,7 +429,7 @@ flowchart LR
 
 | Benchmark / Task Set | Independent Tasks | Source-defined Subtask Boundaries | Single-Agent Harness / Evaluator | Development / Test Split | Cost Scope |
 | --- | --- | --- | --- | --- | --- |
-| Terminal-Bench 2.1 Canary / Dev / Final |   |   | Harbor `DefaultAgent` / official Evaluator |   |   |
+| Terminal-Bench 2.0四批 | 按各批曝光字段，任务不跨批累加 | 原follow-up无显式上游子任务ID | Harbor `DefaultAgent` / official Evaluator | Model-only 89题／Joint 87题＋原2题／历史89题 | 生成＋教师参考费、未知账单与资源USD分列 |
 | Other authorized single-agent task set |   |   |   |   |   |
 
 ### Table 3 · RQ1 同类 Router 主结果
@@ -444,6 +463,8 @@ flowchart LR
 | Full minus per-effort Benchmark ability evidence |   |   |   |   |   |
 | Full minus both teacher and capability evidence |   |   |   |   |   |
 
+**T4已测来源**：原follow-up的Full→without_T／M／H对应M+H／T+H／T+M，Laya有效配对2／2／2，Kev为2／1／2，双方通过数与费用子集见RQ4报告第22–27行；T-only／M-only／H-only仍空。
+
 教师/能力卡重点比较**无二者、仅教师、仅能力卡、两者共同使用**，复用上述条件和同一实际编码。价格、授权、上下文等必要约束保留；新增特征未学习记 `FEATURE_NOT_TRAINED`，不能把相同旧权重接受不同 JSON 记作有效训练消融。依据：下载讨论行 28858–28866。
 
 ### Table 5 · RQ4 Model×Native Effort 联合动作消融
@@ -456,6 +477,8 @@ flowchart LR
 | Hierarchical M→E |   |   |   |   |   |   |
 | Joint M×E |   |   |   |   |   |   |
 
+**T5已测来源**：RQ4报告的`joint_vs_model_only`及RQ2逐档比较。Joint Kev trained OFF→Model-only High为65对、48／45个1，费用齐全32对；ON为60对、40／45个1，费用齐全7对。Effort-only与分层动作没有对应结果。
+
 ### Table 6 · RQ2 固定 K=3 池内 Model×Native Effort 证据与结果
 
 | Fixed Pool Model | Native Effort | Provider Evidence | Legal Action in Batch | Task Success ↑ | Mean Episode USD ↓ | Evidence / Coverage |
@@ -465,14 +488,19 @@ flowchart LR
 | GPT-6.1 Terra |   |   |   |   |   |   |
 | Fixed K=3 pool summary |   |   |   |   |   |   |
 
+**T6已测来源**：RQ2报告第27–90行动作覆盖；历史GLM Low／High／Max的固定位置有效1／0／缺分分别42／45／2、38／45／6、37／46／6，各89个位置。动态动作归属费用为空，逐任务费用及Router耗时见该报告第18–25行。
+
 ### Table 7 · RQ3 单 Agent 阶段、子任务边界与生成粒度
 
-| Task / Same Task Set | G: Whole or Source-Defined Subtask | Stage Label (observed) | Generation Granularity F | Policy | Task Success ↑ | Episode USD ↓ |
+| Task / Same Task Set | G: Whole or Source-Defined Subtask | Stage Label (observed) | Generation Granularity F | Policy | Task Success ↑ | 配对费用小计USD（全部尝试） |
 | --- | --- | --- | --- | --- | --- | --- |
-| Coding: Whole Task |   |   | Task-start | Fixed |   |   |
-| Coding: Whole Task |   |   | Every generation | Full |   |   |
-| Coding: Source-defined Subtask |   |   | Subtask boundary | Full |   |   |
-| Coding: Same Task |   | `inspect/modify/verify/recover` | Actual stage transition | Full |   |   |
+| Laya：原两题／Seed43 | Whole task | 观察阶段 | generation→task_start | 同训练权重／Teacher ON | 1对，1／1个1 | 费用齐全1对，$0.00779292／$0.01836841 |
+| Laya：原两题／Seed43 | Whole task | 观察阶段 | generation→phase | 同训练权重／Teacher ON | 2对，2／2个1 | 费用齐全1对，$0.00779292／$0.01365537 |
+| Kev：原两题／Seed43 | Whole task | 观察阶段 | generation→task_start | 同训练权重／Teacher ON | 2对，2／2个1 | 费用齐全2对，$0.0318371／$0.031103 |
+| Kev：原两题／Seed43 | Whole task | 观察阶段 | generation→phase | 同训练权重／Teacher ON | 1对，1／1个1 | 费用齐全1对，$0.0100474／$0.0098763 |
+| Laya：原两题／Seed43 | Whole task | 观察阶段 | task_start→phase | 同训练权重／Teacher ON | 1对，1／1个1 | 费用齐全1对，$0.01836841／$0.01365537 |
+| Kev：原两题／Seed43 | Whole task | 观察阶段 | task_start→phase | 同训练权重／Teacher ON | 1对，1／1个1 | 费用齐全1对，$0.0106916／$0.0098763 |
+| Source-defined Subtask | 原边界／决策前来源未定义 |   | Subtask boundary | Full | 未记录 | 未记录 |
 
 ### Table 8 · RQ4 合法训练数据/监督与微调策略消融
 
@@ -485,7 +513,7 @@ flowchart LR
 | Representative Laya checkpoint |  |  |  |  |  |  |  |
 | Representative Kev checkpoint |  |  |  |  |  |  |  |
 
-> 行只代表拟比较的合法配置，不证明它们当前可训练、已完成或具有匹配反事实标签。结果字段保持空白；各样本准入与角色/缓存字段是否进入编码均需按真实资产说明。
+> S1/S2/S3各行仍无同父权重、同预算的监督消融结果，本轮不重训；原始／训练版本的任务配对已在RQ4报告单列，数据路径与实际输入覆盖沿原记录。
 
 
 ### Table 9 · RQ5 工作负载收益边界
@@ -499,6 +527,8 @@ flowchart LR
 | Predefined task size: Large |   |   |   |   |   |   |   |
 | Source-defined subtask boundary (if present) |   |   |   |   |   |   |   |
 
+**T9已测来源**：RQ5报告及`rq5_workload_comparisons.csv`已保存官方category／difficulty的`all`／`independent`描述性配对和95%区间。表内研究任务类型、Small／Large阈值及真实边界层尚未定义或实测，不能用事后轨迹补造；费用差仅在对应费用齐全子集报告。
+
 ### Table 10 · 在线 Episode 费用与连续性（支持 RQ1/RQ4）
 
 | Policy | Generation Input/Output USD | Generation Cache USD | Retry/Failed Subset | Online Teacher USD | Router Cost | Trace / Task | Switches / Task | Total Episode USD |
@@ -508,7 +538,7 @@ flowchart LR
 | Greedy / Sticky |   |   |   |   |   |   |   |   |
 | Full ModelRouter |   |   |   |   |   |   |   |   |
 
-Online Teacher 按配置教师目标身份价格计入实际输入/输出/缓存费用；6 条成功或已报告 usage 的教师按 `prompt + completion`，另 5 条教师 usage 缺失。compact 第 3 条教师可能 JSON 解析失败，但已报告 usage 时仍计费一次，不记为成功教师。生成费用只含生成调用，Retry/Failed 为已计调用子集，不重复相加。Total 只汇总单位明确、usage 完整的映射实验美元费用；缺失项的完整总额保持 `None`，不把已知小计当完整费用。旧事件留原版本，新请求按新 Provider 记录；离线制作与本地资源估计分列，不进入实付 Episode USD。
+当前T10沿四批`generator_known_reference_usd`、`teacher_known_reference_usd`及未知请求数，Retry/Failed为已计调用子集；`reference_cost_usd`、供应商实收、Router／环境USD和完整现金费用分别保留缺项。早期compact的6条已报告教师用量、5条缺测及映射计价只保留历史；教师输出解析失败且已报用量时仍计费一次，不记成功教师。离线制作与在线调用分列。
 
 ### Table 11 · 微调监督与 Checkpoint（Appendix）
 
@@ -567,7 +597,7 @@ Online Teacher 按配置教师目标身份价格计入实际输入/输出/缓存
 ## 8. 适用边界与结果填写
 
 - 固定 K=3 目标身份；实际候选动作按 Provider 能力记录。独立任务用于效果评估，不依据最终测试结果改换池。
-- 本次文档修改不新增 API、GPU、训练或 Harbor Episode；11-07 执行事实以原完整报告为准。
+- 当前事实沿文首四批及RQ2–RQ5报告；后续恢复保持原矩阵、模型池、权重、任务和官方Verifier，未定义边界／训练变量保留为研究缺项。
 - 泛化分析可覆盖未见仓库/任务、供应商故障及缓存 TTL；不进行扩 K 或替换池成员比较。
 - 即使公开前沿可以迁移、前沿外模型无增量或动态路由收益不成立，也记录结果并收紧贡献，不把预期写成事实。
 - 后续填表直接使用同口径实测，不要求新增 PR、CI、审批或反复复核流程。
@@ -591,4 +621,4 @@ Online Teacher 按配置教师目标身份价格计入实际输入/输出/缓存
 
 **2026-10-18 最新明确决定（V9）**：负责人要求**消融直接成为新的 RQ4，原 V8 的 RQ4 角色互补性删除**；**RQ5 动态路由适用边界保持不变**。现行顺序为 RQ1 总体、RQ2 模型池、RQ3 任务粒度、RQ4 系统消融、RQ5 适用边界。V8/V7 的旧角色互补性编号仅在 Git 历史与 Q-ID 审批历史中可查，不属于当前论文方案。
 
-**更新范围**：仅论文实验研究设计及空白图表口径，没有新增 API/GPU 训练、下载、跑 Benchmark 或产生任何结果。八张图和十二张表的实际数据留空；独立外部最终评测集继续遵守现有隔离规则。
+**更新范围**：按已有四批正式记录更新RQ2–RQ5及图表数据依据，保留五RQ、八图十二表和未完研究目标。原策略的技术缺分沿现有Harbor入口接续，未定义变量不写作已启动；独立评测曝光身份沿原记录。
