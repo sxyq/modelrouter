@@ -4,7 +4,7 @@
 
 ## 统一文献入口
 
-题录、PDF 版本与逐篇原文证据共用 Project-Code-Generation v2 文献根：[固定 v2 commit dc8d6155 的管理规则](https://github.com/sxyq/Project-Code-Generation/tree/dc8d6155e8f9b3210b5699b45f0c9e1b71561f59/论文与汇报/参考文献)。按 `library_id/version_id` 执行 `python3 scripts/literature.py L0390 v01` 可返回指定本机 PDF 路径；可用 `LITERATURE_ROOT` 指定本机根目录。不复制整库；本项目仅保留合并后仍有独立用途的相关工作论述与开源实现来源。
+题录、PDF 版本与逐篇原文证据共用 Project-Code-Generation v2 文献根：[固定 v2 commit c16e5844 的管理规则](https://github.com/sxyq/Project-Code-Generation/tree/c16e584427cd421c846d16cb72adf34229403171/论文与汇报/参考文献)。按 `library_id/version_id` 执行 `python3 scripts/literature.py L0390 v01` 可返回指定本机 PDF 路径；可用 `LITERATURE_ROOT` 指定本机根目录。不复制整库；本项目仅保留合并后仍有独立用途的相关工作论述与开源实现来源。
 
 ## 当前研究入口
 
