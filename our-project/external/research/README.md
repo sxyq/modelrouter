@@ -1,6 +1,6 @@
 # External Research Notes & Artifacts
 
-Academic identities, paper versions, evidence and ratings share the Project-Code-Generation v2 [canonical literature root](https://github.com/sxyq/Project-Code-Generation/tree/fc580576d61ed5f391b274a1c460fd8ca3822a1f/论文与汇报/参考文献). For example, `python3 scripts/literature.py L0034 v01` prints the selected PDF path; `LITERATURE_ROOT` may specify the local root.
+Academic identities, paper versions, evidence and ratings share the Project-Code-Generation v2 [canonical literature root](https://github.com/sxyq/Project-Code-Generation/tree/c28c70ef99deaf5e482fd5a0526dc5c621e37cf8/论文与汇报/参考文献). For example, `python3 scripts/literature.py L0035 v01` prints the selected PDF path; `LITERATURE_ROOT` may specify the local root.
 
 `papers/` and older literature notes remain migration sources, not a second master index. Preserve research context and technical lineage unique to ModelRouter after merging it into the canonical evidence notes and topic view. Remove duplicate PDFs and retired indexes once dependencies have moved. Keep project catalogs, licenses, source commits and referenced figures as project materials; they are not paper records.
 
