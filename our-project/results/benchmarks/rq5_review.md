@@ -13,9 +13,9 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | run_id | positions | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
 | --- | --- | --- | --- | --- | --- |
 | 20261112-v9-model-only | 2136 | 735 | 592 | 809 | 2026-12-04T16:51:22+08:00 |
-| 20261112-v9-joint-paired | 957 | 284 | 199 | 474 | 2026-12-04T18:08:35+08:00 |
+| 20261112-v9-joint-paired | 957 | 295 | 206 | 456 | 2026-12-05T04:45:34+08:00 |
 | 20261108-v9-rq1-glm | 1513 | 504 | 539 | 470 | 2026-12-02T02:54:58+08:00 |
-| 20261111-v9-joint-followup | 54 | 42 | 2 | 10 | 2026-11-14T16:40:40+08:00 |
+| 20261111-v9-joint-followup | 54 | 42 | 4 | 8 | 2026-12-05T05:33:02+08:00 |
 
 ## Terra High与训练Kev OFF：独立任务类别
 
@@ -28,13 +28,13 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | file-operations | independent | 4 | 2 | 1 | 4 | 2 | 1 | 0.2264548 | 0.2230624 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | games | independent | 1 | 0 | 1 | 1 | 0 | 1 | 0.0581814 | 0.0389792 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | machine-learning | independent | 2 | 1 | 1 | 0 | 0 | 0 |  |  |
-| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | mathematics | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.0549334 | 0.0762999 |
+| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | mathematics | independent | 4 | 4 | 3 | 1 | 1 | 1 | 0.0549334 | 0.0762999 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | model-training | independent | 2 | 2 | 2 | 1 | 1 | 1 | 0.0185698 | 0.0419222 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | optimization | independent | 1 | 0 | 1 | 0 | 0 | 0 |  |  |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | personal-assistant | independent | 1 | 1 | 1 | 0 | 0 | 0 |  |  |
-| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | scientific-computing | independent | 7 | 4 | 3 | 6 | 3 | 2 | 0.356536 | 0.35298191 |
-| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | security | independent | 4 | 3 | 3 | 2 | 2 | 2 | 0.0867392 | 0.0538102 |
-| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | software-engineering | independent | 23 | 20 | 19 | 12 | 11 | 11 | 1.2307428 | 0.6845843 |
+| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | scientific-computing | independent | 8 | 4 | 4 | 6 | 3 | 2 | 0.356536 | 0.35298191 |
+| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | security | independent | 7 | 6 | 5 | 2 | 2 | 2 | 0.0867392 | 0.0538102 |
+| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | software-engineering | independent | 24 | 21 | 20 | 12 | 11 | 11 | 1.2307428 | 0.6845843 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | system-administration | independent | 9 | 6 | 5 | 5 | 3 | 3 | 0.3651648 | 0.3621424 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | video-processing | independent | 1 | 0 | 0 | 0 | 0 | 0 |  |  |
 | 20261108-v9-rq1-glm | terra_high | kev_trained_off | category | data-processing | independent | 3 | 3 | 3 | 1 | 1 | 1 | 0.020213 | 0.0645606 |

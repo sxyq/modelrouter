@@ -11,16 +11,16 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | run_id | positions | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
 | --- | --- | --- | --- | --- | --- |
 | 20261112-v9-model-only | 2136 | 735 | 592 | 809 | 2026-12-04T16:51:22+08:00 |
-| 20261112-v9-joint-paired | 957 | 284 | 199 | 474 | 2026-12-04T18:08:35+08:00 |
+| 20261112-v9-joint-paired | 957 | 295 | 206 | 456 | 2026-12-05T04:45:34+08:00 |
 | 20261108-v9-rq1-glm | 1513 | 504 | 539 | 470 | 2026-12-02T02:54:58+08:00 |
-| 20261111-v9-joint-followup | 54 | 42 | 2 | 10 | 2026-11-14T16:40:40+08:00 |
+| 20261111-v9-joint-followup | 54 | 42 | 4 | 8 | 2026-12-05T05:33:02+08:00 |
 
 ## 费用与路由计量（已报告部分）
 
 | run_id | generator_known_reference_usd_known_sum | teacher_known_reference_usd_known_sum | unknown_provider_cost_requests_known_sum | reference_complete_positions | router_wall_s_known_sum | router_wall_s_reported_positions | complete_cost_usd |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 20261112-v9-model-only | 85.03951089 | 0.65066979 | 4049 | 490 | 433888.34180275 | 2136 |  |
-| 20261112-v9-joint-paired | 28.35173408 | 0.09129763 | 1403 | 266 | 73251.76989937 | 957 |  |
+| 20261112-v9-joint-paired | 29.83303513 | 0.10374532 | 1431 | 266 | 76034.76761437 | 957 |  |
 | 20261108-v9-rq1-glm | 77.27677731 | 0.17624696 | 2397 | 552 | 107724.73651602 | 1513 |  |
 | 20261111-v9-joint-followup | 0.727002 | 0.0070265 | 12 | 42 | 1392.55396566 | 54 |  |
 
@@ -43,19 +43,19 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261112-v9-model-only | gpt-6.1-terra | medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-model-only | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-model-only | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261112-v9-joint-paired | glm-5.3-flash | high | 704 | 0 | 0 | 704 | 0 | 0 | 0 |
+| 20261112-v9-joint-paired | glm-5.3-flash | high | 718 | 0 | 0 | 718 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | glm-5.3-flash | low | 3203 | 0 | 0 | 3203 | 42 | 36 | 9 |
 | 20261112-v9-joint-paired | glm-5.3-flash | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261112-v9-joint-paired | gpt-6-luna | high | 1940 | 1750 | 0 | 190 | 38 | 48 | 1 |
+| 20261112-v9-joint-paired | gpt-6-luna | high | 1942 | 1750 | 0 | 192 | 38 | 48 | 1 |
 | 20261112-v9-joint-paired | gpt-6-luna | low | 915 | 678 | 0 | 237 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | gpt-6-luna | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261112-v9-joint-paired | gpt-6-luna | medium | 106 | 69 | 0 | 37 | 0 | 0 | 0 |
+| 20261112-v9-joint-paired | gpt-6-luna | medium | 108 | 70 | 0 | 38 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | gpt-6-luna | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | gpt-6-luna | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261112-v9-joint-paired | gpt-6.1-terra | high | 2292 | 2227 | 0 | 65 | 63 | 23 | 1 |
+| 20261112-v9-joint-paired | gpt-6.1-terra | high | 2340 | 2275 | 0 | 65 | 63 | 23 | 1 |
 | 20261112-v9-joint-paired | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261112-v9-joint-paired | gpt-6.1-terra | medium | 1739 | 1710 | 0 | 29 | 0 | 0 | 0 |
+| 20261112-v9-joint-paired | gpt-6.1-terra | medium | 1927 | 1898 | 0 | 29 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261108-v9-rq1-glm | glm-5.3-flash | high | 5272 | 0 | 0 | 5272 | 38 | 45 | 6 |
@@ -74,14 +74,14 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261108-v9-rq1-glm | gpt-6.1-terra | none | 65 | 0 | 64 | 1 | 0 | 0 | 0 |
 | 20261108-v9-rq1-glm | gpt-6.1-terra | xhigh | 817 | 796 | 0 | 21 | 0 | 0 | 0 |
 | 20261111-v9-joint-followup | glm-5.3-flash | high | 113 | 0 | 0 | 113 | 1 | 0 | 1 |
-| 20261111-v9-joint-followup | glm-5.3-flash | low | 47 | 0 | 0 | 47 | 1 | 0 | 1 |
+| 20261111-v9-joint-followup | glm-5.3-flash | low | 47 | 0 | 0 | 47 | 1 | 1 | 0 |
 | 20261111-v9-joint-followup | glm-5.3-flash | max | 32 | 0 | 0 | 32 | 0 | 0 | 2 |
 | 20261111-v9-joint-followup | gpt-6-luna | high | 58 | 58 | 0 | 0 | 2 | 0 | 0 |
 | 20261111-v9-joint-followup | gpt-6-luna | low | 37 | 36 | 0 | 1 | 1 | 1 | 0 |
 | 20261111-v9-joint-followup | gpt-6-luna | max | 32 | 32 | 0 | 0 | 2 | 0 | 0 |
 | 20261111-v9-joint-followup | gpt-6-luna | medium | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
 | 20261111-v9-joint-followup | gpt-6-luna | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261111-v9-joint-followup | gpt-6-luna | xhigh | 33 | 32 | 0 | 1 | 1 | 0 | 1 |
+| 20261111-v9-joint-followup | gpt-6-luna | xhigh | 33 | 32 | 0 | 1 | 1 | 1 | 0 |
 | 20261111-v9-joint-followup | gpt-6.1-terra | high | 85 | 85 | 0 | 0 | 2 | 0 | 0 |
 | 20261111-v9-joint-followup | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261111-v9-joint-followup | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

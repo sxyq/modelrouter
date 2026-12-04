@@ -476,7 +476,7 @@
     "factor": "teacher",
     "left": "kev_trained_off",
     "right": "kev_trained_on",
-    "scored_pairs": 64,
+    "scored_pairs": 72,
     "scored_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -484,6 +484,10 @@
       ],
       [
         "bn-fit-modify",
+        43
+      ],
+      [
+        "break-filter-js-from-html",
         43
       ],
       [
@@ -531,7 +535,19 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
+        43
+      ],
+      [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
         43
       ],
       [
@@ -556,6 +572,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -603,6 +623,10 @@
         43
       ],
       [
+        "model-extraction-relu-logits",
+        43
+      ],
+      [
         "modernize-scientific-stack",
         43
       ],
@@ -620,6 +644,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -727,6 +755,10 @@
         43
       ],
       [
+        "vulnerable-secret",
+        43
+      ],
+      [
         "winning-avg-corewars",
         43
       ],
@@ -809,17 +841,25 @@
       "20261111-v9-joint-followup",
       "20261112-v9-joint-paired"
     ],
-    "left_reward_1": 48,
-    "right_reward_1": 45,
+    "left_reward_1": 54,
+    "right_reward_1": 49,
     "reference_known_pairs": 16,
     "left_reward_1_reference_known_pairs": 15,
     "right_reward_1_reference_known_pairs": 15,
     "left_reference_known_pairs_usd": 0.776480315,
     "right_reference_known_pairs_usd": 0.67823773,
-    "latest_trial_reference_known_pairs": 16,
+    "latest_trial_reference_known_pairs": 18,
     "latest_trial_reference_known_task_seeds": [
       [
+        "break-filter-js-from-html",
+        43
+      ],
+      [
         "chess-best-move",
+        43
+      ],
+      [
+        "dna-insert",
         43
       ],
       [
@@ -883,19 +923,19 @@
         43
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 15,
+    "left_reward_1_latest_trial_reference_known_pairs": 16,
     "right_reward_1_latest_trial_reference_known_pairs": 15,
-    "left_latest_trial_reference_usd": 0.776480315,
-    "right_latest_trial_reference_usd": 0.67823773,
-    "reward_delta_sum": -3.0,
-    "generator_requests_delta_sum": -25,
-    "teacher_requests_delta_sum": 167,
+    "left_latest_trial_reference_usd": 0.997659715,
+    "right_latest_trial_reference_usd": 1.03679413,
+    "reward_delta_sum": -5.0,
+    "generator_requests_delta_sum": 23,
+    "teacher_requests_delta_sum": 189,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -139664,
-    "logical_model_changes_delta_sum": -2,
-    "router_wall_s_delta_sum": -1012.6691259341743,
-    "episode_wall_s_delta_sum": 4856.625645,
-    "harness_command_wall_s_delta_sum": 6014.0085828807205,
+    "known_cache_read_tokens_delta_sum": 304965,
+    "logical_model_changes_delta_sum": -3,
+    "router_wall_s_delta_sum": 145.19962492115235,
+    "episode_wall_s_delta_sum": 9004.063872,
+    "harness_command_wall_s_delta_sum": 10149.955534890294,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -1137,8 +1177,12 @@
     "factor": "training",
     "left": "kev_original_off",
     "right": "kev_trained_off",
-    "scored_pairs": 31,
+    "scored_pairs": 32,
     "scored_task_seeds": [
+      [
+        "break-filter-js-from-html",
+        43
+      ],
       [
         "build-pmars",
         43
@@ -1397,8 +1441,12 @@
     "right_reward_1_reference_known_pairs": 22,
     "left_reference_known_pairs_usd": 0.16901328,
     "right_reference_known_pairs_usd": 1.457535535,
-    "latest_trial_reference_known_pairs": 30,
+    "latest_trial_reference_known_pairs": 31,
     "latest_trial_reference_known_task_seeds": [
+      [
+        "break-filter-js-from-html",
+        43
+      ],
       [
         "build-pmars",
         43
@@ -1522,17 +1570,17 @@
     ],
     "left_reward_1_latest_trial_reference_known_pairs": 17,
     "right_reward_1_latest_trial_reference_known_pairs": 23,
-    "left_latest_trial_reference_usd": 0.17498642,
-    "right_latest_trial_reference_usd": 1.504849735,
+    "left_latest_trial_reference_usd": 0.178395805,
+    "right_latest_trial_reference_usd": 1.670289135,
     "reward_delta_sum": 6.0,
-    "generator_requests_delta_sum": 125,
+    "generator_requests_delta_sum": 136,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -510688,
+    "known_cache_read_tokens_delta_sum": -518196,
     "logical_model_changes_delta_sum": 7,
-    "router_wall_s_delta_sum": 1731.692011108622,
-    "episode_wall_s_delta_sum": 2506.873595,
-    "harness_command_wall_s_delta_sum": 3440.369675770402,
+    "router_wall_s_delta_sum": 624.546817363703,
+    "episode_wall_s_delta_sum": 2823.552419,
+    "harness_command_wall_s_delta_sum": 2445.411525886506,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -1540,8 +1588,12 @@
     "factor": "training",
     "left": "kev_original_on",
     "right": "kev_trained_on",
-    "scored_pairs": 31,
+    "scored_pairs": 33,
     "scored_task_seeds": [
+      [
+        "break-filter-js-from-html",
+        43
+      ],
       [
         "build-pmars",
         43
@@ -1596,6 +1648,10 @@
       ],
       [
         "merge-diff-arc-agi-task",
+        43
+      ],
+      [
+        "model-extraction-relu-logits",
         43
       ],
       [
@@ -1701,15 +1757,19 @@
       "20261111-v9-joint-followup",
       "20261112-v9-joint-paired"
     ],
-    "left_reward_1": 14,
+    "left_reward_1": 15,
     "right_reward_1": 25,
     "reference_known_pairs": 6,
     "left_reward_1_reference_known_pairs": 2,
     "right_reward_1_reference_known_pairs": 5,
     "left_reference_known_pairs_usd": 0.032705025,
     "right_reference_known_pairs_usd": 0.275625085,
-    "latest_trial_reference_known_pairs": 6,
+    "latest_trial_reference_known_pairs": 7,
     "latest_trial_reference_known_task_seeds": [
+      [
+        "break-filter-js-from-html",
+        43
+      ],
       [
         "hf-model-inference",
         43
@@ -1737,17 +1797,17 @@
     ],
     "left_reward_1_latest_trial_reference_known_pairs": 2,
     "right_reward_1_latest_trial_reference_known_pairs": 5,
-    "left_latest_trial_reference_usd": 0.032705025,
-    "right_latest_trial_reference_usd": 0.275625085,
-    "reward_delta_sum": 11.0,
-    "generator_requests_delta_sum": 82,
-    "teacher_requests_delta_sum": 15,
+    "left_latest_trial_reference_usd": 0.033767355,
+    "right_latest_trial_reference_usd": 0.593144005,
+    "reward_delta_sum": 10.0,
+    "generator_requests_delta_sum": 115,
+    "teacher_requests_delta_sum": 22,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -1362357,
+    "known_cache_read_tokens_delta_sum": -1252687,
     "logical_model_changes_delta_sum": 6,
-    "router_wall_s_delta_sum": 634.0278079726899,
-    "episode_wall_s_delta_sum": 726.8878790000003,
-    "harness_command_wall_s_delta_sum": 2528.5941942911595,
+    "router_wall_s_delta_sum": -1416.5660367460846,
+    "episode_wall_s_delta_sum": 1947.3398510000002,
+    "harness_command_wall_s_delta_sum": 1446.9067193716764,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -2668,8 +2728,12 @@
     "factor": "joint_vs_model_only",
     "left": "laya_trained_on",
     "right": "laya_trained_on_model_only_low",
-    "scored_pairs": 8,
+    "scored_pairs": 9,
     "scored_task_seeds": [
+      [
+        "code-from-image",
+        43
+      ],
       [
         "constraints-scheduling",
         43
@@ -2747,14 +2811,14 @@
     "left_latest_trial_reference_usd": 0.047601955,
     "right_latest_trial_reference_usd": 0.012065890000000001,
     "reward_delta_sum": -1.0,
-    "generator_requests_delta_sum": -4,
-    "teacher_requests_delta_sum": -3,
+    "generator_requests_delta_sum": -39,
+    "teacher_requests_delta_sum": -10,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -173167,
-    "logical_model_changes_delta_sum": 4,
-    "router_wall_s_delta_sum": -500.7292667143047,
-    "episode_wall_s_delta_sum": -84.54192600000002,
-    "harness_command_wall_s_delta_sum": 2488.6112381201237,
+    "known_cache_read_tokens_delta_sum": -216687,
+    "logical_model_changes_delta_sum": 3,
+    "router_wall_s_delta_sum": -550.8042240086943,
+    "episode_wall_s_delta_sum": -605.6837529999999,
+    "harness_command_wall_s_delta_sum": -83.51551120728254,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -4513,7 +4577,7 @@
     "factor": "joint_vs_model_only",
     "left": "kev_trained_off",
     "right": "kev_trained_off_model_only_low",
-    "scored_pairs": 66,
+    "scored_pairs": 74,
     "scored_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -4521,6 +4585,10 @@
       ],
       [
         "bn-fit-modify",
+        43
+      ],
+      [
+        "break-filter-js-from-html",
         43
       ],
       [
@@ -4576,7 +4644,19 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
+        43
+      ],
+      [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
         43
       ],
       [
@@ -4601,6 +4681,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -4656,6 +4740,10 @@
         43
       ],
       [
+        "model-extraction-relu-logits",
+        43
+      ],
+      [
         "modernize-scientific-stack",
         43
       ],
@@ -4673,6 +4761,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -4769,6 +4861,10 @@
       ],
       [
         "video-processing",
+        43
+      ],
+      [
+        "vulnerable-secret",
         43
       ],
       [
@@ -4937,14 +5033,14 @@
     "right_run_ids": [
       "20261112-v9-model-only"
     ],
-    "left_reward_1": 47,
-    "right_reward_1": 45,
+    "left_reward_1": 53,
+    "right_reward_1": 53,
     "reference_known_pairs": 37,
     "left_reward_1_reference_known_pairs": 27,
     "right_reward_1_reference_known_pairs": 24,
     "left_reference_known_pairs_usd": 2.203900605,
     "right_reference_known_pairs_usd": 2.5278894,
-    "latest_trial_reference_known_pairs": 59,
+    "latest_trial_reference_known_pairs": 66,
     "latest_trial_reference_known_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -4991,7 +5087,19 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
+        43
+      ],
+      [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
         43
       ],
       [
@@ -5012,6 +5120,10 @@
       ],
       [
         "fix-ocaml-gc",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -5063,6 +5175,10 @@
         43
       ],
       [
+        "model-extraction-relu-logits",
+        43
+      ],
+      [
         "modernize-scientific-stack",
         43
       ],
@@ -5080,6 +5196,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -5175,6 +5295,10 @@
         43
       ],
       [
+        "vulnerable-secret",
+        43
+      ],
+      [
         "winning-avg-corewars",
         43
       ],
@@ -5183,19 +5307,19 @@
         43
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 44,
-    "right_reward_1_latest_trial_reference_known_pairs": 41,
-    "left_latest_trial_reference_usd": 3.31285477,
-    "right_latest_trial_reference_usd": 3.4635323,
-    "reward_delta_sum": -2.0,
-    "generator_requests_delta_sum": 174,
+    "left_reward_1_latest_trial_reference_known_pairs": 50,
+    "right_reward_1_latest_trial_reference_known_pairs": 48,
+    "left_latest_trial_reference_usd": 3.61924432,
+    "right_latest_trial_reference_usd": 3.7506187,
+    "reward_delta_sum": 0.0,
+    "generator_requests_delta_sum": 173,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": 1446801,
-    "logical_model_changes_delta_sum": -10,
-    "router_wall_s_delta_sum": 4199.544780214658,
-    "episode_wall_s_delta_sum": 2531.666143,
-    "harness_command_wall_s_delta_sum": 29208.583511622623,
+    "known_cache_read_tokens_delta_sum": 1574547,
+    "logical_model_changes_delta_sum": -11,
+    "router_wall_s_delta_sum": 4266.212866426787,
+    "episode_wall_s_delta_sum": 4315.092574,
+    "harness_command_wall_s_delta_sum": 30799.024952119216,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -5203,7 +5327,7 @@
     "factor": "joint_vs_model_only",
     "left": "kev_trained_off",
     "right": "kev_trained_off_model_only_high",
-    "scored_pairs": 65,
+    "scored_pairs": 72,
     "scored_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -5211,6 +5335,10 @@
       ],
       [
         "bn-fit-modify",
+        43
+      ],
+      [
+        "break-filter-js-from-html",
         43
       ],
       [
@@ -5266,7 +5394,19 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
+        43
+      ],
+      [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
         43
       ],
       [
@@ -5291,6 +5431,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -5342,6 +5486,10 @@
         43
       ],
       [
+        "model-extraction-relu-logits",
+        43
+      ],
+      [
         "modernize-scientific-stack",
         43
       ],
@@ -5359,6 +5507,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -5593,6 +5745,624 @@
       ],
       [
         "write-compressor",
+        43
+      ]
+    ],
+    "left_run_ids": [
+      "20261111-v9-joint-followup",
+      "20261112-v9-joint-paired"
+    ],
+    "right_run_ids": [
+      "20261112-v9-model-only"
+    ],
+    "left_reward_1": 53,
+    "right_reward_1": 51,
+    "reference_known_pairs": 32,
+    "left_reward_1_reference_known_pairs": 26,
+    "right_reward_1_reference_known_pairs": 21,
+    "left_reference_known_pairs_usd": 1.955791455,
+    "right_reference_known_pairs_usd": 2.9799725,
+    "latest_trial_reference_known_pairs": 64,
+    "latest_trial_reference_known_task_seeds": [
+      [
+        "adaptive-rejection-sampler",
+        43
+      ],
+      [
+        "bn-fit-modify",
+        43
+      ],
+      [
+        "build-pov-ray",
+        43
+      ],
+      [
+        "chess-best-move",
+        43
+      ],
+      [
+        "cobol-modernization",
+        43
+      ],
+      [
+        "code-from-image",
+        43
+      ],
+      [
+        "compile-compcert",
+        43
+      ],
+      [
+        "configure-git-webserver",
+        43
+      ],
+      [
+        "db-wal-recovery",
+        43
+      ],
+      [
+        "distribution-search",
+        43
+      ],
+      [
+        "dna-assembly",
+        43
+      ],
+      [
+        "dna-insert",
+        43
+      ],
+      [
+        "extract-elf",
+        43
+      ],
+      [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
+        43
+      ],
+      [
+        "filter-js-from-html",
+        43
+      ],
+      [
+        "financial-document-processor",
+        43
+      ],
+      [
+        "fix-code-vulnerability",
+        43
+      ],
+      [
+        "fix-git",
+        43
+      ],
+      [
+        "fix-ocaml-gc",
+        43
+      ],
+      [
+        "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
+        43
+      ],
+      [
+        "headless-terminal",
+        43
+      ],
+      [
+        "hf-model-inference",
+        43
+      ],
+      [
+        "kv-store-grpc",
+        43
+      ],
+      [
+        "large-scale-text-editing",
+        43
+      ],
+      [
+        "largest-eigenval",
+        43
+      ],
+      [
+        "log-summary-date-ranges",
+        43
+      ],
+      [
+        "mailman",
+        43
+      ],
+      [
+        "make-doom-for-mips",
+        43
+      ],
+      [
+        "make-mips-interpreter",
+        43
+      ],
+      [
+        "mcmc-sampling-stan",
+        43
+      ],
+      [
+        "merge-diff-arc-agi-task",
+        43
+      ],
+      [
+        "model-extraction-relu-logits",
+        43
+      ],
+      [
+        "modernize-scientific-stack",
+        43
+      ],
+      [
+        "multi-source-data-merger",
+        43
+      ],
+      [
+        "nginx-request-logging",
+        43
+      ],
+      [
+        "openssl-selfsigned-cert",
+        43
+      ],
+      [
+        "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
+        43
+      ],
+      [
+        "path-tracing",
+        43
+      ],
+      [
+        "path-tracing-reverse",
+        43
+      ],
+      [
+        "polyglot-c-py",
+        43
+      ],
+      [
+        "polyglot-rust-c",
+        43
+      ],
+      [
+        "portfolio-optimization",
+        43
+      ],
+      [
+        "protein-assembly",
+        43
+      ],
+      [
+        "prove-plus-comm",
+        43
+      ],
+      [
+        "pypi-server",
+        43
+      ],
+      [
+        "pytorch-model-cli",
+        43
+      ],
+      [
+        "pytorch-model-recovery",
+        43
+      ],
+      [
+        "qemu-alpine-ssh",
+        43
+      ],
+      [
+        "qemu-startup",
+        43
+      ],
+      [
+        "raman-fitting",
+        43
+      ],
+      [
+        "regex-chess",
+        43
+      ],
+      [
+        "regex-log",
+        43
+      ],
+      [
+        "reshard-c4-data",
+        43
+      ],
+      [
+        "sanitize-git-repo",
+        43
+      ],
+      [
+        "sparql-university",
+        43
+      ],
+      [
+        "sqlite-db-truncate",
+        43
+      ],
+      [
+        "torch-tensor-parallelism",
+        43
+      ],
+      [
+        "tune-mjcf",
+        43
+      ],
+      [
+        "video-processing",
+        43
+      ],
+      [
+        "winning-avg-corewars",
+        43
+      ],
+      [
+        "write-compressor",
+        43
+      ]
+    ],
+    "left_reward_1_latest_trial_reference_known_pairs": 49,
+    "right_reward_1_latest_trial_reference_known_pairs": 48,
+    "left_latest_trial_reference_usd": 3.467122335,
+    "right_latest_trial_reference_usd": 4.91898051,
+    "reward_delta_sum": -2.0,
+    "generator_requests_delta_sum": 221,
+    "teacher_requests_delta_sum": 0,
+    "teacher_known_reference_usd_delta_sum": null,
+    "known_cache_read_tokens_delta_sum": 6739787,
+    "logical_model_changes_delta_sum": -1,
+    "router_wall_s_delta_sum": 4942.056789688136,
+    "episode_wall_s_delta_sum": 11634.818404,
+    "harness_command_wall_s_delta_sum": 38585.21772239357,
+    "known_reference_delta_usd": null,
+    "complete_cash_net_benefit_usd": null
+  },
+  {
+    "factor": "joint_vs_model_only",
+    "left": "kev_trained_off",
+    "right": "kev_trained_off_model_only_max",
+    "scored_pairs": 61,
+    "scored_task_seeds": [
+      [
+        "bn-fit-modify",
+        43
+      ],
+      [
+        "build-pmars",
+        43
+      ],
+      [
+        "build-pov-ray",
+        43
+      ],
+      [
+        "caffe-cifar-10",
+        43
+      ],
+      [
+        "chess-best-move",
+        43
+      ],
+      [
+        "cobol-modernization",
+        43
+      ],
+      [
+        "code-from-image",
+        43
+      ],
+      [
+        "compile-compcert",
+        43
+      ],
+      [
+        "constraints-scheduling",
+        43
+      ],
+      [
+        "db-wal-recovery",
+        43
+      ],
+      [
+        "distribution-search",
+        43
+      ],
+      [
+        "dna-assembly",
+        43
+      ],
+      [
+        "dna-insert",
+        43
+      ],
+      [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
+        43
+      ],
+      [
+        "financial-document-processor",
+        43
+      ],
+      [
+        "fix-code-vulnerability",
+        43
+      ],
+      [
+        "fix-git",
+        43
+      ],
+      [
+        "fix-ocaml-gc",
+        43
+      ],
+      [
+        "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
+        43
+      ],
+      [
+        "git-multibranch",
+        43
+      ],
+      [
+        "headless-terminal",
+        43
+      ],
+      [
+        "hf-model-inference",
+        43
+      ],
+      [
+        "install-windows-3.11",
+        43
+      ],
+      [
+        "kv-store-grpc",
+        43
+      ],
+      [
+        "large-scale-text-editing",
+        43
+      ],
+      [
+        "largest-eigenval",
+        43
+      ],
+      [
+        "log-summary-date-ranges",
+        43
+      ],
+      [
+        "mailman",
+        43
+      ],
+      [
+        "make-doom-for-mips",
+        43
+      ],
+      [
+        "mcmc-sampling-stan",
+        43
+      ],
+      [
+        "merge-diff-arc-agi-task",
+        43
+      ],
+      [
+        "modernize-scientific-stack",
+        43
+      ],
+      [
+        "multi-source-data-merger",
+        43
+      ],
+      [
+        "nginx-request-logging",
+        43
+      ],
+      [
+        "openssl-selfsigned-cert",
+        43
+      ],
+      [
+        "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
+        43
+      ],
+      [
+        "path-tracing",
+        43
+      ],
+      [
+        "path-tracing-reverse",
+        43
+      ],
+      [
+        "polyglot-c-py",
+        43
+      ],
+      [
+        "polyglot-rust-c",
+        43
+      ],
+      [
+        "prove-plus-comm",
+        43
+      ],
+      [
+        "pypi-server",
+        43
+      ],
+      [
+        "pytorch-model-recovery",
+        43
+      ],
+      [
+        "qemu-alpine-ssh",
+        43
+      ],
+      [
+        "qemu-startup",
+        43
+      ],
+      [
+        "raman-fitting",
+        43
+      ],
+      [
+        "regex-log",
+        43
+      ],
+      [
+        "reshard-c4-data",
+        43
+      ],
+      [
+        "rstan-to-pystan",
+        43
+      ],
+      [
+        "sam-cell-seg",
+        43
+      ],
+      [
+        "sanitize-git-repo",
+        43
+      ],
+      [
+        "sparql-university",
+        43
+      ],
+      [
+        "sqlite-db-truncate",
+        43
+      ],
+      [
+        "torch-tensor-parallelism",
+        43
+      ],
+      [
+        "tune-mjcf",
+        43
+      ],
+      [
+        "video-processing",
+        43
+      ],
+      [
+        "winning-avg-corewars",
+        43
+      ],
+      [
+        "write-compressor",
+        43
+      ]
+    ],
+    "reference_known_task_seeds": [
+      [
+        "build-pov-ray",
+        43
+      ],
+      [
+        "financial-document-processor",
+        43
+      ],
+      [
+        "fix-ocaml-gc",
+        43
+      ],
+      [
+        "gcode-to-text",
+        43
+      ],
+      [
+        "hf-model-inference",
+        43
+      ],
+      [
+        "kv-store-grpc",
+        43
+      ],
+      [
+        "log-summary-date-ranges",
+        43
+      ],
+      [
+        "make-doom-for-mips",
+        43
+      ],
+      [
+        "merge-diff-arc-agi-task",
+        43
+      ],
+      [
+        "modernize-scientific-stack",
+        43
+      ],
+      [
+        "openssl-selfsigned-cert",
+        43
+      ],
+      [
+        "polyglot-c-py",
+        43
+      ],
+      [
+        "polyglot-rust-c",
+        43
+      ],
+      [
+        "pytorch-model-recovery",
+        43
+      ],
+      [
+        "qemu-alpine-ssh",
+        43
+      ],
+      [
+        "qemu-startup",
+        43
+      ],
+      [
+        "regex-log",
+        43
+      ],
+      [
+        "sparql-university",
+        43
+      ],
+      [
+        "tune-mjcf",
         43
       ]
     ],
@@ -5604,587 +6374,13 @@
       "20261112-v9-model-only"
     ],
     "left_reward_1": 48,
-    "right_reward_1": 45,
-    "reference_known_pairs": 32,
-    "left_reward_1_reference_known_pairs": 26,
-    "right_reward_1_reference_known_pairs": 21,
-    "left_reference_known_pairs_usd": 1.955791455,
-    "right_reference_known_pairs_usd": 2.9799725,
-    "latest_trial_reference_known_pairs": 58,
-    "latest_trial_reference_known_task_seeds": [
-      [
-        "adaptive-rejection-sampler",
-        43
-      ],
-      [
-        "bn-fit-modify",
-        43
-      ],
-      [
-        "build-pov-ray",
-        43
-      ],
-      [
-        "chess-best-move",
-        43
-      ],
-      [
-        "cobol-modernization",
-        43
-      ],
-      [
-        "code-from-image",
-        43
-      ],
-      [
-        "compile-compcert",
-        43
-      ],
-      [
-        "configure-git-webserver",
-        43
-      ],
-      [
-        "db-wal-recovery",
-        43
-      ],
-      [
-        "distribution-search",
-        43
-      ],
-      [
-        "dna-assembly",
-        43
-      ],
-      [
-        "extract-elf",
-        43
-      ],
-      [
-        "filter-js-from-html",
-        43
-      ],
-      [
-        "financial-document-processor",
-        43
-      ],
-      [
-        "fix-code-vulnerability",
-        43
-      ],
-      [
-        "fix-git",
-        43
-      ],
-      [
-        "fix-ocaml-gc",
-        43
-      ],
-      [
-        "gcode-to-text",
-        43
-      ],
-      [
-        "headless-terminal",
-        43
-      ],
-      [
-        "hf-model-inference",
-        43
-      ],
-      [
-        "kv-store-grpc",
-        43
-      ],
-      [
-        "large-scale-text-editing",
-        43
-      ],
-      [
-        "largest-eigenval",
-        43
-      ],
-      [
-        "log-summary-date-ranges",
-        43
-      ],
-      [
-        "mailman",
-        43
-      ],
-      [
-        "make-doom-for-mips",
-        43
-      ],
-      [
-        "make-mips-interpreter",
-        43
-      ],
-      [
-        "mcmc-sampling-stan",
-        43
-      ],
-      [
-        "merge-diff-arc-agi-task",
-        43
-      ],
-      [
-        "modernize-scientific-stack",
-        43
-      ],
-      [
-        "multi-source-data-merger",
-        43
-      ],
-      [
-        "nginx-request-logging",
-        43
-      ],
-      [
-        "openssl-selfsigned-cert",
-        43
-      ],
-      [
-        "overfull-hbox",
-        43
-      ],
-      [
-        "path-tracing",
-        43
-      ],
-      [
-        "path-tracing-reverse",
-        43
-      ],
-      [
-        "polyglot-c-py",
-        43
-      ],
-      [
-        "polyglot-rust-c",
-        43
-      ],
-      [
-        "portfolio-optimization",
-        43
-      ],
-      [
-        "protein-assembly",
-        43
-      ],
-      [
-        "prove-plus-comm",
-        43
-      ],
-      [
-        "pypi-server",
-        43
-      ],
-      [
-        "pytorch-model-cli",
-        43
-      ],
-      [
-        "pytorch-model-recovery",
-        43
-      ],
-      [
-        "qemu-alpine-ssh",
-        43
-      ],
-      [
-        "qemu-startup",
-        43
-      ],
-      [
-        "raman-fitting",
-        43
-      ],
-      [
-        "regex-chess",
-        43
-      ],
-      [
-        "regex-log",
-        43
-      ],
-      [
-        "reshard-c4-data",
-        43
-      ],
-      [
-        "sanitize-git-repo",
-        43
-      ],
-      [
-        "sparql-university",
-        43
-      ],
-      [
-        "sqlite-db-truncate",
-        43
-      ],
-      [
-        "torch-tensor-parallelism",
-        43
-      ],
-      [
-        "tune-mjcf",
-        43
-      ],
-      [
-        "video-processing",
-        43
-      ],
-      [
-        "winning-avg-corewars",
-        43
-      ],
-      [
-        "write-compressor",
-        43
-      ]
-    ],
-    "left_reward_1_latest_trial_reference_known_pairs": 44,
-    "right_reward_1_latest_trial_reference_known_pairs": 43,
-    "left_latest_trial_reference_usd": 3.214042935,
-    "right_latest_trial_reference_usd": 4.66539531,
-    "reward_delta_sum": -3.0,
-    "generator_requests_delta_sum": 231,
-    "teacher_requests_delta_sum": 0,
-    "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": 6728931,
-    "logical_model_changes_delta_sum": -1,
-    "router_wall_s_delta_sum": 5025.8040017851845,
-    "episode_wall_s_delta_sum": 10374.216544,
-    "harness_command_wall_s_delta_sum": 37384.124282160774,
-    "known_reference_delta_usd": null,
-    "complete_cash_net_benefit_usd": null
-  },
-  {
-    "factor": "joint_vs_model_only",
-    "left": "kev_trained_off",
-    "right": "kev_trained_off_model_only_max",
-    "scored_pairs": 56,
-    "scored_task_seeds": [
-      [
-        "bn-fit-modify",
-        43
-      ],
-      [
-        "build-pmars",
-        43
-      ],
-      [
-        "build-pov-ray",
-        43
-      ],
-      [
-        "caffe-cifar-10",
-        43
-      ],
-      [
-        "chess-best-move",
-        43
-      ],
-      [
-        "cobol-modernization",
-        43
-      ],
-      [
-        "code-from-image",
-        43
-      ],
-      [
-        "compile-compcert",
-        43
-      ],
-      [
-        "constraints-scheduling",
-        43
-      ],
-      [
-        "db-wal-recovery",
-        43
-      ],
-      [
-        "distribution-search",
-        43
-      ],
-      [
-        "dna-assembly",
-        43
-      ],
-      [
-        "financial-document-processor",
-        43
-      ],
-      [
-        "fix-code-vulnerability",
-        43
-      ],
-      [
-        "fix-git",
-        43
-      ],
-      [
-        "fix-ocaml-gc",
-        43
-      ],
-      [
-        "gcode-to-text",
-        43
-      ],
-      [
-        "git-multibranch",
-        43
-      ],
-      [
-        "headless-terminal",
-        43
-      ],
-      [
-        "hf-model-inference",
-        43
-      ],
-      [
-        "install-windows-3.11",
-        43
-      ],
-      [
-        "kv-store-grpc",
-        43
-      ],
-      [
-        "large-scale-text-editing",
-        43
-      ],
-      [
-        "largest-eigenval",
-        43
-      ],
-      [
-        "log-summary-date-ranges",
-        43
-      ],
-      [
-        "mailman",
-        43
-      ],
-      [
-        "make-doom-for-mips",
-        43
-      ],
-      [
-        "mcmc-sampling-stan",
-        43
-      ],
-      [
-        "merge-diff-arc-agi-task",
-        43
-      ],
-      [
-        "modernize-scientific-stack",
-        43
-      ],
-      [
-        "multi-source-data-merger",
-        43
-      ],
-      [
-        "nginx-request-logging",
-        43
-      ],
-      [
-        "openssl-selfsigned-cert",
-        43
-      ],
-      [
-        "overfull-hbox",
-        43
-      ],
-      [
-        "path-tracing",
-        43
-      ],
-      [
-        "path-tracing-reverse",
-        43
-      ],
-      [
-        "polyglot-c-py",
-        43
-      ],
-      [
-        "polyglot-rust-c",
-        43
-      ],
-      [
-        "prove-plus-comm",
-        43
-      ],
-      [
-        "pypi-server",
-        43
-      ],
-      [
-        "pytorch-model-recovery",
-        43
-      ],
-      [
-        "qemu-alpine-ssh",
-        43
-      ],
-      [
-        "qemu-startup",
-        43
-      ],
-      [
-        "raman-fitting",
-        43
-      ],
-      [
-        "regex-log",
-        43
-      ],
-      [
-        "reshard-c4-data",
-        43
-      ],
-      [
-        "rstan-to-pystan",
-        43
-      ],
-      [
-        "sam-cell-seg",
-        43
-      ],
-      [
-        "sanitize-git-repo",
-        43
-      ],
-      [
-        "sparql-university",
-        43
-      ],
-      [
-        "sqlite-db-truncate",
-        43
-      ],
-      [
-        "torch-tensor-parallelism",
-        43
-      ],
-      [
-        "tune-mjcf",
-        43
-      ],
-      [
-        "video-processing",
-        43
-      ],
-      [
-        "winning-avg-corewars",
-        43
-      ],
-      [
-        "write-compressor",
-        43
-      ]
-    ],
-    "reference_known_task_seeds": [
-      [
-        "build-pov-ray",
-        43
-      ],
-      [
-        "financial-document-processor",
-        43
-      ],
-      [
-        "fix-ocaml-gc",
-        43
-      ],
-      [
-        "gcode-to-text",
-        43
-      ],
-      [
-        "hf-model-inference",
-        43
-      ],
-      [
-        "kv-store-grpc",
-        43
-      ],
-      [
-        "log-summary-date-ranges",
-        43
-      ],
-      [
-        "make-doom-for-mips",
-        43
-      ],
-      [
-        "merge-diff-arc-agi-task",
-        43
-      ],
-      [
-        "modernize-scientific-stack",
-        43
-      ],
-      [
-        "openssl-selfsigned-cert",
-        43
-      ],
-      [
-        "polyglot-c-py",
-        43
-      ],
-      [
-        "polyglot-rust-c",
-        43
-      ],
-      [
-        "pytorch-model-recovery",
-        43
-      ],
-      [
-        "qemu-alpine-ssh",
-        43
-      ],
-      [
-        "qemu-startup",
-        43
-      ],
-      [
-        "regex-log",
-        43
-      ],
-      [
-        "sparql-university",
-        43
-      ],
-      [
-        "tune-mjcf",
-        43
-      ]
-    ],
-    "left_run_ids": [
-      "20261111-v9-joint-followup",
-      "20261112-v9-joint-paired"
-    ],
-    "right_run_ids": [
-      "20261112-v9-model-only"
-    ],
-    "left_reward_1": 43,
-    "right_reward_1": 37,
+    "right_reward_1": 41,
     "reference_known_pairs": 19,
     "left_reward_1_reference_known_pairs": 17,
     "right_reward_1_reference_known_pairs": 13,
     "left_reference_known_pairs_usd": 1.166697915,
     "right_reference_known_pairs_usd": 3.8553245,
-    "latest_trial_reference_known_pairs": 42,
+    "latest_trial_reference_known_pairs": 46,
     "latest_trial_reference_known_task_seeds": [
       [
         "bn-fit-modify",
@@ -6219,6 +6415,14 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
+        43
+      ],
+      [
         "financial-document-processor",
         43
       ],
@@ -6236,6 +6440,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -6292,6 +6500,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -6355,19 +6567,19 @@
         43
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 37,
-    "right_reward_1_latest_trial_reference_known_pairs": 30,
-    "left_latest_trial_reference_usd": 2.361546595,
-    "right_latest_trial_reference_usd": 9.06209094,
-    "reward_delta_sum": -6.0,
-    "generator_requests_delta_sum": 795,
+    "left_reward_1_latest_trial_reference_known_pairs": 41,
+    "right_reward_1_latest_trial_reference_known_pairs": 33,
+    "left_latest_trial_reference_usd": 2.503629795,
+    "right_latest_trial_reference_usd": 9.52259594,
+    "reward_delta_sum": -7.0,
+    "generator_requests_delta_sum": 842,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": 34594961,
+    "known_cache_read_tokens_delta_sum": 35334033,
     "logical_model_changes_delta_sum": 13,
-    "router_wall_s_delta_sum": 15947.452757276213,
-    "episode_wall_s_delta_sum": 36564.3814,
-    "harness_command_wall_s_delta_sum": 66944.44153497368,
+    "router_wall_s_delta_sum": 16493.297892303755,
+    "episode_wall_s_delta_sum": 39302.570824,
+    "harness_command_wall_s_delta_sum": 69247.89444731176,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -6375,7 +6587,7 @@
     "factor": "joint_vs_model_only",
     "left": "kev_trained_on",
     "right": "kev_trained_on_model_only_low",
-    "scored_pairs": 65,
+    "scored_pairs": 71,
     "scored_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -6430,11 +6642,23 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
         43
       ],
       [
         "extract-moves-from-video",
+        43
+      ],
+      [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
         43
       ],
       [
@@ -6459,6 +6683,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -6514,6 +6742,10 @@
         43
       ],
       [
+        "model-extraction-relu-logits",
+        43
+      ],
+      [
         "modernize-scientific-stack",
         43
       ],
@@ -6531,6 +6763,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -6663,8 +6899,8 @@
     "right_run_ids": [
       "20261112-v9-model-only"
     ],
-    "left_reward_1": 43,
-    "right_reward_1": 44,
+    "left_reward_1": 46,
+    "right_reward_1": 50,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 4,
     "right_reward_1_reference_known_pairs": 4,
@@ -6705,15 +6941,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 7,
     "left_latest_trial_reference_usd": 0.26554508,
     "right_latest_trial_reference_usd": 0.30917678,
-    "reward_delta_sum": 1.0,
-    "generator_requests_delta_sum": 167,
+    "reward_delta_sum": 4.0,
+    "generator_requests_delta_sum": 150,
     "teacher_requests_delta_sum": 31,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": 2329874,
+    "known_cache_read_tokens_delta_sum": 2185068,
     "logical_model_changes_delta_sum": -18,
-    "router_wall_s_delta_sum": 4663.256388502404,
-    "episode_wall_s_delta_sum": -1851.4289320000005,
-    "harness_command_wall_s_delta_sum": 19009.420782500878,
+    "router_wall_s_delta_sum": 3782.2138050852564,
+    "episode_wall_s_delta_sum": -4284.5755580000005,
+    "harness_command_wall_s_delta_sum": 16578.729499682784,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -6721,7 +6957,7 @@
     "factor": "joint_vs_model_only",
     "left": "kev_trained_on",
     "right": "kev_trained_on_model_only_high",
-    "scored_pairs": 60,
+    "scored_pairs": 66,
     "scored_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -6729,6 +6965,10 @@
       ],
       [
         "bn-fit-modify",
+        43
+      ],
+      [
+        "break-filter-js-from-html",
         43
       ],
       [
@@ -6780,6 +7020,14 @@
         43
       ],
       [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
+        43
+      ],
+      [
         "filter-js-from-html",
         43
       ],
@@ -6801,6 +7049,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -6852,6 +7104,10 @@
         43
       ],
       [
+        "model-extraction-relu-logits",
+        43
+      ],
+      [
         "modernize-scientific-stack",
         43
       ],
@@ -6869,6 +7125,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -7001,8 +7261,8 @@
     "right_run_ids": [
       "20261112-v9-model-only"
     ],
-    "left_reward_1": 40,
-    "right_reward_1": 45,
+    "left_reward_1": 43,
+    "right_reward_1": 50,
     "reference_known_pairs": 7,
     "left_reward_1_reference_known_pairs": 7,
     "right_reward_1_reference_known_pairs": 7,
@@ -7055,15 +7315,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 9,
     "left_latest_trial_reference_usd": 0.39231036,
     "right_latest_trial_reference_usd": 0.5182005,
-    "reward_delta_sum": 5.0,
-    "generator_requests_delta_sum": 266,
-    "teacher_requests_delta_sum": 42,
+    "reward_delta_sum": 7.0,
+    "generator_requests_delta_sum": 203,
+    "teacher_requests_delta_sum": 33,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": 7567449,
+    "known_cache_read_tokens_delta_sum": 7161136,
     "logical_model_changes_delta_sum": -11,
-    "router_wall_s_delta_sum": 8705.877045500823,
-    "episode_wall_s_delta_sum": 5567.73514,
-    "harness_command_wall_s_delta_sum": 27162.12696491368,
+    "router_wall_s_delta_sum": 7391.261100116917,
+    "episode_wall_s_delta_sum": 2965.4181219999996,
+    "harness_command_wall_s_delta_sum": 24045.51945430599,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -7071,7 +7331,7 @@
     "factor": "joint_vs_model_only",
     "left": "kev_trained_on",
     "right": "kev_trained_on_model_only_max",
-    "scored_pairs": 55,
+    "scored_pairs": 59,
     "scored_task_seeds": [
       [
         "bn-fit-modify",
@@ -7122,6 +7382,14 @@
         43
       ],
       [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
+        43
+      ],
+      [
         "filter-js-from-html",
         43
       ],
@@ -7143,6 +7411,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -7207,6 +7479,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -7319,8 +7595,8 @@
     "right_run_ids": [
       "20261112-v9-model-only"
     ],
-    "left_reward_1": 38,
-    "right_reward_1": 39,
+    "left_reward_1": 41,
+    "right_reward_1": 43,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 4,
     "right_reward_1_reference_known_pairs": 4,
@@ -7353,15 +7629,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 5,
     "left_latest_trial_reference_usd": 0.1421672,
     "right_latest_trial_reference_usd": 0.7948269,
-    "reward_delta_sum": 1.0,
-    "generator_requests_delta_sum": 718,
+    "reward_delta_sum": 2.0,
+    "generator_requests_delta_sum": 707,
     "teacher_requests_delta_sum": 124,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": 29610077,
+    "known_cache_read_tokens_delta_sum": 29590266,
     "logical_model_changes_delta_sum": 5,
-    "router_wall_s_delta_sum": 16787.80102282727,
-    "episode_wall_s_delta_sum": 27716.515862,
-    "harness_command_wall_s_delta_sum": 54312.56945012882,
+    "router_wall_s_delta_sum": 16046.309834655016,
+    "episode_wall_s_delta_sum": 27112.119201,
+    "harness_command_wall_s_delta_sum": 53363.33321467601,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -9474,8 +9750,12 @@
     "factor": "fixed_vs_router",
     "left": "glm_low",
     "right": "laya_original_off",
-    "scored_pairs": 10,
+    "scored_pairs": 11,
     "scored_task_seeds": [
+      [
+        "code-from-image",
+        43
+      ],
       [
         "constraints-scheduling",
         43
@@ -9547,15 +9827,19 @@
       "20261111-v9-joint-followup",
       "20261112-v9-joint-paired"
     ],
-    "left_reward_1": 8,
-    "right_reward_1": 6,
+    "left_reward_1": 9,
+    "right_reward_1": 7,
     "reference_known_pairs": 5,
     "left_reward_1_reference_known_pairs": 3,
     "right_reward_1_reference_known_pairs": 2,
     "left_reference_known_pairs_usd": 0.31519931999999995,
     "right_reference_known_pairs_usd": 0.16269242,
-    "latest_trial_reference_known_pairs": 10,
+    "latest_trial_reference_known_pairs": 11,
     "latest_trial_reference_known_task_seeds": [
+      [
+        "code-from-image",
+        43
+      ],
       [
         "constraints-scheduling",
         43
@@ -9597,19 +9881,19 @@
         43
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 8,
-    "right_reward_1_latest_trial_reference_known_pairs": 6,
-    "left_latest_trial_reference_usd": 0.32188903999999996,
-    "right_latest_trial_reference_usd": 0.2634272,
+    "left_reward_1_latest_trial_reference_known_pairs": 9,
+    "right_reward_1_latest_trial_reference_known_pairs": 7,
+    "left_latest_trial_reference_usd": 0.34102547,
+    "right_latest_trial_reference_usd": 0.38910605,
     "reward_delta_sum": -2.0,
-    "generator_requests_delta_sum": -124,
+    "generator_requests_delta_sum": -91,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -6424989,
-    "logical_model_changes_delta_sum": 6,
-    "router_wall_s_delta_sum": 817.8085257280618,
-    "episode_wall_s_delta_sum": -1557.6235219999996,
-    "harness_command_wall_s_delta_sum": -4055.4332539830357,
+    "known_cache_read_tokens_delta_sum": -6427229,
+    "logical_model_changes_delta_sum": 7,
+    "router_wall_s_delta_sum": 910.8595525082201,
+    "episode_wall_s_delta_sum": -1733.8951539999996,
+    "harness_command_wall_s_delta_sum": -1782.0580878723413,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -9851,8 +10135,12 @@
     "factor": "fixed_vs_router",
     "left": "glm_low",
     "right": "laya_trained_on",
-    "scored_pairs": 9,
+    "scored_pairs": 10,
     "scored_task_seeds": [
+      [
+        "code-from-image",
+        43
+      ],
       [
         "constraints-scheduling",
         43
@@ -9912,7 +10200,7 @@
       "20261111-v9-joint-followup",
       "20261112-v9-joint-paired"
     ],
-    "left_reward_1": 6,
+    "left_reward_1": 7,
     "right_reward_1": 6,
     "reference_known_pairs": 3,
     "left_reward_1_reference_known_pairs": 2,
@@ -9950,15 +10238,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 4,
     "left_latest_trial_reference_usd": 0.062120060000000005,
     "right_latest_trial_reference_usd": 0.057086165,
-    "reward_delta_sum": 0.0,
-    "generator_requests_delta_sum": -185,
-    "teacher_requests_delta_sum": 14,
+    "reward_delta_sum": -1.0,
+    "generator_requests_delta_sum": -176,
+    "teacher_requests_delta_sum": 22,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -6590589,
-    "logical_model_changes_delta_sum": 8,
-    "router_wall_s_delta_sum": 617.5082500483841,
-    "episode_wall_s_delta_sum": -2601.315276,
-    "harness_command_wall_s_delta_sum": -7260.434457452968,
+    "known_cache_read_tokens_delta_sum": -6838909,
+    "logical_model_changes_delta_sum": 11,
+    "router_wall_s_delta_sum": 675.6445647142828,
+    "episode_wall_s_delta_sum": -2356.051997,
+    "harness_command_wall_s_delta_sum": -4798.9698380976915,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -10588,7 +10876,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_low",
     "right": "kev_trained_off",
-    "scored_pairs": 64,
+    "scored_pairs": 69,
     "scored_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -10596,6 +10884,10 @@
       ],
       [
         "bn-fit-modify",
+        43
+      ],
+      [
+        "break-filter-js-from-html",
         43
       ],
       [
@@ -10643,6 +10935,10 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
         43
       ],
@@ -10668,6 +10964,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -10740,6 +11040,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -10840,6 +11144,10 @@
       ],
       [
         "video-processing",
+        43
+      ],
+      [
+        "vulnerable-secret",
         43
       ],
       [
@@ -11029,14 +11337,14 @@
       "20261111-v9-joint-followup",
       "20261112-v9-joint-paired"
     ],
-    "left_reward_1": 37,
-    "right_reward_1": 49,
+    "left_reward_1": 41,
+    "right_reward_1": 53,
     "reference_known_pairs": 43,
     "left_reward_1_reference_known_pairs": 29,
     "right_reward_1_reference_known_pairs": 36,
     "left_reference_known_pairs_usd": 1.201249,
     "right_reference_known_pairs_usd": 2.331878765,
-    "latest_trial_reference_known_pairs": 50,
+    "latest_trial_reference_known_pairs": 55,
     "latest_trial_reference_known_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -11044,6 +11352,10 @@
       ],
       [
         "bn-fit-modify",
+        43
+      ],
+      [
+        "break-filter-js-from-html",
         43
       ],
       [
@@ -11083,6 +11395,10 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
         43
       ],
@@ -11108,6 +11424,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -11164,6 +11484,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -11237,21 +11561,25 @@
       [
         "video-processing",
         43
+      ],
+      [
+        "vulnerable-secret",
+        43
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 31,
-    "right_reward_1_latest_trial_reference_known_pairs": 41,
-    "left_latest_trial_reference_usd": 1.22021657,
-    "right_latest_trial_reference_usd": 2.67750759,
+    "left_reward_1_latest_trial_reference_known_pairs": 35,
+    "right_reward_1_latest_trial_reference_known_pairs": 45,
+    "left_latest_trial_reference_usd": 1.24966647,
+    "right_latest_trial_reference_usd": 3.00009254,
     "reward_delta_sum": 12.0,
-    "generator_requests_delta_sum": -1734,
+    "generator_requests_delta_sum": -1744,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -80939794,
-    "logical_model_changes_delta_sum": 16,
-    "router_wall_s_delta_sum": 10867.28007418476,
-    "episode_wall_s_delta_sum": -30696.672137,
-    "harness_command_wall_s_delta_sum": -47364.11474020779,
+    "known_cache_read_tokens_delta_sum": -81054676,
+    "logical_model_changes_delta_sum": 17,
+    "router_wall_s_delta_sum": 11333.555479306728,
+    "episode_wall_s_delta_sum": -31544.118909,
+    "harness_command_wall_s_delta_sum": -47789.40510977991,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -11259,7 +11587,7 @@
     "factor": "fixed_vs_router",
     "left": "glm_low",
     "right": "kev_trained_on",
-    "scored_pairs": 64,
+    "scored_pairs": 69,
     "scored_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -11267,6 +11595,10 @@
       ],
       [
         "bn-fit-modify",
+        43
+      ],
+      [
+        "break-filter-js-from-html",
         43
       ],
       [
@@ -11310,6 +11642,10 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
         43
       ],
@@ -11339,6 +11675,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -11411,6 +11751,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -11514,6 +11858,10 @@
         43
       ],
       [
+        "vulnerable-secret",
+        43
+      ],
+      [
         "write-compressor",
         43
       ]
@@ -11576,17 +11924,25 @@
       "20261111-v9-joint-followup",
       "20261112-v9-joint-paired"
     ],
-    "left_reward_1": 37,
-    "right_reward_1": 45,
+    "left_reward_1": 41,
+    "right_reward_1": 48,
     "reference_known_pairs": 12,
     "left_reward_1_reference_known_pairs": 9,
     "right_reward_1_reference_known_pairs": 11,
     "left_reference_known_pairs_usd": 0.11308232,
     "right_reference_known_pairs_usd": 0.49789643,
-    "latest_trial_reference_known_pairs": 13,
+    "latest_trial_reference_known_pairs": 15,
     "latest_trial_reference_known_task_seeds": [
       [
+        "break-filter-js-from-html",
+        43
+      ],
+      [
         "constraints-scheduling",
+        43
+      ],
+      [
+        "dna-insert",
         43
       ],
       [
@@ -11638,19 +11994,19 @@
         43
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 10,
+    "left_reward_1_latest_trial_reference_known_pairs": 11,
     "right_reward_1_latest_trial_reference_known_pairs": 12,
-    "left_latest_trial_reference_usd": 0.11412125,
-    "right_latest_trial_reference_usd": 0.513055165,
-    "reward_delta_sum": 8.0,
-    "generator_requests_delta_sum": -1492,
-    "teacher_requests_delta_sum": 183,
+    "left_latest_trial_reference_usd": 0.12555599,
+    "right_latest_trial_reference_usd": 0.871611565,
+    "reward_delta_sum": 7.0,
+    "generator_requests_delta_sum": -1480,
+    "teacher_requests_delta_sum": 196,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -70837547,
+    "known_cache_read_tokens_delta_sum": -70765818,
     "logical_model_changes_delta_sum": 23,
-    "router_wall_s_delta_sum": 10467.257314508443,
-    "episode_wall_s_delta_sum": -22522.140524,
-    "harness_command_wall_s_delta_sum": -37096.33960948326,
+    "router_wall_s_delta_sum": 11118.38346950676,
+    "episode_wall_s_delta_sum": -22003.820095,
+    "harness_command_wall_s_delta_sum": -36162.19765913859,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -21850,8 +22206,12 @@
     "factor": "fixed_vs_router",
     "left": "luna_high",
     "right": "laya_original_off",
-    "scored_pairs": 11,
+    "scored_pairs": 12,
     "scored_task_seeds": [
+      [
+        "code-from-image",
+        43
+      ],
       [
         "constraints-scheduling",
         43
@@ -21924,14 +22284,18 @@
       "20261112-v9-joint-paired"
     ],
     "left_reward_1": 7,
-    "right_reward_1": 7,
+    "right_reward_1": 8,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 4,
     "right_reward_1_reference_known_pairs": 4,
     "left_reference_known_pairs_usd": 0.01714934,
     "right_reference_known_pairs_usd": 0.13041374,
-    "latest_trial_reference_known_pairs": 11,
+    "latest_trial_reference_known_pairs": 12,
     "latest_trial_reference_known_task_seeds": [
+      [
+        "code-from-image",
+        43
+      ],
       [
         "constraints-scheduling",
         43
@@ -21978,18 +22342,18 @@
       ]
     ],
     "left_reward_1_latest_trial_reference_known_pairs": 7,
-    "right_reward_1_latest_trial_reference_known_pairs": 7,
-    "left_latest_trial_reference_usd": 0.0504555,
-    "right_latest_trial_reference_usd": 0.29040064,
-    "reward_delta_sum": 0.0,
-    "generator_requests_delta_sum": -52,
+    "right_reward_1_latest_trial_reference_known_pairs": 8,
+    "left_latest_trial_reference_usd": 0.09778382000000001,
+    "right_latest_trial_reference_usd": 0.41607949,
+    "reward_delta_sum": 1.0,
+    "generator_requests_delta_sum": -41,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -314077,
-    "logical_model_changes_delta_sum": 11,
-    "router_wall_s_delta_sum": 844.3612246606499,
-    "episode_wall_s_delta_sum": 782.848841,
-    "harness_command_wall_s_delta_sum": -1318.781656332314,
+    "known_cache_read_tokens_delta_sum": -3310493,
+    "logical_model_changes_delta_sum": 12,
+    "router_wall_s_delta_sum": 937.4053658545017,
+    "episode_wall_s_delta_sum": 462.32162900000003,
+    "harness_command_wall_s_delta_sum": 727.0520458575338,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -22255,8 +22619,12 @@
     "factor": "fixed_vs_router",
     "left": "luna_high",
     "right": "laya_trained_on",
-    "scored_pairs": 11,
+    "scored_pairs": 12,
     "scored_task_seeds": [
+      [
+        "code-from-image",
+        43
+      ],
       [
         "constraints-scheduling",
         43
@@ -22363,14 +22731,14 @@
     "left_latest_trial_reference_usd": 0.034310759999999996,
     "right_latest_trial_reference_usd": 0.073958965,
     "reward_delta_sum": 3.0,
-    "generator_requests_delta_sum": -56,
-    "teacher_requests_delta_sum": 17,
+    "generator_requests_delta_sum": -69,
+    "teacher_requests_delta_sum": 25,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -144957,
-    "logical_model_changes_delta_sum": 9,
-    "router_wall_s_delta_sum": 640.038820663467,
-    "episode_wall_s_delta_sum": -1032.134444,
-    "harness_command_wall_s_delta_sum": -4754.310028210282,
+    "known_cache_read_tokens_delta_sum": -3387453,
+    "logical_model_changes_delta_sum": 12,
+    "router_wall_s_delta_sum": 698.1682497430593,
+    "episode_wall_s_delta_sum": -931.126745,
+    "harness_command_wall_s_delta_sum": -2520.3868727758527,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -22960,7 +23328,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_high",
     "right": "kev_trained_off",
-    "scored_pairs": 69,
+    "scored_pairs": 77,
     "scored_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -22968,6 +23336,10 @@
       ],
       [
         "bn-fit-modify",
+        43
+      ],
+      [
+        "break-filter-js-from-html",
         43
       ],
       [
@@ -23023,7 +23395,19 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
+        43
+      ],
+      [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
         43
       ],
       [
@@ -23048,6 +23432,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -23103,6 +23491,10 @@
         43
       ],
       [
+        "model-extraction-relu-logits",
+        43
+      ],
+      [
         "modernize-scientific-stack",
         43
       ],
@@ -23120,6 +23512,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -23231,6 +23627,10 @@
         43
       ],
       [
+        "vulnerable-secret",
+        43
+      ],
+      [
         "winning-avg-corewars",
         43
       ],
@@ -23289,14 +23689,14 @@
       "20261111-v9-joint-followup",
       "20261112-v9-joint-paired"
     ],
-    "left_reward_1": 32,
-    "right_reward_1": 50,
+    "left_reward_1": 37,
+    "right_reward_1": 56,
     "reference_known_pairs": 10,
     "left_reward_1_reference_known_pairs": 5,
     "right_reward_1_reference_known_pairs": 7,
     "left_reference_known_pairs_usd": 0.06896672,
     "right_reference_known_pairs_usd": 0.36716258,
-    "latest_trial_reference_known_pairs": 63,
+    "latest_trial_reference_known_pairs": 70,
     "latest_trial_reference_known_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -23304,6 +23704,10 @@
       ],
       [
         "bn-fit-modify",
+        43
+      ],
+      [
+        "break-filter-js-from-html",
         43
       ],
       [
@@ -23351,7 +23755,19 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
+        43
+      ],
+      [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
         43
       ],
       [
@@ -23372,6 +23788,10 @@
       ],
       [
         "fix-ocaml-gc",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -23440,6 +23860,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -23543,6 +23967,10 @@
         43
       ],
       [
+        "vulnerable-secret",
+        43
+      ],
+      [
         "winning-avg-corewars",
         43
       ],
@@ -23551,19 +23979,19 @@
         43
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 30,
-    "right_reward_1_latest_trial_reference_known_pairs": 48,
-    "left_latest_trial_reference_usd": 0.87336408,
-    "right_latest_trial_reference_usd": 3.514972455,
-    "reward_delta_sum": 18.0,
-    "generator_requests_delta_sum": -438,
+    "left_reward_1_latest_trial_reference_known_pairs": 35,
+    "right_reward_1_latest_trial_reference_known_pairs": 54,
+    "left_latest_trial_reference_usd": 0.91328558,
+    "right_latest_trial_reference_usd": 3.893445005,
+    "reward_delta_sum": 19.0,
+    "generator_requests_delta_sum": -474,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -10827169,
-    "logical_model_changes_delta_sum": 16,
-    "router_wall_s_delta_sum": 12277.472308496013,
-    "episode_wall_s_delta_sum": 298.5456090000001,
-    "harness_command_wall_s_delta_sum": -18051.884133595973,
+    "known_cache_read_tokens_delta_sum": -11176739,
+    "logical_model_changes_delta_sum": 17,
+    "router_wall_s_delta_sum": 13061.775737453252,
+    "episode_wall_s_delta_sum": -2145.835567,
+    "harness_command_wall_s_delta_sum": -23605.456852972507,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -23571,7 +23999,7 @@
     "factor": "fixed_vs_router",
     "left": "luna_high",
     "right": "kev_trained_on",
-    "scored_pairs": 68,
+    "scored_pairs": 76,
     "scored_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -23579,6 +24007,10 @@
       ],
       [
         "bn-fit-modify",
+        43
+      ],
+      [
+        "break-filter-js-from-html",
         43
       ],
       [
@@ -23626,11 +24058,23 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
         43
       ],
       [
         "extract-moves-from-video",
+        43
+      ],
+      [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
         43
       ],
       [
@@ -23655,6 +24099,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -23710,6 +24158,10 @@
         43
       ],
       [
+        "model-extraction-relu-logits",
+        43
+      ],
+      [
         "modernize-scientific-stack",
         43
       ],
@@ -23727,6 +24179,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -23838,6 +24294,10 @@
         43
       ],
       [
+        "vulnerable-secret",
+        43
+      ],
+      [
         "winning-avg-corewars",
         43
       ],
@@ -23872,21 +24332,29 @@
       "20261111-v9-joint-followup",
       "20261112-v9-joint-paired"
     ],
-    "left_reward_1": 30,
-    "right_reward_1": 46,
+    "left_reward_1": 35,
+    "right_reward_1": 50,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 4,
     "right_reward_1_reference_known_pairs": 4,
     "left_reference_known_pairs_usd": 0.01818568,
     "right_reference_known_pairs_usd": 0.064191435,
-    "latest_trial_reference_known_pairs": 17,
+    "latest_trial_reference_known_pairs": 19,
     "latest_trial_reference_known_task_seeds": [
+      [
+        "break-filter-js-from-html",
+        43
+      ],
       [
         "chess-best-move",
         43
       ],
       [
         "constraints-scheduling",
+        43
+      ],
+      [
+        "dna-insert",
         43
       ],
       [
@@ -23950,19 +24418,19 @@
         43
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 12,
+    "left_reward_1_latest_trial_reference_known_pairs": 13,
     "right_reward_1_latest_trial_reference_known_pairs": 16,
-    "left_latest_trial_reference_usd": 0.08077956,
-    "right_latest_trial_reference_usd": 0.69013913,
-    "reward_delta_sum": 16.0,
-    "generator_requests_delta_sum": -462,
-    "teacher_requests_delta_sum": 193,
+    "left_latest_trial_reference_usd": 0.10624602,
+    "right_latest_trial_reference_usd": 1.04869553,
+    "reward_delta_sum": 15.0,
+    "generator_requests_delta_sum": -450,
+    "teacher_requests_delta_sum": 215,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -10238612,
+    "known_cache_read_tokens_delta_sum": -10143553,
     "logical_model_changes_delta_sum": 23,
-    "router_wall_s_delta_sum": 11425.9817314697,
-    "episode_wall_s_delta_sum": 9483.8627,
-    "harness_command_wall_s_delta_sum": -8778.655906600878,
+    "router_wall_s_delta_sum": 13368.153911282265,
+    "episode_wall_s_delta_sum": 11186.919751,
+    "harness_command_wall_s_delta_sum": -10196.281673967838,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -33905,8 +34373,12 @@
     "factor": "fixed_vs_router",
     "left": "terra_high",
     "right": "laya_original_off",
-    "scored_pairs": 11,
+    "scored_pairs": 12,
     "scored_task_seeds": [
+      [
+        "code-from-image",
+        43
+      ],
       [
         "constraints-scheduling",
         43
@@ -33978,15 +34450,19 @@
       "20261111-v9-joint-followup",
       "20261112-v9-joint-paired"
     ],
-    "left_reward_1": 8,
-    "right_reward_1": 7,
+    "left_reward_1": 9,
+    "right_reward_1": 8,
     "reference_known_pairs": 4,
     "left_reward_1_reference_known_pairs": 3,
     "right_reward_1_reference_known_pairs": 4,
     "left_reference_known_pairs_usd": 0.16575620000000002,
     "right_reference_known_pairs_usd": 0.13041374,
-    "latest_trial_reference_known_pairs": 11,
+    "latest_trial_reference_known_pairs": 12,
     "latest_trial_reference_known_task_seeds": [
+      [
+        "code-from-image",
+        43
+      ],
       [
         "constraints-scheduling",
         43
@@ -34032,19 +34508,19 @@
         43
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 8,
-    "right_reward_1_latest_trial_reference_known_pairs": 7,
-    "left_latest_trial_reference_usd": 0.4437126,
-    "right_latest_trial_reference_usd": 0.29040064,
+    "left_reward_1_latest_trial_reference_known_pairs": 9,
+    "right_reward_1_latest_trial_reference_known_pairs": 8,
+    "left_latest_trial_reference_usd": 0.5531366,
+    "right_latest_trial_reference_usd": 0.41607949,
     "reward_delta_sum": -1.0,
-    "generator_requests_delta_sum": -63,
+    "generator_requests_delta_sum": -17,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -486173,
-    "logical_model_changes_delta_sum": 11,
-    "router_wall_s_delta_sum": 844.3593919277191,
-    "episode_wall_s_delta_sum": 926.240937,
-    "harness_command_wall_s_delta_sum": -8454.068913253024,
+    "known_cache_read_tokens_delta_sum": -315997,
+    "logical_model_changes_delta_sum": 12,
+    "router_wall_s_delta_sum": 937.4138447660953,
+    "episode_wall_s_delta_sum": 987.518012,
+    "harness_command_wall_s_delta_sum": -7417.813747107983,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -34314,8 +34790,12 @@
     "factor": "fixed_vs_router",
     "left": "terra_high",
     "right": "laya_trained_on",
-    "scored_pairs": 11,
+    "scored_pairs": 12,
     "scored_task_seeds": [
+      [
+        "code-from-image",
+        43
+      ],
       [
         "constraints-scheduling",
         43
@@ -34379,7 +34859,7 @@
       "20261111-v9-joint-followup",
       "20261112-v9-joint-paired"
     ],
-    "left_reward_1": 7,
+    "left_reward_1": 8,
     "right_reward_1": 8,
     "reference_known_pairs": 2,
     "left_reward_1_reference_known_pairs": 2,
@@ -34421,15 +34901,15 @@
     "right_reward_1_latest_trial_reference_known_pairs": 5,
     "left_latest_trial_reference_usd": 0.16061740000000002,
     "right_latest_trial_reference_usd": 0.073958965,
-    "reward_delta_sum": 1.0,
-    "generator_requests_delta_sum": -68,
-    "teacher_requests_delta_sum": 17,
+    "reward_delta_sum": 0.0,
+    "generator_requests_delta_sum": -46,
+    "teacher_requests_delta_sum": 25,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -321789,
-    "logical_model_changes_delta_sum": 9,
-    "router_wall_s_delta_sum": 640.0365038756281,
-    "episode_wall_s_delta_sum": -349.8811329999999,
-    "harness_command_wall_s_delta_sum": -10992.840939918533,
+    "known_cache_read_tokens_delta_sum": -397693,
+    "logical_model_changes_delta_sum": 12,
+    "router_wall_s_delta_sum": 698.1762445997447,
+    "episode_wall_s_delta_sum": 132.93085300000013,
+    "harness_command_wall_s_delta_sum": -9768.49632052891,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -35079,7 +35559,7 @@
     "factor": "fixed_vs_router",
     "left": "terra_high",
     "right": "kev_trained_off",
-    "scored_pairs": 69,
+    "scored_pairs": 77,
     "scored_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -35087,6 +35567,10 @@
       ],
       [
         "bn-fit-modify",
+        43
+      ],
+      [
+        "break-filter-js-from-html",
         43
       ],
       [
@@ -35142,7 +35626,19 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
+        43
+      ],
+      [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
         43
       ],
       [
@@ -35167,6 +35663,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -35222,6 +35722,10 @@
         43
       ],
       [
+        "model-extraction-relu-logits",
+        43
+      ],
+      [
         "modernize-scientific-stack",
         43
       ],
@@ -35239,6 +35743,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -35347,6 +35855,10 @@
       ],
       [
         "video-processing",
+        43
+      ],
+      [
+        "vulnerable-secret",
         43
       ],
       [
@@ -35532,14 +36044,14 @@
       "20261111-v9-joint-followup",
       "20261112-v9-joint-paired"
     ],
-    "left_reward_1": 52,
-    "right_reward_1": 50,
+    "left_reward_1": 59,
+    "right_reward_1": 56,
     "reference_known_pairs": 41,
     "left_reward_1_reference_known_pairs": 32,
     "right_reward_1_reference_known_pairs": 31,
     "left_reference_known_pairs_usd": 3.0037582,
     "right_reference_known_pairs_usd": 2.29393258,
-    "latest_trial_reference_known_pairs": 57,
+    "latest_trial_reference_known_pairs": 63,
     "latest_trial_reference_known_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -35586,7 +36098,19 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
+        43
+      ],
+      [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
         43
       ],
       [
@@ -35607,6 +36131,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -35671,6 +36199,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -35766,23 +36298,27 @@
         43
       ],
       [
+        "vulnerable-secret",
+        43
+      ],
+      [
         "write-compressor",
         43
       ]
     ],
-    "left_reward_1_latest_trial_reference_known_pairs": 45,
-    "right_reward_1_latest_trial_reference_known_pairs": 43,
-    "left_latest_trial_reference_usd": 4.5536226,
-    "right_latest_trial_reference_usd": 3.20723017,
-    "reward_delta_sum": -2.0,
-    "generator_requests_delta_sum": -806,
+    "left_reward_1_latest_trial_reference_known_pairs": 50,
+    "right_reward_1_latest_trial_reference_known_pairs": 49,
+    "left_latest_trial_reference_usd": 4.808571,
+    "right_latest_trial_reference_usd": 3.42026332,
+    "reward_delta_sum": -3.0,
+    "generator_requests_delta_sum": -813,
     "teacher_requests_delta_sum": 0,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -21572789,
-    "logical_model_changes_delta_sum": 16,
-    "router_wall_s_delta_sum": 12277.358919907361,
-    "episode_wall_s_delta_sum": -13372.863185,
-    "harness_command_wall_s_delta_sum": -77845.2289807275,
+    "known_cache_read_tokens_delta_sum": -21904567,
+    "logical_model_changes_delta_sum": 17,
+    "router_wall_s_delta_sum": 13061.66869502142,
+    "episode_wall_s_delta_sum": -15862.774292,
+    "harness_command_wall_s_delta_sum": -83132.26197838038,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },
@@ -35790,7 +36326,7 @@
     "factor": "fixed_vs_router",
     "left": "terra_high",
     "right": "kev_trained_on",
-    "scored_pairs": 68,
+    "scored_pairs": 76,
     "scored_task_seeds": [
       [
         "adaptive-rejection-sampler",
@@ -35798,6 +36334,10 @@
       ],
       [
         "bn-fit-modify",
+        43
+      ],
+      [
+        "break-filter-js-from-html",
         43
       ],
       [
@@ -35845,11 +36385,23 @@
         43
       ],
       [
+        "dna-insert",
+        43
+      ],
+      [
         "extract-elf",
         43
       ],
       [
         "extract-moves-from-video",
+        43
+      ],
+      [
+        "feal-differential-cryptanalysis",
+        43
+      ],
+      [
+        "feal-linear-cryptanalysis",
         43
       ],
       [
@@ -35874,6 +36426,10 @@
       ],
       [
         "gcode-to-text",
+        43
+      ],
+      [
+        "git-leak-recovery",
         43
       ],
       [
@@ -35929,6 +36485,10 @@
         43
       ],
       [
+        "model-extraction-relu-logits",
+        43
+      ],
+      [
         "modernize-scientific-stack",
         43
       ],
@@ -35946,6 +36506,10 @@
       ],
       [
         "overfull-hbox",
+        43
+      ],
+      [
+        "password-recovery",
         43
       ],
       [
@@ -36057,6 +36621,10 @@
         43
       ],
       [
+        "vulnerable-secret",
+        43
+      ],
+      [
         "winning-avg-corewars",
         43
       ],
@@ -36127,14 +36695,14 @@
       "20261111-v9-joint-followup",
       "20261112-v9-joint-paired"
     ],
-    "left_reward_1": 51,
-    "right_reward_1": 46,
+    "left_reward_1": 58,
+    "right_reward_1": 50,
     "reference_known_pairs": 13,
     "left_reward_1_reference_known_pairs": 10,
     "right_reward_1_reference_known_pairs": 12,
     "left_reference_known_pairs_usd": 0.664569,
     "right_reference_known_pairs_usd": 0.494621005,
-    "latest_trial_reference_known_pairs": 16,
+    "latest_trial_reference_known_pairs": 17,
     "latest_trial_reference_known_task_seeds": [
       [
         "chess-best-move",
@@ -36142,6 +36710,10 @@
       ],
       [
         "constraints-scheduling",
+        43
+      ],
+      [
+        "dna-insert",
         43
       ],
       [
@@ -36203,17 +36775,17 @@
     ],
     "left_reward_1_latest_trial_reference_known_pairs": 13,
     "right_reward_1_latest_trial_reference_known_pairs": 15,
-    "left_latest_trial_reference_usd": 0.8993088,
-    "right_latest_trial_reference_usd": 0.64320672,
-    "reward_delta_sum": -5.0,
-    "generator_requests_delta_sum": -823,
-    "teacher_requests_delta_sum": 193,
+    "left_latest_trial_reference_usd": 0.937374,
+    "right_latest_trial_reference_usd": 0.6842442,
+    "reward_delta_sum": -8.0,
+    "generator_requests_delta_sum": -782,
+    "teacher_requests_delta_sum": 215,
     "teacher_known_reference_usd_delta_sum": null,
-    "known_cache_read_tokens_delta_sum": -23889576,
+    "known_cache_read_tokens_delta_sum": -23776725,
     "logical_model_changes_delta_sum": 23,
-    "router_wall_s_delta_sum": 11425.871396782764,
-    "episode_wall_s_delta_sum": -8975.479119000001,
-    "harness_command_wall_s_delta_sum": -70094.18515843526,
+    "router_wall_s_delta_sum": 13368.04992275215,
+    "episode_wall_s_delta_sum": -7317.951999000001,
+    "harness_command_wall_s_delta_sum": -71245.27120407857,
     "known_reference_delta_usd": null,
     "complete_cash_net_benefit_usd": null
   },

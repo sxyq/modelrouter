@@ -11,9 +11,9 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | run_id | positions | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
 | --- | --- | --- | --- | --- | --- |
 | 20261112-v9-model-only | 2136 | 735 | 592 | 809 | 2026-12-04T16:51:22+08:00 |
-| 20261112-v9-joint-paired | 957 | 284 | 199 | 474 | 2026-12-04T18:08:35+08:00 |
+| 20261112-v9-joint-paired | 957 | 295 | 206 | 456 | 2026-12-05T04:45:34+08:00 |
 | 20261108-v9-rq1-glm | 1513 | 504 | 539 | 470 | 2026-12-02T02:54:58+08:00 |
-| 20261111-v9-joint-followup | 54 | 42 | 2 | 10 | 2026-11-14T16:40:40+08:00 |
+| 20261111-v9-joint-followup | 54 | 42 | 4 | 8 | 2026-12-05T05:33:02+08:00 |
 
 ## 输入
 
@@ -46,6 +46,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261112-v9-model-only | 30 | laya_original_on_model_only_max | laya_trained_on_model_only_max | 36 | 89 | 18 | 19 | 6 | 0.15511911 | 0.12221184 | 5105.52337549 | 4222.43469756 |
 | 20261112-v9-model-only | 31 | kev_original_off_model_only_max | kev_trained_off_model_only_max | 37 | 89 | 23 | 22 | 10 | 0.13292634 | 1.9096446 | 8042.89794312 | 12832.21332726 |
 | 20261112-v9-model-only | 32 | kev_original_on_model_only_max | kev_trained_on_model_only_max | 45 | 89 | 28 | 33 | 10 | 0.0827347 | 1.44001722 | 10210.79616033 | 13164.56532277 |
+| 20261112-v9-joint-paired | 7 | kev_original_off | kev_trained_off | 32 | 89 | 17 | 23 | 29 | 0.16901328 | 1.45753554 | 4728.59221085 | 5353.13902821 |
+| 20261112-v9-joint-paired | 8 | kev_original_on | kev_trained_on | 33 | 89 | 15 | 25 | 6 | 0.03270502 | 0.27562508 | 6416.70183021 | 5000.13579347 |
 | 20261108-v9-rq1-glm | 5 | laya_original_off | laya_trained_off | 18 | 89 | 12 | 11 | 6 | 0.07787562 | 0.09658031 | 1846.15524747 | 449.34343709 |
 | 20261108-v9-rq1-glm | 6 | laya_original_on | laya_trained_on | 15 | 89 | 9 | 7 | 4 | 0.07499469 | 0.12199358 | 504.37287334 | 521.91382418 |
 | 20261108-v9-rq1-glm | 7 | kev_original_off | kev_trained_off | 29 | 89 | 8 | 23 | 15 | 0.05303638 | 2.2504176 | 4173.95882888 | 9439.35380687 |
@@ -75,6 +77,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261112-v9-model-only | 14 | laya_trained_off_model_only_max | laya_trained_on_model_only_max | 38 | 89 | 24 | 20 | 6 | 0.07046604 | 0.08377243 | 3055.11896284 | 4258.9345522 |
 | 20261112-v9-model-only | 15 | kev_original_off_model_only_max | kev_original_on_model_only_max | 38 | 89 | 23 | 24 | 16 | 0.1967238 | 0.14892206 | 8340.54904782 | 6865.66429975 |
 | 20261112-v9-model-only | 16 | kev_trained_off_model_only_max | kev_trained_on_model_only_max | 66 | 89 | 46 | 48 | 10 | 1.4434448 | 1.44001722 | 26795.75995911 | 27494.51751012 |
+| 20261112-v9-joint-paired | 4 | kev_trained_off | kev_trained_on | 72 | 89 | 54 | 49 | 16 | 0.77648032 | 0.67823773 | 11780.94586983 | 11926.14549475 |
 | 20261108-v9-rq1-glm | 1 | laya_original_off | laya_original_on | 14 | 89 | 8 | 9 | 4 | 0.08898859 | 0.11227356 | 605.2105289 | 487.28715078 |
 | 20261108-v9-rq1-glm | 2 | laya_trained_off | laya_trained_on | 21 | 89 | 13 | 11 | 5 | 0.09012806 | 0.13704358 | 533.51742791 | 671.6308259 |
 | 20261108-v9-rq1-glm | 3 | kev_original_off | kev_original_on | 53 | 89 | 14 | 19 | 26 | 0.10219006 | 0.10615056 | 8749.21031034 | 10695.44629268 |
@@ -112,6 +115,13 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261112-v9-model-only | 54 | kev_trained_on | kev_trained_on_model_only_low | 65 | 89 | 43 | 44 | 4 | 0.19970436 | 0.2153729 | 10799.27108537 | 15462.52747388 |
 | 20261112-v9-model-only | 55 | kev_trained_on | kev_trained_on_model_only_high | 60 | 89 | 40 | 45 | 7 | 0.32928409 | 0.2673698 | 9424.32282262 | 18130.19986812 |
 | 20261112-v9-model-only | 56 | kev_trained_on | kev_trained_on_model_only_max | 55 | 89 | 38 | 39 | 4 | 0.1249716 | 0.6262311 | 8730.26340662 | 25518.06442945 |
+| 20261112-v9-joint-paired | 18 | laya_trained_on | laya_trained_on_model_only_low | 9 | 89 | 6 | 5 | 1 | 0.00779292 | 0.00143242 | 615.57455568 | 64.77033167 |
+| 20261112-v9-joint-paired | 27 | kev_trained_off | kev_trained_off_model_only_low | 74 | 89 | 53 | 53 | 37 | 2.2039006 | 2.5278894 | 12456.69232561 | 16722.90519203 |
+| 20261112-v9-joint-paired | 28 | kev_trained_off | kev_trained_off_model_only_high | 72 | 89 | 53 | 51 | 32 | 1.95579145 | 2.9799725 | 11934.0445154 | 16876.10130509 |
+| 20261112-v9-joint-paired | 29 | kev_trained_off | kev_trained_off_model_only_max | 61 | 89 | 48 | 41 | 19 | 1.16669792 | 3.8553245 | 10542.91264097 | 27036.21053327 |
+| 20261112-v9-joint-paired | 30 | kev_trained_on | kev_trained_on_model_only_low | 71 | 89 | 46 | 50 | 4 | 0.19970436 | 0.2153729 | 12399.60659361 | 16181.82039869 |
+| 20261112-v9-joint-paired | 31 | kev_trained_on | kev_trained_on_model_only_high | 66 | 89 | 43 | 50 | 7 | 0.32928409 | 0.2673698 | 11150.93396188 | 18542.19506199 |
+| 20261112-v9-joint-paired | 32 | kev_trained_on | kev_trained_on_model_only_max | 59 | 89 | 41 | 43 | 4 | 0.1249716 | 0.6262311 | 10036.60991056 | 26082.91974522 |
 
 ## 尚无结果
 
