@@ -2,6 +2,10 @@
 
 ## 本轮执行范围
 
+**2026-12-05当前接续（+08）。** M20由控制器`1981958`处理旧CUDA首生成前超时位置；J26由`1987855`处理末次仍为旧注册表半初始化的位置，各1个Router worker并行。原本机M CLI `88506`／SSH `88545`承载17898；原CLI有限接管进程`38210`等待该SSH结束后继续覆盖两个远端PID。M首项`openssl-selfsigned-cert/kev_original_off_model_only_low/43`返回官方原始1，组末有效评分与费用待正式导出。
+
+12-04 22:41缓存的1753个缺分位置：`technical_fault`无标记1432、Provider重试到期139、Verifier报告缺失107、首生成前超时31、Router决策超时16、请求失败16、输出额度超限12。末Trial最后非空HTTP为200共571、401共201、403共33、其他88、未记录860。先沿原件处理原因已改变的位置；认证失败保留原身份，已有有效0／1直接跳过。正式统计仍沿下述组末报告，不将运行回执计为新成绩。
+
 **2026-12-04研究汇总。** 原四批真实逐题表已进入RQ2—RQ5正式分析，入口为`our-project/code/src/modelrouter/benchmark/research_results.py --task-metadata our-project/results/benchmarks/rq5_task_metadata.json`。结果见[RQ2](../../benchmarks/rq2_review.md)、[RQ3](../../benchmark/rq3/review.md)、[RQ4](../../benchmarks/rq4_review.md)、[RQ5](../../benchmarks/rq5_review.md)。RQ2登记15动作、14动作有请求；RQ3直接task-start／phase在两架构各1个有效同题配对，双方均通过；RQ4训练、教师、输入与动作对照采用原同题集合。RQ5从原89题类别、难度生成5992行描述性对照，真实子任务来源及未定义的独立监督消融继续列为缺项。执行代理继续对三批1753个缺分位置归因，原61位置已有效的20项直接保留，41项末次认证失败按原请求身份处理。
 
 **2026-12-04组末回执（+08）。** 原61个唯一位置的本轮恢复尝试均已结束：M42为有效1／0各14／3、HTTP401缺分25；J19为有效1／0各1／2、HTTP401缺分15及403缺分1。合计有效15／5、401缺分40、403缺分1。qemu High保留原Verifier 1及有效Reward null，Max取得有效1；原始错误、全部Trial与消费继续保存。M12、J5及qemu2已结束，当前未有下一组启动回执。
