@@ -10,7 +10,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 | run_id | positions | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
 | --- | --- | --- | --- | --- | --- |
-| 20261112-v9-model-only | 2136 | 735 | 592 | 809 | 2026-12-04T16:51:22+08:00 |
+| 20261112-v9-model-only | 2136 | 737 | 593 | 806 | 2026-12-05T06:21:32+08:00 |
 | 20261112-v9-joint-paired | 957 | 295 | 206 | 456 | 2026-12-05T04:45:34+08:00 |
 | 20261108-v9-rq1-glm | 1513 | 504 | 539 | 470 | 2026-12-02T02:54:58+08:00 |
 | 20261111-v9-joint-followup | 54 | 42 | 4 | 8 | 2026-12-05T05:33:02+08:00 |
@@ -19,7 +19,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 | run_id | generator_known_reference_usd_known_sum | teacher_known_reference_usd_known_sum | unknown_provider_cost_requests_known_sum | reference_complete_positions | router_wall_s_known_sum | router_wall_s_reported_positions | complete_cost_usd |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20261112-v9-model-only | 85.03951089 | 0.65066979 | 4049 | 490 | 433888.34180275 | 2136 |  |
+| 20261112-v9-model-only | 85.7680901 | 0.65725292 | 4080 | 490 | 435429.17600717 | 2136 |  |
 | 20261112-v9-joint-paired | 29.83303513 | 0.10374532 | 1431 | 266 | 76034.76761437 | 957 |  |
 | 20261108-v9-rq1-glm | 77.27677731 | 0.17624696 | 2397 | 552 | 107724.73651602 | 1513 |  |
 | 20261111-v9-joint-followup | 0.727002 | 0.0070265 | 12 | 42 | 1392.55396566 | 54 |  |
@@ -28,18 +28,18 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 | run_id | model | native_effort | generator_request_records | returned_effort_matched | returned_effort_different | returned_effort_not_reported | fixed_position_valid_1 | fixed_position_valid_0 | fixed_position_missing_reward |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20261112-v9-model-only | glm-5.3-flash | high | 1054 | 0 | 0 | 1054 | 0 | 0 | 0 |
-| 20261112-v9-model-only | glm-5.3-flash | low | 1243 | 0 | 0 | 1243 | 0 | 0 | 0 |
-| 20261112-v9-model-only | glm-5.3-flash | max | 4776 | 0 | 0 | 4776 | 0 | 0 | 0 |
-| 20261112-v9-model-only | gpt-6-luna | high | 4925 | 4279 | 0 | 646 | 0 | 0 | 0 |
-| 20261112-v9-model-only | gpt-6-luna | low | 3566 | 3008 | 0 | 558 | 0 | 0 | 0 |
-| 20261112-v9-model-only | gpt-6-luna | max | 2904 | 2425 | 0 | 479 | 0 | 0 | 0 |
+| 20261112-v9-model-only | glm-5.3-flash | high | 1062 | 0 | 0 | 1062 | 0 | 0 | 0 |
+| 20261112-v9-model-only | glm-5.3-flash | low | 1277 | 0 | 0 | 1277 | 0 | 0 | 0 |
+| 20261112-v9-model-only | glm-5.3-flash | max | 4792 | 0 | 0 | 4792 | 0 | 0 | 0 |
+| 20261112-v9-model-only | gpt-6-luna | high | 4945 | 4296 | 0 | 649 | 0 | 0 | 0 |
+| 20261112-v9-model-only | gpt-6-luna | low | 3591 | 3028 | 0 | 563 | 0 | 0 | 0 |
+| 20261112-v9-model-only | gpt-6-luna | max | 2907 | 2425 | 0 | 482 | 0 | 0 | 0 |
 | 20261112-v9-model-only | gpt-6-luna | medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-model-only | gpt-6-luna | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-model-only | gpt-6-luna | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261112-v9-model-only | gpt-6.1-terra | high | 2785 | 2709 | 0 | 76 | 0 | 0 | 0 |
+| 20261112-v9-model-only | gpt-6.1-terra | high | 2802 | 2726 | 0 | 76 | 0 | 0 | 0 |
 | 20261112-v9-model-only | gpt-6.1-terra | low | 2610 | 2539 | 0 | 71 | 0 | 0 | 0 |
-| 20261112-v9-model-only | gpt-6.1-terra | max | 3955 | 3828 | 6 | 121 | 0 | 0 | 0 |
+| 20261112-v9-model-only | gpt-6.1-terra | max | 3966 | 3838 | 6 | 122 | 0 | 0 | 0 |
 | 20261112-v9-model-only | gpt-6.1-terra | medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-model-only | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-model-only | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

@@ -2,7 +2,7 @@
 
 **当前接续与统计**见[Benchmark正式汇总](benchmark/README.md)和[原队列记录](iterations/20261107-v9-full-method/next_execution.md)。[Model-only RQ1](benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)为89题×24策略×Seed43，[联合批](benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/review.md)为87题×11策略×Seed43，使用11-11各18更新代表；旧89题Seed42保留11-08实体。RQ2—RQ5复用四批真实记录，原模型池、权重、T/M/H、AA及官方Evaluator沿各批配置。
 
-**2026-11-12接续已结束**：[两个Train截止与两18更新实体](iterations/20261111-v9-rq4-joint/)保存新联合监督及原Trainer结果；[2题×27策略×seed43完整结果](benchmark/rq1/terminal-bench-2.0/20261111-v9-joint-followup/review.md)全部54位置结束，42通过、2失败、10缺评分，74次原Trial。模型+教师已知参考费$0.73402850，12请求缺费用；实际跨度2.402小时。两题历史已观察且独立于这次训练/代表选择，关联RQ1/RQ2/RQ3/RQ4；原89题批次与以下历史分类保持独立。
+**原两题补充结果（2026-12-05 05:33:02 +08重导）**：[两个Train截止与两18更新实体](iterations/20261111-v9-rq4-joint/)保存新联合监督及原Trainer结果；[2题×27策略×Seed43正式结果](benchmark/rq1/terminal-bench-2.0/20261111-v9-joint-followup/review.md)全部54位置已有结束记录，42有效通过、4有效失败、8缺评分，74个原Trial。完整原件重导找回`regex-log/glm_low`与`luna_xhigh`两项旧有效0，未新增Trial；生成／教师参考费$0.72700200／$0.00702650，合计$0.73402850，费用未知请求12次，实际跨度8648.372138秒。控制器`2263379`已沿原配置启动8项技术恢复，原件为6项HTTP502、1项连接中断及1项`get_channel_failed`；粒度及输入剔除既有配对保持。两题历史已观察且独立于这次训练／代表选择，关联RQ1—RQ4；Model-only属RQ1对照，原89题批次及以下历史分类保持独立。
 
 当前主线：真实K=3，Luna／GLM-5.3-Flash／Terra，Single-Agent、Model×Native Effort、T/M/H、AA逐档能力、缓存连续性、Laya／Kev原始与训练版、Luna轨迹教师，以及含全部开销的完整Episode收益。RQ3为单Agent阶段、真实子任务边界与路由粒度。历史HY4实验保持原处；以下分类不改写旧成绩。
 

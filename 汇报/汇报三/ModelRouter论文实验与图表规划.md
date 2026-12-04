@@ -1,15 +1,15 @@
 # ModelRouter · 论文研究问题、实验与图表规划（V9｜四批正式结果更新）
 
-> **RQ2–RQ5当前事实来源**：[RQ2](../../our-project/results/benchmarks/rq2_review.md)、[RQ3](../../our-project/results/benchmark/rq3/review.md)、[RQ4](../../our-project/results/benchmarks/rq4_review.md)、[RQ5](../../our-project/results/benchmarks/rq5_review.md)已由原[research_results.py](../../our-project/code/src/modelrouter/benchmark/research_results.py)从以下四批公开CSV、比较和官方任务属性生成；报告文件mtime为2026-12-04 23:38:55–23:39:00 +08，源数据时点分别保留。
+> **RQ2–RQ5当前事实来源**：[RQ2](../../our-project/results/benchmarks/rq2_review.md)、[RQ3](../../our-project/results/benchmark/rq3/review.md)、[RQ4](../../our-project/results/benchmarks/rq4_review.md)、[RQ5](../../our-project/results/benchmarks/rq5_review.md)已由原[research_results.py](../../our-project/code/src/modelrouter/benchmark/research_results.py)带原task-metadata从以下四批公开CSV、比较和官方任务属性更新；报告文件mtime为2026-12-05 06:41:39–06:41:41 +08。当前跨批比较取M 06:21:32，J内部取04:45:34；报告保留`source_batch`和各自时点，不把不同版本合成同一记录。
 
 | 原批次 | 源per_episode mtime（+08） | 位置 | 有效1／有效0／缺分 |
 |---|---|---:|---:|
-| 20261112-v9-model-only | 12-04 16:51:22 | 2136 | 735／592／809 |
-| 20261112-v9-joint-paired | 12-04 18:08:35 | 957 | 284／199／474 |
+| 20261112-v9-model-only | 12-05 06:21:32 | 2136 | 737／593／806（含1项运行） |
+| 20261112-v9-joint-paired | 12-05 04:45:34 | 957 | 295／206／456（含1项依赖失败） |
 | 20261108-v9-rq1-glm | 12-02 02:54:58 | 1513 | 504／539／470 |
-| 20261111-v9-joint-followup | 11-14 16:40:40 | 54 | 42／2／10 |
+| 20261111-v9-joint-followup | 12-05 05:33:02 | 54 | 42／4／8 |
 
-> 评分沿有效`reward`，原始`official_reward`和技术缺分另列；比较限双方同题同Seed有效位置，费用另用双方费用齐全子集、累计全部尝试，供应商实收及资源费用未知继续留空。跨批重复任务不相加。当前接续沿原矩阵恢复技术缺分；两题follow-up原公开10个缺分中，已从原件找回`regex-log/glm_low`与`luna_xhigh`的历史有效0，其余8项按原配置与实际故障处理，新统计以正式导出为准。下方11月记录保留原时点身份。
+> 评分沿有效`reward`，原始`official_reward`和技术缺分另列；M的806个未获有效评分位置含805普通缺分与1项运行。比较限双方同题同Seed有效位置，费用另用双方费用齐全子集、累计全部尝试，供应商实收及资源费用未知继续留空。跨批重复任务不相加。两题follow-up完整原件重导已找回`regex-log/glm_low`与`luna_xhigh`的历史有效0，74个Trial及$0.73402850参考费保持，费用未知请求12次；8项已由控制器`2263379`沿原配置恢复，原件为6项HTTP502、1项连接中断及1项`get_channel_failed`。M20沿原矩阵继续，06:21:32后结果待组末导出；下方11月记录保留原时点身份。
 
 > **2026-11-09正式RQ1数据来源**：[Terminal-Bench 2.0批次](../../our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)，官方89题×17策略；原Harbor/Verifier、固定四并发、Router两并发、四实体Teacher OFF/ON、4096输出与AA v7事前确定。Fig.3质量—费用、Fig.4费用构成及Model×Effort/教师/训练对照从本批真实终局读取；图中无Reward与未运行留空，模型参考费不命名为完整现金费用。旧2.1及历史预填图表保持原身份，八图十二表结构不变。
 
@@ -328,7 +328,7 @@ flowchart LR
 - **证伪情况**：收益与所选任务特征没有稳定关系，或样本过少以致无法可靠划定边界；必须如实报告。
 - **主图**：不同预定义工作负载（任务类型×复杂度/真实子任务结构）的`Full vs 强基线`净经济收益矩阵和分层置信区间。不要为了作图捏造任务类型覆盖。
 
-**已有结果**：RQ5已按上游`task.toml`的category／difficulty对原比较作描述性分层，保留`all`与`independent`及配对成功率差95%区间。Joint中Terra High→Kev trained OFF的独立软件工程层为23对、20／19个1；费用齐全12对、11／11个1，参考费$1.2307428／$0.6845843。完整现金、真实子任务边界分层和稳定适用边界仍缺；预设规模阈值及边界来源未定义，不另造任务层。
+**已有结果**：RQ5已按上游`task.toml`的category／difficulty对原比较作描述性分层，保留`all`与`independent`及配对成功率差95%区间。J新版Terra High→Kev trained OFF的独立软件工程层为24对、21／20个1；费用齐全12对、11／11个1，参考费$1.2307428／$0.6845843。完整现金、真实子任务边界分层和稳定适用边界仍缺；预设规模阈值及边界来源未定义，不另造任务层。
 
 ### 2.7 论文逻辑与必要数据
 
@@ -477,7 +477,7 @@ flowchart LR
 | Hierarchical M→E |   |   |   |   |   |   |
 | Joint M×E |   |   |   |   |   |   |
 
-**T5已测来源**：RQ4报告的`joint_vs_model_only`及RQ2逐档比较。Joint Kev trained OFF→Model-only High为65对、48／45个1，费用齐全32对；ON为60对、40／45个1，费用齐全7对。Effort-only与分层动作没有对应结果。
+**T5已测来源**：RQ4报告保留各自`source_batch`；当前跨方法取M 12-05 06:21:32：Joint Kev trained OFF→Model-only High为72对、53／51个1，费用齐全32对、26／21个1、$1.955791455／$2.97997250；ON为67对、43／51个1，费用齐全7对、7／7个1、$0.32928409／$0.26736980。J 04:45:34的ON旧比较仍为66对43／50。Terra High→Joint Kev trained OFF沿J内部77对、59／56个1，费用齐全41对、32／31个1、$3.00375820／$2.29393258。Effort-only与分层动作没有对应结果。
 
 ### Table 6 · RQ2 固定 K=3 池内 Model×Native Effort 证据与结果
 
