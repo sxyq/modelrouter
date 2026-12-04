@@ -24,6 +24,8 @@ Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然�
 
 ## 当前正式导出（2026-12-04 +08）
 
+RQ2—RQ5已从四批正式CSV和比较JSON重新生成：[固定K=3动作覆盖](../results/benchmarks/rq2_review.md)、[单Agent粒度](../results/benchmark/rq3/review.md)、[系统消融](../results/benchmarks/rq4_review.md)、[任务属性分层](../results/benchmarks/rq5_review.md)。15个登记动作中14个有生成请求；Luna none暂无请求。task-start与phase在Laya／Kev各有1个有效同题配对，双方均通过。输入遮蔽、训练、教师和动作比较采用原有效评分及费用子集；真实子任务边界与S1／S2／S3独立监督对照仍未测。RQ5使用原89题类别与难度，生成5992行描述性对照；简单／中等／困难题的Terra High与联合训练Kev OFF通过数为4／4、34／33、14／13。现有结果由`benchmark/research_results.py --task-metadata our-project/results/benchmarks/rq5_task_metadata.json`生成，旧模拟值留于Git历史。
+
 | 批次／review文件mtime | 计划 | 已结束 | 运行 | PENDING | Reward 1／0 | 其他缺有效评分 | Verifier依赖失败 | Trial | 已知参考费 USD | 费用未知请求 | 额外重试 | 技术恢复／位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [Model-only · Seed43](../results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)／12-04 16:51:22 | 2136（24×89） | 2136 | 0 | 0 | 735／592 | 809 | 0 | 3666 | 85.690181 | 4049 | 16759 | 1533／1405 |

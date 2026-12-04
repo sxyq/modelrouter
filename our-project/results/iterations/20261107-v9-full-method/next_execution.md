@@ -2,6 +2,8 @@
 
 ## 本轮执行范围
 
+**2026-12-04研究汇总。** 原四批真实逐题表已进入RQ2—RQ5正式分析，入口为`our-project/code/src/modelrouter/benchmark/research_results.py --task-metadata our-project/results/benchmarks/rq5_task_metadata.json`。结果见[RQ2](../../benchmarks/rq2_review.md)、[RQ3](../../benchmark/rq3/review.md)、[RQ4](../../benchmarks/rq4_review.md)、[RQ5](../../benchmarks/rq5_review.md)。RQ2登记15动作、14动作有请求；RQ3直接task-start／phase在两架构各1个有效同题配对，双方均通过；RQ4训练、教师、输入与动作对照采用原同题集合。RQ5从原89题类别、难度生成5992行描述性对照，真实子任务来源及未定义的独立监督消融继续列为缺项。执行代理继续对三批1753个缺分位置归因，原61位置已有效的20项直接保留，41项末次认证失败按原请求身份处理。
+
 **2026-12-04组末回执（+08）。** 原61个唯一位置的本轮恢复尝试均已结束：M42为有效1／0各14／3、HTTP401缺分25；J19为有效1／0各1／2、HTTP401缺分15及403缺分1。合计有效15／5、401缺分40、403缺分1。qemu High保留原Verifier 1及有效Reward null，Max取得有效1；原始错误、全部Trial与消费继续保存。M12、J5及qemu2已结束，当前未有下一组启动回执。
 
 批次入口及原生推理文件锁已移除；`2c9a5025c`于07:42:51部署读回一致，`be514ccf9`已推送并于10:57:27部署`checkpoint.py`读回一致，删除route的两行`gpu_lock_path`迁移载荷。保留实际显存、原任务deadline及原推理精度；J未因部署重启，随后自然退出。sam原筛选`119126e7b`于08:36:37远端读回一致，返回`ROUTER_RUNTIME_VERSION_MISMATCH`。项目并行规则已随`93e5a51ca`推送。09:15的GPU空闲1467 MiB、Comfy运行1项及Blender计算为历史现场读数，与下表正式统计分别保存。

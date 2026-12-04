@@ -1799,14 +1799,18 @@ AA使用同批v7快照，130公开指标；GLM Low/High缺测、Max有独立成�
 
 ## 历史结果来源
 
-本目录原RQ1、RQ3图表与CSV，以及相邻 `benchmarks/` 中的RQ2、RQ4、RQ5，仅供开发与版式参考。原数值保留，当前官方成果从上述原Harbor读取。
+RQ2—RQ5已由四批Terminal-Bench 2.0正式逐题表和同题比较重新汇总，生成入口为`our-project/code/src/modelrouter/benchmark/research_results.py --task-metadata our-project/results/benchmarks/rq5_task_metadata.json`。各行保留来源、有效评分与缺分、费用齐全子集和路由耗时；旧模拟数值保留于Git历史。
+
+当前成果：[RQ2固定K=3动作覆盖](../benchmarks/rq2_review.md)、[RQ3单Agent生成粒度](rq3/review.md)、[RQ4输入、训练、教师与动作对照](../benchmarks/rq4_review.md)、[RQ5任务属性分层](../benchmarks/rq5_review.md)。RQ3的task-start与phase在Laya／Kev各有1个有效同题Seed43配对，双方均通过；真实子任务边界对照仍缺来源。RQ4原始／训练版本比较按实际权重报告，S1／S2／S3独立监督贡献保持未测。
+
+RQ5类别、难度取A6000原89题`task.toml`，采集时间为2026-12-04 22:23:50 +08；metadata定义时间未知。新增5992行描述性对照，分别保留全部及原表标记独立于训练和选参的位置。联合Seed43的Terra High／训练Kev OFF在69个同题有效位置通过52／50；简单、中等、困难题分别为4／4、34／33、14／13。41个费用齐全位置通过32／31，累计参考费$3.00375820／$2.29393258。完整现金费用及稳定适用边界仍缺实测字段。
 
 | 内容 | 来源 | 标签 |
 |---|---|---|
 | RQ1 | 无官方Verifier的历史Episode，部分费用与速度为预设值 | Unverified |
-| RQ2 | 按模型池写入的模拟成功率 | Synthetic |
-| RQ3 | 源码中的G0–G3示例矩阵 | Synthetic |
-| RQ4 | 配置中预填的70.2%等数值 | Synthetic |
-| RQ5 | 预填成功率、费用与0.72示例边界 | Synthetic |
+| RQ2 | 四批正式逐题表中的15个登记Model×Native Effort，14个有生成请求 | Official recorded requests |
+| RQ3 | 两题的generation、task-start、phase正式同题比较；真实子任务边界尚未实测 | Official paired episodes |
+| RQ4 | 原始／训练、教师、输入遮蔽、固定／Model-only／联合动作正式对照 | Official paired episodes |
+| RQ5 | 原89题类别、难度与同题固定策略／Router结果的描述性分层 | Official paired episodes |
 
 官方来源导出沿原 `python -m modelrouter.benchmark export`，写入对应迭代目录 `analysis/`。未运行项目保持 `NOT_EVALUATED`。
