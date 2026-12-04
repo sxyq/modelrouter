@@ -128,7 +128,10 @@ def technical_interruption(trial, events):
                 status is not None and 400 <= status < 500 and status not in (408, 429)):
             return None
         return "PROVIDER_REQUEST_FAILED"
-    if (trial.get("error") or {}).get("exception_type") != "AgentTimeoutError":
+    if error.get("exception_type") != "AgentTimeoutError" and not (
+            error.get("exception_type") == "JSONDecodeError"
+            and "agent.config.output_path.read_text()" in error.get("exception_traceback", "")
+            and any(e["event"] == "AGENT_CANCELLED" for e in episode_events)):
         return None
     if any(e["event"] == "ROUTER_START" for e in episode_events) and not any(
             e["event"] == "GENERATOR_START" for e in episode_events):
