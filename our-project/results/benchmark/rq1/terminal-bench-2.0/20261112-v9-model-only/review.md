@@ -1,18 +1,18 @@
 # Terminal-Bench 2.0 · RQ2 Model-only
 
-官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：bee33c41771e730c970c7b97e9dc90bfbc09e186。
+官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：d9c98e104cd86328d4afb48f5a2598ac5cbe3a70。
 
 **Single-Agent；Luna/GLM-5.3-Flash/Terra；Model×Native Effort；完整T/M/H；AA精确档位能力；缓存连续性；Luna教师；Laya/Kev原始与最终训练版；A6000原Harbor；完整任务质量—总成本净收益。**
 
-共2136个任务/策略/seed位置；已结束2136，运行中0，未开始0，渠道档位不可用0。有效官方任务评分1/0为733/592，缺有效评分 811，原Verifier依赖失败0位置另列；固定组已报告档位不符另列，Router组保留实际Reward及内部请求/返回档位差异。
+共2136个任务/策略/seed位置；已结束2136，运行中0，未开始0，渠道档位不可用0。有效官方任务评分1/0为734/592，缺有效评分 810，原Verifier依赖失败0位置另列；固定组已报告档位不符另列，Router组保留实际Reward及内部请求/返回档位差异。
 
-已保存原Harbor Trial 3652次。恢复尝试保留原Trial、原失败及费用；逐位置评分采用最后有效Trial；无有效评分时列最新Trial，全部尝试计入费用与时长。
+已保存原Harbor Trial 3664次。恢复尝试保留原Trial、原失败及费用；逐位置评分采用最后有效Trial；无有效评分时列最新Trial，全部尝试计入费用与时长。
 
-已知模型参考费$84.56680646、教师$0.65066979，合计$85.21747626；4023次请求费用未知。供应商实收、Router、工具、CPU/GPU和VM美元价缺失，完整现金费用未知。
+已知模型参考费$84.86288570、教师$0.65066979，合计$85.51355549；4042次请求费用未知。供应商实收、Router、工具、CPU/GPU和VM美元价缺失，完整现金费用未知。
 
 费用主表包含全部已结束尝试。逐Episode表的latest_trial_*字段单列最后一次运行的参考费和API Token。official_reward保留原分数；缺有效评分包含未返回Reward及已记录请求/资源故障的原0。官方测试依赖缺失且未执行任务断言的尝试另列。
 
-Harbor命令累计墙钟2434434.010861秒，内含官方Trial累计2401092.571655秒；差值包含CLI启动、退出及已发生的等待。以上是并发尝试时长之和。
+Harbor命令累计墙钟2444807.181198秒，内含官方Trial累计2411407.307128秒；差值包含CLI启动、退出及已发生的等待。以上是并发尝试时长之和。
 
 按逐题表：89/89题已有结束记录；89题已结束全部24个策略。
 
@@ -22,15 +22,15 @@ GLM Low/High/Max按请求档位分组，返回档位未报告；Luna/Terra的请
 
 | 策略 | 已结束 | Reward1 | Reward0 | 有效评分通过率 | 评分覆盖 | 89题通过率区间 | 缺有效评分 | 运行中 | 未开始 | 渠道档位不可用 | 已知模型+教师USD |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| laya_original_off_model_only_low | 89 | 15 | 27 | 15/42 = 35.71% | 42/89 | 16.85%—69.66% | 47 | 0 | 0 | 0 | 0.48212642 |
+| laya_original_off_model_only_low | 89 | 15 | 27 | 15/42 = 35.71% | 42/89 | 16.85%—69.66% | 47 | 0 | 0 | 0 | 0.49463626 |
 | laya_original_off_model_only_high | 89 | 28 | 18 | 28/46 = 60.87% | 46/89 | 31.46%—79.78% | 43 | 0 | 0 | 0 | 1.08233548 |
-| laya_original_off_model_only_max | 89 | 28 | 21 | 28/49 = 57.14% | 49/89 | 31.46%—76.40% | 40 | 0 | 0 | 0 | 1.94175772 |
+| laya_original_off_model_only_max | 89 | 28 | 21 | 28/49 = 57.14% | 49/89 | 31.46%—76.40% | 40 | 0 | 0 | 0 | 1.96544956 |
 | laya_original_on_model_only_low | 89 | 17 | 25 | 17/42 = 40.48% | 42/89 | 19.10%—71.91% | 47 | 0 | 0 | 0 | 0.43190466 |
 | laya_original_on_model_only_high | 89 | 23 | 23 | 23/46 = 50.00% | 46/89 | 25.84%—74.16% | 43 | 0 | 0 | 0 | 0.74278084 |
-| laya_original_on_model_only_max | 89 | 21 | 26 | 21/47 = 44.68% | 47/89 | 23.60%—70.79% | 42 | 0 | 0 | 0 | 1.90394219 |
+| laya_original_on_model_only_max | 89 | 21 | 26 | 21/47 = 44.68% | 47/89 | 23.60%—70.79% | 42 | 0 | 0 | 0 | 2.01207324 |
 | laya_trained_off_model_only_low | 89 | 13 | 35 | 13/48 = 27.08% | 48/89 | 14.61%—60.67% | 41 | 0 | 0 | 0 | 0.39235961 |
 | laya_trained_off_model_only_high | 89 | 27 | 21 | 27/48 = 56.25% | 48/89 | 30.34%—76.40% | 41 | 0 | 0 | 0 | 0.81713114 |
-| laya_trained_off_model_only_max | 89 | 29 | 21 | 29/50 = 58.00% | 50/89 | 32.58%—76.40% | 39 | 0 | 0 | 0 | 1.74112063 |
+| laya_trained_off_model_only_max | 89 | 29 | 21 | 29/50 = 58.00% | 50/89 | 32.58%—76.40% | 39 | 0 | 0 | 0 | 1.77229653 |
 | laya_trained_on_model_only_low | 89 | 18 | 27 | 18/45 = 40.00% | 45/89 | 20.22%—69.66% | 44 | 0 | 0 | 0 | 0.40701942 |
 | laya_trained_on_model_only_high | 89 | 23 | 19 | 23/42 = 54.76% | 42/89 | 25.84%—78.65% | 47 | 0 | 0 | 0 | 0.74126220 |
 | laya_trained_on_model_only_max | 89 | 24 | 20 | 24/44 = 54.55% | 44/89 | 26.97%—77.53% | 45 | 0 | 0 | 0 | 1.38087152 |
@@ -40,27 +40,27 @@ GLM Low/High/Max按请求档位分组，返回档位未报告；Luna/Terra的请
 | kev_original_on_model_only_low | 89 | 15 | 40 | 15/55 = 27.27% | 55/89 | 16.85%—55.06% | 34 | 0 | 0 | 0 | 0.42452199 |
 | kev_original_on_model_only_high | 89 | 31 | 26 | 31/57 = 54.39% | 57/89 | 34.83%—70.79% | 32 | 0 | 0 | 0 | 0.94248071 |
 | kev_original_on_model_only_max | 89 | 32 | 19 | 32/51 = 62.75% | 51/89 | 35.96%—78.65% | 38 | 0 | 0 | 0 | 1.25088487 |
-| kev_trained_off_model_only_low | 89 | 59 | 24 | 59/83 = 71.08% | 83/89 | 66.29%—73.03% | 6 | 0 | 0 | 0 | 5.74167360 |
+| kev_trained_off_model_only_low | 89 | 60 | 24 | 60/84 = 71.43% | 84/89 | 67.42%—73.03% | 5 | 0 | 0 | 0 | 5.84291600 |
 | kev_trained_off_model_only_high | 89 | 58 | 23 | 58/81 = 71.60% | 81/89 | 65.17%—74.16% | 8 | 0 | 0 | 0 | 7.92836793 |
 | kev_trained_off_model_only_max | 89 | 48 | 23 | 48/71 = 67.61% | 71/89 | 53.93%—74.16% | 18 | 0 | 0 | 0 | 21.34965826 |
 | kev_trained_on_model_only_low | 89 | 56 | 26 | 56/82 = 68.29% | 82/89 | 62.92%—70.79% | 7 | 0 | 0 | 0 | 5.35080481 |
 | kev_trained_on_model_only_high | 89 | 57 | 19 | 57/76 = 75.00% | 76/89 | 64.04%—78.65% | 13 | 0 | 0 | 0 | 7.87775173 |
-| kev_trained_on_model_only_max | 89 | 47 | 21 | 47/68 = 69.12% | 68/89 | 52.81%—76.40% | 21 | 0 | 0 | 0 | 20.10210095 |
+| kev_trained_on_model_only_max | 89 | 47 | 21 | 47/68 = 69.12% | 68/89 | 52.81%—76.40% | 21 | 0 | 0 | 0 | 20.12142915 |
 
-实际执行跨度：2026-11-12T03:19:08.007951+00:00至2026-12-04T06:38:03.303043+00:00，1912735.295092秒；按最早COMMAND_START与最晚COMMAND_END计算，包含批次间等待。
+实际执行跨度：2026-11-12T03:19:08.007951+00:00至2026-12-04T08:28:10.258815+00:00，1919342.250864秒；按最早COMMAND_START与最晚COMMAND_END计算，包含批次间等待。
 
 
 评分覆盖是已取得有效官方评分的任务数/89；通过率区间把其余位置分别按全部未通过或全部通过计算。
 
-已报告输入467,886,081、输出14,424,981 Token；4,006次请求缺用量。推理包含在输出内，缓存读取包含在输入内，各只计一次；数值包含模型、教师及全部已发生尝试。
+已报告输入469,321,807、输出14,459,869 Token；4,025次请求缺用量。推理包含在输出内，缓存读取包含在输入内，各只计一次；数值包含模型、教师及全部已发生尝试。
 
-Router本地前向另报告输入120,733,436、输出1,380,118 Token；178次决策缺用量。其计算费用按A6000资源计量，美元单价未知。
+Router本地前向另报告输入121,245,769、输出1,383,147 Token；178次决策缺用量。其计算费用按A6000资源计量，美元单价未知。
 
-Provider实际报告缓存读取356,765,259 Token；4626次请求未报告缓存读取；跨模型物理KV共享未知。
+Provider实际报告缓存读取357,055,947 Token；4692次请求未报告缓存读取；跨模型物理KV共享未知。
 
-教师请求2705次，短评实际输入Router 3521次；同一短评可由多次决策消费。
+教师请求2711次，短评实际输入Router 3521次；同一短评可由多次决策消费。
 
-Provider实际额外重试16691次；已记录技术恢复1519次，涉及1405个位置。最多额外100次，原任务时限有效，4096输出耗尽不重试；逐尝试原因、耗时及已知消费沿PROVIDER_ATTEMPT和account_attempts保存。
+Provider实际额外重试16745次；已记录技术恢复1531次，涉及1405个位置。最多额外100次，原任务时限有效，4096输出耗尽不重试；逐尝试原因、耗时及已知消费沿PROVIDER_ATTEMPT和account_attempts保存。
 
 Provider报告输出超过请求额度282次；其中4个额度终止位置单列渠道故障，原官方Reward及全部费用保留。请求额度内的正常length原0继续保留；不因本项重复已评分任务。
 
@@ -81,10 +81,9 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 
 | 原异常类型 | Reward1 | Reward0 | 缺有效评分 |
 |---|---:|---:|---:|
-| AgentTimeoutError | 56 | 174 | 164 |
-| JSONDecodeError | 0 | 0 | 1 |
-| NO_RECORDED_ERROR | 676 | 368 | 4 |
-| NonZeroAgentExitCodeError | 0 | 0 | 613 |
+| AgentTimeoutError | 56 | 174 | 153 |
+| NO_RECORDED_ERROR | 677 | 368 | 4 |
+| NonZeroAgentExitCodeError | 0 | 0 | 624 |
 | OutputTokenExceededError | 1 | 50 | 4 |
 | ProviderResponseError | 0 | 0 | 2 |
 | RuntimeError | 0 | 0 | 2 |
@@ -109,7 +108,7 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | teacher | laya_original_off_model_only_low → laya_original_on_model_only_low | 39 | 15/16 | 14 | 9/10 | 0.09454854 / 0.06816170 |
 | teacher | laya_trained_off_model_only_low → laya_trained_on_model_only_low | 39 | 11/14 | 13 | 6/6 | 0.05695601 / 0.04980155 |
 | teacher | kev_original_off_model_only_low → kev_original_on_model_only_low | 47 | 12/14 | 18 | 6/9 | 0.06853344 / 0.06323426 |
-| teacher | kev_trained_off_model_only_low → kev_trained_on_model_only_low | 81 | 57/56 | 16 | 12/12 | 1.05446600 / 0.91671990 |
+| teacher | kev_trained_off_model_only_low → kev_trained_on_model_only_low | 82 | 58/56 | 16 | 12/12 | 1.05446600 / 0.91671990 |
 | teacher | laya_original_off_model_only_max → laya_original_on_model_only_max | 41 | 23/18 | 5 | 4/5 | 0.08708049 / 0.13727857 |
 | teacher | laya_trained_off_model_only_max → laya_trained_on_model_only_max | 38 | 24/20 | 6 | 5/5 | 0.07046604 / 0.08377243 |
 | teacher | kev_original_off_model_only_max → kev_original_on_model_only_max | 38 | 23/24 | 16 | 10/11 | 0.19672380 / 0.14892206 |
@@ -148,7 +147,7 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | joint_vs_model_only | kev_original_on → kev_original_on_model_only_low | 29 | 14/11 | 5 | 4/4 | 0.01823818 / 0.01475376 |
 | joint_vs_model_only | kev_original_on → kev_original_on_model_only_high | 29 | 13/16 | 6 | 4/5 | 0.02812776 / 0.02967738 |
 | joint_vs_model_only | kev_original_on → kev_original_on_model_only_max | 29 | 13/18 | 7 | 4/6 | 0.02938436 / 0.04844750 |
-| joint_vs_model_only | kev_trained_off → kev_trained_off_model_only_low | 65 | 46/44 | 37 | 27/24 | 2.20390060 / 2.52788940 |
+| joint_vs_model_only | kev_trained_off → kev_trained_off_model_only_low | 66 | 47/45 | 37 | 27/24 | 2.20390060 / 2.52788940 |
 | joint_vs_model_only | kev_trained_off → kev_trained_off_model_only_high | 65 | 48/45 | 32 | 26/21 | 1.95579145 / 2.97997250 |
 | joint_vs_model_only | kev_trained_off → kev_trained_off_model_only_max | 56 | 43/37 | 19 | 17/13 | 1.16669792 / 3.85532450 |
 | joint_vs_model_only | kev_trained_on → kev_trained_on_model_only_low | 65 | 43/44 | 4 | 4/4 | 0.19970436 / 0.21537290 |
@@ -160,9 +159,9 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | native_effort | kev_original_on_model_only_high → kev_original_on_model_only_low | 49 | 27/15 | 16 | 10/8 | 0.17338944 / 0.05541896 |
 | native_effort | kev_original_on_model_only_high → kev_original_on_model_only_max | 45 | 26/28 | 15 | 9/12 | 0.10794812 / 0.16556864 |
 | native_effort | kev_original_on_model_only_low → kev_original_on_model_only_max | 41 | 14/26 | 18 | 9/14 | 0.05689664 / 0.18071236 |
-| native_effort | kev_trained_off_model_only_high → kev_trained_off_model_only_low | 79 | 57/57 | 46 | 31/34 | 3.99716760 / 2.83052660 |
+| native_effort | kev_trained_off_model_only_high → kev_trained_off_model_only_low | 80 | 57/58 | 46 | 31/34 | 3.99716760 / 2.83052660 |
 | native_effort | kev_trained_off_model_only_high → kev_trained_off_model_only_max | 69 | 51/48 | 30 | 22/22 | 2.65602510 / 5.43327780 |
-| native_effort | kev_trained_off_model_only_low → kev_trained_off_model_only_max | 70 | 52/47 | 29 | 23/22 | 1.85597500 / 5.34726500 |
+| native_effort | kev_trained_off_model_only_low → kev_trained_off_model_only_max | 71 | 53/48 | 29 | 23/22 | 1.85597500 / 5.34726500 |
 | native_effort | kev_trained_on_model_only_high → kev_trained_on_model_only_low | 74 | 56/52 | 14 | 12/12 | 0.77765950 / 0.66189330 |
 | native_effort | kev_trained_on_model_only_high → kev_trained_on_model_only_max | 64 | 53/47 | 11 | 10/9 | 0.58716300 / 1.45793894 |
 | native_effort | kev_trained_on_model_only_low → kev_trained_on_model_only_max | 68 | 52/47 | 9 | 8/7 | 0.48777490 / 1.20326054 |
@@ -196,7 +195,7 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | fixed_vs_router | glm_low → kev_original_on_model_only_low | 50 | 31/14 | 15 | 14/9 | 0.15455554 / 0.04115970 |
 | fixed_vs_router | glm_low → kev_original_on_model_only_high | 53 | 33/30 | 12 | 11/9 | 0.11412703 / 0.07390806 |
 | fixed_vs_router | glm_low → kev_original_on_model_only_max | 46 | 32/29 | 16 | 14/13 | 0.14669710 / 0.13564124 |
-| fixed_vs_router | glm_low → kev_trained_off_model_only_low | 74 | 39/53 | 34 | 21/25 | 1.17869922 / 2.14096540 |
+| fixed_vs_router | glm_low → kev_trained_off_model_only_low | 75 | 40/54 | 34 | 21/25 | 1.17869922 / 2.14096540 |
 | fixed_vs_router | glm_low → kev_trained_off_model_only_high | 72 | 40/52 | 32 | 20/22 | 1.18006932 / 2.97028600 |
 | fixed_vs_router | glm_low → kev_trained_off_model_only_max | 64 | 37/43 | 22 | 15/17 | 0.58272252 / 3.81880390 |
 | fixed_vs_router | glm_low → kev_trained_on_model_only_low | 73 | 38/50 | 12 | 9/11 | 0.21678749 / 0.50903010 |
@@ -220,7 +219,7 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | fixed_vs_router | luna_high → kev_original_on_model_only_low | 55 | 27/15 | 1 | 1/1 | 0.00187274 / 0.00171380 |
 | fixed_vs_router | luna_high → kev_original_on_model_only_high | 57 | 27/31 | 1 | 1/1 | 0.00187274 / 0.00348850 |
 | fixed_vs_router | luna_high → kev_original_on_model_only_max | 51 | 28/32 | 3 | 3/2 | 0.01446218 / 0.01173330 |
-| fixed_vs_router | luna_high → kev_trained_off_model_only_low | 83 | 39/59 | 3 | 3/3 | 0.01446218 / 0.05154140 |
+| fixed_vs_router | luna_high → kev_trained_off_model_only_low | 84 | 39/60 | 3 | 3/3 | 0.01446218 / 0.05154140 |
 | fixed_vs_router | luna_high → kev_trained_off_model_only_high | 81 | 38/58 | 3 | 3/2 | 0.01446218 / 0.05637600 |
 | fixed_vs_router | luna_high → kev_trained_off_model_only_max | 71 | 36/48 | 3 | 3/3 | 0.01446218 / 0.30960480 |
 | fixed_vs_router | luna_high → kev_trained_on_model_only_low | 82 | 37/56 | 1 | 1/1 | 0.00187274 / 0.03532380 |
@@ -244,7 +243,7 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 | fixed_vs_router | terra_high → kev_original_on_model_only_low | 55 | 41/15 | 14 | 12/7 | 1.67018820 / 0.04644650 |
 | fixed_vs_router | terra_high → kev_original_on_model_only_high | 57 | 41/31 | 11 | 9/8 | 1.35389240 / 0.13928944 |
 | fixed_vs_router | terra_high → kev_original_on_model_only_max | 51 | 40/32 | 15 | 13/11 | 1.57049720 / 0.12311584 |
-| fixed_vs_router | terra_high → kev_trained_off_model_only_low | 83 | 61/59 | 30 | 25/25 | 2.24148380 / 1.66023920 |
+| fixed_vs_router | terra_high → kev_trained_off_model_only_low | 84 | 62/60 | 30 | 25/25 | 2.24148380 / 1.66023920 |
 | fixed_vs_router | terra_high → kev_trained_off_model_only_high | 81 | 60/58 | 26 | 22/19 | 2.09113820 / 1.64184940 |
 | fixed_vs_router | terra_high → kev_trained_off_model_only_max | 71 | 55/48 | 21 | 17/16 | 1.86411660 / 3.16892790 |
 | fixed_vs_router | terra_high → kev_trained_on_model_only_low | 82 | 60/56 | 12 | 11/11 | 1.37450900 / 0.61106270 |
@@ -375,27 +374,27 @@ Provider报告输出超过请求额度282次；其中4个额度终止位置单�
 
 以下登记实际选中模型及请求Native Effort；Model-only组固定档位、只选择模型。教师短评输入Router，不直接写入执行模型消息。
 
-- laya_original_off_model_only_low: `{"glm-5.3-flash:low": 325, "gpt-6-luna:low": 539}`
+- laya_original_off_model_only_low: `{"glm-5.3-flash:low": 337, "gpt-6-luna:low": 540}`
 - laya_original_off_model_only_high: `{"glm-5.3-flash:high": 344, "gpt-6-luna:high": 723}`
-- laya_original_off_model_only_max: `{"glm-5.3-flash:max": 1247, "gpt-6-luna:max": 259}`
-- laya_original_on_model_only_low: `{"glm-5.3-flash:low": 326, "gpt-6-luna:low": 493}`
+- laya_original_off_model_only_max: `{"glm-5.3-flash:max": 1267, "gpt-6-luna:max": 260}`
+- laya_original_on_model_only_low: `{"glm-5.3-flash:low": 326, "gpt-6-luna:low": 494}`
 - laya_original_on_model_only_high: `{"glm-5.3-flash:high": 196, "gpt-6-luna:high": 769}`
-- laya_original_on_model_only_max: `{"glm-5.3-flash:max": 1124, "gpt-6-luna:max": 229}`
-- laya_trained_off_model_only_low: `{"glm-5.3-flash:low": 286, "gpt-6-luna:low": 526}`
+- laya_original_on_model_only_max: `{"glm-5.3-flash:max": 1147, "gpt-6-luna:max": 230}`
+- laya_trained_off_model_only_low: `{"glm-5.3-flash:low": 286, "gpt-6-luna:low": 527}`
 - laya_trained_off_model_only_high: `{"glm-5.3-flash:high": 269, "gpt-6-luna:high": 715}`
-- laya_trained_off_model_only_max: `{"glm-5.3-flash:max": 1292, "gpt-6-luna:max": 227}`
-- laya_trained_on_model_only_low: `{"glm-5.3-flash:low": 295, "gpt-6-luna:low": 454}`
+- laya_trained_off_model_only_max: `{"glm-5.3-flash:max": 1312, "gpt-6-luna:max": 228}`
+- laya_trained_on_model_only_low: `{"glm-5.3-flash:low": 295, "gpt-6-luna:low": 455}`
 - laya_trained_on_model_only_high: `{"glm-5.3-flash:high": 245, "gpt-6-luna:high": 719}`
 - laya_trained_on_model_only_max: `{"glm-5.3-flash:max": 1053, "gpt-6-luna:max": 231}`
-- kev_original_off_model_only_low: `{"gpt-6-luna:low": 737}`
-- kev_original_off_model_only_high: `{"gpt-6-luna:high": 921}`
-- kev_original_off_model_only_max: `{"gpt-6-luna:max": 972}`
+- kev_original_off_model_only_low: `{"gpt-6-luna:low": 738}`
+- kev_original_off_model_only_high: `{"gpt-6-luna:high": 922}`
+- kev_original_off_model_only_max: `{"gpt-6-luna:max": 973}`
 - kev_original_on_model_only_low: `{"gpt-6-luna:low": 800}`
 - kev_original_on_model_only_high: `{"gpt-6-luna:high": 1041}`
 - kev_original_on_model_only_max: `{"gpt-6-luna:max": 895}`
-- kev_trained_off_model_only_low: `{"gpt-6.1-terra:low": 1284, "gpt-6-luna:low": 5}`
+- kev_trained_off_model_only_low: `{"gpt-6.1-terra:low": 1309, "gpt-6-luna:low": 5}`
 - kev_trained_off_model_only_high: `{"gpt-6.1-terra:high": 1405, "gpt-6-luna:high": 19}`
 - kev_trained_off_model_only_max: `{"gpt-6.1-terra:max": 2008, "gpt-6-luna:max": 40}`
 - kev_trained_on_model_only_low: `{"gpt-6.1-terra:low": 1301, "gpt-6-luna:low": 11}`
 - kev_trained_on_model_only_high: `{"gpt-6.1-terra:high": 1376, "gpt-6-luna:high": 18}`
-- kev_trained_on_model_only_max: `{"gpt-6.1-terra:max": 1928, "gpt-6-luna:max": 45}`
+- kev_trained_on_model_only_max: `{"gpt-6.1-terra:max": 1931, "gpt-6-luna:max": 46}`
