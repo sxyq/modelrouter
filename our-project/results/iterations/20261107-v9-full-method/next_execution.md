@@ -2,7 +2,7 @@
 
 ## 本轮执行范围
 
-**2026-12-04接续回执（+08）。** M16项恢复原CLI已自然exit0，13:36:50正式包相对11:28:15新增6个有效1、2个有效0。下一14项于13:51沿原CLI实际选中并启动，Router并发2；`sqlite-db-truncate/43`训练OFF Low／High首两项现场官方原始Reward为1，有效分类及本组正式导出待回执。正式表保持13:36:50组末快照，现场进度另列；原61项整体分布待H收尾回传。
+**2026-12-04接续回执（+08）。** M14项恢复已结束，14:39:54正式包相对13:36:50新增6个有效1、1个有效0，另7项账户HTTP401仍缺评分。当前控制器`1831940`以Router并发2接续M12；后续J5及待security源适配的qemu2由H沿原CLI接续，J11账户拒绝保留。当前运行进度晚于下表正式快照，未计入其成绩与消费。
 
 批次入口及原生推理文件锁已移除；`2c9a5025c`于07:42:51部署读回一致，`be514ccf9`已推送并于10:57:27部署`checkpoint.py`读回一致，删除route的两行`gpu_lock_path`迁移载荷。保留实际显存、原任务deadline及原推理精度；J未因部署重启，随后自然退出。sam原筛选`119126e7b`于08:36:37远端读回一致，返回`ROUTER_RUNTIME_VERSION_MISMATCH`。项目并行规则已随`93e5a51ca`推送。09:15的GPU空闲1467 MiB、Comfy运行1项及Blender计算为历史现场读数，与下表正式统计分别保存。
 
@@ -18,17 +18,17 @@ J19原件已齐全：从265,341,464字节原`.private.tar.zst`找回19份`resume
 
 历史中断回执保留：Huygens曾因`Fatal error: application network permission was revoked`退出，线程接口同时返回`Codex app tool request failed`，当时确认推送为`e9b9c50f5`；随后已按正式close/resume回到pending_init，Windows两项终态已同步。Model-only mteb-retrieve八项及raman六项本轮尝试已结束；SQLite有效1已排除。本轮`mteb-leaderboard/43`训练OFF High及训练ON Low／High／Max四项尝试均已结束、无有效评分。
 
-本轮采用本地正式review mtime（2026年 +08）：Model-only 12-04 13:36:50、联合12-04 11:20:26、历史12-02 02:54:58；八项研究汇总见[Benchmark正式README](../../benchmark/README.md)。本次快照已结束位置为2136／2136、957／957及1513／1513，三批运行与未开始均0。原8项Laya、sam、raman六项及mteb-retrieve八项本轮尝试已结束，SQLite有效1及历史Windows两项有效0已排除；RStan两项生成前Router超时、有效Reward null，后文研究条目保留原规划身份。
+本轮采用本地正式review mtime（2026年 +08）：Model-only 12-04 14:39:54、联合12-04 11:20:26、历史12-02 02:54:58；八项研究汇总见[Benchmark正式README](../../benchmark/README.md)。本次快照已结束位置为2136／2136、957／957及1513／1513，三批运行与未开始均0。原8项Laya、sam、raman六项及mteb-retrieve八项本轮尝试已结束，SQLite有效1及历史Windows两项有效0已排除；RStan两项生成前Router超时、有效Reward null，后文研究条目保留原规划身份。
 
 Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然结束：原始OFF有效1，训练OFF／ON均`NOT_EVALUATED`、Reward null、末次HTTP401；原8项Laya本轮尝试均已结束；历史`install-windows-3.11/42`原始ON／训练OFF两项最新有效Reward均0，已纳入12-02 02:54:58正式输出。
 
 | review文件mtime（2026年 +08） | Trial | 有效Reward1／0 | 其他缺分／依赖失败 | 运行／PENDING | 已知参考费USD | 费用未知请求 |
 |---|---:|---:|---:|---:|---:|---:|
-| Model-only 12-04 13:36:50 | 3638 | 727／591 | 818／0 | 0／0 | 84.834065 | 4013 |
+| Model-only 12-04 14:39:54 | 3652 | 733／592 | 811／0 | 0／0 | 85.217476 | 4023 |
 | 联合 12-04 11:20:26 | 1201 | 284／199 | 474／0 | 0／0 | 28.443032 | 1398 |
 | 历史 12-02 02:54:58 | 3611 | 504／539 | 470／0 | 0／0 | 77.453024 | 2397 |
 
-表内为2026年本地正式文件mtime，时区+08；公开文件无本轮`generated_at`字段。M七文件均为12-04 13:36:50；J的`per_episode.csv`为12-04 11:20:25，review及其余五份metrics为11:20:26，属同批导出；历史七文件沿用12-02 02:54:58。三批4606个位置均已结束快照内尝试：有效评分2844个（1515个1、1329个0）、其他缺分1762个，Verifier依赖失败、运行及未开始均0，共8450个Trial。按三批`cost_breakdown.csv`原字段以Decimal累计，生成与教师已知参考费显示六位为 **$190.730121**；`per_strategy.csv`只取`subset=all`，费用未知请求共 **7808** 次，供应商实收及资源美元价仍未知。相对11:28:15包，M新增16个Trial、6个有效1及2个有效0，普通缺分826→818；J及历史正式数值保持。M／J／历史比较仍272／291／108条，跨方法采用M 13:36:50比较，联合内部及历史各沿自身版本；各行评分与费用齐全子集分别保留。13:51启动的下一14项现场进度未计入本表。
+表内为2026年本地正式文件mtime，时区+08；公开文件无本轮`generated_at`字段。M七文件均为12-04 14:39:54；J的`per_episode.csv`为12-04 11:20:25，review及其余五份metrics为11:20:26，属同批导出；历史七文件沿用12-02 02:54:58。三批4606个位置均已结束快照内尝试：有效评分2851个（1521个1、1330个0）、其他缺分1755个，Verifier依赖失败、运行及未开始均0，共8464个Trial。按三批`cost_breakdown.csv`原字段以Decimal累计，生成与教师已知参考费显示六位为 **$191.113532**；`per_strategy.csv`只取`subset=all`，费用未知请求共 **7818** 次，供应商实收及资源美元价仍未知。相对13:36:50包，M新增14个Trial、6个有效1及1个有效0，普通缺分818→811；J及历史正式数值保持。M／J／历史比较仍272／291／108条，跨方法采用M 14:39:54比较，联合内部及历史各沿自身版本；各行评分与费用齐全子集分别保留。当前M12现场进度未计入本表。
 
 Model-only `rstan-to-pystan/43`的`laya_original_on_model_only_max`及`laya_trained_on_model_only_max`本轮已结束：Trial分别为`467eac75-c0f6-4b40-8194-f46576e169dd`／`5a30eb7d-b26b-4891-a04c-1b5c66c33b1c`，均`OFFICIAL_ARTIFACT_VERIFIED`、原始Reward0、有效Reward null、`AgentTimeoutError`及`ROUTER_BEFORE_GENERATION_TIMEOUT`。两项均在12-03 00:39:34进入首个Router、01:09:34按原1800秒期限取消，无`ROUTER_END`、Teacher或Provider事件；01:09:58写入Harbor终态，原CLI／前台session `4263`随后自然exit0。00:29:39的外部Blender WRITE等待早于本次Agent阶段；本轮未保存worker的socket接收、GPU锁、迁移或前向阶段记录，具体等待原因未知。两项移出本轮剩余范围，原始技术0及全部Trial保留。
 
@@ -40,7 +40,7 @@ Model-only `rstan-to-pystan/43`的`laya_original_on_model_only_max`及`laya_trai
 
 此前`git-leak-recovery`原始ON Max的Trial `a21d0c25-8273-4a15-9486-10c0ff4dae02`于2026-11-30 23:50:21 +08结束，`official_reward=0`、`reward=0`、`technical_fault=null`、`EVALUATED`，保留`AgentTimeoutError`并计有效官方0；训练OFF Max的`1427ac3b-ea98-40ac-a830-1cfb1e3a21db`保留超时缺分。其后Trial `0464a4f1-d3cd-420c-b796-6f2a02feddf4`于12-01 08:46:15 +08获有效1，`official_reward=reward=1`、`technical_fault=null`、`OFFICIAL_ARTIFACT_VERIFIED`，已随`875b93f08`入档。旧Trial `a60bf803-15ef-4857-a703-ac32e57e15e9`／`c2160390-9b78-4279-ace8-53a2ce8b688b`的GLM HTTP502期限耗尽原始0继续保留技术缺分身份。
 
-此前`8381eb479`新增有效1属于`break-filter-js-from-html/laya_original_off_model_only_max/43`的Trial `d50d1edd-fa7f-4139-902b-a0785df6603f`。M与J的`fixed_vs_router`已一致：GLM Low→Laya原始OFF／ON Model-only Max分别45／42对，通过26／27及26／20，费用齐全分别11／9对。训练OFF Max新增有效1使教师、训练及三固定对照共五行各增加一个有效同题对；三固定对照为47／50／50对，通过27／27、26／29、36／29，费用齐全子集及其结果不变，M／J对应题目子集一致。当前联合trained Kev OFF／ON对Model-only High为64／58对、通过47→44／39→44，费用齐全仍32／7对；此前follow-up两题与当次变化任务无交集，复用原比较。
+此前`8381eb479`新增有效1属于`break-filter-js-from-html/laya_original_off_model_only_max/43`的Trial `d50d1edd-fa7f-4139-902b-a0785df6603f`。M与J的`fixed_vs_router`已一致：GLM Low→Laya原始OFF／ON Model-only Max分别45／42对，通过26／27及26／20，费用齐全分别11／9对。训练OFF Max新增有效1使教师、训练及三固定对照共五行各增加一个有效同题对；三固定对照为47／50／50对，通过27／27、26／29、36／29，费用齐全子集及其结果不变，M／J对应题目子集一致。当前联合trained Kev OFF／ON对Model-only High为65／60对、通过48→45／40→45，费用齐全仍32／7对；此前follow-up两题与当次变化任务无交集，复用原比较。
 
 历史`dna-insert/glm_low/42`新Trial `c98beed9-eefd-4ab8-ae60-bedfbbf86dbf`为有效官方0，原始及有效Reward均0、`technical_fault=null`、`error_type=null`、`OFFICIAL_ARTIFACT_VERIFIED`。历史仍108条比较，DNA使8条比较各新增一个有效同题对，费用齐全子集及其通过数、参考费均未变。
 
@@ -52,13 +52,13 @@ Model-only `rstan-to-pystan/43`的`laya_original_on_model_only_max`及`laya_trai
 
 联合`dna-insert/43`四项Laya恢复均保留官方原始0、有效Reward null及`PROVIDER_RETRY_DEADLINE`，新增4个Trial、4次费用未知请求；原有效0/1及全部旧尝试继续保留。
 
-首组Joint控制器`464928`自然退出0；`crack-7z-hash/43`的Laya原始OFF／ON、训练OFF／ON依次取得有效0／0／1／1。其余8项为`password-recovery`与`break-filter-js-from-html`各四项：password原始OFF的GLM High因内容策略403停止；其余七项Luna High经403→403→401终止，Colink分别记录password原始ON的内容策略拒绝及其余六项的Codex官方客户端限制，OneAPI记录上游状态错误，Codegoai记录无效令牌，均无有效评分。具体字段见README第8节。Joint 12-04 11:20:26的291条比较中，Laya训练OFF／ON配对为9／8对、通过5→6／3→6，教师原始／训练版配对为6／10对、通过3→3／6→7；累计费用齐全子集及已列63／58对核心比较保持。
+首组Joint控制器`464928`自然退出0；`crack-7z-hash/43`的Laya原始OFF／ON、训练OFF／ON依次取得有效0／0／1／1。其余8项为`password-recovery`与`break-filter-js-from-html`各四项：password原始OFF的GLM High因内容策略403停止；其余七项Luna High经403→403→401终止，Colink分别记录password原始ON的内容策略拒绝及其余六项的Codex官方客户端限制，OneAPI记录上游状态错误，Codegoai记录无效令牌，均无有效评分。具体字段见README第8节。Joint 12-04 11:20:26的291条比较中，Laya训练OFF／ON配对为9／8对、通过5→6／3→6，教师原始／训练版配对为6／10对、通过3→3／6→7；累计费用齐全子集保持；当前跨方法采用M新包，见下段。
 
-2026-12-01 17:32:40 +08历史增量中的Joint原始ON两项继续保留：`git-leak-recovery`因`Unable to locate package curl`缺分，`vulnerable-secret`原始0因`PROVIDER_RETRY_DEADLINE`列技术缺分。随后23:36:45—46正式文件确认git-leak原始OFF／训练OFF／训练ON三项有效1，精确Trial见README第8节；三项均移出待办。当前联合内部比较采用Joint 12-04 11:20:26、跨批比较采用Model-only 12-04 13:36:50 JSON，original OFF High／trained ON High跨方法配对为8／7对、通过5→5／5→4，费用齐全子集不变。Model-only采用12-04 13:36:50的272条正式比较；本表trained Kev OFF／ON High为64／58对、通过47→44／39→44，费用齐全仍32／7对；Kev原始ON High跨方法增至29对、通过13→16，费用齐全仍6对，M／J有5条trained Kev跨方法及15条固定模型对Router记录的版本差异；四组共享Laya配对仍一致：教师原始／训练版6／10对、通过3→3／6→7，OFF／ON训练9／8对、通过5→6／3→6。SQLite使GLM Low／Luna High／Terra High对`kev_original_off_model_only_high`的三条固定模型跨批比较各新增一个同题Seed43评分对，M／J对应字段及同题集合已一致；全部尝试费用齐全子集保持。
+2026-12-01 17:32:40 +08历史增量中的Joint原始ON两项继续保留：`git-leak-recovery`因`Unable to locate package curl`缺分，`vulnerable-secret`原始0因`PROVIDER_RETRY_DEADLINE`列技术缺分。随后23:36:45—46正式文件确认git-leak原始OFF／训练OFF／训练ON三项有效1，精确Trial见README第8节；三项均移出待办。当前联合内部比较采用Joint 12-04 11:20:26、跨批比较采用Model-only 12-04 14:39:54 JSON，original OFF High／trained ON High跨方法配对为8／7对、通过5→5／5→4，费用齐全子集不变。Model-only采用12-04 14:39:54的272条正式比较；本表trained Kev OFF／ON High为65／60对、通过48→45／40→45，费用齐全仍32／7对；Kev原始ON High跨方法增至29对、通过13→16，费用齐全仍6对，M／J有6条trained Kev跨方法及18条固定模型对Router记录的版本差异；四组共享Laya配对仍一致：教师原始／训练版6／10对、通过3→3／6→7，OFF／ON训练9／8对、通过5→6／3→6。SQLite使GLM Low／Luna High／Terra High对`kev_original_off_model_only_high`的三条固定模型跨批比较各新增一个同题Seed43评分对，M／J对应字段及同题集合已一致；全部尝试费用齐全子集保持。
 
 `1b5969ba7`于2026-12-01 15:53:37 +08部署12个环境的curl安装范围及Future循环重复export删除，保留组末export与1200秒observer。`59b2fb334`已推送，Huygens回执APT补丁于18:23:23 +08部署，Ubuntu／Bullseye沿自身源更新，Bookworm对齐USTC源与既有缓存。`f98e785e7`已推送，本地`prepare`对已有批次仅在返回内存配置更新`source_revision`并保留旧存档；主控于2026-12-01 19:11 +08读取Huygens回执，确认已部署，远端`prepare`第35行已读回，19:11为回执读取时间。M4四份完整`get_channel_failed`沿已有共享重试入口处理。部署、Provider请求重试与Harbor Trial分别记录。
 
-Model-only `mteb-retrieve/43`六项recovery-3终态：训练OFF Low／High／Max及ON Low为官方原0、`ROUTER_BEFORE_GENERATION_TIMEOUT`；ON High／Max的`result.json`原0，现行audit为`NOT_EVALUATED`、规范Reward null及`VERIFIER_REPORT_ABSENT`。六项有效Reward均null，精确Trial见README第8节。M当前正式包为12-04 13:36:50，累计官方Trial 2395355.026366秒、Harbor命令2428627.372091秒、批次首尾跨度1908960.804637秒；Router缺Usage决策178次。Huygens回执旧`753920/753892/754032`及本轮Harbor均已退出，无残留任务容器，12-02 14:05现场无`17898`监听；sqlite原失败与后续有效1见下段。
+Model-only `mteb-retrieve/43`六项recovery-3终态：训练OFF Low／High／Max及ON Low为官方原0、`ROUTER_BEFORE_GENERATION_TIMEOUT`；ON High／Max的`result.json`原0，现行audit为`NOT_EVALUATED`、规范Reward null及`VERIFIER_REPORT_ABSENT`。六项有效Reward均null，精确Trial见README第8节。M当前正式包为12-04 14:39:54，累计官方Trial 2401092.571655秒、Harbor命令2434434.010861秒、批次首尾跨度1912735.295092秒；Router缺Usage决策178次。Huygens回执旧`753920/753892/754032`及本轮Harbor均已退出，无残留任务容器，12-02 14:05现场无`17898`监听；sqlite原失败与后续有效1见下段。
 
 Model-only `sqlite-with-gcov/kev_original_off_model_only_high/43`的Trial `90c6d2e1-2548-4336-b00a-2cfe028ecb0b`于12-02 14:18:37—14:20:09 +08在APT准备阶段以`RuntimeError`／exit100／`InRelease NOSPLIT`结束，未进入Agent、无有效Reward；首次单项原CLI最终exit0另列。该次改列普通缺分，后续有效1见下文。`1eba25415`已推送，15:28:18远端两源码读回与本地一致：仅APT exec传入已有两proxy，仅从该exec两no_proxy删除USTC域名，其余绕过保留；原筛选在`RuntimeError`＋`apt-get update`＋`InRelease`＋`NOSPLIT`下返回`ENVIRONMENT_NETWORK`，优先保留有效评分。15:37:57的早前接续回执所示原CLI为controller `882953`／holder `882945`；任务`WAITING_FOR_GPU`，worker线程`locks_lock_inode_wait`，当时尚无新Trial。已删失败容器生效env及原失败响应头／正文保持未知，原网络取证见README第8节。随后原CLI控制器`963272`已自然退出；12-02 23:22:07正式`per_episode.csv`确认该位置选中及最新Trial均为`79de996c-92be-4e18-96e4-00c27bdc5621`，`official_reward=reward=1`、`OFFICIAL_ARTIFACT_VERIFIED`、`quality_fault=null`、`technical_fault=null`及`error_type`空，Trial起止为`2026-12-02T15:01:14.498487Z`／`15:20:22.979779Z`，流水保留`PARTIAL`。该位置累计5个Trial，最新Trial参考费$0.00578042，累计`reference_cost_usd`仍空；全部历史失败与未知费用保留，该位置永久从恢复范围排除。
 
