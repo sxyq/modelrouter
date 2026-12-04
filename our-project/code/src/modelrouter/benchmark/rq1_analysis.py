@@ -111,7 +111,7 @@ def technical_interruption(trial, events):
     error = trial.get("error") or {}
     if error.get("exception_type") == "RuntimeError" and "OutOfMemoryError: CUDA out of memory" in error.get("exception_message", ""):
         return "ROUTER_CUDA_OUT_OF_MEMORY"
-    if error.get("exception_type") == "RuntimeError" and "Original task Router deadline reached while waiting for shared GPU" in error.get("exception_message", ""):
+    if error.get("exception_type") == "RuntimeError" and "Original task Router deadline reached while waiting for" in error.get("exception_message", ""):
         return "ROUTER_GPU_RESOURCE_TIMEOUT"
     failures = [e for e in episode_events if e.get("event") == "AGENT_PROVIDER_FAILURE"]
     if trial.get("reward") != 1 and failures:
