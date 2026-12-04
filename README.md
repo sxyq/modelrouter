@@ -6,7 +6,7 @@ ModelRouter 是面向长程 Agent 任务的模型、推理档位与成本研究�
 
 ## 统一文献入口
 
-文献唯一根目录位于 Project-Code-Generation v2；线上管理规则固定到 [v2 commit c28c70ef99deaf5e482fd5a0526dc5c621e37cf8](https://github.com/sxyq/Project-Code-Generation/tree/c28c70ef99deaf5e482fd5a0526dc5c621e37cf8/论文与汇报/参考文献)，正式记录使用 `library_id` 与 `version_id`。本仓库通过 `python3 scripts/literature.py L0035 v01` 解析共享 PDF；本机可设置 `LITERATURE_ROOT`，未设置时从共同父目录发现 v2 根。历史 PDF、Manifest 与笔记仍在迁移，不作为第二套现行库；独有方法论述和实现血统保留至证据迁入完成。
+文献唯一根目录位于 Project-Code-Generation v2；线上管理规则固定到 [v2 commit ce33e3dda030aee3f1be7f7fc3a15e63609b58ab](https://github.com/sxyq/Project-Code-Generation/tree/ce33e3dda030aee3f1be7f7fc3a15e63609b58ab/论文与汇报/参考文献)，正式记录使用 `library_id` 与 `version_id`。本仓库通过 `python3 scripts/literature.py L0036 v01` 解析共享 PDF；本机可设置 `LITERATURE_ROOT`，未设置时从共同父目录发现 v2 根。历史 PDF、Manifest 与笔记仍在迁移，不作为第二套现行库；独有方法论述和实现血统保留至证据迁入完成。
 
 **当前最终口径**：下方摘要采用 Model-only 2026-11-30 03:57:57 +08、联合 2026-11-30 08:41:57 +08 与历史 2026-11-30 13:15:36 +08 正式导出；三批计划位置均已结束。
 
