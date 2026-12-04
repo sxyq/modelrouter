@@ -109,6 +109,8 @@ def technical_interruption(trial, events):
     """Separate unfinished Router decisions and unresolved generator transport timeouts."""
     episode_events = [e for e in events if e.get("episode_id") == trial.get("trial_id")]
     error = trial.get("error") or {}
+    if error.get("exception_type") == "RuntimeError" and error.get("exception_message") == "KeyError: 'gpu_lock_path'":
+        return "ROUTER_RUNTIME_VERSION_MISMATCH"
     if error.get("exception_type") == "RuntimeError" and "OutOfMemoryError: CUDA out of memory" in error.get("exception_message", ""):
         return "ROUTER_CUDA_OUT_OF_MEMORY"
     if error.get("exception_type") == "RuntimeError" and "Original task Router deadline reached while waiting for" in error.get("exception_message", ""):
