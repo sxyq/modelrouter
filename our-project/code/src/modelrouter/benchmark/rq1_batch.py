@@ -178,7 +178,9 @@ def recovery_reason(path, restored_providers=()):
         return kind
     if kind == "RuntimeError" and (any(s in message for s in ("failed to fetch anonymous token", "connection refused", "Connection refused", "502 Bad Gateway"))
             or "failed to resolve reference" in message and any(s in message for s in ("EOF", "connection reset by peer"))
-            or all(s in message for s in ("apt-get update", "InRelease", "NOSPLIT"))):
+            or all(s in message for s in ("apt-get update", "InRelease", "NOSPLIT"))
+            or path.parent.parent.name == "qemu-startup" and all(s in message for s in
+                ("Failed to fetch http://deb.debian.org/debian-security/", "404  Not Found"))):
         return "ENVIRONMENT_NETWORK"
     return None
 

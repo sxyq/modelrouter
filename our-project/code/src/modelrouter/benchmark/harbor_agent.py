@@ -122,6 +122,11 @@ class A6000DockerEnvironment(DockerEnvironment):
             else:
                 apt_command = ("cp -a /opt/modelrouter-verifier/apt/lists/. /var/lib/apt/lists/ "
                                "&& apt-get install -y " + apt_packages[self.environment_name])
+            if self.environment_name == "qemu-startup":
+                apt_command = ("find /etc/apt -maxdepth 2 -type f "
+                               "\\( -name '*.list' -o -name '*.sources' \\) -exec sed -i "
+                               "'/bullseye-security/s#http://deb.debian.org/debian-security#"
+                               "https://archive.debian.org/debian-security#g' {} + && " + apt_command)
             apt_env = []
             for name in ("http_proxy", "https_proxy", "no_proxy", "NO_PROXY"):
                 value = self._persistent_env[name]
