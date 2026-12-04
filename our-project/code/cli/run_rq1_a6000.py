@@ -24,6 +24,7 @@ os.write(fd, json.dumps(payload.pop('credentials')).encode())
 os.fchmod(fd, 0o600)
 env = dict(os.environ, EXTERNAL_TEXT_MODEL_CONFIG=f'/proc/{os.getpid()}/fd/{fd}',
            PYTHONPATH=str(root / 'our-project/code/src'),
+           MODELROUTER_DOCKER_GC=payload['docker_gc'],
            DOCKER_HOST='unix:///home/syy/路由/.runtime/docker-vm/docker.sock',
            LITELLM_LOCAL_MODEL_COST_MAP='true', HF_HUB_OFFLINE='1',
            OMP_NUM_THREADS='40', HTTP_PROXY='http://127.0.0.1:17898',
@@ -190,6 +191,7 @@ def main():
                             'restored_providers': args.restored_provider, 'excluded_tasks': args.exclude_task,
                             'tasks': args.task, 'strategies': args.strategy,
                             'units': args.unit,
+                            'docker_gc': os.environ.get('MODELROUTER_DOCKER_GC', 'auto'),
                             'router_workers': args.router_workers,
                             'revision': revision, 'credentials': credentials}), text=True,
                             stderr=subprocess.PIPE if plan else None)
