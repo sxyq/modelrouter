@@ -47,6 +47,8 @@ class CheckpointRouterClient:
             "questions": route_questions([LegalAction.model_validate(a) for a in actions.values()]),
             "deadline": time.monotonic() + timeout if timeout is not None else None,
         }
+        if payload["device"] == "cuda":
+            payload["gpu_lock_path"] = self.checkpoint["gpu_lock_path"]
         started = time.perf_counter()
         if self.checkpoint.get("socket_path"):
             with socket.socket(socket.AF_UNIX) as connection:
