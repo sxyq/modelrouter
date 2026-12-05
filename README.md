@@ -16,7 +16,6 @@ ModelRouter 是面向长程 Agent 任务的模型、推理档位与成本研究�
 新增 L0123/v01（Using LLMs to Evaluate Architecture Documents: Results from a Digital Marketplace Environment，72/A），证据与统一索引见 [Project-Code-Generation v2 内容提交 af5dfd1](https://github.com/sxyq/Project-Code-Generation/tree/af5dfd122801a72a90bf0c804879a8e039c61eb0/论文与汇报/参考文献)。
 新增 L0124/v01（The ARDoCo Tool Landscape: REST API, TraceView, and TraceViz for Architecture Traceability，55/B），证据与统一索引见 [Project-Code-Generation v2 内容提交 3eb3730](https://github.com/sxyq/Project-Code-Generation/tree/3eb3730d32dbeadbbc8541a41d8a94af9c1338e9/论文与汇报/参考文献)。
 
-新增 L0117/v01（Paper2Code，80/A），证据与统一索引见 [Project-Code-Generation v2 内容提交 ec896622](https://github.com/sxyq/Project-Code-Generation/tree/ec896622289664d96b08ae02ef1171c70e7bb7b6/论文与汇报/参考文献)。
 
 **当前进度与正式结果**见[Benchmark 汇总](our-project/results/benchmark/README.md)及[原队列接续](our-project/results/iterations/20261107-v9-full-method/next_execution.md)。[RQ2](our-project/results/benchmarks/rq2_review.md)、[RQ3](our-project/results/benchmark/rq3/review.md)、[RQ4](our-project/results/benchmarks/rq4_review.md)、[RQ5](our-project/results/benchmarks/rq5_review.md)复用四批真实记录。下方数字保留2026-11-30历史快照。
 
