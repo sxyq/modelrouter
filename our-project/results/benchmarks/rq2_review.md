@@ -11,7 +11,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | run_id | positions | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
 | --- | --- | --- | --- | --- | --- |
 | 20261112-v9-model-only | 2136 | 737 | 594 | 805 | 2026-12-05T08:32:45.724553+08:00 |
-| 20261112-v9-joint-paired | 957 | 295 | 206 | 456 | 2026-12-05T04:45:34+08:00 |
+| 20261112-v9-joint-paired | 957 | 296 | 207 | 454 | 2026-12-05T12:48:05.154197+08:00 |
 | 20261108-v9-rq1-glm | 1513 | 504 | 539 | 470 | 2026-12-02T02:54:58+08:00 |
 | 20261111-v9-joint-followup | 54 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
 
@@ -20,7 +20,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | run_id | generator_known_reference_usd_known_sum | teacher_known_reference_usd_known_sum | unknown_provider_cost_requests_known_sum | reference_complete_positions | router_wall_s_known_sum | router_wall_s_reported_positions | complete_cost_usd |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 20261112-v9-model-only | 86.10826588 | 0.66272575 | 4096 | 490 | 435556.39633952 | 2136 |  |
-| 20261112-v9-joint-paired | 29.83303513 | 0.10374532 | 1431 | 266 | 76034.76761437 | 957 |  |
+| 20261112-v9-joint-paired | 29.900509 | 0.10590622 | 1435 | 266 | 76118.74695882 | 957 |  |
 | 20261108-v9-rq1-glm | 77.27677731 | 0.17624696 | 2397 | 552 | 107724.73651602 | 1513 |  |
 | 20261111-v9-joint-followup | 0.83143993 | 0.00845 | 13 | 42 | 1813.40404779 | 54 |  |
 
@@ -43,16 +43,16 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261112-v9-model-only | gpt-6.1-terra | medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-model-only | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-model-only | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261112-v9-joint-paired | glm-5.3-flash | high | 718 | 0 | 0 | 718 | 0 | 0 | 0 |
+| 20261112-v9-joint-paired | glm-5.3-flash | high | 754 | 0 | 0 | 754 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | glm-5.3-flash | low | 3203 | 0 | 0 | 3203 | 42 | 36 | 9 |
 | 20261112-v9-joint-paired | glm-5.3-flash | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261112-v9-joint-paired | gpt-6-luna | high | 1942 | 1750 | 0 | 192 | 38 | 48 | 1 |
+| 20261112-v9-joint-paired | gpt-6-luna | high | 1956 | 1764 | 0 | 192 | 38 | 48 | 1 |
 | 20261112-v9-joint-paired | gpt-6-luna | low | 915 | 678 | 0 | 237 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | gpt-6-luna | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | gpt-6-luna | medium | 108 | 70 | 0 | 38 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | gpt-6-luna | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | gpt-6-luna | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261112-v9-joint-paired | gpt-6.1-terra | high | 2340 | 2275 | 0 | 65 | 63 | 23 | 1 |
+| 20261112-v9-joint-paired | gpt-6.1-terra | high | 2342 | 2277 | 0 | 65 | 63 | 23 | 1 |
 | 20261112-v9-joint-paired | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261112-v9-joint-paired | gpt-6.1-terra | medium | 1927 | 1898 | 0 | 29 | 0 | 0 | 0 |
