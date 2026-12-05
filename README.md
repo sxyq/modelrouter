@@ -10,7 +10,7 @@ ModelRouter 是面向长程 Agent 任务的模型、推理档位与成本研究�
 新增 L0117/v01（Paper2Code，80/A），证据与统一索引见 [Project-Code-Generation v2 内容提交 ec896622](https://github.com/sxyq/Project-Code-Generation/tree/ec896622289664d96b08ae02ef1171c70e7bb7b6/论文与汇报/参考文献)。
 新增 L0118/v01（RepoClassBench，69/B），证据与统一索引见 [Project-Code-Generation v2 内容提交 55d7fee](https://github.com/sxyq/Project-Code-Generation/tree/55d7feea499c83b4dd57a2391928b267cdce23ba/论文与汇报/参考文献)。
 新增 L0119/v01（软件工程综述，58/B），证据与统一索引见 [Project-Code-Generation v2 内容提交 1c9614e](https://github.com/sxyq/Project-Code-Generation/tree/1c9614e6f29fc111b843bcc3a8c36cb575c4207a/论文与汇报/参考文献)。
-新增 L0120/v01（CIAO，73/A），证据与统一索引见 [Project-Code-Generation v2 内容提交 bc64664](https://github.com/sxyq/Project-Code-Generation/tree/bc64664a2c808e4c1a846f67b4ce3935b1e4b20c/论文与汇报/参考文献)。
+新增 L0120/v01（CIAO，73/A），证据与统一索引见 [Project-Code-Generation v2 内容提交 72ad338](https://github.com/sxyq/Project-Code-Generation/tree/72ad338ad03674d7b50d49e4db9b9c1d10b20e7b/论文与汇报/参考文献)。
 
 **当前进度与正式结果**见[Benchmark 汇总](our-project/results/benchmark/README.md)及[原队列接续](our-project/results/iterations/20261107-v9-full-method/next_execution.md)。[RQ2](our-project/results/benchmarks/rq2_review.md)、[RQ3](our-project/results/benchmark/rq3/review.md)、[RQ4](our-project/results/benchmarks/rq4_review.md)、[RQ5](our-project/results/benchmarks/rq5_review.md)复用四批真实记录。下方数字保留2026-11-30历史快照。
 
