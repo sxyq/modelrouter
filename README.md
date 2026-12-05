@@ -101,3 +101,7 @@ ModelRouter与Code Generation统一读取本机 `~/.agent-global/外部文本模
 - **[全部汇报目录](汇报/README.md)**：汇报一、汇报二、汇报三的主题与入口。
 
 **提醒**：实验方案内的结果数值单元格有意留空，不以预测值或空白的“0”代替未运行的实验。
+
+## 跨仓库开题答辩与对话交接
+
+统一入口：[开题报告12月／对话交接](https://github.com/sxyq/Project-Code-Generation/tree/v2/%E8%AE%BA%E6%96%87%E4%B8%8E%E6%B1%87%E6%8A%A5/%E5%BC%80%E9%A2%98%E6%8A%A5%E5%91%8A/%E5%BC%80%E9%A2%98%E6%8A%A5%E5%91%8A%2012%20%E6%9C%88/%E5%AF%B9%E8%AF%9D%E4%BA%A4%E6%8E%A5)。答辩涉及代码生成与模型路由；本仓库继续以 PROJECT_STATUS、EXPERIMENT_QA、RESEARCH_OVERVIEW 和正式结果为权威，不复制跨仓库台账。接续及重要成果更新时按该目录维护规范同步相关答辩任务，不改变本仓库原有实验管理规则。
