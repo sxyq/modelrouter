@@ -14,7 +14,7 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | --- | --- | --- | --- | --- | --- |
 | 20261112-v9-model-only | 2136 | 737 | 594 | 805 | 2026-12-05T08:32:45.724553+08:00 |
 | 20261112-v9-joint-paired | 957 | 296 | 207 | 454 | 2026-12-05T12:48:05.154197+08:00 |
-| 20261108-v9-rq1-glm | 1513 | 504 | 539 | 470 | 2026-12-02T02:54:58+08:00 |
+| 20261108-v9-rq1-glm | 1513 | 510 | 545 | 458 | 2026-12-05T18:29:42+08:00 |
 | 20261111-v9-joint-followup | 54 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
 
 ## Terra High与训练Kev OFF：独立任务类别
@@ -46,7 +46,7 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | 20261108-v9-rq1-glm | terra_high | kev_trained_off | category | model-training | independent | 2 | 2 | 2 | 2 | 2 | 2 | 0.19164 | 0.1522974 |
 | 20261108-v9-rq1-glm | terra_high | kev_trained_off | category | personal-assistant | independent | 1 | 1 | 1 | 0 | 0 | 0 |  |  |
 | 20261108-v9-rq1-glm | terra_high | kev_trained_off | category | scientific-computing | independent | 4 | 1 | 2 | 2 | 0 | 2 | 0.0409002 | 0.2783076 |
-| 20261108-v9-rq1-glm | terra_high | kev_trained_off | category | security | independent | 4 | 3 | 3 | 2 | 2 | 2 | 0.0545444 | 0.1328106 |
+| 20261108-v9-rq1-glm | terra_high | kev_trained_off | category | security | independent | 5 | 4 | 4 | 2 | 2 | 2 | 0.0545444 | 0.1328106 |
 | 20261108-v9-rq1-glm | terra_high | kev_trained_off | category | software-engineering | independent | 9 | 7 | 8 | 2 | 2 | 2 | 0.0385912 | 0.1647586 |
 | 20261108-v9-rq1-glm | terra_high | kev_trained_off | category | system-administration | independent | 2 | 1 | 1 | 1 | 0 | 0 | 0.288662 | 0.5383532 |
 | 20261111-v9-joint-followup | terra_high | kev_trained_off | category | data-processing | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.074663 | 0.0139704 |
