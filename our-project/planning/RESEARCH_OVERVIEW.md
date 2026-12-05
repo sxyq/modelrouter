@@ -1,6 +1,24 @@
 # ModelRouter · 研究总纲、相关工作与方法设计
 
-**2026-11-12接续已结束**：[新监督与训练](../results/iterations/20261111-v9-rq4-joint/)覆盖两个合法Train验证阶段截止、各七个有效候选；两架构各18更新已保存。新GLM Max/Dynaconf与Terra High/Hikari通过原评价器，两个偏好分别Luna Xhigh、Terra High。随后[2题×27策略完整结果](../results/benchmark/rq1/terminal-bench-2.0/20261111-v9-joint-followup/review.md)全部54位置结束：42通过/2失败/10缺评分、74原Trial，模型+教师已知$0.73402850。两任务历史已观察且独立于新训练/选择；覆盖原始/训练、教师、三模型参照、开始/阶段/逐生成和T/M/H。
+## 当前研究与结果入口 · 2026-12-05
+
+正式执行沿Harbor → ModelRouterMiniSweAgent → DefaultAgent及原Evaluator，研究对象为单Agent的Model×Native Effort路由。固定候选池为Luna、GLM-5.3-Flash、Terra；Laya/Kev采用各批原权重，T/M/H、教师、4096输出上限及任务期限保持原实验身份。
+
+| 研究问题 | 现有正式来源与已覆盖内容 | 尚缺的结果或定义 |
+|---|---|---|
+| RQ1 完整任务质量与费用 | [三批汇总](../results/benchmark/README.md)及[两题follow-up](../results/benchmark/rq1/terminal-bench-2.0/20261111-v9-joint-followup/review.md)，含同题同Seed的质量、费用及全部恢复尝试 | Model-only与历史接续的组末结果；供应商实收及Router、工具、计算资源美元费用 |
+| RQ2 固定K=3的候选动作 | [动作、原生档位与请求返回身份](../results/benchmarks/rq2_review.md)，15个登记组合中14个有真实生成请求 | Luna none的实际请求；GLM返回Effort、Low/High独立能力测量及物理后端身份 |
+| RQ3 单Agent路由粒度 | [任务起点、阶段、逐生成比较](../results/benchmark/rq3/review.md)，六组各2个有效同题配对 | 真实子任务边界及决策前来源，按真实边界的完整任务配对 |
+| RQ4 系统组件 | [输入剔除、训练版本、教师及联合动作比较](../results/benchmarks/rq4_review.md)；T/M/H剔除六组共11个有效配对 | Effort-only固定模型身份、分层Model→Effort及T/M/H单组结果；S1/S2/S3独立训练数据与预算；确定性摘要对独立教师结果 |
+| RQ5 适用工作负载 | [官方任务类别与难度的描述性分层](../results/benchmarks/rq5_review.md)，属性对应89题官方提交原件 | 预先定义的规模指标、阈值、独立重复范围及稳定适用边界 |
+
+当前恢复位置及控制器进度见[原队列接续](../results/iterations/20261107-v9-full-method/next_execution.md)；聚合与配对使用各报告列明的来源时点，费用齐全对另列分母。已有有效官方0／1保留，技术缺分为空值，全部尝试费用继续累计。批次及原生Router不使用GPU文件锁，两批各1个worker并行，总Router并发2；CUDA按实际可用显存与原任务deadline处理。
+
+本轮沿原矩阵接续，复用已训练权重。下方带日期的实验数字与运行条件保留为历史，当前统计以上述正式结果及其来源为准。
+
+## 历史研究与文献依据
+
+**2026-11-12当轮接续已结束**：[新监督与训练](../results/iterations/20261111-v9-rq4-joint/)覆盖两个合法Train验证阶段截止、各七个有效候选；两架构各18更新已保存。新GLM Max/Dynaconf与Terra High/Hikari通过原评价器，两个偏好分别Luna Xhigh、Terra High。随后[2题×27策略完整结果](../results/benchmark/rq1/terminal-bench-2.0/20261111-v9-joint-followup/review.md)当轮全部54位置结束：42通过/2失败/10缺评分、74原Trial，模型+教师已知$0.73402850。两任务历史已观察且独立于新训练/选择；覆盖原始/训练、教师、三模型参照、开始/阶段/逐生成和T/M/H。
 
 本批新训练Laya ON与Kev OFF/ON均2/2，相对固定Terra High参考费降低15.13%–34.25%，相对固定Luna High增加225.67%–320.35%。Laya ON训练后更省参考费但更慢；Kev ON从1/2升至2/2却更贵，新Kev主组全选Terra Medium。六个有效教师对未增加通过数；原始Laya教师参考费下降7.42%。RQ1整体净收益继续缺完整实收与资源USD；RQ4后续重点为两个验证截止之外的阶段监督及可重复贡献。RQ2精确返回/AA缺项、RQ3真实子任务边界与RQ5跨机制工作负载分别继续，单Agent范围保持。
 
