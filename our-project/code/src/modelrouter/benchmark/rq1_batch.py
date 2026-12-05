@@ -263,6 +263,7 @@ def main(argv=None):
     parser.add_argument("--strategy", action="append", help="Select existing strategy IDs without changing the matrix")
     parser.add_argument("--unit", action="append", help="Select an exact existing task/strategy/seed unit ID")
     parser.add_argument("--router-workers", type=int, help="Router concurrency for this invocation")
+    parser.add_argument("--fixed-workers", type=int, help="Fixed strategy concurrency for this invocation")
     parser.add_argument("--after-pids", type=int, nargs="+", help="Wait for existing batches before executing this batch")
     parser.add_argument("--then-config", type=Path, action="append", help="Continue with another saved batch after this one")
     args = parser.parse_args(argv)
@@ -280,6 +281,8 @@ def main(argv=None):
     root, config = prepare(args.config, args.source_revision)
     if args.router_workers is not None:
         config["concurrency"]["router"] = args.router_workers
+    if args.fixed_workers is not None:
+        config["concurrency"]["fixed"] = args.fixed_workers
     config["router_socket"] = str(iterations.ROOT / ".runtime" / (config["run_id"] + "-router.sock"))
     units = json.loads((root / "manifest.json").read_text())["units"]
     units = [u for u in units if (not args.task or u["task_id"] in args.task)

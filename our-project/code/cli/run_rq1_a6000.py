@@ -50,6 +50,8 @@ for index, config_path in enumerate(payload['configs']):
         command += ['--unit', unit]
     if payload['router_workers'] is not None:
         command += ['--router-workers', str(payload['router_workers'])]
+    if payload['fixed_workers'] is not None:
+        command += ['--fixed-workers', str(payload['fixed_workers'])]
     export = Path(tempfile.mkdtemp(prefix='rq1-watch-export.', dir=root / '.runtime'))
     def observe(pid):
         return subprocess.Popen(command + ['--watch-pids', str(pid), '--watch-interval',
@@ -99,6 +101,7 @@ def main():
     parser.add_argument('--strategy', action='append', default=[], help='Include a strategy in the batch command')
     parser.add_argument('--unit', action='append', default=[], help='Include an exact existing task/strategy/seed unit ID')
     parser.add_argument('--router-workers', type=int, help='Router concurrency for this invocation')
+    parser.add_argument('--fixed-workers', type=int, help='Fixed strategy concurrency for this invocation')
     parser.add_argument('--reuse-proxy', action='store_true', help='Use the existing remote 17898 forwarding')
     parser.add_argument('--proxy-for-pid', type=int, nargs='+', help='Reconnect the proxy; exit when all these existing batches end')
     parser.add_argument('--proxy-after-pid', type=int, help='Let the current local proxy finish before reconnecting')
@@ -157,7 +160,8 @@ def main():
         selected = [[s for s in c['strategies'] if (not args.strategy or s['id'] in args.strategy)
                      and (not args.unit or s['id'] in unit_strategies)]
                     for c in configs]
-        workers = max(args.router_workers if s['stage'] == 'router' and args.router_workers is not None
+        overrides = {'router': args.router_workers, 'fixed': args.fixed_workers}
+        workers = max(overrides[s['stage']] if overrides[s['stage']] is not None
                       else c['concurrency'][s['stage']] for c, group in zip(configs, selected) for s in group)
         amount = len(args.unit) if args.unit else sum(len(args.task) * len(group) * len(c['seeds'])
                      for c, group in zip(configs, selected)) if args.task else len(configs)
@@ -193,6 +197,7 @@ def main():
                             'units': args.unit,
                             'docker_gc': os.environ.get('MODELROUTER_DOCKER_GC', 'auto'),
                             'router_workers': args.router_workers,
+                            'fixed_workers': args.fixed_workers,
                             'revision': revision, 'credentials': credentials}), text=True,
                             stderr=subprocess.PIPE if plan else None)
     code = result.returncode
