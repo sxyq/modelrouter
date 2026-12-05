@@ -132,9 +132,9 @@ def recovery_reason(path, restored_providers=()):
             response = json.loads((path / "provider_responses" / (request["decision_id"] + ".json")).read_text())["response"]
             if message == "INCOMPLETE_RESPONSE" and request["protocol"] == "responses":
                 with (path / "provider_responses" / (request["decision_id"] + ".sse")).open("rb") as raw:
-                    parsed, _ = Responses.read(raw, True, 0, None, b"", OpenAICompatibleProvider._record_response_bytes)
-                if parsed.get("error") is not None:
-                    response = parsed
+                    response, _ = Responses.read(raw, True, 0, None, b"", OpenAICompatibleProvider._record_response_bytes)
+                if "_stream_end" in response:
+                    request = dict(request, response_stream=True, stream_end=response["_stream_end"])
             message = response_error(response, request["protocol"])
         if kind == "ProviderResponseError" and (request.get("finish_reason") == "length" or
                 (request.get("incomplete_details") or {}).get("reason") == "max_output_tokens"):
