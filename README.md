@@ -104,4 +104,4 @@ ModelRouter与Code Generation统一读取本机 `~/.agent-global/外部文本模
 
 ## 跨仓库开题答辩与对话交接
 
-统一入口：[开题报告12月／对话交接](https://github.com/sxyq/Project-Code-Generation/tree/v2/%E8%AE%BA%E6%96%87%E4%B8%8E%E6%B1%87%E6%8A%A5/%E5%BC%80%E9%A2%98%E6%8A%A5%E5%91%8A/%E5%BC%80%E9%A2%98%E6%8A%A5%E5%91%8A%2012%20%E6%9C%88/%E5%AF%B9%E8%AF%9D%E4%BA%A4%E6%8E%A5)。答辩涉及代码生成与模型路由；本仓库继续以 PROJECT_STATUS、EXPERIMENT_QA、RESEARCH_OVERVIEW 和正式结果为权威，不复制跨仓库台账。接续及重要成果更新时按该目录维护规范同步相关答辩任务，不改变本仓库原有实验管理规则。
+统一入口：[独立对话交接分支](https://github.com/sxyq/Project-Code-Generation/tree/docs/dialogue-handoff)。答辩涉及代码生成与模型路由；本仓库继续以 PROJECT_STATUS、EXPERIMENT_QA、RESEARCH_OVERVIEW 和正式结果为权威，不复制跨仓库台账。每项独立任务结束前按[交接维护规范](https://github.com/sxyq/Project-Code-Generation/blob/docs/dialogue-handoff/对话交接/06_交接维护规范.md)检查并必要更新、精简和验证交接，交接仅提交至 Project-Code-Generation/docs/dialogue-handoff，不改变本仓库原有实验管理规则。
