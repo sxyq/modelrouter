@@ -10,21 +10,21 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 | run_id | positions | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
 | --- | --- | --- | --- | --- | --- |
-| 20261112-v9-model-only | 2136 | 737 | 593 | 806 | 2026-12-05T06:21:32+08:00 |
+| 20261112-v9-model-only | 2136 | 737 | 594 | 805 | 2026-12-05T08:32:45.724553+08:00 |
 | 20261112-v9-joint-paired | 957 | 295 | 206 | 456 | 2026-12-05T04:45:34+08:00 |
 | 20261108-v9-rq1-glm | 1513 | 504 | 539 | 470 | 2026-12-02T02:54:58+08:00 |
-| 20261111-v9-joint-followup | 54 | 42 | 4 | 8 | 2026-12-05T05:33:02+08:00 |
+| 20261111-v9-joint-followup | 54 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
 
 ## 同题同 seed 粒度比较
 
 | source_batch | source_comparison_record | left | right | scored_pairs | declared_common_task_seeds | left_reward_1 | right_reward_1 | reference_known_pairs | left_reference_known_pairs_usd | right_reference_known_pairs_usd | left_router_wall_s_sum | right_router_wall_s_sum |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20261111-v9-joint-followup | 9 | laya_trained_on | laya_trained_task_start | 1 | 2 | 1 | 1 | 1 | 0.00779292 | 0.01836841 | 84.19666446 | 2.31360805 |
+| 20261111-v9-joint-followup | 9 | laya_trained_on | laya_trained_task_start | 2 | 2 | 2 | 2 | 1 | 0.00779292 | 0.01836841 | 93.31192777 | 16.32503164 |
 | 20261111-v9-joint-followup | 10 | laya_trained_on | laya_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.00779292 | 0.01365537 | 93.31192777 | 14.57268243 |
 | 20261111-v9-joint-followup | 14 | kev_trained_on | kev_trained_task_start | 2 | 2 | 2 | 2 | 2 | 0.0318371 | 0.031103 | 139.74823989 | 30.89312422 |
-| 20261111-v9-joint-followup | 15 | kev_trained_on | kev_trained_phase | 1 | 2 | 1 | 1 | 1 | 0.0100474 | 0.0098763 | 50.15067529 | 39.89774558 |
-| 20261111-v9-joint-followup |  | laya_trained_task_start | laya_trained_phase | 1 | 2 | 1 | 1 | 1 | 0.01836841 | 0.01365537 | 2.31360805 | 6.25125121 |
-| 20261111-v9-joint-followup |  | kev_trained_task_start | kev_trained_phase | 1 | 2 | 1 | 1 | 1 | 0.0106916 | 0.0098763 | 15.89865755 | 39.89774558 |
+| 20261111-v9-joint-followup | 15 | kev_trained_on | kev_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.0100474 | 0.0098763 | 139.74823989 | 296.64335003 |
+| 20261111-v9-joint-followup |  | laya_trained_task_start | laya_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.01836841 | 0.01365537 | 16.32503164 | 14.57268243 |
+| 20261111-v9-joint-followup |  | kev_trained_task_start | kev_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.0106916 | 0.0098763 | 30.89312422 | 296.64335003 |
 
 ## 尚无结果
 
