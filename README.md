@@ -6,7 +6,7 @@ ModelRouter 是面向长程 Agent 任务的模型、推理档位与成本研究�
 
 ## 统一文献入口
 
-文献唯一根目录位于 Project-Code-Generation v2；线上管理规则固定到 [v2 commit 1572949ce81](https://github.com/sxyq/Project-Code-Generation/tree/1572949ce81082d96f5ed6a538eb4b0185b6cbe0/论文与汇报/参考文献)，正式记录使用 `library_id` 与 `version_id`。本仓库通过 `python3 scripts/literature.py L0038 v01` 解析共享 PDF；本机可设置 `LITERATURE_ROOT`，未设置时从共同父目录发现 v2 根。历史 PDF、Manifest 与笔记仍在迁移，不作为第二套现行库；独有方法论述和实现血统保留至证据迁入完成。
+文献唯一根目录位于 Project-Code-Generation v2；线上管理规则固定到 [v2 commit adcef5f1cf](https://github.com/sxyq/Project-Code-Generation/tree/adcef5f1cf36527bcb3da53f706d156c75f55db8/论文与汇报/参考文献)，正式记录使用 `library_id` 与 `version_id`。本仓库通过 `python3 scripts/literature.py L0038 v01` 解析共享 PDF；本机可设置 `LITERATURE_ROOT`，未设置时从共同父目录发现 v2 根。历史 PDF、Manifest 与笔记仍在迁移，不作为第二套现行库；独有方法论述和实现血统保留至证据迁入完成。
 
 **当前进度与正式结果**见[Benchmark 汇总](our-project/results/benchmark/README.md)及[原队列接续](our-project/results/iterations/20261107-v9-full-method/next_execution.md)。[RQ2](our-project/results/benchmarks/rq2_review.md)、[RQ3](our-project/results/benchmark/rq3/review.md)、[RQ4](our-project/results/benchmarks/rq4_review.md)、[RQ5](our-project/results/benchmarks/rq5_review.md)复用四批真实记录。下方数字保留2026-11-30历史快照。
 
