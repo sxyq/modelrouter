@@ -2,11 +2,11 @@
 
 ## 本轮执行范围
 
-**2026-12-05当前接续（+08）。** M20与J26均已有组末正式输出；Model-only为3686个Trial、737／594有效评分，联合为1232个Trial、295／206。原入口新组选中M51／J5，执行状态沿原代理本轮回执，不凭旧PID推定。原两题follow-up完整原件重导为82个Trial、46／5有效评分和3项额度终止缺分，本轮新增4个有效1和1个有效0；历史56项候选沿归档原件及调用栈分类，已定位部分`.request.json`采集文件重名，继续由Huygens处理。全Trial已有有效0／1的位置直接保留。
+**2026-12-05当前接续（+08）。** M51仍由原控制器`2344053`运行，J5本轮已结束；Model-only正式快照为3686个Trial、737／594有效评分，联合更新为1237个Trial、296／207。原两题follow-up保持82个Trial、46／5有效评分和3项额度终止缺分。历史56项分类由Poincare只读取归档原件，H负责执行和部署；部分`.request.json`采集文件重名的原发现保留。全Trial已有有效0／1的位置直接保留。
 
 12-04 22:41历史缓存的1753个缺分位置：`technical_fault`无标记1432、Provider重试到期139、Verifier报告缺失107、首生成前超时31、Router决策超时16、请求失败16、输出额度超限12。末Trial最后非空HTTP为200共571、401共201、403共33、其他88、未记录860。此为当时筛选来源，后续缺分数沿新包；认证失败保留原身份，已有有效0／1直接跳过。
 
-**2026-12-05研究汇总。** 原四批已于08:33:05—08:33:09由`our-project/code/src/modelrouter/benchmark/research_results.py --task-metadata our-project/results/benchmarks/rq5_task_metadata.json`更新，结果见[RQ2](../../benchmarks/rq2_review.md)、[RQ3](../../benchmark/rq3/review.md)、[RQ4](../../benchmarks/rq4_review.md)、[RQ5](../../benchmarks/rq5_review.md)。RQ2登记15动作、14动作有请求；RQ3六组粒度比较均有2个有效同题配对、双方各2个通过；RQ4六组T/M/H剔除有11个有效配对、双方均11个通过。RQ5的89个任务ID、类别、难度、标签及指令长度均与Registry目标提交的本地Git原件一致；Joint独立软件工程层Terra High→训练Kev OFF仍24对、21→20个1。真实子任务来源、未定义独立监督继续列缺项，不重训、不造边界。跨批比较保留`source_batch`：当前取M 08:32:45，J内部取04:45:34。
+**2026-12-05研究汇总。** 原四批的08:33:05—08:33:09输出沿`our-project/code/src/modelrouter/benchmark/research_results.py --task-metadata our-project/results/benchmarks/rq5_task_metadata.json`生成，结果见[RQ2](../../benchmarks/rq2_review.md)、[RQ3](../../benchmark/rq3/review.md)、[RQ4](../../benchmarks/rq4_review.md)、[RQ5](../../benchmarks/rq5_review.md)。RQ2登记15动作、14动作有请求；RQ3六组粒度比较均有2个有效同题配对、双方各2个通过；RQ4六组T/M/H剔除有11个有效配对、双方均11个通过。RQ5的89个任务ID、类别、难度、标签及指令长度均与Registry目标提交的本地Git原件一致；Joint独立软件工程层Terra High→训练Kev OFF仍24对、21→20个1。真实子任务来源、未定义独立监督继续列缺项，不重训、不造边界。四RQ保留原导出的`source_batch`及J 04:45:34来源；下列当前摘要的跨方法取M 08:32:45，J内部另取12:48:05。
 
 **2026-12-04组末历史回执（+08）。** 原61个唯一位置的该轮恢复尝试均已结束：M42为有效1／0各14／3、HTTP401缺分25；J19为有效1／0各1／2、HTTP401缺分15及403缺分1。合计有效15／5、401缺分40、403缺分1。qemu High保留原Verifier 1及有效Reward null，Max取得有效1；原始错误、全部Trial与消费继续保存。M12、J5及qemu2当时已结束，后续同位置沿新CSV更新，不把该表当当前剩余清单。
 
@@ -24,17 +24,17 @@ J19原件已齐全：从265,341,464字节原`.private.tar.zst`找回19份`resume
 
 历史中断回执保留：Huygens曾因`Fatal error: application network permission was revoked`退出，线程接口同时返回`Codex app tool request failed`，当时确认推送为`e9b9c50f5`；随后已按正式close/resume回到pending_init，Windows两项终态已同步。Model-only mteb-retrieve八项及raman六项本轮尝试已结束；SQLite有效1已排除。本轮`mteb-leaderboard/43`训练OFF High及训练ON Low／High／Max四项尝试均已结束、无有效评分。
 
-本轮采用本地正式review mtime（2026年 +08）：Model-only 12-05 08:32:45（source_revision=`1495af3f0`）、联合04:45:34（`34eb1b565`）、历史12-02 02:54:58；原两题follow-up另用12-05 08:32:45。原执行代理的M／follow-up导出时间分别为07:49:40／06:52:30，与本地同步mtime分别保留。八项研究汇总见[Benchmark正式README](../../benchmark/README.md)。快照内已结束位置为2136／2136、957／957及1513／1513，运行与未开始均0；晚于快照的现场接续单列。原8项Laya、sam、raman六项及mteb-retrieve八项此前尝试、SQLite有效1、历史Windows有效0与RStan原超时记录保留。
+本轮采用本地正式review mtime（2026年 +08）：Model-only 12-05 08:32:45（source_revision=`1495af3f0`）、联合12-05 12:48:05（`fdbb80d19b890adb22c310ed2477336c09ff080d`）、历史12-02 02:54:58；原两题follow-up另用12-05 08:32:45。Joint七份正式文件已随`5043410a5`提交推送。原执行代理的M／follow-up导出时间分别为07:49:40／06:52:30，与本地同步mtime分别保留。八项研究汇总见[Benchmark正式README](../../benchmark/README.md)。快照内已结束位置为2136／2136、957／957及1513／1513，运行与未开始均0；晚于快照的M51现场接续单列。原8项Laya、sam、raman六项及mteb-retrieve八项此前尝试、SQLite有效1、历史Windows有效0与RStan原超时记录保留。
 
 Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然结束：原始OFF有效1，训练OFF／ON均`NOT_EVALUATED`、Reward null、末次HTTP401；原8项Laya本轮尝试均已结束；历史`install-windows-3.11/42`原始ON／训练OFF两项最新有效Reward均0，已纳入12-02 02:54:58正式输出。
 
 | review文件mtime（2026年 +08） | Trial | 有效Reward1／0 | 其他缺分／依赖失败 | 运行／PENDING | 已知参考费USD | 费用未知请求 |
 |---|---:|---:|---:|---:|---:|---:|
 | Model-only 12-05 08:32:45 | 3686 | 737／594 | 805／0 | 0／0 | 86.770992 | 4096 |
-| 联合 12-05 04:45:34 | 1232 | 295／206 | 455／1 | 0／0 | 29.936780 | 1431 |
+| 联合 12-05 12:48:05 | 1237 | 296／207 | 453／1 | 0／0 | 30.006415 | 1435 |
 | 历史 12-02 02:54:58 | 3611 | 504／539 | 470／0 | 0／0 | 77.453024 | 2397 |
 
-表内为2026年本地正式文件mtime，时区+08；公开文件无本轮`generated_at`字段。M七文件为12-05 08:32:45，J为04:45:34，历史沿用12-02 02:54:58。三批4606位置均已有结束记录：有效评分2875个（1536个1、1339个0）、其他缺分1730个、Verifier依赖失败1个、运行与未开始均0，共8529个Trial。按`cost_breakdown.csv`原字段以Decimal累计，生成与教师已知参考费 **$194.160796340**，费用未知请求 **7924** 次；供应商实收及资源美元价仍未知。M／J／历史比较272／291／108条；跨方法取M 08:32:45，联合内部取J 04:45:34，各自同题和费用子集分列。
+表内为2026年本地正式文件mtime，时区+08；公开文件无本轮`generated_at`字段。M七文件为12-05 08:32:45，J为12:48:05，历史沿用12-02 02:54:58。三批4606位置均已有结束记录：有效评分2877个（1537个1、1340个0）、其他缺分1728个、Verifier依赖失败1个、快照内运行与未开始均0，共8534个Trial。按三批`cost_breakdown.csv`原字段以Decimal累计，生成与教师已知参考费 **$194.230431110**，费用未知请求 **7928** 次；`per_strategy.csv`只取`subset=all`，供应商实收及资源美元价仍未知。M／J／历史比较272／291／108条；跨方法取M 08:32:45，联合内部取J 12:48:05，各自同题和费用子集分列。
 
 两题follow-up的12-05 08:32:45本地包为54位置、82个Trial、46／5／3，运行及未开始0；生成／教师参考费$0.83143993／$0.00845000，合计$0.83988993，费用未知13次、比较198条。完整原件重导保留两项旧有效0；本轮原策略技术恢复另新增4个有效1和1个有效0。不并入三批总表，RQ2—RQ5引用同一新包。
 
@@ -48,7 +48,7 @@ Model-only `rstan-to-pystan/43`的`laya_original_on_model_only_max`及`laya_trai
 
 此前`git-leak-recovery`原始ON Max的Trial `a21d0c25-8273-4a15-9486-10c0ff4dae02`于2026-11-30 23:50:21 +08结束，`official_reward=0`、`reward=0`、`technical_fault=null`、`EVALUATED`，保留`AgentTimeoutError`并计有效官方0；训练OFF Max的`1427ac3b-ea98-40ac-a830-1cfb1e3a21db`保留超时缺分。其后Trial `0464a4f1-d3cd-420c-b796-6f2a02feddf4`于12-01 08:46:15 +08获有效1，`official_reward=reward=1`、`technical_fault=null`、`OFFICIAL_ARTIFACT_VERIFIED`，已随`875b93f08`入档。旧Trial `a60bf803-15ef-4857-a703-ac32e57e15e9`／`c2160390-9b78-4279-ace8-53a2ce8b688b`的GLM HTTP502期限耗尽原始0继续保留技术缺分身份。
 
-此前`8381eb479`新增有效1属于`break-filter-js-from-html/laya_original_off_model_only_max/43`的Trial `d50d1edd-fa7f-4139-902b-a0785df6603f`。当时GLM Low→Laya原始OFF／ON Model-only Max为45／42对、26／27及26／20，费用齐全11／9对；训练OFF Max使五行各增加一个评分对、三固定对照47／50／50对的记录保留原时点。当前采用M 12-05 08:32:45：联合trained Kev OFF／ON→Model-only High为72／67对、通过53→51／43→51，费用齐全仍32／7对、26→21／7→7、参考费$1.955791455→$2.97997250／$0.32928409→$0.26736980。J 04:45:34的ON比较仍66对43→50，来源分别保留。
+此前`8381eb479`新增有效1属于`break-filter-js-from-html/laya_original_off_model_only_max/43`的Trial `d50d1edd-fa7f-4139-902b-a0785df6603f`。当时GLM Low→Laya原始OFF／ON Model-only Max为45／42对、26／27及26／20，费用齐全11／9对；训练OFF Max使五行各增加一个评分对、三固定对照47／50／50对的记录保留原时点。当前采用M 12-05 08:32:45：联合trained Kev OFF／ON→Model-only High为72／67对、通过53→51／43→51，费用齐全仍32／7对、26→21／7→7、参考费$1.955791455→$2.97997250／$0.32928409→$0.26736980。J 12:48:05另有ON比较67对43→51、费用齐全7对7→7、$0.32928409→$0.26736980，两份来源及分母分别保留；J内部训练Laya OFF／ON为10／8对6→7／3→6、Kev OFF／ON为33／33对17→24／15→25，费用齐全仍分别6／3／29／6对。
 
 历史`dna-insert/glm_low/42`新Trial `c98beed9-eefd-4ab8-ae60-bedfbbf86dbf`为有效官方0，原始及有效Reward均0、`technical_fault=null`、`error_type=null`、`OFFICIAL_ARTIFACT_VERIFIED`。历史仍108条比较，DNA使8条比较各新增一个有效同题对，费用齐全子集及其通过数、参考费均未变。
 
@@ -141,7 +141,7 @@ Single-Agent；Luna/GLM-5.3-Flash/Terra；Model×Native Effort；完整T/M/H；A
 
 本轮已执行[Model-only配置](../../../experiments/configs/v9_model_only.json)：全部89题×24组×seed43，Laya/Kev原始及11-11各18更新实体、教师OFF/ON、固定Low/High/Max。每次仅在三个同档模型中选择，沿原Harbor/DefaultAgent及原Verifier，所有任务保持已观察身份，不作新训练或选权重。当前数量、有效评分、依赖失败、模型／教师及Router Token沿[本批结果](../../benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/review.md)读取。
 
-旧54位置seed43联合选择结果已与openssl-selfsigned-cert/regex-log逐题配对；原分析器同时纳入同档位Model-only训练／教师及固定模型对照，实际评分和费用齐全的task/seed分别登记。其余87题相同权重／seed的八个联合主组696位置和三固定模型参照261位置，共957，已沿[联合接续配置](../../../experiments/configs/v9_joint_paired.json)全部结束；该配置直接读取Model-only保存的AA快照，保持Encoder、教师、Harbor、Verifier、输出及任务时限。`81f38bf70`已补Model-only归档配置的87题来源，两份Seed43 comparisons均纳入主87题及原两题，24条跨方法比较的核心配对一致。旧89题seed42训练版为11-08实体，保留其历史身份；首两题和旧批次结果复用。
+旧54位置seed43联合选择结果已与openssl-selfsigned-cert/regex-log逐题配对；原分析器同时纳入同档位Model-only训练／教师及固定模型对照，实际评分和费用齐全的task/seed分别登记。其余87题相同权重／seed的八个联合主组696位置和三固定模型参照261位置，共957，已沿[联合接续配置](../../../experiments/configs/v9_joint_paired.json)全部结束；该配置直接读取Model-only保存的AA快照，保持Encoder、教师、Harbor、Verifier、输出及任务时限。`81f38bf70`已补Model-only归档配置的87题来源，两份Seed43 comparisons均纳入主87题及原两题，但M 08:32:45与J 12:48:05是各自导出来源，24条跨方法比较分别保留评分与费用齐全的task/seed集合。旧89题seed42训练版为11-08实体，保留其历史身份；首两题和旧批次结果复用。
 
 2026-11-16沿固定脚本our-project/code/cli/run_rq1_a6000.py及原rq1入口接续：11:22:56原联合固定261位置全部结束，闲置3205488／3575811退出；六项既定固定技术恢复于12:00:58结束。3993622持有原私有描述符并等待实际Model-only1696641结束，再执行Model-only技术恢复、696联合Router、联合与历史必要恢复；有效官方1/0直接保留。观察668034／668035／668036每1200秒复用原.runtime导出，代理98294跟随1696641／3993622，原共享GPU锁保持。四权重、11-11各18更新、AA v7、模型/档位/4096/Seed及原时限保持；所有模型及教师请求最多额外100次，长度耗尽不网络重试，Reasoning/缓存各计一次。
 
