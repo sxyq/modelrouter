@@ -106,12 +106,24 @@ def compute_decomposition_benchmarks(
         for task, seed in {(task, seed) for task, seed, _ in valid}
         for subtask, start in subtask_pairs
     )
+    from modelrouter.v9.runtime.context import RQ3_SUBTASK_TARGETS, rq3_task_state
+    task_ids = sorted({row["task_id"] for row in observations})
+    source_defined_subtasks = {
+        task_id: ([rq3_task_state(task_id)["subtask_id"]] +
+                  [subtask_id for subtask_id, _ in RQ3_SUBTASK_TARGETS[task_id]]
+                  if rq3_task_state(task_id)["subtask_tracking_status"] == "OFFICIAL_INSTRUCTION_TARGETS"
+                  else [])
+        for task_id in task_ids
+    }
     return {
         "data_origin": "OFFICIAL_HARBOR_TRIALS_AND_ROUTER_EVENTS",
         "execution_model": "singleAgent",
         "decomposition_comparison_status": "RECORDED_OFFICIAL_PAIRED_EPISODES" if scored_boundary_pairs else "NOT_EVALUATED",
         "valid_subtask_pair_count": scored_boundary_pairs,
-        "subtask_boundary_source": "Official instruction requirements and successful prior tool targets; no final Evaluator signal",
+        "subtask_boundary_source": ("Official instruction requirements and successful tool targets; no final Evaluator state enters decisions"
+                                    if any(row["subtask_boundaries"] for row in observations) else
+                                    "Official instruction requirements; no successful target transition recorded in this batch"),
+        "official_subtasks_by_task": source_defined_subtasks,
         "subtask_boundaries_implemented": any(
             row["subtask_boundary_status"] == "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS" for row in observations
         ),
