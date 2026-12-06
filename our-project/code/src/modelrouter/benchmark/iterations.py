@@ -50,12 +50,22 @@ def rows(path: Path):
     if not path.exists():
         return []
     result = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        try:
-            result.append(json.loads(line))
-        except json.JSONDecodeError:
-            # A writer may still be finishing the last JSONL line.
-            continue
+    with path.open("rb") as stream:
+        pending = b""
+        while chunk := stream.read(1024 * 1024):
+            time.sleep(len(chunk) / (16 * 1024 * 1024))
+            lines = (pending + chunk).split(b"\n")
+            pending = lines.pop()
+            for line in lines:
+                try:
+                    result.append(json.loads(line.decode("utf-8")))
+                except json.JSONDecodeError:
+                    continue
+        if pending:
+            try:
+                result.append(json.loads(pending.decode("utf-8")))
+            except json.JSONDecodeError:
+                pass
     return result
 
 
