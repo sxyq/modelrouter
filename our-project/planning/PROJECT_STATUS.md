@@ -26,7 +26,7 @@ Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然�
 
 ## 当前正式导出（2026-12-06 +08）
 
-RQ2—RQ5已于12-05 23:59在A6000按四批4660个Episode位置重析：[固定K=3动作覆盖](../results/benchmarks/rq2_review.md)、[单Agent粒度](../results/benchmark/rq3/review.md)、[系统消融](../results/benchmarks/rq4_review.md)、[任务属性分层](../results/benchmarks/rq5_review.md)，纳入历史19:19:19的3638 Trial包；本次12-06 04:48:12的3660 Trial源尚待新重析同步。派生表记录远端源mtime：M 07:49:40、J 10:35:52、历史19:19:19、follow-up 06:52:30；本地同步包mtime另列。各比较沿自身`source_batch`和评分／费用齐全分母。RQ2登记15动作、14动作有生成请求，Luna none暂无请求。RQ3六组粒度比较均有2个有效同题配对、双方各2个通过；RQ4六组T/M/H剔除共11个有效配对、双方均11个通过。
+RQ2—RQ5已在A6000按四批4660个Episode位置重析并同步本机：[固定K=3动作覆盖](../results/benchmarks/rq2_review.md)、[单Agent粒度](../results/benchmark/rq3/review.md)、[系统消融](../results/benchmarks/rq4_review.md)、[任务属性分层](../results/benchmarks/rq5_review.md)，纳入历史3660 Trial包（1513位置，有效512／545、缺分456）。RQ2／RQ3／RQ4 review文件mtime为2026-12-06 05:59:59 +08，RQ5为06:00:02。派生表记录的`per_episode_mtime`（2026年 +08）：M 12-05 07:49:40.290197、J 12-05 10:35:52.455649、历史12-06 04:48:12.059637、follow-up 12-05 06:52:30.304300；本地批次包mtime另列。各比较沿自身`source_batch`和评分／费用齐全分母。RQ2登记15动作、14动作有生成请求，Luna none暂无请求。RQ3六组粒度比较均有2个有效同题配对、双方各2个通过；RQ4六组T/M/H剔除共11个有效配对、双方均11个通过。
 
 12-05 13:51历史重析中，RQ5类别／难度分层表7492→6318行：既有相同比较合并减少1230个重复分层行，分层更新新增56行；该数量按分层记录计，实验数量沿四批原Trial记录。89个任务的属性继续沿原官方元数据；Joint独立软件工程层Terra High→训练Kev OFF仍24个评分对、21→20个通过，费用齐全12对、双方各11个通过。真实子任务来源及S1／S2／S3独立监督结果仍缺，未知成本保持空值。下列跨方法摘要仍取M 08:32:45，J内部取12:48:05。
 

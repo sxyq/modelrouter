@@ -147,7 +147,8 @@ def main():
             print(json.dumps({'proxy_exit_code': result.returncode,
                               'connection_wall_sec': time.monotonic() - started}), flush=True)
             if result.returncode != 255 or any(message in result.stdout for message in
-                    ('Permission denied', 'Host key verification failed', 'UNPROTECTED PRIVATE KEY FILE')):
+                    ('Permission denied', 'Host key verification failed', 'UNPROTECTED PRIVATE KEY FILE',
+                     'No user exists for uid')):
                 raise SystemExit(result.returncode)
             time.sleep(5)
     remote = '/home/syy/路由/.runtime/benchmark-venv/bin/python -c ' + shlex.quote(REMOTE)

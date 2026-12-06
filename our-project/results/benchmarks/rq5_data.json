@@ -33,11 +33,11 @@
       "per_episode": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/metrics/per_episode.csv",
       "config": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/config.json",
       "comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/metrics/comparisons.json",
-      "per_episode_mtime": "2026-12-05T19:19:19.540979+08:00",
+      "per_episode_mtime": "2026-12-06T04:48:12.059637+08:00",
       "positions": 1513,
-      "valid_reward_1": 510,
+      "valid_reward_1": 512,
       "valid_reward_0": 545,
-      "missing_reward": 458,
+      "missing_reward": 456,
       "benchmark_version": "2.0",
       "benchmark_commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c"
     },
@@ -212196,7 +212196,7 @@
       "workload_field": "category",
       "workload": "file-operations",
       "subset": "all",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "db-wal-recovery",
@@ -212213,16 +212213,20 @@
         [
           "gcode-to-text",
           42
+        ],
+        [
+          "large-scale-text-editing",
+          42
         ]
       ],
       "baseline_passed": 1,
-      "router_passed": 1,
-      "router_only_passed": 0,
+      "router_passed": 2,
+      "router_only_passed": 1,
       "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "success_rate_difference": 0.2,
       "success_rate_difference_ci95": [
-        -0.556731998058342,
-        0.556731998058342
+        -0.47145528634243106,
+        0.6709787009768645
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -212231,12 +212235,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.03896229341626167,
-      "baseline_episode_wall_s": 4242.675904,
-      "baseline_attempts_wall_s": 5882.733289,
-      "router_router_wall_s": 1092.6561220865697,
-      "router_episode_wall_s": 2485.58683,
-      "router_attempts_wall_s": 2530.867534
+      "baseline_router_wall_s": 0.04556403309106827,
+      "baseline_episode_wall_s": 6369.833582,
+      "baseline_attempts_wall_s": 8009.890967,
+      "router_router_wall_s": 1295.2521059196442,
+      "router_episode_wall_s": 3137.460209,
+      "router_attempts_wall_s": 3455.031031
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -212246,7 +212250,7 @@
       "workload_field": "category",
       "workload": "file-operations",
       "subset": "independent",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "db-wal-recovery",
@@ -212263,16 +212267,20 @@
         [
           "gcode-to-text",
           42
+        ],
+        [
+          "large-scale-text-editing",
+          42
         ]
       ],
       "baseline_passed": 1,
-      "router_passed": 1,
-      "router_only_passed": 0,
+      "router_passed": 2,
+      "router_only_passed": 1,
       "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "success_rate_difference": 0.2,
       "success_rate_difference_ci95": [
-        -0.556731998058342,
-        0.556731998058342
+        -0.47145528634243106,
+        0.6709787009768645
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -212281,12 +212289,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.03896229341626167,
-      "baseline_episode_wall_s": 4242.675904,
-      "baseline_attempts_wall_s": 5882.733289,
-      "router_router_wall_s": 1092.6561220865697,
-      "router_episode_wall_s": 2485.58683,
-      "router_attempts_wall_s": 2530.867534
+      "baseline_router_wall_s": 0.04556403309106827,
+      "baseline_episode_wall_s": 6369.833582,
+      "baseline_attempts_wall_s": 8009.890967,
+      "router_router_wall_s": 1295.2521059196442,
+      "router_episode_wall_s": 3137.460209,
+      "router_attempts_wall_s": 3455.031031
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -213636,7 +213644,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 38,
+      "scored_pairs": 39,
       "task_seeds": [
         [
           "break-filter-js-from-html",
@@ -213700,6 +213708,10 @@
         ],
         [
           "kv-store-grpc",
+          42
+        ],
+        [
+          "large-scale-text-editing",
           42
         ],
         [
@@ -213792,13 +213804,13 @@
         ]
       ],
       "baseline_passed": 25,
-      "router_passed": 13,
-      "router_only_passed": 1,
+      "router_passed": 14,
+      "router_only_passed": 2,
       "baseline_only_passed": 13,
-      "success_rate_difference": -0.3157894736842105,
+      "success_rate_difference": -0.28205128205128205,
       "success_rate_difference_ci95": [
-        -0.5198658533007662,
-        -0.03796381126068682
+        -0.5006535294892993,
+        0.0009248161632343377
       ],
       "reference_known_pairs": 6,
       "baseline_passed_reference_known": 5,
@@ -213807,12 +213819,12 @@
       "router_reference_usd": 0.01711238,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.23375343903899193,
-      "baseline_episode_wall_s": 30260.589921,
-      "baseline_attempts_wall_s": 40190.211808,
-      "router_router_wall_s": 6855.75515402481,
-      "router_episode_wall_s": 24532.727367,
-      "router_attempts_wall_s": 28434.690702
+      "baseline_router_wall_s": 0.24035517871379852,
+      "baseline_episode_wall_s": 32387.747599,
+      "baseline_attempts_wall_s": 42317.369486,
+      "router_router_wall_s": 7058.351137857884,
+      "router_episode_wall_s": 25184.600746,
+      "router_attempts_wall_s": 29358.854199
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -213822,7 +213834,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 38,
+      "scored_pairs": 39,
       "task_seeds": [
         [
           "break-filter-js-from-html",
@@ -213886,6 +213898,10 @@
         ],
         [
           "kv-store-grpc",
+          42
+        ],
+        [
+          "large-scale-text-editing",
           42
         ],
         [
@@ -213978,13 +213994,13 @@
         ]
       ],
       "baseline_passed": 25,
-      "router_passed": 13,
-      "router_only_passed": 1,
+      "router_passed": 14,
+      "router_only_passed": 2,
       "baseline_only_passed": 13,
-      "success_rate_difference": -0.3157894736842105,
+      "success_rate_difference": -0.28205128205128205,
       "success_rate_difference_ci95": [
-        -0.5198658533007662,
-        -0.03796381126068682
+        -0.5006535294892993,
+        0.0009248161632343377
       ],
       "reference_known_pairs": 6,
       "baseline_passed_reference_known": 5,
@@ -213993,12 +214009,12 @@
       "router_reference_usd": 0.01711238,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.23375343903899193,
-      "baseline_episode_wall_s": 30260.589921,
-      "baseline_attempts_wall_s": 40190.211808,
-      "router_router_wall_s": 6855.75515402481,
-      "router_episode_wall_s": 24532.727367,
-      "router_attempts_wall_s": 28434.690702
+      "baseline_router_wall_s": 0.24035517871379852,
+      "baseline_episode_wall_s": 32387.747599,
+      "baseline_attempts_wall_s": 42317.369486,
+      "router_router_wall_s": 7058.351137857884,
+      "router_episode_wall_s": 25184.600746,
+      "router_attempts_wall_s": 29358.854199
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -214880,8 +214896,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "all",
-      "scored_pairs": 5,
+      "scored_pairs": 6,
       "task_seeds": [
+        [
+          "crack-7z-hash",
+          42
+        ],
         [
           "fix-code-vulnerability",
           42
@@ -214903,14 +214923,14 @@
           42
         ]
       ],
-      "baseline_passed": 5,
-      "router_passed": 3,
+      "baseline_passed": 6,
+      "router_passed": 4,
       "router_only_passed": 0,
       "baseline_only_passed": 2,
-      "success_rate_difference": -0.4,
+      "success_rate_difference": -0.3333333333333333,
       "success_rate_difference_ci95": [
-        -0.8005444308876553,
-        0.4014976016187884
+        -0.7364603710098583,
+        0.37361192246520886
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 2,
@@ -214919,12 +214939,12 @@
       "router_reference_usd": 0.012768,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.013681367039680481,
-      "baseline_episode_wall_s": 2152.112713,
-      "baseline_attempts_wall_s": 2231.956678,
-      "router_router_wall_s": 534.5546427834779,
-      "router_episode_wall_s": 2192.838867,
-      "router_attempts_wall_s": 2239.776229
+      "baseline_router_wall_s": 0.02121051400899887,
+      "baseline_episode_wall_s": 2606.995287,
+      "baseline_attempts_wall_s": 2904.965658,
+      "router_router_wall_s": 1010.6793200988322,
+      "router_episode_wall_s": 3918.574436,
+      "router_attempts_wall_s": 4341.257526
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -214934,8 +214954,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "independent",
-      "scored_pairs": 5,
+      "scored_pairs": 6,
       "task_seeds": [
+        [
+          "crack-7z-hash",
+          42
+        ],
         [
           "fix-code-vulnerability",
           42
@@ -214957,14 +214981,14 @@
           42
         ]
       ],
-      "baseline_passed": 5,
-      "router_passed": 3,
+      "baseline_passed": 6,
+      "router_passed": 4,
       "router_only_passed": 0,
       "baseline_only_passed": 2,
-      "success_rate_difference": -0.4,
+      "success_rate_difference": -0.3333333333333333,
       "success_rate_difference_ci95": [
-        -0.8005444308876553,
-        0.4014976016187884
+        -0.7364603710098583,
+        0.37361192246520886
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 2,
@@ -214973,12 +214997,12 @@
       "router_reference_usd": 0.012768,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.013681367039680481,
-      "baseline_episode_wall_s": 2152.112713,
-      "baseline_attempts_wall_s": 2231.956678,
-      "router_router_wall_s": 534.5546427834779,
-      "router_episode_wall_s": 2192.838867,
-      "router_attempts_wall_s": 2239.776229
+      "baseline_router_wall_s": 0.02121051400899887,
+      "baseline_episode_wall_s": 2606.995287,
+      "baseline_attempts_wall_s": 2904.965658,
+      "router_router_wall_s": 1010.6793200988322,
+      "router_episode_wall_s": 3918.574436,
+      "router_attempts_wall_s": 4341.257526
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -215684,7 +215708,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 34,
+      "scored_pairs": 35,
       "task_seeds": [
         [
           "caffe-cifar-10",
@@ -215700,6 +215724,10 @@
         ],
         [
           "count-dataset-tokens",
+          42
+        ],
+        [
+          "crack-7z-hash",
           42
         ],
         [
@@ -215823,14 +215851,14 @@
           42
         ]
       ],
-      "baseline_passed": 22,
-      "router_passed": 17,
+      "baseline_passed": 23,
+      "router_passed": 18,
       "router_only_passed": 2,
       "baseline_only_passed": 7,
-      "success_rate_difference": -0.14705882352941177,
+      "success_rate_difference": -0.14285714285714285,
       "success_rate_difference_ci95": [
-        -0.37981696906815826,
-        0.12356365918507936
+        -0.37082132709034876,
+        0.1209705266658416
       ],
       "reference_known_pairs": 4,
       "baseline_passed_reference_known": 4,
@@ -215839,12 +215867,12 @@
       "router_reference_usd": 0.01198286,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.19566276296973228,
-      "baseline_episode_wall_s": 25418.892421,
-      "baseline_attempts_wall_s": 32693.988971,
-      "router_router_wall_s": 7777.809786511585,
-      "router_episode_wall_s": 22111.673659,
-      "router_attempts_wall_s": 26182.459971
+      "baseline_router_wall_s": 0.20319190993905067,
+      "baseline_episode_wall_s": 25873.774995,
+      "baseline_attempts_wall_s": 33366.997951,
+      "router_router_wall_s": 8253.93446382694,
+      "router_episode_wall_s": 23837.409228,
+      "router_attempts_wall_s": 28283.941268
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -215854,7 +215882,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 34,
+      "scored_pairs": 35,
       "task_seeds": [
         [
           "caffe-cifar-10",
@@ -215870,6 +215898,10 @@
         ],
         [
           "count-dataset-tokens",
+          42
+        ],
+        [
+          "crack-7z-hash",
           42
         ],
         [
@@ -215993,14 +216025,14 @@
           42
         ]
       ],
-      "baseline_passed": 22,
-      "router_passed": 17,
+      "baseline_passed": 23,
+      "router_passed": 18,
       "router_only_passed": 2,
       "baseline_only_passed": 7,
-      "success_rate_difference": -0.14705882352941177,
+      "success_rate_difference": -0.14285714285714285,
       "success_rate_difference_ci95": [
-        -0.37981696906815826,
-        0.12356365918507936
+        -0.37082132709034876,
+        0.1209705266658416
       ],
       "reference_known_pairs": 4,
       "baseline_passed_reference_known": 4,
@@ -216009,12 +216041,12 @@
       "router_reference_usd": 0.01198286,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.19566276296973228,
-      "baseline_episode_wall_s": 25418.892421,
-      "baseline_attempts_wall_s": 32693.988971,
-      "router_router_wall_s": 7777.809786511585,
-      "router_episode_wall_s": 22111.673659,
-      "router_attempts_wall_s": 26182.459971
+      "baseline_router_wall_s": 0.20319190993905067,
+      "baseline_episode_wall_s": 25873.774995,
+      "baseline_attempts_wall_s": 33366.997951,
+      "router_router_wall_s": 8253.93446382694,
+      "router_episode_wall_s": 23837.409228,
+      "router_attempts_wall_s": 28283.941268
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -224812,7 +224844,7 @@
       "workload_field": "category",
       "workload": "file-operations",
       "subset": "all",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "db-wal-recovery",
@@ -224829,16 +224861,20 @@
         [
           "gcode-to-text",
           42
+        ],
+        [
+          "large-scale-text-editing",
+          42
         ]
       ],
       "baseline_passed": 1,
-      "router_passed": 1,
-      "router_only_passed": 1,
+      "router_passed": 2,
+      "router_only_passed": 2,
       "baseline_only_passed": 1,
-      "success_rate_difference": 0.0,
+      "success_rate_difference": 0.2,
       "success_rate_difference_ci95": [
-        -0.7035883938491772,
-        0.7035883938491772
+        -0.5712848391817364,
+        0.7708082538161698
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -224847,12 +224883,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.05326157249510288,
-      "baseline_episode_wall_s": 4391.61319,
-      "baseline_attempts_wall_s": 6386.31652,
-      "router_router_wall_s": 1092.6561220865697,
-      "router_episode_wall_s": 2485.58683,
-      "router_attempts_wall_s": 2530.867534
+      "baseline_router_wall_s": 0.06203368119895458,
+      "baseline_episode_wall_s": 5669.590862,
+      "baseline_attempts_wall_s": 8084.015724,
+      "router_router_wall_s": 1295.2521059196442,
+      "router_episode_wall_s": 3137.460209,
+      "router_attempts_wall_s": 3455.031031
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -224862,7 +224898,7 @@
       "workload_field": "category",
       "workload": "file-operations",
       "subset": "independent",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "db-wal-recovery",
@@ -224879,16 +224915,20 @@
         [
           "gcode-to-text",
           42
+        ],
+        [
+          "large-scale-text-editing",
+          42
         ]
       ],
       "baseline_passed": 1,
-      "router_passed": 1,
-      "router_only_passed": 1,
+      "router_passed": 2,
+      "router_only_passed": 2,
       "baseline_only_passed": 1,
-      "success_rate_difference": 0.0,
+      "success_rate_difference": 0.2,
       "success_rate_difference_ci95": [
-        -0.7035883938491772,
-        0.7035883938491772
+        -0.5712848391817364,
+        0.7708082538161698
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -224897,12 +224937,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.05326157249510288,
-      "baseline_episode_wall_s": 4391.61319,
-      "baseline_attempts_wall_s": 6386.31652,
-      "router_router_wall_s": 1092.6561220865697,
-      "router_episode_wall_s": 2485.58683,
-      "router_attempts_wall_s": 2530.867534
+      "baseline_router_wall_s": 0.06203368119895458,
+      "baseline_episode_wall_s": 5669.590862,
+      "baseline_attempts_wall_s": 8084.015724,
+      "router_router_wall_s": 1295.2521059196442,
+      "router_episode_wall_s": 3137.460209,
+      "router_attempts_wall_s": 3455.031031
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -226188,7 +226228,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 36,
+      "scored_pairs": 37,
       "task_seeds": [
         [
           "break-filter-js-from-html",
@@ -226248,6 +226288,10 @@
         ],
         [
           "kv-store-grpc",
+          42
+        ],
+        [
+          "large-scale-text-editing",
           42
         ],
         [
@@ -226336,13 +226380,13 @@
         ]
       ],
       "baseline_passed": 21,
-      "router_passed": 12,
-      "router_only_passed": 1,
+      "router_passed": 13,
+      "router_only_passed": 2,
       "baseline_only_passed": 10,
-      "success_rate_difference": -0.25,
+      "success_rate_difference": -0.21621621621621623,
       "success_rate_difference_ci95": [
-        -0.46002809816314333,
-        0.021259330187040987
+        -0.440986013148189,
+        0.06025016381044568
       ],
       "reference_known_pairs": 4,
       "baseline_passed_reference_known": 2,
@@ -226351,12 +226395,12 @@
       "router_reference_usd": 0.01474788,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.28080783784389496,
-      "baseline_episode_wall_s": 32860.144312,
-      "baseline_attempts_wall_s": 49801.350991,
-      "router_router_wall_s": 6246.390973847359,
-      "router_episode_wall_s": 22620.688612,
-      "router_attempts_wall_s": 26430.254962
+      "baseline_router_wall_s": 0.28957994654774666,
+      "baseline_episode_wall_s": 34138.121984,
+      "baseline_attempts_wall_s": 51499.050195,
+      "router_router_wall_s": 6448.986957680434,
+      "router_episode_wall_s": 23272.561991,
+      "router_attempts_wall_s": 27354.418459
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -226366,7 +226410,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 36,
+      "scored_pairs": 37,
       "task_seeds": [
         [
           "break-filter-js-from-html",
@@ -226426,6 +226470,10 @@
         ],
         [
           "kv-store-grpc",
+          42
+        ],
+        [
+          "large-scale-text-editing",
           42
         ],
         [
@@ -226514,13 +226562,13 @@
         ]
       ],
       "baseline_passed": 21,
-      "router_passed": 12,
-      "router_only_passed": 1,
+      "router_passed": 13,
+      "router_only_passed": 2,
       "baseline_only_passed": 10,
-      "success_rate_difference": -0.25,
+      "success_rate_difference": -0.21621621621621623,
       "success_rate_difference_ci95": [
-        -0.46002809816314333,
-        0.021259330187040987
+        -0.440986013148189,
+        0.06025016381044568
       ],
       "reference_known_pairs": 4,
       "baseline_passed_reference_known": 2,
@@ -226529,12 +226577,12 @@
       "router_reference_usd": 0.01474788,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.28080783784389496,
-      "baseline_episode_wall_s": 32860.144312,
-      "baseline_attempts_wall_s": 49801.350991,
-      "router_router_wall_s": 6246.390973847359,
-      "router_episode_wall_s": 22620.688612,
-      "router_attempts_wall_s": 26430.254962
+      "baseline_router_wall_s": 0.28957994654774666,
+      "baseline_episode_wall_s": 34138.121984,
+      "baseline_attempts_wall_s": 51499.050195,
+      "router_router_wall_s": 6448.986957680434,
+      "router_episode_wall_s": 23272.561991,
+      "router_attempts_wall_s": 27354.418459
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -227400,8 +227448,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "all",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
+        [
+          "crack-7z-hash",
+          42
+        ],
         [
           "fix-code-vulnerability",
           42
@@ -227420,13 +227472,13 @@
         ]
       ],
       "baseline_passed": 4,
-      "router_passed": 2,
-      "router_only_passed": 0,
+      "router_passed": 3,
+      "router_only_passed": 1,
       "baseline_only_passed": 2,
-      "success_rate_difference": -0.5,
+      "success_rate_difference": -0.2,
       "success_rate_difference_ci95": [
-        -0.8730723783859984,
-        0.4298043764443403
+        -0.7708082538161698,
+        0.5712848391817364
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -227435,12 +227487,12 @@
       "router_reference_usd": 0.00261366,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.02082214504480362,
-      "baseline_episode_wall_s": 1934.687691,
-      "baseline_attempts_wall_s": 2709.375739,
-      "router_router_wall_s": 383.5658948533237,
-      "router_episode_wall_s": 1757.7787,
-      "router_attempts_wall_s": 1757.7787
+      "baseline_router_wall_s": 0.0272429957985878,
+      "baseline_episode_wall_s": 2903.890547,
+      "baseline_attempts_wall_s": 3721.211196,
+      "router_router_wall_s": 859.690572168678,
+      "router_episode_wall_s": 3483.514269,
+      "router_attempts_wall_s": 3859.259997
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -227450,8 +227502,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "independent",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
+        [
+          "crack-7z-hash",
+          42
+        ],
         [
           "fix-code-vulnerability",
           42
@@ -227470,13 +227526,13 @@
         ]
       ],
       "baseline_passed": 4,
-      "router_passed": 2,
-      "router_only_passed": 0,
+      "router_passed": 3,
+      "router_only_passed": 1,
       "baseline_only_passed": 2,
-      "success_rate_difference": -0.5,
+      "success_rate_difference": -0.2,
       "success_rate_difference_ci95": [
-        -0.8730723783859984,
-        0.4298043764443403
+        -0.7708082538161698,
+        0.5712848391817364
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -227485,12 +227541,12 @@
       "router_reference_usd": 0.00261366,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.02082214504480362,
-      "baseline_episode_wall_s": 1934.687691,
-      "baseline_attempts_wall_s": 2709.375739,
-      "router_router_wall_s": 383.5658948533237,
-      "router_episode_wall_s": 1757.7787,
-      "router_attempts_wall_s": 1757.7787
+      "baseline_router_wall_s": 0.0272429957985878,
+      "baseline_episode_wall_s": 2903.890547,
+      "baseline_attempts_wall_s": 3721.211196,
+      "router_router_wall_s": 859.690572168678,
+      "router_episode_wall_s": 3483.514269,
+      "router_attempts_wall_s": 3859.259997
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -228172,7 +228228,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 32,
+      "scored_pairs": 33,
       "task_seeds": [
         [
           "compile-compcert",
@@ -228184,6 +228240,10 @@
         ],
         [
           "count-dataset-tokens",
+          42
+        ],
+        [
+          "crack-7z-hash",
           42
         ],
         [
@@ -228304,13 +228364,13 @@
         ]
       ],
       "baseline_passed": 21,
-      "router_passed": 16,
-      "router_only_passed": 2,
+      "router_passed": 17,
+      "router_only_passed": 3,
       "baseline_only_passed": 7,
-      "success_rate_difference": -0.15625,
+      "success_rate_difference": -0.12121212121212122,
       "success_rate_difference_ci95": [
-        -0.39916075661427364,
-        0.1290648528669735
+        -0.37623314049532586,
+        0.16583907502316303
       ],
       "reference_known_pairs": 3,
       "baseline_passed_reference_known": 2,
@@ -228319,12 +228379,12 @@
       "router_reference_usd": 0.00934066,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.28352867253124714,
-      "baseline_episode_wall_s": 28769.116954,
-      "baseline_attempts_wall_s": 51393.537118,
-      "router_router_wall_s": 7205.541824674234,
-      "router_episode_wall_s": 20176.39245,
-      "router_attempts_wall_s": 24156.228818
+      "baseline_router_wall_s": 0.2899495232850313,
+      "baseline_episode_wall_s": 29738.31981,
+      "baseline_attempts_wall_s": 52405.372575,
+      "router_router_wall_s": 7681.666501989588,
+      "router_episode_wall_s": 21902.128019,
+      "router_attempts_wall_s": 26257.710115
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -228334,7 +228394,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 32,
+      "scored_pairs": 33,
       "task_seeds": [
         [
           "compile-compcert",
@@ -228346,6 +228406,10 @@
         ],
         [
           "count-dataset-tokens",
+          42
+        ],
+        [
+          "crack-7z-hash",
           42
         ],
         [
@@ -228466,13 +228530,13 @@
         ]
       ],
       "baseline_passed": 21,
-      "router_passed": 16,
-      "router_only_passed": 2,
+      "router_passed": 17,
+      "router_only_passed": 3,
       "baseline_only_passed": 7,
-      "success_rate_difference": -0.15625,
+      "success_rate_difference": -0.12121212121212122,
       "success_rate_difference_ci95": [
-        -0.39916075661427364,
-        0.1290648528669735
+        -0.37623314049532586,
+        0.16583907502316303
       ],
       "reference_known_pairs": 3,
       "baseline_passed_reference_known": 2,
@@ -228481,12 +228545,12 @@
       "router_reference_usd": 0.00934066,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.28352867253124714,
-      "baseline_episode_wall_s": 28769.116954,
-      "baseline_attempts_wall_s": 51393.537118,
-      "router_router_wall_s": 7205.541824674234,
-      "router_episode_wall_s": 20176.39245,
-      "router_attempts_wall_s": 24156.228818
+      "baseline_router_wall_s": 0.2899495232850313,
+      "baseline_episode_wall_s": 29738.31981,
+      "baseline_attempts_wall_s": 52405.372575,
+      "router_router_wall_s": 7681.666501989588,
+      "router_episode_wall_s": 21902.128019,
+      "router_attempts_wall_s": 26257.710115
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -237212,7 +237276,7 @@
       "workload_field": "category",
       "workload": "file-operations",
       "subset": "all",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "db-wal-recovery",
@@ -237229,16 +237293,20 @@
         [
           "gcode-to-text",
           42
+        ],
+        [
+          "large-scale-text-editing",
+          42
         ]
       ],
       "baseline_passed": 0,
-      "router_passed": 1,
-      "router_only_passed": 1,
+      "router_passed": 2,
+      "router_only_passed": 2,
       "baseline_only_passed": 0,
-      "success_rate_difference": 0.25,
+      "success_rate_difference": 0.4,
       "success_rate_difference_ci95": [
-        -0.519343195468345,
-        0.740977196439174
+        -0.4014976016187884,
+        0.8005444308876553
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -237247,12 +237315,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.04267119988799095,
-      "baseline_episode_wall_s": 4842.649731,
-      "baseline_attempts_wall_s": 7066.071152,
-      "router_router_wall_s": 1092.6561220865697,
-      "router_episode_wall_s": 2485.58683,
-      "router_attempts_wall_s": 2530.867534
+      "baseline_router_wall_s": 0.04843192547559738,
+      "baseline_episode_wall_s": 6332.908434,
+      "baseline_attempts_wall_s": 8556.329855,
+      "router_router_wall_s": 1295.2521059196442,
+      "router_episode_wall_s": 3137.460209,
+      "router_attempts_wall_s": 3455.031031
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -237262,7 +237330,7 @@
       "workload_field": "category",
       "workload": "file-operations",
       "subset": "independent",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "db-wal-recovery",
@@ -237279,16 +237347,20 @@
         [
           "gcode-to-text",
           42
+        ],
+        [
+          "large-scale-text-editing",
+          42
         ]
       ],
       "baseline_passed": 0,
-      "router_passed": 1,
-      "router_only_passed": 1,
+      "router_passed": 2,
+      "router_only_passed": 2,
       "baseline_only_passed": 0,
-      "success_rate_difference": 0.25,
+      "success_rate_difference": 0.4,
       "success_rate_difference_ci95": [
-        -0.519343195468345,
-        0.740977196439174
+        -0.4014976016187884,
+        0.8005444308876553
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -237297,12 +237369,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.04267119988799095,
-      "baseline_episode_wall_s": 4842.649731,
-      "baseline_attempts_wall_s": 7066.071152,
-      "router_router_wall_s": 1092.6561220865697,
-      "router_episode_wall_s": 2485.58683,
-      "router_attempts_wall_s": 2530.867534
+      "baseline_router_wall_s": 0.04843192547559738,
+      "baseline_episode_wall_s": 6332.908434,
+      "baseline_attempts_wall_s": 8556.329855,
+      "router_router_wall_s": 1295.2521059196442,
+      "router_episode_wall_s": 3137.460209,
+      "router_attempts_wall_s": 3455.031031
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -238636,7 +238708,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 35,
+      "scored_pairs": 36,
       "task_seeds": [
         [
           "caffe-cifar-10",
@@ -238696,6 +238768,10 @@
         ],
         [
           "kv-store-grpc",
+          42
+        ],
+        [
+          "large-scale-text-editing",
           42
         ],
         [
@@ -238780,13 +238856,13 @@
         ]
       ],
       "baseline_passed": 20,
-      "router_passed": 12,
-      "router_only_passed": 2,
+      "router_passed": 13,
+      "router_only_passed": 3,
       "baseline_only_passed": 10,
-      "success_rate_difference": -0.22857142857142856,
+      "success_rate_difference": -0.19444444444444445,
       "success_rate_difference_ci95": [
-        -0.4614392281055353,
-        0.06167794742632396
+        -0.4390739186638496,
+        0.09780932134910336
       ],
       "reference_known_pairs": 4,
       "baseline_passed_reference_known": 3,
@@ -238795,12 +238871,12 @@
       "router_reference_usd": 0.01349922,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.2695106714963913,
-      "baseline_episode_wall_s": 31011.877037,
-      "baseline_attempts_wall_s": 44296.06054,
-      "router_router_wall_s": 6306.271922087297,
-      "router_episode_wall_s": 22315.357817,
-      "router_attempts_wall_s": 26080.309958
+      "baseline_router_wall_s": 0.2752713970839977,
+      "baseline_episode_wall_s": 32502.13574,
+      "baseline_attempts_wall_s": 45786.319243,
+      "router_router_wall_s": 6508.867905920371,
+      "router_episode_wall_s": 22967.231196,
+      "router_attempts_wall_s": 27004.473455
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -238810,7 +238886,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 35,
+      "scored_pairs": 36,
       "task_seeds": [
         [
           "caffe-cifar-10",
@@ -238870,6 +238946,10 @@
         ],
         [
           "kv-store-grpc",
+          42
+        ],
+        [
+          "large-scale-text-editing",
           42
         ],
         [
@@ -238954,13 +239034,13 @@
         ]
       ],
       "baseline_passed": 20,
-      "router_passed": 12,
-      "router_only_passed": 2,
+      "router_passed": 13,
+      "router_only_passed": 3,
       "baseline_only_passed": 10,
-      "success_rate_difference": -0.22857142857142856,
+      "success_rate_difference": -0.19444444444444445,
       "success_rate_difference_ci95": [
-        -0.4614392281055353,
-        0.06167794742632396
+        -0.4390739186638496,
+        0.09780932134910336
       ],
       "reference_known_pairs": 4,
       "baseline_passed_reference_known": 3,
@@ -238969,12 +239049,12 @@
       "router_reference_usd": 0.01349922,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.2695106714963913,
-      "baseline_episode_wall_s": 31011.877037,
-      "baseline_attempts_wall_s": 44296.06054,
-      "router_router_wall_s": 6306.271922087297,
-      "router_episode_wall_s": 22315.357817,
-      "router_attempts_wall_s": 26080.309958
+      "baseline_router_wall_s": 0.2752713970839977,
+      "baseline_episode_wall_s": 32502.13574,
+      "baseline_attempts_wall_s": 45786.319243,
+      "router_router_wall_s": 6508.867905920371,
+      "router_episode_wall_s": 22967.231196,
+      "router_attempts_wall_s": 27004.473455
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -239848,8 +239928,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "all",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
+        [
+          "crack-7z-hash",
+          42
+        ],
         [
           "fix-code-vulnerability",
           42
@@ -239868,13 +239952,13 @@
         ]
       ],
       "baseline_passed": 4,
-      "router_passed": 2,
-      "router_only_passed": 0,
+      "router_passed": 3,
+      "router_only_passed": 1,
       "baseline_only_passed": 2,
-      "success_rate_difference": -0.5,
+      "success_rate_difference": -0.2,
       "success_rate_difference_ci95": [
-        -0.8730723783859984,
-        0.4298043764443403
+        -0.7708082538161698,
+        0.5712848391817364
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -239883,12 +239967,12 @@
       "router_reference_usd": 0.01015434,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.023560790345072746,
-      "baseline_episode_wall_s": 2940.066987,
-      "baseline_attempts_wall_s": 3279.331632,
-      "router_router_wall_s": 383.5658948533237,
-      "router_episode_wall_s": 1757.7787,
-      "router_attempts_wall_s": 1757.7787
+      "baseline_router_wall_s": 0.028816375881433487,
+      "baseline_episode_wall_s": 3902.766183,
+      "baseline_attempts_wall_s": 4283.351377,
+      "router_router_wall_s": 859.690572168678,
+      "router_episode_wall_s": 3483.514269,
+      "router_attempts_wall_s": 3859.259997
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -239898,8 +239982,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "independent",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
+        [
+          "crack-7z-hash",
+          42
+        ],
         [
           "fix-code-vulnerability",
           42
@@ -239918,13 +240006,13 @@
         ]
       ],
       "baseline_passed": 4,
-      "router_passed": 2,
-      "router_only_passed": 0,
+      "router_passed": 3,
+      "router_only_passed": 1,
       "baseline_only_passed": 2,
-      "success_rate_difference": -0.5,
+      "success_rate_difference": -0.2,
       "success_rate_difference_ci95": [
-        -0.8730723783859984,
-        0.4298043764443403
+        -0.7708082538161698,
+        0.5712848391817364
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -239933,12 +240021,12 @@
       "router_reference_usd": 0.01015434,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.023560790345072746,
-      "baseline_episode_wall_s": 2940.066987,
-      "baseline_attempts_wall_s": 3279.331632,
-      "router_router_wall_s": 383.5658948533237,
-      "router_episode_wall_s": 1757.7787,
-      "router_attempts_wall_s": 1757.7787
+      "baseline_router_wall_s": 0.028816375881433487,
+      "baseline_episode_wall_s": 3902.766183,
+      "baseline_attempts_wall_s": 4283.351377,
+      "router_router_wall_s": 859.690572168678,
+      "router_episode_wall_s": 3483.514269,
+      "router_attempts_wall_s": 3859.259997
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -240660,7 +240748,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 32,
+      "scored_pairs": 33,
       "task_seeds": [
         [
           "caffe-cifar-10",
@@ -240676,6 +240764,10 @@
         ],
         [
           "count-dataset-tokens",
+          42
+        ],
+        [
+          "crack-7z-hash",
           42
         ],
         [
@@ -240792,13 +240884,13 @@
         ]
       ],
       "baseline_passed": 19,
-      "router_passed": 16,
-      "router_only_passed": 2,
+      "router_passed": 17,
+      "router_only_passed": 3,
       "baseline_only_passed": 5,
-      "success_rate_difference": -0.09375,
+      "success_rate_difference": -0.06060606060606061,
       "success_rate_difference_ci95": [
-        -0.3298012314543457,
-        0.1677436892059656
+        -0.30846913286736943,
+        0.20327210013128796
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 1,
@@ -240807,12 +240899,12 @@
       "router_reference_usd": 0.0074154,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.25228268280625343,
-      "baseline_episode_wall_s": 29291.445152,
-      "baseline_attempts_wall_s": 43038.508088,
-      "router_router_wall_s": 7494.746669171378,
-      "router_episode_wall_s": 20542.859135,
-      "router_attempts_wall_s": 24519.943841
+      "baseline_router_wall_s": 0.2575382683426142,
+      "baseline_episode_wall_s": 30254.144348,
+      "baseline_attempts_wall_s": 44042.527833,
+      "router_router_wall_s": 7970.871346486732,
+      "router_episode_wall_s": 22268.594704,
+      "router_attempts_wall_s": 26621.425138
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -240822,7 +240914,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 32,
+      "scored_pairs": 33,
       "task_seeds": [
         [
           "caffe-cifar-10",
@@ -240838,6 +240930,10 @@
         ],
         [
           "count-dataset-tokens",
+          42
+        ],
+        [
+          "crack-7z-hash",
           42
         ],
         [
@@ -240954,13 +241050,13 @@
         ]
       ],
       "baseline_passed": 19,
-      "router_passed": 16,
-      "router_only_passed": 2,
+      "router_passed": 17,
+      "router_only_passed": 3,
       "baseline_only_passed": 5,
-      "success_rate_difference": -0.09375,
+      "success_rate_difference": -0.06060606060606061,
       "success_rate_difference_ci95": [
-        -0.3298012314543457,
-        0.1677436892059656
+        -0.30846913286736943,
+        0.20327210013128796
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 1,
@@ -240969,12 +241065,12 @@
       "router_reference_usd": 0.0074154,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.25228268280625343,
-      "baseline_episode_wall_s": 29291.445152,
-      "baseline_attempts_wall_s": 43038.508088,
-      "router_router_wall_s": 7494.746669171378,
-      "router_episode_wall_s": 20542.859135,
-      "router_attempts_wall_s": 24519.943841
+      "baseline_router_wall_s": 0.2575382683426142,
+      "baseline_episode_wall_s": 30254.144348,
+      "baseline_attempts_wall_s": 44042.527833,
+      "router_router_wall_s": 7970.871346486732,
+      "router_episode_wall_s": 22268.594704,
+      "router_attempts_wall_s": 26621.425138
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -274396,7 +274492,7 @@
       "workload_field": "category",
       "workload": "file-operations",
       "subset": "all",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "db-wal-recovery",
@@ -274413,16 +274509,20 @@
         [
           "gcode-to-text",
           42
+        ],
+        [
+          "large-scale-text-editing",
+          42
         ]
       ],
       "baseline_passed": 0,
-      "router_passed": 1,
-      "router_only_passed": 1,
+      "router_passed": 2,
+      "router_only_passed": 2,
       "baseline_only_passed": 0,
-      "success_rate_difference": 0.25,
+      "success_rate_difference": 0.4,
       "success_rate_difference_ci95": [
-        -0.519343195468345,
-        0.740977196439174
+        -0.4014976016187884,
+        0.8005444308876553
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 0,
@@ -274431,12 +274531,12 @@
       "router_reference_usd": 0.00195206,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.044538941234350204,
-      "baseline_episode_wall_s": 5116.32721,
-      "baseline_attempts_wall_s": 6563.712202,
-      "router_router_wall_s": 1092.6561220865697,
-      "router_episode_wall_s": 2485.58683,
-      "router_attempts_wall_s": 2530.867534
+      "baseline_router_wall_s": 0.051418498158454895,
+      "baseline_episode_wall_s": 7122.006166,
+      "baseline_attempts_wall_s": 8569.391158,
+      "router_router_wall_s": 1295.2521059196442,
+      "router_episode_wall_s": 3137.460209,
+      "router_attempts_wall_s": 3455.031031
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -274446,7 +274546,7 @@
       "workload_field": "category",
       "workload": "file-operations",
       "subset": "independent",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "db-wal-recovery",
@@ -274463,16 +274563,20 @@
         [
           "gcode-to-text",
           42
+        ],
+        [
+          "large-scale-text-editing",
+          42
         ]
       ],
       "baseline_passed": 0,
-      "router_passed": 1,
-      "router_only_passed": 1,
+      "router_passed": 2,
+      "router_only_passed": 2,
       "baseline_only_passed": 0,
-      "success_rate_difference": 0.25,
+      "success_rate_difference": 0.4,
       "success_rate_difference_ci95": [
-        -0.519343195468345,
-        0.740977196439174
+        -0.4014976016187884,
+        0.8005444308876553
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 0,
@@ -274481,12 +274585,12 @@
       "router_reference_usd": 0.00195206,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.044538941234350204,
-      "baseline_episode_wall_s": 5116.32721,
-      "baseline_attempts_wall_s": 6563.712202,
-      "router_router_wall_s": 1092.6561220865697,
-      "router_episode_wall_s": 2485.58683,
-      "router_attempts_wall_s": 2530.867534
+      "baseline_router_wall_s": 0.051418498158454895,
+      "baseline_episode_wall_s": 7122.006166,
+      "baseline_attempts_wall_s": 8569.391158,
+      "router_router_wall_s": 1295.2521059196442,
+      "router_episode_wall_s": 3137.460209,
+      "router_attempts_wall_s": 3455.031031
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -275804,7 +275908,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 35,
+      "scored_pairs": 36,
       "task_seeds": [
         [
           "break-filter-js-from-html",
@@ -275864,6 +275968,10 @@
         ],
         [
           "kv-store-grpc",
+          42
+        ],
+        [
+          "large-scale-text-editing",
           42
         ],
         [
@@ -275948,13 +276056,13 @@
         ]
       ],
       "baseline_passed": 17,
-      "router_passed": 13,
-      "router_only_passed": 3,
+      "router_passed": 14,
+      "router_only_passed": 4,
       "baseline_only_passed": 7,
-      "success_rate_difference": -0.11428571428571428,
+      "success_rate_difference": -0.08333333333333333,
       "success_rate_difference_ci95": [
-        -0.35856132948399905,
-        0.1586806891443933
+        -0.33643936865406737,
+        0.19018311266203328
       ],
       "reference_known_pairs": 11,
       "baseline_passed_reference_known": 5,
@@ -275963,12 +276071,12 @@
       "router_reference_usd": 0.03551686,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.2912114765495062,
-      "baseline_episode_wall_s": 39636.463871,
-      "baseline_attempts_wall_s": 54263.01167,
-      "router_router_wall_s": 6444.6365561354905,
-      "router_episode_wall_s": 22643.34706,
-      "router_attempts_wall_s": 26163.205227
+      "baseline_router_wall_s": 0.2980910334736109,
+      "baseline_episode_wall_s": 41642.142827,
+      "baseline_attempts_wall_s": 56268.690626,
+      "router_router_wall_s": 6647.232539968565,
+      "router_episode_wall_s": 23295.220439,
+      "router_attempts_wall_s": 27087.368724
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -275978,7 +276086,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 35,
+      "scored_pairs": 36,
       "task_seeds": [
         [
           "break-filter-js-from-html",
@@ -276038,6 +276146,10 @@
         ],
         [
           "kv-store-grpc",
+          42
+        ],
+        [
+          "large-scale-text-editing",
           42
         ],
         [
@@ -276122,13 +276234,13 @@
         ]
       ],
       "baseline_passed": 17,
-      "router_passed": 13,
-      "router_only_passed": 3,
+      "router_passed": 14,
+      "router_only_passed": 4,
       "baseline_only_passed": 7,
-      "success_rate_difference": -0.11428571428571428,
+      "success_rate_difference": -0.08333333333333333,
       "success_rate_difference_ci95": [
-        -0.35856132948399905,
-        0.1586806891443933
+        -0.33643936865406737,
+        0.19018311266203328
       ],
       "reference_known_pairs": 11,
       "baseline_passed_reference_known": 5,
@@ -276137,12 +276249,12 @@
       "router_reference_usd": 0.03551686,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.2912114765495062,
-      "baseline_episode_wall_s": 39636.463871,
-      "baseline_attempts_wall_s": 54263.01167,
-      "router_router_wall_s": 6444.6365561354905,
-      "router_episode_wall_s": 22643.34706,
-      "router_attempts_wall_s": 26163.205227
+      "baseline_router_wall_s": 0.2980910334736109,
+      "baseline_episode_wall_s": 41642.142827,
+      "baseline_attempts_wall_s": 56268.690626,
+      "router_router_wall_s": 6647.232539968565,
+      "router_episode_wall_s": 23295.220439,
+      "router_attempts_wall_s": 27087.368724
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -286764,7 +286876,7 @@
       "workload_field": "category",
       "workload": "file-operations",
       "subset": "all",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "db-wal-recovery",
@@ -286781,16 +286893,20 @@
         [
           "gcode-to-text",
           42
+        ],
+        [
+          "large-scale-text-editing",
+          42
         ]
       ],
       "baseline_passed": 3,
-      "router_passed": 1,
-      "router_only_passed": 1,
+      "router_passed": 2,
+      "router_only_passed": 2,
       "baseline_only_passed": 3,
-      "success_rate_difference": -0.5,
+      "success_rate_difference": -0.2,
       "success_rate_difference_ci95": [
-        -0.9252223948200062,
-        0.48195439287834807
+        -0.8006122764097439,
+        0.6010888617753105
       ],
       "reference_known_pairs": 3,
       "baseline_passed_reference_known": 2,
@@ -286799,12 +286915,12 @@
       "router_reference_usd": 0.00730032,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.05720849893987179,
-      "baseline_episode_wall_s": 2301.417126,
-      "baseline_attempts_wall_s": 7923.001498999999,
-      "router_router_wall_s": 1092.6561220865697,
-      "router_episode_wall_s": 2485.58683,
-      "router_attempts_wall_s": 2530.867534
+      "baseline_router_wall_s": 0.06807510182261467,
+      "baseline_episode_wall_s": 4157.884918,
+      "baseline_attempts_wall_s": 9779.469291,
+      "router_router_wall_s": 1295.2521059196442,
+      "router_episode_wall_s": 3137.460209,
+      "router_attempts_wall_s": 3455.031031
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -286814,7 +286930,7 @@
       "workload_field": "category",
       "workload": "file-operations",
       "subset": "independent",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "db-wal-recovery",
@@ -286831,16 +286947,20 @@
         [
           "gcode-to-text",
           42
+        ],
+        [
+          "large-scale-text-editing",
+          42
         ]
       ],
       "baseline_passed": 3,
-      "router_passed": 1,
-      "router_only_passed": 1,
+      "router_passed": 2,
+      "router_only_passed": 2,
       "baseline_only_passed": 3,
-      "success_rate_difference": -0.5,
+      "success_rate_difference": -0.2,
       "success_rate_difference_ci95": [
-        -0.9252223948200062,
-        0.48195439287834807
+        -0.8006122764097439,
+        0.6010888617753105
       ],
       "reference_known_pairs": 3,
       "baseline_passed_reference_known": 2,
@@ -286849,12 +286969,12 @@
       "router_reference_usd": 0.00730032,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.05720849893987179,
-      "baseline_episode_wall_s": 2301.417126,
-      "baseline_attempts_wall_s": 7923.001498999999,
-      "router_router_wall_s": 1092.6561220865697,
-      "router_episode_wall_s": 2485.58683,
-      "router_attempts_wall_s": 2530.867534
+      "baseline_router_wall_s": 0.06807510182261467,
+      "baseline_episode_wall_s": 4157.884918,
+      "baseline_attempts_wall_s": 9779.469291,
+      "router_router_wall_s": 1295.2521059196442,
+      "router_episode_wall_s": 3137.460209,
+      "router_attempts_wall_s": 3455.031031
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -288188,7 +288308,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 36,
+      "scored_pairs": 37,
       "task_seeds": [
         [
           "chess-best-move",
@@ -288244,6 +288364,10 @@
         ],
         [
           "kv-store-grpc",
+          42
+        ],
+        [
+          "large-scale-text-editing",
           42
         ],
         [
@@ -288336,13 +288460,13 @@
         ]
       ],
       "baseline_passed": 26,
-      "router_passed": 13,
-      "router_only_passed": 3,
+      "router_passed": 14,
+      "router_only_passed": 4,
       "baseline_only_passed": 16,
-      "success_rate_difference": -0.3611111111111111,
+      "success_rate_difference": -0.32432432432432434,
       "success_rate_difference_ci95": [
-        -0.600265940894819,
-        -0.03351116840399551
+        -0.5741756409367983,
+        0.003071866930183076
       ],
       "reference_known_pairs": 16,
       "baseline_passed_reference_known": 11,
@@ -288351,12 +288475,12 @@
       "router_reference_usd": 0.04997768,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.24716997519135475,
-      "baseline_episode_wall_s": 25093.871375,
-      "baseline_attempts_wall_s": 40031.021308,
-      "router_router_wall_s": 6257.15503950417,
-      "router_episode_wall_s": 22182.788448,
-      "router_attempts_wall_s": 25992.687223
+      "baseline_router_wall_s": 0.25803657807409763,
+      "baseline_episode_wall_s": 26950.339167,
+      "baseline_attempts_wall_s": 41887.4891,
+      "router_router_wall_s": 6459.751023337245,
+      "router_episode_wall_s": 22834.661827,
+      "router_attempts_wall_s": 26916.85072
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -288366,7 +288490,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 36,
+      "scored_pairs": 37,
       "task_seeds": [
         [
           "chess-best-move",
@@ -288422,6 +288546,10 @@
         ],
         [
           "kv-store-grpc",
+          42
+        ],
+        [
+          "large-scale-text-editing",
           42
         ],
         [
@@ -288514,13 +288642,13 @@
         ]
       ],
       "baseline_passed": 26,
-      "router_passed": 13,
-      "router_only_passed": 3,
+      "router_passed": 14,
+      "router_only_passed": 4,
       "baseline_only_passed": 16,
-      "success_rate_difference": -0.3611111111111111,
+      "success_rate_difference": -0.32432432432432434,
       "success_rate_difference_ci95": [
-        -0.600265940894819,
-        -0.03351116840399551
+        -0.5741756409367983,
+        0.003071866930183076
       ],
       "reference_known_pairs": 16,
       "baseline_passed_reference_known": 11,
@@ -288529,12 +288657,12 @@
       "router_reference_usd": 0.04997768,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.24716997519135475,
-      "baseline_episode_wall_s": 25093.871375,
-      "baseline_attempts_wall_s": 40031.021308,
-      "router_router_wall_s": 6257.15503950417,
-      "router_episode_wall_s": 22182.788448,
-      "router_attempts_wall_s": 25992.687223
+      "baseline_router_wall_s": 0.25803657807409763,
+      "baseline_episode_wall_s": 26950.339167,
+      "baseline_attempts_wall_s": 41887.4891,
+      "router_router_wall_s": 6459.751023337245,
+      "router_episode_wall_s": 22834.661827,
+      "router_attempts_wall_s": 26916.85072
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -289408,8 +289536,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "all",
-      "scored_pairs": 5,
+      "scored_pairs": 6,
       "task_seeds": [
+        [
+          "crack-7z-hash",
+          42
+        ],
         [
           "fix-code-vulnerability",
           42
@@ -289432,13 +289564,13 @@
         ]
       ],
       "baseline_passed": 4,
-      "router_passed": 3,
-      "router_only_passed": 0,
+      "router_passed": 4,
+      "router_only_passed": 1,
       "baseline_only_passed": 1,
-      "success_rate_difference": -0.2,
+      "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.6709787009768645,
-        0.47145528634243106
+        -0.5877817265770111,
+        0.5877817265770111
       ],
       "reference_known_pairs": 3,
       "baseline_passed_reference_known": 2,
@@ -289447,12 +289579,12 @@
       "router_reference_usd": 0.0167584,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.013064941391348839,
-      "baseline_episode_wall_s": 2551.028554,
-      "baseline_attempts_wall_s": 3757.354644,
-      "router_router_wall_s": 534.5546427834779,
-      "router_episode_wall_s": 2192.838867,
-      "router_attempts_wall_s": 2239.776229
+      "baseline_router_wall_s": 0.018394242972135544,
+      "baseline_episode_wall_s": 3093.770958,
+      "baseline_attempts_wall_s": 4300.097048,
+      "router_router_wall_s": 1010.6793200988322,
+      "router_episode_wall_s": 3918.574436,
+      "router_attempts_wall_s": 4341.257526
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -289462,8 +289594,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "independent",
-      "scored_pairs": 5,
+      "scored_pairs": 6,
       "task_seeds": [
+        [
+          "crack-7z-hash",
+          42
+        ],
         [
           "fix-code-vulnerability",
           42
@@ -289486,13 +289622,13 @@
         ]
       ],
       "baseline_passed": 4,
-      "router_passed": 3,
-      "router_only_passed": 0,
+      "router_passed": 4,
+      "router_only_passed": 1,
       "baseline_only_passed": 1,
-      "success_rate_difference": -0.2,
+      "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.6709787009768645,
-        0.47145528634243106
+        -0.5877817265770111,
+        0.5877817265770111
       ],
       "reference_known_pairs": 3,
       "baseline_passed_reference_known": 2,
@@ -289501,12 +289637,12 @@
       "router_reference_usd": 0.0167584,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.013064941391348839,
-      "baseline_episode_wall_s": 2551.028554,
-      "baseline_attempts_wall_s": 3757.354644,
-      "router_router_wall_s": 534.5546427834779,
-      "router_episode_wall_s": 2192.838867,
-      "router_attempts_wall_s": 2239.776229
+      "baseline_router_wall_s": 0.018394242972135544,
+      "baseline_episode_wall_s": 3093.770958,
+      "baseline_attempts_wall_s": 4300.097048,
+      "router_router_wall_s": 1010.6793200988322,
+      "router_episode_wall_s": 3918.574436,
+      "router_attempts_wall_s": 4341.257526
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -290212,7 +290348,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 33,
+      "scored_pairs": 34,
       "task_seeds": [
         [
           "compile-compcert",
@@ -290224,6 +290360,10 @@
         ],
         [
           "count-dataset-tokens",
+          42
+        ],
+        [
+          "crack-7z-hash",
           42
         ],
         [
@@ -290348,13 +290488,13 @@
         ]
       ],
       "baseline_passed": 24,
-      "router_passed": 17,
-      "router_only_passed": 2,
+      "router_passed": 18,
+      "router_only_passed": 3,
       "baseline_only_passed": 9,
-      "success_rate_difference": -0.21212121212121213,
+      "success_rate_difference": -0.17647058823529413,
       "success_rate_difference_ci95": [
-        -0.4531080612101309,
-        0.08491844663384601
+        -0.4296670381727643,
+        0.12216306631306978
       ],
       "reference_known_pairs": 14,
       "baseline_passed_reference_known": 11,
@@ -290363,12 +290503,12 @@
       "router_reference_usd": 0.04587052,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.2630664296448231,
-      "baseline_episode_wall_s": 25405.317636,
-      "baseline_attempts_wall_s": 40201.729568,
-      "router_router_wall_s": 7356.530572604388,
-      "router_episode_wall_s": 20611.452617,
-      "router_attempts_wall_s": 24638.226347
+      "baseline_router_wall_s": 0.2683957312256098,
+      "baseline_episode_wall_s": 25948.06004,
+      "baseline_attempts_wall_s": 40744.471972,
+      "router_router_wall_s": 7832.655249919742,
+      "router_episode_wall_s": 22337.188186,
+      "router_attempts_wall_s": 26739.707644
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -290378,7 +290518,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 33,
+      "scored_pairs": 34,
       "task_seeds": [
         [
           "compile-compcert",
@@ -290390,6 +290530,10 @@
         ],
         [
           "count-dataset-tokens",
+          42
+        ],
+        [
+          "crack-7z-hash",
           42
         ],
         [
@@ -290514,13 +290658,13 @@
         ]
       ],
       "baseline_passed": 24,
-      "router_passed": 17,
-      "router_only_passed": 2,
+      "router_passed": 18,
+      "router_only_passed": 3,
       "baseline_only_passed": 9,
-      "success_rate_difference": -0.21212121212121213,
+      "success_rate_difference": -0.17647058823529413,
       "success_rate_difference_ci95": [
-        -0.4531080612101309,
-        0.08491844663384601
+        -0.4296670381727643,
+        0.12216306631306978
       ],
       "reference_known_pairs": 14,
       "baseline_passed_reference_known": 11,
@@ -290529,12 +290673,12 @@
       "router_reference_usd": 0.04587052,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.2630664296448231,
-      "baseline_episode_wall_s": 25405.317636,
-      "baseline_attempts_wall_s": 40201.729568,
-      "router_router_wall_s": 7356.530572604388,
-      "router_episode_wall_s": 20611.452617,
-      "router_attempts_wall_s": 24638.226347
+      "baseline_router_wall_s": 0.2683957312256098,
+      "baseline_episode_wall_s": 25948.06004,
+      "baseline_attempts_wall_s": 40744.471972,
+      "router_router_wall_s": 7832.655249919742,
+      "router_episode_wall_s": 22337.188186,
+      "router_attempts_wall_s": 26739.707644
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -299220,7 +299364,7 @@
       "workload_field": "category",
       "workload": "file-operations",
       "subset": "all",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "db-wal-recovery",
@@ -299237,16 +299381,20 @@
         [
           "gcode-to-text",
           42
+        ],
+        [
+          "large-scale-text-editing",
+          42
         ]
       ],
-      "baseline_passed": 0,
-      "router_passed": 1,
+      "baseline_passed": 1,
+      "router_passed": 2,
       "router_only_passed": 1,
       "baseline_only_passed": 0,
-      "success_rate_difference": 0.25,
+      "success_rate_difference": 0.2,
       "success_rate_difference_ci95": [
-        -0.519343195468345,
-        0.740977196439174
+        -0.47145528634243106,
+        0.6709787009768645
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 0,
@@ -299255,12 +299403,12 @@
       "router_reference_usd": 0.00349362,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.015847474336624146,
-      "baseline_episode_wall_s": 3444.487585,
-      "baseline_attempts_wall_s": 3448.012306,
-      "router_router_wall_s": 1092.6561220865697,
-      "router_episode_wall_s": 2485.58683,
-      "router_attempts_wall_s": 2530.867534
+      "baseline_router_wall_s": 0.03424275480210781,
+      "baseline_episode_wall_s": 4197.336072,
+      "baseline_attempts_wall_s": 7911.553863,
+      "router_router_wall_s": 1295.2521059196442,
+      "router_episode_wall_s": 3137.460209,
+      "router_attempts_wall_s": 3455.031031
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -299270,7 +299418,7 @@
       "workload_field": "category",
       "workload": "file-operations",
       "subset": "independent",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "db-wal-recovery",
@@ -299287,16 +299435,20 @@
         [
           "gcode-to-text",
           42
+        ],
+        [
+          "large-scale-text-editing",
+          42
         ]
       ],
-      "baseline_passed": 0,
-      "router_passed": 1,
+      "baseline_passed": 1,
+      "router_passed": 2,
       "router_only_passed": 1,
       "baseline_only_passed": 0,
-      "success_rate_difference": 0.25,
+      "success_rate_difference": 0.2,
       "success_rate_difference_ci95": [
-        -0.519343195468345,
-        0.740977196439174
+        -0.47145528634243106,
+        0.6709787009768645
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 0,
@@ -299305,12 +299457,12 @@
       "router_reference_usd": 0.00349362,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.015847474336624146,
-      "baseline_episode_wall_s": 3444.487585,
-      "baseline_attempts_wall_s": 3448.012306,
-      "router_router_wall_s": 1092.6561220865697,
-      "router_episode_wall_s": 2485.58683,
-      "router_attempts_wall_s": 2530.867534
+      "baseline_router_wall_s": 0.03424275480210781,
+      "baseline_episode_wall_s": 4197.336072,
+      "baseline_attempts_wall_s": 7911.553863,
+      "router_router_wall_s": 1295.2521059196442,
+      "router_episode_wall_s": 3137.460209,
+      "router_attempts_wall_s": 3455.031031
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -300652,7 +300804,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 37,
+      "scored_pairs": 38,
       "task_seeds": [
         [
           "break-filter-js-from-html",
@@ -300712,6 +300864,10 @@
         ],
         [
           "kv-store-grpc",
+          42
+        ],
+        [
+          "large-scale-text-editing",
           42
         ],
         [
@@ -300803,14 +300959,14 @@
           42
         ]
       ],
-      "baseline_passed": 20,
-      "router_passed": 13,
+      "baseline_passed": 21,
+      "router_passed": 14,
       "router_only_passed": 3,
       "baseline_only_passed": 10,
-      "success_rate_difference": -0.1891891891891892,
+      "success_rate_difference": -0.18421052631578946,
       "success_rate_difference_ci95": [
-        -0.42940179754976004,
-        0.09625792937923461
+        -0.42013662008622504,
+        0.09473598242537748
       ],
       "reference_known_pairs": 9,
       "baseline_passed_reference_known": 5,
@@ -300819,12 +300975,12 @@
       "router_reference_usd": 0.0253311,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.30733744613826275,
-      "baseline_episode_wall_s": 37320.625501,
-      "baseline_attempts_wall_s": 53871.940311,
-      "router_router_wall_s": 6718.669478643686,
-      "router_episode_wall_s": 23846.353903,
-      "router_attempts_wall_s": 27748.317238
+      "baseline_router_wall_s": 0.3257327266037464,
+      "baseline_episode_wall_s": 38073.473988,
+      "baseline_attempts_wall_s": 58335.481868,
+      "router_router_wall_s": 6921.26546247676,
+      "router_episode_wall_s": 24498.227282,
+      "router_attempts_wall_s": 28672.480735
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
@@ -300834,7 +300990,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 37,
+      "scored_pairs": 38,
       "task_seeds": [
         [
           "break-filter-js-from-html",
@@ -300894,6 +301050,10 @@
         ],
         [
           "kv-store-grpc",
+          42
+        ],
+        [
+          "large-scale-text-editing",
           42
         ],
         [
@@ -300985,14 +301145,14 @@
           42
         ]
       ],
-      "baseline_passed": 20,
-      "router_passed": 13,
+      "baseline_passed": 21,
+      "router_passed": 14,
       "router_only_passed": 3,
       "baseline_only_passed": 10,
-      "success_rate_difference": -0.1891891891891892,
+      "success_rate_difference": -0.18421052631578946,
       "success_rate_difference_ci95": [
-        -0.42940179754976004,
-        0.09625792937923461
+        -0.42013662008622504,
+        0.09473598242537748
       ],
       "reference_known_pairs": 9,
       "baseline_passed_reference_known": 5,
@@ -301001,12 +301161,12 @@
       "router_reference_usd": 0.0253311,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.30733744613826275,
-      "baseline_episode_wall_s": 37320.625501,
-      "baseline_attempts_wall_s": 53871.940311,
-      "router_router_wall_s": 6718.669478643686,
-      "router_episode_wall_s": 23846.353903,
-      "router_attempts_wall_s": 27748.317238
+      "baseline_router_wall_s": 0.3257327266037464,
+      "baseline_episode_wall_s": 38073.473988,
+      "baseline_attempts_wall_s": 58335.481868,
+      "router_router_wall_s": 6921.26546247676,
+      "router_episode_wall_s": 24498.227282,
+      "router_attempts_wall_s": 28672.480735
     },
     {
       "source_run_id": "20261108-v9-rq1-glm",
