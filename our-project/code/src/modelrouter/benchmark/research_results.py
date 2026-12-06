@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[5]
 BATCH_IDS = (
     "20261112-v9-model-only", "20261112-v9-joint-paired",
     "20261108-v9-rq1-glm", "20261111-v9-joint-followup",
+    "20261206-v9-rq3-subtask",
 )
 BASE = Path("our-project/results/benchmark/rq1/terminal-bench-2.0")
 OUTPUT = Path("our-project/results/benchmarks")
@@ -91,7 +92,7 @@ def write_csv(path, rows):
 def load_batches(root=ROOT):
     """Return raw CSV strings for RQ5, alongside configs/comparisons/source paths."""
     root = Path(root)
-    data = {key: {} for key in ("batches", "configs", "comparisons", "sources")}
+    data = {key: {} for key in ("batches", "configs", "comparisons", "sources", "rq3_boundaries")}
     csv.field_size_limit(16 * 1024 * 1024)
     for run_id in BATCH_IDS:
         folder = BASE / run_id
@@ -99,6 +100,9 @@ def load_batches(root=ROOT):
         data["batches"][run_id] = list(csv.DictReader(io.StringIO(read_text(root / episode_path))))
         data["configs"][run_id] = json.loads(read_text(root / folder / "config.json"))
         data["comparisons"][run_id] = json.loads(read_text(root / folder / "metrics/comparisons.json"))
+        if run_id == "20261206-v9-rq3-subtask":
+            data["rq3_boundaries"][run_id] = json.loads(
+                read_text(root / folder / "analysis/rq3_single_agent_observations.json"))
         data["sources"][run_id] = {
             "per_episode": str(episode_path), "config": str(folder / "config.json"),
             "comparisons": str(folder / "metrics/comparisons.json"),
@@ -322,9 +326,13 @@ def analyze_rq3(data, batches):
                  for row in comparisons]
     grain_batches = {row["source_batch"] for row in comparisons}
     for run_id in sorted(grain_batches):
+        strategy_ids = {row["id"] for row in data["configs"][run_id]["strategies"]}
         for family in ("laya", "kev"):
+            left, right = f"{family}_trained_task_start", f"{family}_trained_phase"
+            if left not in strategy_ids or right not in strategy_ids:
+                continue
             comparison, paired = direct_granularity_comparison(
-                data, batches, run_id, f"{family}_trained_task_start", f"{family}_trained_phase")
+                data, batches, run_id, left, right)
             comparisons.append(comparison)
             pair_sets.append((comparison, paired))
     episodes, details = [], []
@@ -347,14 +355,33 @@ def analyze_rq3(data, batches):
                     "run_id", "trial_id", "reward", "reference_cost_usd", "router_wall_s", "generator_requests",
                     "teacher_requests", "source_csv", "source_record")})
             details.append(detail)
+    subtask_comparisons = [row for row in comparisons if "_subtask" in (row["left"] + row["right"])]
+    subtask_pairs = [row for row in details if row["task_id"] == "openssl-selfsigned-cert"
+                     and "_subtask" in (row["left"] + row["right"])]
+    boundary_observations = [row for run in data.get("rq3_boundaries", {}).values()
+                             for row in run.get("observations", [])]
+    boundary_status = (
+        "DECISION_TIME_BOUNDARIES_RECORDED" if any(
+            row["subtask_boundary_status"] == "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS"
+            for row in boundary_observations
+        ) else "NO_INTERNAL_SUBTASKS_IN_SELECTED_TASKS" if boundary_observations and all(
+            row["subtask_boundary_status"] == "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION"
+            for row in boundary_observations
+        ) else "NOT_RECORDED"
+    )
     return {"analysis_target": "RQ3 single-agent routing granularity",
             "execution_model": "singleAgent", "table7_decomposition_matrix": comparisons,
             "granularity_comparison_status": "RECORDED_OFFICIAL_PAIRED_EPISODES",
-            "subtask_boundary_comparisons": [],
-            "subtask_boundary_status": "NOT_RECORDED_IN_PUBLIC_EXPORTS",
+            "subtask_boundary_comparisons": subtask_comparisons,
+            "subtask_boundary_pairs": subtask_pairs,
+            "subtask_boundary_observations": boundary_observations,
+            "subtask_boundary_status": boundary_status,
             "source_subtask_boundary_statements": {run_id: data["configs"][run_id].get("subtask_boundary_status") for run_id in grain_batches},
-            "pending": ["原任务中真实子任务边界及决策前来源", "固定条件下的真实子任务边界成对完整任务结果"],
-            "scope": "task_start/phase/generation 比较；阶段标签不作子任务边界；不含多 Agent 数量/角色/handoff。"}, episodes, details
+            "pending": [] if boundary_status == "DECISION_TIME_BOUNDARIES_RECORDED" else [
+                "原任务中真实子任务边界及决策前来源", "固定条件下的真实子任务边界成对完整任务结果"],
+            "limitations": ["OpenSSL 有 6 项原文要求；regex-log 为单一整体目标。",
+                            "新 subtask 状态标为 FEATURE_NOT_TRAINED；结果仅覆盖 Seed43。"],
+            "scope": "task_start/phase/subtask/generation；只使用原任务要求与决策前成功工具目标；不含多 Agent 数量/角色/handoff。"}, episodes, details
 
 
 def analyze_rq4(data, batches):
@@ -404,7 +431,9 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
     write_json(root / GRAIN_OUTPUT / "rq3_summary.json", results["rq3"])
     write_json(root / GRAIN_OUTPUT / "table7_decomposition.json", rq3["table7_decomposition_matrix"])
     write_json(root / GRAIN_OUTPUT / "fig6_decomposition.json", {**common, "series": rq3["table7_decomposition_matrix"]})
+    write_json(root / GRAIN_OUTPUT / "subtask_boundary_pairs.json", rq3["subtask_boundary_pairs"])
     for name, rows in (("table7_decomposition", rq3["table7_decomposition_matrix"]),
+                       ("subtask_boundary_pairs", rq3["subtask_boundary_pairs"]),
                        ("granularity_episodes", grain_episodes), ("paired_episodes", grain_details)):
         write_csv(root / GRAIN_OUTPUT / f"{name}.csv", rows)
     write_json(root / OUTPUT / "rq4_data.json", results["rq4"])
@@ -423,7 +452,15 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
              "router_wall_s_reported_positions", "complete_cost_usd"]), ("动作覆盖", rq2["table_6_action_coverage"],
             ["run_id", "model", "native_effort", "generator_request_records", "returned_effort_matched",
              "returned_effort_different", "returned_effort_not_reported", "fixed_position_valid_1", "fixed_position_valid_0", "fixed_position_missing_reward"])]),
-        ("rq3", GRAIN_OUTPUT / "review.md", [("同题同 seed 粒度比较", rq3["table7_decomposition_matrix"], pair_columns)]),
+        ("rq3", GRAIN_OUTPUT / "review.md", [
+            ("同题同 seed 粒度比较", rq3["table7_decomposition_matrix"], pair_columns),
+            ("真实子任务边界与决策前来源", rq3["subtask_boundary_observations"],
+             ["task_id", "policy", "reward", "subtask_boundary_status", "implemented_subtask_ids",
+              "subtask_boundaries", "subtask_source", "router_call_count", "generation_count"]),
+            ("真实子任务边界成对结果（OpenSSL）", rq3["subtask_boundary_pairs"],
+             ["source_batch", "left", "right", "task_id", "seed", "left_reward", "right_reward",
+              "left_reference_cost_usd", "right_reference_cost_usd", "left_router_wall_s", "right_router_wall_s"]),
+        ]),
         ("rq4", OUTPUT / "rq4_review.md", [("输入", rq4["table_4_information_ablation"], pair_columns),
             ("训练版本", rq4["table_11_checkpoint_comparison"], pair_columns),
             ("教师", rq4["teacher_comparisons"], pair_columns),
@@ -432,8 +469,9 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
         report = [f"# {rq.upper()} 真实公开结果", "", *SEMANTICS, "", "## 来源", "", source_table]
         for title, rows, columns in tables:
             report.extend(["", "## " + title, "", markdown_table(rows, columns)])
-        report.extend(["", "## 尚无结果", "", *["- " + item for item in results[rq]["pending"]], "",
-                       "## 运行", "", "`python3 our-project/code/src/modelrouter/benchmark/research_results.py --root /Users/sunyiyang/Desktop/Project/路由`", "",
+        if results[rq]["pending"]:
+            report.extend(["", "## 尚无结果", "", *["- " + item for item in results[rq]["pending"]]])
+        report.extend(["", "## 运行", "", "`python3 our-project/code/src/modelrouter/benchmark/research_results.py --root /Users/sunyiyang/Desktop/Project/路由`", "",
                        "source_record 为 CSV 数据记录序号，source_comparison_record 为原 JSON 数组序号；合并行的全部原比较出处见 source_references。"])
         if rq == "rq2":
             report.extend(["", rq2["outcome_scope"], "", rq2["cost_scope"]])

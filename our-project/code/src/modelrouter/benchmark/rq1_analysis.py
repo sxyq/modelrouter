@@ -477,6 +477,7 @@ def export_official_results(iteration_dir: Path) -> Dict[str, Any]:
     grain["granularity_comparisons"] = [r for r in output["table7"] if r["paired_task_seed_sets"]]
     grain["granularity_comparison_status"] = "RECORDED_OFFICIAL_RESULTS" if grain["granularity_comparisons"] else "NOT_EVALUATED"
     destination = iteration_dir / "analysis"
+    write_atomic(destination / "rq3_single_agent_observations.json", rq3)
     write_atomic(destination / "official_results.json", output)
     for number in range(3, 12):
         name = f"table{number}"

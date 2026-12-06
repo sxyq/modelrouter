@@ -37,7 +37,7 @@ from modelrouter.providers.provider import OpenAICompatibleProvider, OpenAIRespo
 from modelrouter.providers.registry import ModelRegistry, V9_MODEL_IDS, legal_actions
 from modelrouter.providers.usage import known_request_cost
 from modelrouter.serving.schemas import LegalAction, PreDecisionState
-from modelrouter.v9.runtime.context import record_tool_result
+from modelrouter.v9.runtime.context import record_tool_result, rq3_task_state
 from .iterations import ROOT, append, event, now, rows
 
 
@@ -192,6 +192,7 @@ class PolicyModel(LitellmModel):
         self.routing_granularity = v9_config.get("routing_granularity", "generation")
         self.last_router_decision = None
         self.last_route_phase = None
+        self.last_route_subtask_id = None
         self.generator_stream = v9_config.get("generator_stream", True)
         self.last_metrics, self.usage = {}, []
         self.provider_failures = []
@@ -223,8 +224,10 @@ class PolicyModel(LitellmModel):
         snapshot["candidate_conditions"] = conditions
         if not available_actions:
             raise RuntimeError("No available model/effort candidate: " + json.dumps(conditions))
+        subtask_id = (self.state.agent_state or {}).get("subtask_id")
         route_due = (self.last_router_decision is None or self.routing_granularity == "generation"
                      or self.last_router_decision.selected_action not in available_actions
+                     or self.routing_granularity == "subtask" and subtask_id != self.last_route_subtask_id
                      or self.routing_granularity == "phase" and self.state.current_phase != self.last_route_phase)
         self.provider.request_timeout_sec = snapshot["time_remaining_sec"]
         self.provider.cancel_requested = lambda: self.state.status == EpisodeStatus.TIMEOUT
@@ -262,6 +265,7 @@ class PolicyModel(LitellmModel):
         if route_due:
             self.last_router_decision = decision
             self.last_route_phase = self.state.current_phase
+            self.last_route_subtask_id = subtask_id
         if self.state.router_time_sec is not None:
             self.state.router_time_sec += router_wall_ms / 1000
         if selected not in available_actions:
@@ -503,6 +507,11 @@ class ModelRouterMiniSweAgent(BaseAgent):
                            usd_budget=self.cost_limit)
         state.task_prompt = instruction
         state.agent_state = {"framework": "Mini-SWE-agent", "responsibility": "terminal_task_executor"}
+        if self.v9_config.get("routing_granularity") == "subtask":
+            subtask_state = rq3_task_state(task_id)
+            if subtask_state is None:
+                raise ValueError(f"No official subtask source for RQ3 task {task_id}")
+            state.agent_state.update(subtask_state)
         state.start()
         if trial_config.is_file():
             from harbor.models.task.task import Task

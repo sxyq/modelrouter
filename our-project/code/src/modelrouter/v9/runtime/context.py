@@ -197,6 +197,30 @@ def encoded_group_coverage(state, tokenizer, dropped=0):
     return result
 
 
+RQ3_SUBTASK_TARGETS = {
+    "openssl-selfsigned-cert": (
+        ("openssl-02-key", "/app/ssl/server.key"),
+        ("openssl-03-certificate", "/app/ssl/server.crt"),
+        ("openssl-04-pem", "/app/ssl/server.pem"),
+        ("openssl-05-verification", "/app/ssl/verification.txt"),
+        ("openssl-06-script", "/app/check_cert.py"),
+    ),
+}
+
+
+def rq3_task_state(task_id):
+    if task_id == "openssl-selfsigned-cert":
+        return {"subtask_id": "openssl-01-directory", "subtask_ids": ["openssl-01-directory"],
+                "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+                "subtask_source": "OFFICIAL_INSTRUCTION_AND_SUCCESSFUL_TOOL_TARGETS",
+                "subtask_evidence_step": None}
+    if task_id == "regex-log":
+        return {"subtask_id": None, "subtask_ids": [],
+                "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+                "subtask_source": "OFFICIAL_INSTRUCTION", "subtask_evidence_step": None}
+    return None
+
+
 def record_tool_result(state, record_dir, action, output, duration_ms, *, submission=False):
     """Keep the upstream result and attach it to its generating decision."""
     from modelrouter.benchmark.iterations import append, event, now
@@ -204,6 +228,18 @@ def record_tool_result(state, record_dir, action, output, duration_ms, *, submis
     command = action["command"]
     extra = output.get("extra", {})
     exit_code = extra.get("actual_exit_code", output["returncode"])
+    agent_state = state.agent_state
+    if exit_code == 0 and agent_state.get("subtask_tracking_status") == "OFFICIAL_INSTRUCTION_TARGETS":
+        command_targets = []
+        if re.search(r"\bmkdir\b[^;&|]*?(?:^|\s)/app/ssl/?(?:\s|$)", command):
+            command_targets.append("openssl-01-directory")
+        command_targets.extend(subtask_id for subtask_id, path in RQ3_SUBTASK_TARGETS[state.task_id]
+                               if path in command)
+        if command_targets:
+            agent_state["subtask_id"] = command_targets[-1]
+            agent_state["subtask_ids"] = list(dict.fromkeys(agent_state["subtask_ids"] + command_targets))
+            agent_state["subtask_source"] = "OFFICIAL_INSTRUCTION_AND_SUCCESSFUL_TOOL_TARGETS"
+            agent_state["subtask_evidence_step"] = state.step_index
     state.current_phase = tool_result_phase(command, output["returncode"], output["output"])
     state.last_output = output
     state.tool_error_count += int(output["returncode"] != 0)
@@ -225,6 +261,9 @@ def record_tool_result(state, record_dir, action, output, duration_ms, *, submis
         "adapter_returncode": output["returncode"],
         "submission": submission, "phase": state.current_phase,
         "phase_source": "COMMAND_HEURISTIC",
+        "subtask_id": agent_state.get("subtask_id"),
+        "subtask_source": agent_state.get("subtask_source"),
+        "subtask_evidence_step": agent_state.get("subtask_evidence_step"),
     }
     append(record_dir / "tool_calls.jsonl", record)
     event(record_dir, "TOOL_END", **record)
@@ -343,7 +382,9 @@ def compact_router_state(state, messages, snapshot, char_limit=6000):
     result["teacher_time_sec"] = state.teacher_time_sec
     result["task_domain"] = getattr(state, "task_domain", snapshot.get("task_domain"))
     agent = getattr(state, "agent_state", snapshot.get("agent_state") or {"framework": "RECORDED_TRAJECTORY", "responsibility": "task_executor"})
-    result["agent_state"] = {name: agent[name] for name in ("framework", "responsibility", "current_goal", "progress") if name in agent}
+    result["agent_state"] = {name: agent[name] for name in (
+        "framework", "responsibility", "current_goal", "progress", "subtask_id", "subtask_ids",
+        "subtask_tracking_status", "subtask_source", "subtask_evidence_step") if name in agent}
     result["agent_state"]["progress"] = {"completed_generations": state.step_index,
         "observed_tool_calls": len(history), "phase_source": "OBSERVED_COMMAND_HEURISTIC"}
     result["agent_state"].setdefault("current_goal", "NOT_REPORTED_BY_UPSTREAM")

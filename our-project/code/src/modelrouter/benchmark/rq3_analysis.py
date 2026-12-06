@@ -10,7 +10,7 @@ def compute_decomposition_benchmarks(
     base_records: Optional[List[Dict[str, Any]]] = None,
     events: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
-    """Report observed task starts, phase changes and generation boundaries only."""
+    """Report decision-time sources for task, phase, generation and subtask boundaries."""
     by_episode = defaultdict(list)
     requested = {(str(e["episode_id"]), e.get("decision_id")) for e in events or []
                  if e.get("event") == "GENERATOR_START" and e.get("episode_id") is not None}
@@ -49,6 +49,9 @@ def compute_decomposition_benchmarks(
                 "phase_source": (agent_state.get("progress") or {}).get("phase_source"),
                 "selected_action": decision.get("selected_action"),
                 "subtask_id": subtask_id,
+                "subtask_source": agent_state.get("subtask_source"),
+                "subtask_evidence_step": agent_state.get("subtask_evidence_step"),
+                "subtask_tracking_status": agent_state.get("subtask_tracking_status"),
                 "task_start": index == 0 and state.get("step_index", 0) == 0,
                 "model_request_started": (str(trial["trial_id"]), decision.get("decision_id")) in requested,
                 "model_response_recorded": (str(trial["trial_id"]), decision.get("decision_id")) in returned,
@@ -64,7 +67,7 @@ def compute_decomposition_benchmarks(
         observations.append({
             "trial_id": str(trial["trial_id"]),
             "task_id": trial.get("task_name") or trial.get("task_id"),
-            "policy": trial.get("policy"),
+            "policy": trial.get("strategy_id") or trial.get("policy"),
             "status": trial.get("status"),
             "reward": trial.get("reward"),
             "execution_model": "singleAgent",
@@ -73,7 +76,14 @@ def compute_decomposition_benchmarks(
             "phase_changes": phase_changes,
             "implemented_subtask_ids": subtask_ids or None,
             "subtask_boundaries": subtask_boundaries or None,
-            "subtask_boundary_status": "OBSERVED" if subtask_boundaries else "NOT_IMPLEMENTED_OR_RECORDED",
+            "subtask_boundary_status": (
+                "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS" if subtask_boundaries else
+                "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION" if generations and all(
+                    row["subtask_tracking_status"] == "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS" for row in generations
+                ) else "NO_SUBTASK_TRANSITION_OBSERVED" if generations and any(
+                    row["subtask_tracking_status"] == "OFFICIAL_INSTRUCTION_TARGETS" for row in generations
+                ) else "NOT_RECORDED"
+            ),
             "generation_count": sum(row["model_response_recorded"] for row in generations),
             "generation_count_source": "RECORDED_GENERATOR_END",
             "generator_request_count": sum(row["model_request_started"] for row in generations),
@@ -86,8 +96,12 @@ def compute_decomposition_benchmarks(
     return {
         "data_origin": "OFFICIAL_HARBOR_TRIALS_AND_ROUTER_EVENTS",
         "execution_model": "singleAgent",
-        "decomposition_comparison_status": "NOT_EVALUATED",
-        "decomposition_comparison_reason": "No repeated official trials at declared single-agent decomposition settings",
-        "subtask_boundaries_implemented": any(row["subtask_boundaries"] for row in observations),
+        "decomposition_comparison_status": "RECORDED_OFFICIAL_PAIRED_EPISODES" if any(
+            row["generation_granularity"] == "subtask" for row in observations
+        ) else "NOT_EVALUATED",
+        "subtask_boundary_source": "Official instruction requirements and successful prior tool targets; no final Evaluator signal",
+        "subtask_boundaries_implemented": any(
+            row["subtask_boundary_status"] == "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS" for row in observations
+        ),
         "observations": observations,
     }
