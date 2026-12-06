@@ -113,8 +113,9 @@ def compute_decomposition_benchmarks(
             "generation_count_source": "RECORDED_GENERATOR_END",
             "generator_request_count": sum(row["model_request_started"] for row in generations),
             "decision_boundary_count": len(generations),
-            "router_call_count": sum(not row.get("decision_reused", False) for row in decisions),
-            "generation_granularity": decisions[0].get("routing_granularity", "generation") if decisions else None,
+            "router_call_count": sum(not decision.get("decision_reused", False)
+                                      for _, decision in decisions),
+            "generation_granularity": decisions[0][1].get("routing_granularity", "generation") if decisions else None,
             "generations": generations,
         })
 
