@@ -68,8 +68,12 @@ def compute_decomposition_benchmarks(
             "trial_id": str(trial["trial_id"]),
             "task_id": trial.get("task_name") or trial.get("task_id"),
             "policy": trial.get("strategy_id") or trial.get("policy"),
+            "seed": trial.get("seed"),
             "status": trial.get("status"),
             "reward": trial.get("reward"),
+            "official_reward": trial.get("official_reward", trial.get("reward")),
+            "quality_valid": trial.get("quality_valid", trial.get("reward") in (0, 1)),
+            "technical_fault": trial.get("technical_fault"),
             "execution_model": "singleAgent",
             "task_scope": "WHOLE_TASK_SINGLE_AGENT",
             "task_start_observed": any(row["task_start"] for row in generations),
@@ -93,12 +97,20 @@ def compute_decomposition_benchmarks(
             "generations": generations,
         })
 
+    valid = {(row["task_id"], row["seed"], row["policy"]): row["quality_valid"]
+             for row in observations}
+    subtask_pairs = [(left, left.replace("_subtask", "_task_start"))
+                     for left in ("laya_trained_subtask", "kev_trained_subtask")]
+    scored_boundary_pairs = sum(
+        valid.get((task, seed, subtask)) is True and valid.get((task, seed, start)) is True
+        for task, seed in {(task, seed) for task, seed, _ in valid}
+        for subtask, start in subtask_pairs
+    )
     return {
         "data_origin": "OFFICIAL_HARBOR_TRIALS_AND_ROUTER_EVENTS",
         "execution_model": "singleAgent",
-        "decomposition_comparison_status": "RECORDED_OFFICIAL_PAIRED_EPISODES" if any(
-            row["generation_granularity"] == "subtask" for row in observations
-        ) else "NOT_EVALUATED",
+        "decomposition_comparison_status": "RECORDED_OFFICIAL_PAIRED_EPISODES" if scored_boundary_pairs else "NOT_EVALUATED",
+        "valid_subtask_pair_count": scored_boundary_pairs,
         "subtask_boundary_source": "Official instruction requirements and successful prior tool targets; no final Evaluator signal",
         "subtask_boundaries_implemented": any(
             row["subtask_boundary_status"] == "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS" for row in observations

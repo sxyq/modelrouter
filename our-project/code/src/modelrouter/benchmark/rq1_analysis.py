@@ -477,7 +477,6 @@ def export_official_results(iteration_dir: Path) -> Dict[str, Any]:
     grain["granularity_comparisons"] = [r for r in output["table7"] if r["paired_task_seed_sets"]]
     grain["granularity_comparison_status"] = "RECORDED_OFFICIAL_RESULTS" if grain["granularity_comparisons"] else "NOT_EVALUATED"
     destination = iteration_dir / "analysis"
-    write_atomic(destination / "rq3_single_agent_observations.json", rq3)
     write_atomic(destination / "official_results.json", output)
     for number in range(3, 12):
         name = f"table{number}"
@@ -646,6 +645,7 @@ def _export_batch_results(root, config, output_root):
     units = json.loads((root / "manifest.json").read_text())["units"]
     job_states = {r["unit_id"]: r for r in rows(root / "jobs.jsonl")}
     episodes, command_starts, command_ends = [], [], []
+    rq3_trials, rq3_events = [], []
     for unit in units:
         relative = Path(unit["task_id"]) / unit["strategy_id"] / str(unit["seed"])
         public = output_root / "trials" / relative
@@ -693,6 +693,7 @@ def _export_batch_results(root, config, output_root):
             continue
         ordered_trials = sorted(trials, key=lambda t: t["finished_at"])
         events = rows(private / "events.jsonl")
+        rq3_events.extend(events)
         latest_trial = ordered_trials[-1] if ordered_trials else {}
         trial_faults = {t["trial_id"]: quality_fault(t, events) for t in ordered_trials}
         valid_trials = [t for t in ordered_trials if t.get("status") == "OFFICIAL_ARTIFACT_VERIFIED"
@@ -847,12 +848,24 @@ def _export_batch_results(root, config, output_root):
         write_atomic(public / "official_result.json", {**{k: trial.get(k) for k in ("trial_id", "task_name", "task_git_sha", "status", "reward", "duration_sec", "started_at", "finished_at", "verifier_path")}, "error_type": row["error_type"], "failed_provider_http_status": row["failed_provider_http_status"]})
         write_atomic(public / "summary.json", row)
         fields = {"timestamp", "monotonic_ns", "event", "episode_id", "decision_id", "command_id", "duration_ms", "selected_action", "request_model_id", "returned_model_id", "requested_native_effort", "returned_native_effort", "native_effort_status", "sent_effort_parameter", "protocol", "stream", "requested_max_output_tokens", "reported_max_output_tokens", "finish_reason", "physical_backend_identity_status", "provider_endpoint_id", "cost_usd", "cost_source", "cost_status", "cache_cost_policy", "reasoning_cost_policy", "actual_billed_cost_usd", "prompt_tokens", "completion_tokens", "reasoning_tokens", "cached_tokens", "cache_write_tokens", "router_latency_ms", "inference_latency_ms", "router_input_usage", "router_cpu_time_sec", "teacher_wall_ms", "capability_snapshot_id", "assessment_consumed_by_router", "http_status", "category"}
-        fields.update({"router_gpu_wait_ms", "router_device_transfer_ms", "router_device", "router_weights_path"})
+        fields.update({"router_gpu_wait_ms", "router_device_transfer_ms", "router_device", "router_weights_path",
+                       "subtask_id", "subtask_tracking_status", "subtask_source", "subtask_evidence_step"})
         fields.update({"qemu_pid", "machine", "vm_cpus", "vm_memory_mib"})
         with (public / "events.jsonl").open("w") as stream:
             for event in events:
                 stream.write(json.dumps({k: v for k, v in event.items() if k in fields}, ensure_ascii=False) + "\n")
         episodes.append(row)
+        rq3_trials.append({"trial_id": trial.get("trial_id"), "task_name": task["task_id"],
+                           "task_id": task["task_id"], "policy": strategy["id"],
+                           "strategy_id": strategy["id"], "seed": unit["seed"],
+                           "status": trial.get("status"), "reward": row["reward"],
+                           "official_reward": row["official_reward"],
+                           "quality_valid": row["reward"] in (0, 1),
+                           "technical_fault": row["technical_fault"],
+                           "agent": "modelrouter"})
+    from .rq3_analysis import compute_decomposition_benchmarks
+    write_atomic(root / "analysis/rq3_single_agent_observations.json",
+                 compute_decomposition_benchmarks(rq3_trials, rq3_events))
     metrics = output_root / "metrics"
     metrics.mkdir(exist_ok=True)
     def write_csv(name, records):
