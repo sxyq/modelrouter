@@ -12,7 +12,7 @@ from .checkpoint_retention import (
     GIB, NEW_PROTOCOL_VERSION, CheckpointRetentionManager, DiskBudgetExceededError,
     has_physical_weights,
 )
-from .queue_support import _now_iso, _write_json, check_gpu_available
+from .queue_support import _now_iso, _write_json, run_with_gpu_scheduler
 from .matrix_queue import run_queue
 
 FULL_COVERAGE_STAGE_MAP = {
@@ -212,7 +212,9 @@ def run_continuous_full_coverage_queue(
             "--sweep-data-root", str(out_root),
             "--project-root", str(project_root),
         ]
-        subprocess.run(cmd, check=True, cwd=str(project_root))
+        return_code = run_with_gpu_scheduler(cmd, project_root, "baseline0")
+        if return_code:
+            raise subprocess.CalledProcessError(return_code, cmd)
 
     # Step 3: Ensure full_coverage_manifest.json exists
     if not manifest_path.is_file():
@@ -253,15 +255,6 @@ def run_continuous_full_coverage_queue(
         spec = ordered[0]
         run_id = spec["run_id"]
 
-        # Check GPU availability
-        gpu_ok, gpu_info = check_gpu_available()
-        if not gpu_ok:
-            queue_state["queue_status"] = "PAUSED_GPU_BUSY"
-            queue_state["stop_reason"] = f"GPU busy or unavailable: {gpu_info}"
-            _write_json(state_path, queue_state)
-            time.sleep(30)
-            continue
-
         # Check disk space & active weight budget
         try:
             mgr.pre_run_disk_check(run_id=run_id, manifest=manifest)
@@ -298,9 +291,8 @@ def run_continuous_full_coverage_queue(
 
         if spec.get("regenerate_parent"):
             cmd.append("--regenerate-parent")
-        proc = subprocess.run(
-            ["flock", str(Path.home() / "ai-serving/state/gpu.lock"), *cmd], cwd=str(project_root))
-        if proc.returncode == 0:
+        return_code = run_with_gpu_scheduler(cmd, project_root, run_id)
+        if return_code == 0:
             if run_id not in queue_state["completed_runs"]:
                 queue_state["completed_runs"].append(run_id)
             queue_state["current_run"] = None
@@ -311,7 +303,7 @@ def run_continuous_full_coverage_queue(
             prev_att = int((queue_state["failed_runs"].get(run_id) or {}).get("attempts", 0))
             queue_state["failed_runs"][run_id] = {
                 "attempts": prev_att + 1,
-                "returncode": proc.returncode,
+                "returncode": return_code,
                 "failed_at": _now_iso(),
             }
             # Specific error classification and safe queue halt
@@ -339,13 +331,13 @@ def run_continuous_full_coverage_queue(
                 queue_state["interrupted_run"] = None
                 queue_state["updated_at"] = _now_iso()
                 _write_json(state_path, queue_state)
-                print(f"[RUN FAILED] {run_id}: exit {proc.returncode}; continuing independent runs.", flush=True)
+                print(f"[RUN FAILED] {run_id}: exit {return_code}; continuing independent runs.", flush=True)
                 continue
             queue_state["queue_status"] = err_class
-            queue_state["stop_reason"] = f"Run {run_id} failed with exit code {proc.returncode} ({err_class})."
+            queue_state["stop_reason"] = f"Run {run_id} failed with exit code {return_code} ({err_class})."
             queue_state["updated_at"] = _now_iso()
             _write_json(state_path, queue_state)
-            print(f"[QUEUE PAUSED] Halting queue execution because {run_id} failed with returncode {proc.returncode} ({err_class}). Subsequent runs will NOT be executed.", flush=True)
+            print(f"[QUEUE PAUSED] Halting queue execution because {run_id} failed with returncode {return_code} ({err_class}). Subsequent runs will NOT be executed.", flush=True)
             break
 
         # Rebuild dashboard & manifest after each run

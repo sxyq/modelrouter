@@ -11,7 +11,7 @@ for _path in (_WORKSPACE_ROOT, _SRC_ROOT):
         sys.path.insert(0, _path)
 
 from modelrouter.training.common.queue_support import (
-    _now_iso, _write_json, check_gpu_available, materialize_plan_on_demand,
+    _now_iso, _write_json, materialize_plan_on_demand,
 )
 from modelrouter.training.common.checkpoint_retention import (
     DEFAULT_ACTIVE_BUDGET_BYTES, GIB, LEGACY_PROTOCOL_VERSION, NEW_PROTOCOL_VERSION,

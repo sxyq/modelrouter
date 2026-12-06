@@ -10,7 +10,7 @@ from .checkpoint_retention import (
     GIB, LEGACY_PROTOCOL_VERSION, NEW_PROTOCOL_VERSION,
     CheckpointRetentionManager, DiskBudgetExceededError, compute_run_dedup_signature,
 )
-from .queue_support import _now_iso, _write_json, check_gpu_available, materialize_plan_on_demand
+from .queue_support import _now_iso, _write_json, materialize_plan_on_demand, run_with_gpu_scheduler
 
 def build_ordered_queue(
     out_root: Path,
@@ -211,7 +211,9 @@ def run_queue(
             "--sweep-data-root", str(out_root),
             "--project-root", str(project_root),
         ]
-        subprocess.run(cmd, check=True, cwd=str(project_root))
+        return_code = run_with_gpu_scheduler(cmd, project_root, "baseline0")
+        if return_code:
+            raise subprocess.CalledProcessError(return_code, cmd)
 
     manifest = json.loads(manifest_path.read_text(encoding="utf8"))
     ordered, reconciliation = build_ordered_queue(out_root, manifest, queue_state, stages=stages)
@@ -249,14 +251,6 @@ def run_queue(
             if not ok_mat:
                 continue
 
-        # Check GPU availability
-        gpu_ok, gpu_info = check_gpu_available()
-        if not gpu_ok:
-            queue_state["queue_status"] = "PAUSED_GPU_BUSY"
-            queue_state["stop_reason"] = f"GPU busy or unavailable: {gpu_info}"
-            _write_json(state_path, queue_state)
-            break
-
         # Check disk & active weight budget before starting Run
         try:
             mgr.pre_run_disk_check(run_id=run_id, manifest=manifest)
@@ -288,8 +282,8 @@ def run_queue(
         if queue_state.get("s2_audit_passed"):
             cmd.append("--s2-audit-passed")
 
-        proc = subprocess.run(cmd, cwd=str(project_root))
-        if proc.returncode == 0:
+        return_code = run_with_gpu_scheduler(cmd, project_root, run_id)
+        if return_code == 0:
             if run_id not in queue_state["completed_runs"]:
                 queue_state["completed_runs"].append(run_id)
             queue_state["current_run"] = None
@@ -337,7 +331,7 @@ def run_queue(
             prev_att = int((queue_state["failed_runs"].get(run_id) or {}).get("attempts", 0))
             queue_state["failed_runs"][run_id] = {
                 "attempts": prev_att + 1,
-                "returncode": proc.returncode,
+                "returncode": return_code,
                 "failed_at": _now_iso(),
             }
 

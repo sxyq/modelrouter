@@ -1,6 +1,7 @@
 """Laya training command-line entry point and compatibility API."""
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -17,6 +18,16 @@ from modelrouter.training.laya.runner_support import (
 )
 from modelrouter.training.laya.batch_runs import run_experiment, run_sweep_experiment
 from modelrouter.training.laya.streaming_run import run_full_coverage_stream_run
+
+
+def _apply_gpu_scheduler_budget():
+    approved_mib = os.environ.get("GPU_SCHEDULER_APPROVED_MIB")
+    if approved_mib is None:
+        return
+    import torch
+
+    total_mib = torch.cuda.get_device_properties(0).total_memory / (1024 ** 2)
+    torch.cuda.set_per_process_memory_fraction(int(approved_mib) / total_mib, device=0)
 
 def main():
     parser = argparse.ArgumentParser()
@@ -54,6 +65,7 @@ def main():
     budget_bytes = int(args.active_budget_gib * GIB)
     pinned = [x.strip() for x in args.pinned_checkpoints.split(',') if x.strip()]
 
+    _apply_gpu_scheduler_budget()
     import laya.train as train_mod  # noqa: F401
     if args.compute_baseline0:
         val_root = args.sweep_data_root or args.out_root

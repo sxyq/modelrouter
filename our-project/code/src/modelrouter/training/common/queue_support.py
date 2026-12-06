@@ -1,12 +1,14 @@
 """Shared filesystem, GPU, and matrix-materialization operations for training queues."""
 import argparse
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import time
+import uuid
 from pathlib import Path
-from typing import Any, Dict, Tuple
+from typing import Any, Dict, List, Tuple
 
 _WORKSPACE_ROOT = str(Path(__file__).resolve().parents[6])
 _SRC_ROOT = str(Path(__file__).resolve().parents[3])
@@ -25,36 +27,48 @@ def _write_json(path: Path, data: Any) -> None:
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf8")
     tmp.replace(path)
 
-def check_gpu_available(reserve_mib: int = 4096) -> Tuple[bool, Dict[str, Any]]:
-    """Allow the next sequential Laya run with its observed 11.6 GiB peak rounded to 12 GiB."""
+def run_with_gpu_scheduler(argv: List[str], cwd: Path, task_label: str) -> int:
+    services = Path.home() / "ai-serving" / "services"
+    if str(services) not in sys.path:
+        sys.path.insert(0, str(services))
+    import gpu_scheduler
+
+    budget_mib = 12 * 1024
+    client = gpu_scheduler.Client()
+    owner_id = f"laya-training:{os.getpid()}:{uuid.uuid4()}"
+    task_id = f"{owner_id}:{task_label}"
+    client.register(owner_id, "Laya 421M", pid=os.getpid(), gpu_index=0,
+                    minimum_mib=budget_mib, preferred_mib=budget_mib)
+    lease = None
+    process = None
+    outcome = "failed"
+    error = None
     try:
-        out = subprocess.check_output(
-            [
-                "nvidia-smi",
-                "--query-gpu=index,name,memory.total,memory.used,memory.free,utilization.gpu",
-                "--format=csv,noheader,nounits",
-            ],
-            text=True,
-            timeout=5,
-        ).strip()
-        line = out.splitlines()[0]
-        parts = [p.strip() for p in line.split(",")]
-        used_mib = float(parts[3])
-        free_mib = float(parts[4])
-        util_pct = float(parts[5])
-        required_mib = 12288 + reserve_mib
-        info = {
-            "gpu_index": int(parts[0]),
-            "gpu_name": parts[1],
-            "memory_total_mib": float(parts[2]),
-            "memory_used_mib": used_mib,
-            "utilization_pct": util_pct,
-            "memory_free_mib": free_mib,
-            "required_free_mib": required_mib,
-        }
-        return free_mib >= required_mib, info
-    except Exception as exc:
-        return False, {"error": repr(exc)}
+        lease = client.acquire(task_id, owner_id, "Laya 421M", budget_mib,
+                               budget_mib, requested_mib=budget_mib,
+                               mode="elastic", scope="incremental",
+                               priority_class="offline", gpu_index=0)
+        env = os.environ.copy()
+        env["GPU_SCHEDULER_APPROVED_MIB"] = str(lease["approved_mib"])
+        process = subprocess.Popen(argv, cwd=str(cwd), env=env, start_new_session=True)
+        try:
+            client.attach_worker(task_id, process.pid)
+        except Exception:
+            if process.poll() is None:
+                process.terminate()
+                process.wait()
+            raise
+        return_code = process.wait()
+        outcome = "completed" if return_code == 0 else "failed"
+        error = None if return_code == 0 else f"exit {return_code}"
+        return return_code
+    except BaseException as exc:
+        error = f"{type(exc).__name__}: {exc}"
+        raise
+    finally:
+        if lease is not None:
+            client.release(task_id, outcome=outcome, error=error, gpu_index=0)
+        client.unregister(owner_id)
 
 
 def materialize_plan_on_demand(
