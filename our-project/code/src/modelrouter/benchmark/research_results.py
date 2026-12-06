@@ -28,7 +28,7 @@ IDENTITY_FIELDS = (
 )
 EPISODE_FIELDS = """run_id task_id strategy_id seed trial_id latest_trial_id
     reward official_reward official_status technical_fault error_type
-    effort_comparison_eligible independent_of_training_and_selection
+    status execution_status effort_comparison_eligible independent_of_training_and_selection
     historically_exposed used_for_current_training used_for_model_selection
     checkpoint_path router_device teacher_enabled aa_snapshot_id source_revision
     harbor_trial_count generator_requests teacher_requests unknown_provider_cost_requests
@@ -140,10 +140,22 @@ def total(rows, field, *, known=False):
 
 
 def source_summary(data, batches):
+    def state(row):
+        if row["status"] in ("EVALUATED", "PARTIAL", "BLOCKED"):
+            return "ENDED"
+        if row["status"] in ("PENDING", "NOT_STARTED") or row["execution_status"] == "PENDING":
+            return "NOT_STARTED"
+        if row["status"] == "RUNNING" or row["execution_status"] == "RUNNING":
+            return "RUNNING"
+        return "ENDED"
+
     return [{"run_id": run_id, **data["sources"][run_id], "positions": len(rows),
+             "ended": sum(state(row) == "ENDED" for row in rows),
+             "running": sum(state(row) == "RUNNING" for row in rows),
+             "not_started": sum(state(row) == "NOT_STARTED" for row in rows),
              "valid_reward_1": sum(row["reward"] == 1 for row in rows),
              "valid_reward_0": sum(row["reward"] == 0 for row in rows),
-             "missing_reward": sum(row["reward"] is None for row in rows),
+             "missing_reward": sum(state(row) == "ENDED" and row["reward"] is None for row in rows),
              "benchmark_version": data["batches"][run_id][0]["benchmark_version"],
              "benchmark_commit": data["configs"][run_id]["dataset_commit"]}
             for run_id, rows in batches.items()]
@@ -483,7 +495,9 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
                     "left_reward_1", "right_reward_1", "reference_known_pairs",
                     "left_reference_known_pairs_usd", "right_reference_known_pairs_usd",
                     "left_router_wall_s_sum", "right_router_wall_s_sum"]
-    source_table = markdown_table(common["sources"], ["run_id", "positions", "valid_reward_1", "valid_reward_0", "missing_reward", "per_episode_mtime"])
+    source_table = markdown_table(common["sources"], ["run_id", "positions", "ended", "running", "not_started",
+                                                        "valid_reward_1", "valid_reward_0", "missing_reward",
+                                                        "per_episode_mtime"])
     for rq, path, tables in (
         ("rq2", OUTPUT / "rq2_review.md", [("费用与路由计量（已报告部分）", rq2["episode_measurements"],
             ["run_id", "generator_known_reference_usd_known_sum", "teacher_known_reference_usd_known_sum",

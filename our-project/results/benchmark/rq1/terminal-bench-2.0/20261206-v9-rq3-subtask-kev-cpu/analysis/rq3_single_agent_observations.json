@@ -1,0 +1,213 @@
+{
+  "data_origin": "OFFICIAL_HARBOR_TRIALS_AND_ROUTER_EVENTS",
+  "execution_model": "singleAgent",
+  "decomposition_comparison_status": "NOT_EVALUATED",
+  "valid_subtask_pair_count": 0,
+  "subtask_boundary_source": "Official instruction requirements; no successful target transition recorded in this batch",
+  "official_subtasks_by_task": {
+    "openssl-selfsigned-cert": [
+      "openssl-01-directory",
+      "openssl-02-key",
+      "openssl-03-certificate",
+      "openssl-04-pem",
+      "openssl-05-verification",
+      "openssl-06-script"
+    ],
+    "regex-log": []
+  },
+  "subtask_boundaries_implemented": false,
+  "observations": [
+    {
+      "trial_id": "d7b06f53-1c06-4f3e-9a17-63e2321795ac",
+      "task_id": "openssl-selfsigned-cert",
+      "policy": "kev_trained_task_start",
+      "seed": 43,
+      "status": "NOT_EVALUATED",
+      "reward": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "execution_model": "singleAgent",
+      "task_scope": "WHOLE_TASK_SINGLE_AGENT",
+      "task_start_observed": true,
+      "phase_changes": [],
+      "implemented_subtask_ids": [
+        "openssl-01-directory"
+      ],
+      "subtask_boundaries": null,
+      "subtask_boundary_status": "NO_SUBTASK_TRANSITION_OBSERVED",
+      "generation_count": 0,
+      "generation_count_source": "RECORDED_GENERATOR_END",
+      "generator_request_count": 1,
+      "decision_boundary_count": 1,
+      "router_call_count": 1,
+      "generation_granularity": "task_start",
+      "generations": [
+        {
+          "decision_id": "d7b06f53-1c06-4f3e-9a17-63e2321795ac-0",
+          "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "medium",
+            "action_id": "gpt-6.1-terra:medium",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-01-directory",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": false
+        }
+      ]
+    },
+    {
+      "trial_id": "1f5b0a82-ad78-4730-bf5c-c3df5b5e285b",
+      "task_id": "openssl-selfsigned-cert",
+      "policy": "kev_trained_subtask",
+      "seed": 43,
+      "status": "NOT_EVALUATED",
+      "reward": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_DEPENDENCY",
+      "execution_model": "singleAgent",
+      "task_scope": "WHOLE_TASK_SINGLE_AGENT",
+      "task_start_observed": true,
+      "phase_changes": [],
+      "implemented_subtask_ids": [
+        "openssl-01-directory"
+      ],
+      "subtask_boundaries": null,
+      "subtask_boundary_status": "NO_SUBTASK_TRANSITION_OBSERVED",
+      "generation_count": 0,
+      "generation_count_source": "RECORDED_GENERATOR_END",
+      "generator_request_count": 1,
+      "decision_boundary_count": 1,
+      "router_call_count": 1,
+      "generation_granularity": "subtask",
+      "generations": [
+        {
+          "decision_id": "1f5b0a82-ad78-4730-bf5c-c3df5b5e285b-0",
+          "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "medium",
+            "action_id": "gpt-6.1-terra:medium",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-01-directory",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": false
+        }
+      ]
+    },
+    {
+      "trial_id": "be05ac62-cc73-4f70-8fce-d1e05d9013b3",
+      "task_id": "regex-log",
+      "policy": "kev_trained_task_start",
+      "seed": 43,
+      "status": "NOT_EVALUATED",
+      "reward": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "VERIFIER_REPORT_ABSENT",
+      "execution_model": "singleAgent",
+      "task_scope": "WHOLE_TASK_SINGLE_AGENT",
+      "task_start_observed": true,
+      "phase_changes": [],
+      "implemented_subtask_ids": null,
+      "subtask_boundaries": null,
+      "subtask_boundary_status": "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION",
+      "generation_count": 0,
+      "generation_count_source": "RECORDED_GENERATOR_END",
+      "generator_request_count": 1,
+      "decision_boundary_count": 1,
+      "router_call_count": 1,
+      "generation_granularity": "task_start",
+      "generations": [
+        {
+          "decision_id": "be05ac62-cc73-4f70-8fce-d1e05d9013b3-0",
+          "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "medium",
+            "action_id": "gpt-6.1-terra:medium",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": false
+        }
+      ]
+    },
+    {
+      "trial_id": "d5fb421d-ca24-4667-9a2e-964012d2b3dd",
+      "task_id": "regex-log",
+      "policy": "kev_trained_subtask",
+      "seed": 43,
+      "status": "OFFICIAL_ARTIFACT_VERIFIED",
+      "reward": null,
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "execution_model": "singleAgent",
+      "task_scope": "WHOLE_TASK_SINGLE_AGENT",
+      "task_start_observed": true,
+      "phase_changes": [],
+      "implemented_subtask_ids": null,
+      "subtask_boundaries": null,
+      "subtask_boundary_status": "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION",
+      "generation_count": 0,
+      "generation_count_source": "RECORDED_GENERATOR_END",
+      "generator_request_count": 1,
+      "decision_boundary_count": 1,
+      "router_call_count": 1,
+      "generation_granularity": "subtask",
+      "generations": [
+        {
+          "decision_id": "d5fb421d-ca24-4667-9a2e-964012d2b3dd-0",
+          "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "medium",
+            "action_id": "gpt-6.1-terra:medium",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": "OFFICIAL_INSTRUCTION",
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": false
+        }
+      ]
+    }
+  ]
+}

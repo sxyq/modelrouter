@@ -2,6 +2,8 @@
 
 ## 本轮恢复与正式汇总
 
+**2026-12-07 RQ3补充批次收尾（+08）。** Laya Seed43批次8个位置及4次恢复均无有效Reward；Kev CPU批次实际尝试4个Kev位置，另外4个Laya配置位置未启动。Kev CPU的OpenSSL两位置为`VERIFIER_DEPENDENCY`，`regex-log`任务起点缺Verifier报告，子任务位置保留官方0但因Provider期限无有效Reward。四个Kev请求费用未知。task-resources记录该批1个worker、40线程、耗时4808.55秒、累计CPU 20898.38秒、最大RSS 16.24 GB，退出码0。两个批次的Harbor `--collect-only`均退出0，RQ2—RQ5更新覆盖4676个来源位置；RQ3新批次有效配对数为0。
+
 **2026-12-06正式收尾（+08）。** M51 `train-fasttext/43`的Laya原始ON Low/High各新增一条Trial：`600a50a4-b3d1-4428-98e6-60a50a7cd4c0`为`PROVIDER_REQUEST_FAILED`，`93f0d5e7-6baf-4aa8-8c77-eb357bf0c932`为`VERIFIER_REPORT_ABSENT`；两项Reward均空，已有费用与原始错误保留。三批同版collect-only均退出0，RQ2–RQ5也按最新M包重析完毕。四个缺分`git-leak-recovery`位置保留401/403 `NON_RECOVERABLE`；两个已有有效0/1的位置未重复执行。
 
 **2026-12-04组末历史回执（+08）。** 原61个唯一位置的该轮恢复尝试均已结束：M42为有效1／0各14／3、HTTP401缺分25；J19为有效1／0各1／2、HTTP401缺分15及403缺分1。合计有效15／5、401缺分40、403缺分1。qemu High保留原Verifier 1及有效Reward null，Max取得有效1；原始错误、全部Trial与消费继续保存。M12、J5及qemu2当时已结束。
@@ -24,7 +26,7 @@ Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然�
 
 `59b2fb334`已推送，Huygens回执APT补丁于2026-12-01 18:23:23 +08部署：Ubuntu／Bullseye沿自身源更新，Bookworm将USTC源与既有缓存对齐。`f98e785e7`已推送，本地`rq1_batch.prepare`对已有批次仅在返回的内存配置更新`source_revision`，保留旧存档；主控于2026-12-01 19:11 +08读取Huygens回执，确认已部署，远端`prepare`第35行已读回，19:11为回执读取时间。当前Model-only、Joint、历史review的源码标签分别为`b9fba0a4`、`213d4469`、`cb4371da0`，与部署回执分别保存。
 
-## 当前正式导出 · 2026-12-06 +08
+## 当前正式导出 · 2026-12-07 +08
 
 | 批次／review文件mtime | 原计划 | 已结束 | 运行中 | PENDING | Reward 1／0 | 其他缺有效评分 | Verifier依赖失败 | Trial | 已知参考费 USD | 费用未知请求 | Provider额外重试 | 技术恢复／位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -34,9 +36,18 @@ Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然�
 
 表内使用本地正式review mtime，时区+08。三批4606位置均已结束：有效评分2898个（1548个1、1350个0）、其他缺分1707个、Verifier依赖失败1个，共8636个Trial。已知模型与教师参考费$196.11611381，费用未知请求8030次；供应商实收及资源美元价未知。各批同题比较、评分和费用齐全子集分别计算。
 
+RQ3补充批次独立于三批主矩阵：
+
+| 批次 | 配置位置 | 已结束 | 未开始 | 有效Reward 1／0 | 其他缺分 | Verifier依赖失败 | Harbor Trial | 费用未知请求 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Laya Seed43 task-start／subtask](rq1/terminal-bench-2.0/20261206-v9-rq3-subtask/review.md) | 8 | 8 | 0 | 0／0 | 8 | 0 | 12 | 9 |
+| [Kev CPU Seed43 task-start／subtask](rq1/terminal-bench-2.0/20261206-v9-rq3-subtask-kev-cpu/review.md) | 8 | 4 | 4 | 0／0 | 2 | 2 | 4 | 4 |
+
+两个批次共16个配置位置，均无有效Reward；Kev CPU批次4个未开始位置属于Laya策略。新批次的Kev/Laya同题比较均无双方有效评分，不能计算子任务粒度质量差异。
+
 原两题follow-up另列：12-05 08:32:45本地正式输出为54位置、82个Trial、有效46／5、缺分3，运行及未开始均0；已知模型／教师参考费$0.83143993／$0.00845000、合计$0.83988993，费用未知请求13次，198条比较。该补充批独立于三批总表，跨批重复任务不累加。
 
-RQ2—RQ5已按四批4660个Episode位置及原task-metadata重析并同步本机，纳入Model-only 3739 Trial（2136位置，740／598、798缺分；`per_episode_mtime=2026-12-06T16:21:18.713531+08:00`）、联合1237 Trial、历史3660 Trial及follow-up 82 Trial。四份review于16:27:19 +08生成，状态均为`PARTIAL_RECORDED_RESULTS`；各比较保留自身来源与评分／费用齐全分母。RQ2固定K=3、15项登记动作中14项有请求；RQ3已有两题无可追溯的原任务子任务边界，真实边界对照仍缺。
+RQ2—RQ5已按六批4676个Episode位置及原task-metadata重析并同步本机，纳入Model-only 3739 Trial、联合1237 Trial、历史3660 Trial、follow-up 82 Trial及两个RQ3补充批次各8个配置位置。四份review均为`PARTIAL_RECORDED_RESULTS`；各比较保留自身来源与评分／费用齐全分母。RQ2固定K=3、15项登记动作中14项有请求；RQ3真实子任务完整任务配对仍缺有效评分。
 
 12-05 13:51历史重析中，RQ5类别／难度分层表7492→6318行：既有相同比较合并减少1230个重复分层行，分层更新新增56行；该数量按分层记录计，实验数量沿四批原Trial记录。89个任务的属性继续沿原官方元数据；Joint独立软件工程层Terra High→训练Kev OFF仍24个评分对、21→20个通过，费用齐全12对、双方各11个通过。真实子任务边界及独立S1／S2／S3监督结果仍缺，未知成本保持空值。
 

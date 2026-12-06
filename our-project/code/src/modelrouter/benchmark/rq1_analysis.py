@@ -687,6 +687,8 @@ def _export_batch_results(root, config, output_root):
             continue
         state = json.loads(state_path.read_text())
         row["status"] = state["status"]
+        if row["status"] in ("EVALUATED", "PARTIAL", "BLOCKED"):
+            row["execution_status"] = "FINISHED"
         trials = [t for t in rows(private / "official_trials.jsonl") if t.get("finished_at")]
         if state["status"] not in ("EVALUATED", "PARTIAL", "BLOCKED") and not trials:
             episodes.append(row)

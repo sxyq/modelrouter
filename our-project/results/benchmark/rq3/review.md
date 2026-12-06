@@ -8,12 +8,14 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 ## 来源
 
-| run_id | positions | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
-| --- | --- | --- | --- | --- | --- |
-| 20261112-v9-model-only | 2136 | 740 | 598 | 798 | 2026-12-06T16:21:18.713531+08:00 |
-| 20261112-v9-joint-paired | 957 | 296 | 207 | 454 | 2026-12-06T16:22:04.928573+08:00 |
-| 20261108-v9-rq1-glm | 1513 | 512 | 545 | 456 | 2026-12-06T16:23:58.454590+08:00 |
-| 20261111-v9-joint-followup | 54 | 46 | 5 | 3 | 2026-12-05T06:52:30.304300+08:00 |
+| run_id | positions | ended | running | not_started | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261112-v9-model-only | 2136 | 2136 | 0 | 0 | 740 | 598 | 798 | 2026-12-06T16:21:18+08:00 |
+| 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 296 | 207 | 454 | 2026-12-06T16:22:04+08:00 |
+| 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 512 | 545 | 456 | 2026-12-07T02:39:28+08:00 |
+| 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
+| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 2026-12-07T00:11:20+08:00 |
+| 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 0 | 0 | 4 | 2026-12-07T01:11:46+08:00 |
 
 ## 同题同 seed 粒度比较
 
@@ -23,12 +25,235 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261111-v9-joint-followup | 10 | laya_trained_on | laya_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.00779292 | 0.01365537 | 93.31192777 | 14.57268243 |
 | 20261111-v9-joint-followup | 14 | kev_trained_on | kev_trained_task_start | 2 | 2 | 2 | 2 | 2 | 0.0318371 | 0.031103 | 139.74823989 | 30.89312422 |
 | 20261111-v9-joint-followup | 15 | kev_trained_on | kev_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.0100474 | 0.0098763 | 139.74823989 | 296.64335003 |
+| 20261206-v9-rq3-subtask | 1 | laya_trained_subtask | laya_trained_task_start | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261206-v9-rq3-subtask | 2 | kev_trained_subtask | kev_trained_task_start | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261206-v9-rq3-subtask-kev-cpu | 1 | laya_trained_subtask | laya_trained_task_start | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261206-v9-rq3-subtask-kev-cpu | 2 | kev_trained_subtask | kev_trained_task_start | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
 | 20261111-v9-joint-followup |  | laya_trained_task_start | laya_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.01836841 | 0.01365537 | 16.32503164 | 14.57268243 |
 | 20261111-v9-joint-followup |  | kev_trained_task_start | kev_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.0106916 | 0.0098763 | 30.89312422 | 296.64335003 |
 
+## 真实子任务边界与决策前来源
+
+| source_batch | task_id | policy | seed | reward | official_reward | technical_fault | subtask_boundary_status | implemented_subtask_ids | subtask_boundaries | subtask_source | router_call_count | generation_count | reference_cost_usd | generator_known_reference_usd | generator_requests | provider_retry_count | router_wall_s | attempts_wall_s |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261108-v9-rq1-glm | modernize-scientific-stack | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 6 | 6 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | modernize-scientific-stack | kev_trained_on | 42 |  |  | PROVIDER_REQUEST_FAILED | NOT_RECORDED |  |  |  | 6 | 6 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | overfull-hbox | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | overfull-hbox | kev_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 15 | 14 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | adaptive-rejection-sampler | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | adaptive-rejection-sampler | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 4 | 4 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | build-cython-ext | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | build-cython-ext | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 3 | 3 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | build-pmars | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 6 | 4 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | build-pmars | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 25 | 25 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | cancel-async-tasks | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 10 | 10 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | cancel-async-tasks | kev_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 8 | 7 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | chess-best-move | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | chess-best-move | kev_trained_on | 42 |  | 0 | ROUTER_DECISION_TIMEOUT | NOT_RECORDED |  |  |  | 5 | 5 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | cobol-modernization | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | cobol-modernization | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 22 | 21 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | configure-git-webserver | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | configure-git-webserver | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 4 | 4 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | count-dataset-tokens | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 13 | 12 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | count-dataset-tokens | kev_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 25 | 25 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | crack-7z-hash | laya_trained_on | 42 |  | 0 | ROUTER_BEFORE_GENERATION_TIMEOUT | NOT_RECORDED |  |  |  | 0 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | crack-7z-hash | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 16 | 15 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | db-wal-recovery | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 8 | 7 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | db-wal-recovery | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 8 | 8 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | extract-elf | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | extract-elf | kev_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 19 | 19 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | fix-code-vulnerability | laya_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 7 | 7 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | fix-code-vulnerability | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 13 | 13 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | fix-git | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | fix-git | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 13 | 13 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | gcode-to-text | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | gcode-to-text | kev_trained_on | 42 |  | 0 | ROUTER_DECISION_TIMEOUT | NOT_RECORDED |  |  |  | 13 | 13 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | git-leak-recovery | laya_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 11 | 11 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | git-leak-recovery | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 11 | 11 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | git-multibranch | laya_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 18 | 18 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | git-multibranch | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 4 | 4 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | gpt2-codegolf | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 10 | 10 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | gpt2-codegolf | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 6 | 6 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | headless-terminal | laya_trained_on | 42 |  | 0 | ROUTER_BEFORE_GENERATION_TIMEOUT | NOT_RECORDED |  |  |  | 0 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | headless-terminal | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 7 | 5 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | hf-model-inference | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | hf-model-inference | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 4 | 4 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | kv-store-grpc | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | kv-store-grpc | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 8 | 8 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | largest-eigenval | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | largest-eigenval | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 8 | 8 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | log-summary-date-ranges | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | log-summary-date-ranges | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 7 | 7 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | make-doom-for-mips | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | make-doom-for-mips | kev_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 28 | 27 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | merge-diff-arc-agi-task | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | merge-diff-arc-agi-task | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 11 | 11 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | model-extraction-relu-logits | laya_trained_on | 42 |  | 0 | PROVIDER_OUTPUT_BUDGET_EXCEEDED | NOT_RECORDED |  |  |  | 2 | 2 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | model-extraction-relu-logits | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 3 | 2 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | multi-source-data-merger | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | multi-source-data-merger | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 8 | 8 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | nginx-request-logging | laya_trained_on | 42 |  | 0 | ROUTER_BEFORE_GENERATION_TIMEOUT | NOT_RECORDED |  |  |  | 0 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | nginx-request-logging | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 8 | 8 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | openssl-selfsigned-cert | laya_trained_on | 42 |  |  |  | NO_SUBTASK_TRANSITION_OBSERVED | ['openssl-01-directory'] |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | openssl-selfsigned-cert | kev_trained_on | 42 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script', 'openssl-05-verification'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}, {'from': 'openssl-06-script', 'to': 'openssl-05-verification', 'generation': 6}] |  | 10 | 10 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | password-recovery | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | password-recovery | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 7 | 7 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | polyglot-c-py | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | polyglot-c-py | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 14 | 14 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | polyglot-rust-c | laya_trained_on | 42 |  |  | VERIFIER_REPORT_ABSENT | NOT_RECORDED |  |  |  | 4 | 3 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | polyglot-rust-c | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 19 | 18 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | prove-plus-comm | laya_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 15 | 15 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | prove-plus-comm | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 8 | 8 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | pypi-server | laya_trained_on | 42 |  |  | VERIFIER_REPORT_ABSENT | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | pypi-server | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 19 | 19 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | pytorch-model-cli | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | pytorch-model-cli | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 20 | 20 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | pytorch-model-recovery | laya_trained_on | 42 |  |  | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | pytorch-model-recovery | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 9 | 9 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | qemu-alpine-ssh | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | qemu-alpine-ssh | kev_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 32 | 31 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | qemu-startup | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | qemu-startup | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 18 | 18 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | query-optimize | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 10 | 10 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | query-optimize | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 21 | 21 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | raman-fitting | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | raman-fitting | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 12 | 12 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | regex-log | laya_trained_on | 42 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 6 | 6 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | regex-log | kev_trained_on | 42 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 11 | 11 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | sanitize-git-repo | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | sanitize-git-repo | kev_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 19 | 19 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | sparql-university | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | sparql-university | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 12 | 11 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | sqlite-db-truncate | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | sqlite-db-truncate | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 7 | 7 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | sqlite-with-gcov | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | sqlite-with-gcov | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 11 | 11 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | torch-pipeline-parallelism | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | torch-pipeline-parallelism | kev_trained_on | 42 |  |  | PROVIDER_REQUEST_FAILED | NOT_RECORDED |  |  |  | 5 | 5 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | torch-tensor-parallelism | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | torch-tensor-parallelism | kev_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 15 | 15 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | tune-mjcf | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 10 | 10 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | tune-mjcf | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 21 | 21 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | vulnerable-secret | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | vulnerable-secret | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 7 | 7 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | write-compressor | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | write-compressor | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 7 | 7 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | break-filter-js-from-html | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 4 | 4 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | break-filter-js-from-html | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 15 | 15 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | caffe-cifar-10 | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | caffe-cifar-10 | kev_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 14 | 14 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | code-from-image | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | code-from-image | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 19 | 19 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | constraints-scheduling | laya_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 3 | 3 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | constraints-scheduling | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 5 | 5 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | financial-document-processor | laya_trained_on | 42 |  |  | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | financial-document-processor | kev_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 25 | 25 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | large-scale-text-editing | laya_trained_on | 42 |  | 0 | ROUTER_DECISION_TIMEOUT | NOT_RECORDED |  |  |  | 1 | 1 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | large-scale-text-editing | kev_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 25 | 24 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | custom-memory-heap-crash | laya_trained_on | 42 |  |  | VERIFIER_REPORT_ABSENT | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | custom-memory-heap-crash | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 20 | 20 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | dna-assembly | laya_trained_on | 42 |  |  | VERIFIER_REPORT_ABSENT | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | dna-assembly | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 36 | 36 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | dna-insert | laya_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | dna-insert | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 10 | 10 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | extract-moves-from-video | laya_trained_on | 42 |  |  | VERIFIER_REPORT_ABSENT | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | extract-moves-from-video | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 22 | 22 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | feal-differential-cryptanalysis | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | feal-differential-cryptanalysis | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 14 | 13 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | feal-linear-cryptanalysis | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | feal-linear-cryptanalysis | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 7 | 7 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | filter-js-from-html | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 7 | 7 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | filter-js-from-html | kev_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 15 | 14 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | llm-inference-batching-scheduler | laya_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 7 | 7 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | llm-inference-batching-scheduler | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 31 | 31 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | mailman | laya_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 12 | 12 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | mailman | kev_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 39 | 38 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | make-mips-interpreter | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 16 | 16 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | make-mips-interpreter | kev_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 16 | 15 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | mcmc-sampling-stan | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 11 | 10 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | mcmc-sampling-stan | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 31 | 31 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | mteb-retrieve | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 6 | 6 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | mteb-retrieve | kev_trained_on | 42 |  |  | PROVIDER_REQUEST_FAILED | NOT_RECORDED |  |  |  | 4 | 4 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | path-tracing | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 4 | 3 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | path-tracing | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 11 | 11 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | path-tracing-reverse | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 16 | 16 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | path-tracing-reverse | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 8 | 8 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | protein-assembly | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 4 | 3 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | protein-assembly | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 20 | 20 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | rstan-to-pystan | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 2 | 1 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | rstan-to-pystan | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 11 | 11 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | compile-compcert | laya_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 47 | 47 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | compile-compcert | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 16 | 16 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | schemelike-metacircular-eval | laya_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 18 | 18 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | schemelike-metacircular-eval | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 3 | 3 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | bn-fit-modify | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 8 | 8 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | bn-fit-modify | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 12 | 12 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | circuit-fibsqrt | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 2 | 2 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | circuit-fibsqrt | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 5 | 5 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | distribution-search | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | distribution-search | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 5 | 5 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | fix-ocaml-gc | laya_trained_on | 42 |  |  | VERIFIER_REPORT_ABSENT | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | fix-ocaml-gc | kev_trained_on | 42 |  |  | VERIFIER_REPORT_ABSENT | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | install-windows-3.11 | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 16 | 15 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | install-windows-3.11 | kev_trained_on | 42 |  |  | PROVIDER_REQUEST_FAILED | NOT_RECORDED |  |  |  | 28 | 28 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | mteb-leaderboard | laya_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 36 | 36 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | mteb-leaderboard | kev_trained_on | 42 |  |  | PROVIDER_REQUEST_FAILED | NOT_RECORDED |  |  |  | 11 | 11 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | portfolio-optimization | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | portfolio-optimization | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 4 | 4 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | regex-chess | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 2 | 2 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | regex-chess | kev_trained_on | 42 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 7 | 6 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | reshard-c4-data | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 0 | 0 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | reshard-c4-data | kev_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 37 | 37 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | train-fasttext | laya_trained_on | 42 |  |  | VERIFIER_REPORT_ABSENT | NOT_RECORDED |  |  |  | 41 | 41 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | train-fasttext | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 42 | 42 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | video-processing | laya_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 10 | 10 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | video-processing | kev_trained_on | 42 | 0 | 0 |  | NOT_RECORDED |  |  |  | 70 | 69 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | winning-avg-corewars | laya_trained_on | 42 |  |  | PROVIDER_REQUEST_FAILED | NOT_RECORDED |  |  |  | 1 | 1 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | winning-avg-corewars | kev_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 15 | 15 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | sam-cell-seg | laya_trained_on | 42 |  |  |  | NOT_RECORDED |  |  |  | 10 | 9 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | sam-cell-seg | kev_trained_on | 42 |  |  | VERIFIER_REPORT_ABSENT | NOT_RECORDED |  |  |  | 37 | 37 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | build-pov-ray | laya_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 32 | 32 |  |  |  |  |  |  |
+| 20261108-v9-rq1-glm | build-pov-ray | kev_trained_on | 42 |  |  | PROVIDER_REQUEST_FAILED | NOT_RECORDED |  |  |  | 24 | 24 |  |  |  |  |  |  |
+| 20261111-v9-joint-followup | openssl-selfsigned-cert | laya_trained_on | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-03-certificate', 'openssl-05-verification', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-03-certificate', 'generation': 3}, {'from': 'openssl-03-certificate', 'to': 'openssl-05-verification', 'generation': 5}, {'from': 'openssl-05-verification', 'to': 'openssl-06-script', 'generation': 7}] |  | 12 | 12 | 0.00779292 | 0.00703792 | 12 |  | 84.19666446 | 553.155179 |
+| 20261111-v9-joint-followup | openssl-selfsigned-cert | kev_trained_on | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 4 | 4 | 0.0100474 | 0.0098278 | 4 |  | 50.15067529 | 396.359101 |
+| 20261111-v9-joint-followup | openssl-selfsigned-cert | laya_trained_task_start | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-03-certificate', 'openssl-06-script', 'openssl-05-verification'] | [{'from': 'openssl-01-directory', 'to': 'openssl-03-certificate', 'generation': 3}, {'from': 'openssl-03-certificate', 'to': 'openssl-06-script', 'generation': 6}, {'from': 'openssl-06-script', 'to': 'openssl-05-verification', 'generation': 13}] |  | 1 | 16 |  |  |  |  |  |  |
+| 20261111-v9-joint-followup | openssl-selfsigned-cert | laya_trained_phase | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-02-key', 'openssl-03-certificate', 'openssl-06-script', 'openssl-05-verification'] | [{'from': 'openssl-01-directory', 'to': 'openssl-02-key', 'generation': 2}, {'from': 'openssl-02-key', 'to': 'openssl-03-certificate', 'generation': 3}, {'from': 'openssl-03-certificate', 'to': 'openssl-06-script', 'generation': 7}, {'from': 'openssl-06-script', 'to': 'openssl-05-verification', 'generation': 8}] |  | 5 | 11 | 0.01365537 | 0.01318847 | 11 |  | 6.25125121 | 459.862754 |
+| 20261111-v9-joint-followup | openssl-selfsigned-cert | kev_trained_task_start | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 1 | 5 |  |  | 1 |  | 175.84809432 | 1055.474659 |
+| 20261111-v9-joint-followup | openssl-selfsigned-cert | kev_trained_phase | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 3 | 4 | 0.0098763 | 0.009624 | 4 |  | 39.89774558 | 248.425207 |
+| 20261111-v9-joint-followup | regex-log | laya_trained_on | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 7 | 7 | 0.0168728 | 0.0163944 | 7 |  | 9.11526331 | 685.287401 |
+| 20261111-v9-joint-followup | regex-log | kev_trained_on | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 7 | 7 | 0.0217897 | 0.0213026 | 7 |  | 89.5975646 | 420.472399 |
+| 20261111-v9-joint-followup | regex-log | laya_trained_task_start | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 10 |  |  |  |  |  |  |
+| 20261111-v9-joint-followup | regex-log | laya_trained_phase | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 5 | 7 |  | 0.01509794 | 7 |  | 8.32143123 | 453.426377 |
+| 20261111-v9-joint-followup | regex-log | kev_trained_task_start | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 6 |  |  | 1 |  | 170.91360753 | 1074.721746 |
+| 20261111-v9-joint-followup | regex-log | kev_trained_phase | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 3 | 6 |  | 0.0291386 | 11 |  | 256.74560446 | 652.530967 |
+| 20261206-v9-rq3-subtask | openssl-selfsigned-cert | laya_trained_task_start | 43 |  | 0 | PROVIDER_RETRY_DEADLINE | NO_SUBTASK_TRANSITION_OBSERVED | ['openssl-01-directory'] |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261206-v9-rq3-subtask | openssl-selfsigned-cert | kev_trained_task_start | 43 |  | 0 | ROUTER_BEFORE_GENERATION_TIMEOUT | NOT_RECORDED |  |  |  | 0 | 0 |  |  | 1 |  | 175.84809432 | 1055.474659 |
+| 20261206-v9-rq3-subtask | openssl-selfsigned-cert | laya_trained_subtask | 43 |  | 0 | PROVIDER_RETRY_DEADLINE | NO_SUBTASK_TRANSITION_OBSERVED | ['openssl-01-directory'] |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261206-v9-rq3-subtask | openssl-selfsigned-cert | kev_trained_subtask | 43 |  | 0 | ROUTER_BEFORE_GENERATION_TIMEOUT | NOT_RECORDED |  |  |  | 0 | 0 |  |  | 1 |  | 174.4961758 | 1076.362726 |
+| 20261206-v9-rq3-subtask | regex-log | laya_trained_task_start | 43 |  | 0 | PROVIDER_RETRY_DEADLINE | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261206-v9-rq3-subtask | regex-log | kev_trained_task_start | 43 |  | 0 | PROVIDER_RETRY_DEADLINE | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 0 |  |  | 1 |  | 170.91360753 | 1074.721746 |
+| 20261206-v9-rq3-subtask | regex-log | laya_trained_subtask | 43 |  | 0 | PROVIDER_RETRY_DEADLINE | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 0 |  |  |  |  |  |  |
+| 20261206-v9-rq3-subtask | regex-log | kev_trained_subtask | 43 |  | 0 | ROUTER_BEFORE_GENERATION_TIMEOUT | NOT_RECORDED |  |  |  | 0 | 0 |  |  | 1 |  | 168.98416068 | 980.864734 |
+| 20261206-v9-rq3-subtask-kev-cpu | openssl-selfsigned-cert | kev_trained_task_start | 43 |  |  | VERIFIER_DEPENDENCY | NO_SUBTASK_TRANSITION_OBSERVED | ['openssl-01-directory'] |  |  | 1 | 0 |  |  | 1 |  | 175.84809432 | 1055.474659 |
+| 20261206-v9-rq3-subtask-kev-cpu | openssl-selfsigned-cert | kev_trained_subtask | 43 |  |  | VERIFIER_DEPENDENCY | NO_SUBTASK_TRANSITION_OBSERVED | ['openssl-01-directory'] |  |  | 1 | 0 |  |  | 1 |  | 174.4961758 | 1076.362726 |
+| 20261206-v9-rq3-subtask-kev-cpu | regex-log | kev_trained_task_start | 43 |  |  | VERIFIER_REPORT_ABSENT | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 0 |  |  | 1 |  | 170.91360753 | 1074.721746 |
+| 20261206-v9-rq3-subtask-kev-cpu | regex-log | kev_trained_subtask | 43 |  | 0 | PROVIDER_RETRY_DEADLINE | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 0 |  |  | 1 |  | 168.98416068 | 980.864734 |
+
+## 真实子任务边界成对结果（OpenSSL）
+
+| source_batch | left | right | task_id | seed | valid_pair | left_reward | left_official_reward | left_technical_fault | left_reference_cost_usd | left_router_wall_s | left_generator_requests | right_reward | right_official_reward | right_technical_fault | right_reference_cost_usd | right_router_wall_s | right_generator_requests |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261206-v9-rq3-subtask | laya_trained_subtask | laya_trained_task_start | openssl-selfsigned-cert | 43 | False |  |  |  |  |  |  |  |  |  |  |  |  |
+| 20261206-v9-rq3-subtask | laya_trained_subtask | laya_trained_task_start | regex-log | 43 | False |  |  |  |  |  |  |  |  |  |  |  |  |
+| 20261206-v9-rq3-subtask | kev_trained_subtask | kev_trained_task_start | openssl-selfsigned-cert | 43 | False |  |  | VERIFIER_DEPENDENCY |  | 174.4961758 | 1 |  |  | VERIFIER_DEPENDENCY |  | 175.84809432 | 1 |
+| 20261206-v9-rq3-subtask | kev_trained_subtask | kev_trained_task_start | regex-log | 43 | False |  | 0 | PROVIDER_RETRY_DEADLINE |  | 168.98416068 | 1 |  |  | VERIFIER_REPORT_ABSENT |  | 170.91360753 | 1 |
+| 20261206-v9-rq3-subtask-kev-cpu | laya_trained_subtask | laya_trained_task_start | openssl-selfsigned-cert | 43 | False |  |  |  |  |  |  |  |  |  |  |  |  |
+| 20261206-v9-rq3-subtask-kev-cpu | laya_trained_subtask | laya_trained_task_start | regex-log | 43 | False |  |  |  |  |  |  |  |  |  |  |  |  |
+| 20261206-v9-rq3-subtask-kev-cpu | kev_trained_subtask | kev_trained_task_start | openssl-selfsigned-cert | 43 | False |  |  | VERIFIER_DEPENDENCY |  | 174.4961758 | 1 |  |  | VERIFIER_DEPENDENCY |  | 175.84809432 | 1 |
+| 20261206-v9-rq3-subtask-kev-cpu | kev_trained_subtask | kev_trained_task_start | regex-log | 43 | False |  | 0 | PROVIDER_RETRY_DEADLINE |  | 168.98416068 | 1 |  |  | VERIFIER_REPORT_ABSENT |  | 170.91360753 | 1 |
+
 ## 尚无结果
 
-- 原任务中真实子任务边界及决策前来源
 - 固定条件下的真实子任务边界成对完整任务结果
 
 ## 运行

@@ -2,6 +2,8 @@
 
 ## 本轮状态
 
+**2026-12-07 RQ3接续已收尾**：[RQ3报告](../results/benchmark/rq3/review.md)已纳入官方任务要求与决策前边界。`openssl-selfsigned-cert`原文六项要求中，既有成功轨迹可由成功工具命令定位目录、证书、验证文件和脚本目标；`regex-log`只有整体目标。27条旧策略轨迹观察到OpenSSL子任务转移。新Seed43 Laya批8个位置及其4次恢复均无有效Reward；Kev CPU批次尝试4个Kev位置，另4个Laya配置位置未启动。Kev两项OpenSSL位置因`VERIFIER_DEPENDENCY`无评分；`regex-log`任务起点缺Verifier报告，子任务位置保留官方0但因`PROVIDER_RETRY_DEADLINE`无有效Reward。四个Kev请求费用均未知，RQ3新批次没有有效成对评分。Kev CPU批次沿用原权重、1个worker和40线程，task-resources记录耗时4808.55秒、累计CPU 20898.38秒、最大RSS 16.24 GB、退出码0；平均内存、任务树峰值及GPU峰值未知。Laya恢复批次耗时4809.76秒、累计CPU 813.63秒、最大RSS 10.90 GB。
+
 **2026-12-06最新正式结果（+08）。** Model-only末组后续2个`train-fasttext/43`位置已结束：Laya原始ON Low Trial `600a50a4-b3d1-4428-98e6-60a50a7cd4c0`为`PROVIDER_REQUEST_FAILED`，High Trial `93f0d5e7-6baf-4aa8-8c77-eb357bf0c932`为`VERIFIER_REPORT_ABSENT`；两项Reward均空，按正式CSV费用与尝试记录保留。Model-only共3739 Trial、有效Reward 740／598、其他缺分798。三批collect-only均退出0。
 
 **2026-12-04组末历史回执（+08）。** 原61个唯一位置的该轮恢复尝试均已结束：M42为有效1／0各14／3、HTTP401缺分25；J19为有效1／0各1／2、HTTP401缺分15及403缺分1。合计有效15／5、401缺分40、403缺分1。qemu High保留原Verifier 1及有效Reward null，Max取得有效1；原始错误、全部Trial与消费继续保存。M12、J5及qemu2当时已结束；后续同位置按新版CSV记录。
@@ -24,9 +26,9 @@ Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然�
 
 `59b2fb334`已推送，Huygens回执APT调整于2026-12-01 18:23:23 +08部署，Ubuntu／Bullseye沿自身源更新，Bookworm对齐USTC源与既有缓存。`f98e785e7`已推送，本地`prepare`对已有批次仅在返回内存配置更新`source_revision`，旧存档保留；主控于2026-12-01 19:11 +08读取Huygens回执，确认已部署，远端`prepare`第35行已读回，19:11为回执读取时间。当前Model-only、Joint、历史review的源码标签分别为`b9fba0a4`、`213d4469`、`cb4371da0`。
 
-## 当前正式导出（2026-12-06 +08）
+## 当前正式导出（2026-12-07 +08）
 
-RQ2—RQ5已按四批4660个Episode位置重析并同步本机：[固定K=3动作覆盖](../results/benchmarks/rq2_review.md)、[单Agent粒度](../results/benchmark/rq3/review.md)、[系统消融](../results/benchmarks/rq4_review.md)、[任务属性分层](../results/benchmarks/rq5_review.md)。四份结果纳入Model-only 3739 Trial（2136位置、740／598、798缺分；`per_episode_mtime=2026-12-06T16:21:18.713531+08:00`）、联合1237 Trial、历史3660 Trial及follow-up 82 Trial；review生成时间为16:27:19 +08。派生结果均为`PARTIAL_RECORDED_RESULTS`，比较保留各自来源、评分与费用齐全分母。RQ2固定K=3、15项登记动作中14项有生成请求。RQ3现有两题没有可追溯的原任务子任务边界，真实边界配对仍缺。
+RQ2—RQ5已按六批4676个Episode位置重析并同步本机：[固定K=3动作覆盖](../results/benchmarks/rq2_review.md)、[单Agent粒度](../results/benchmark/rq3/review.md)、[系统消融](../results/benchmarks/rq4_review.md)、[任务属性分层](../results/benchmarks/rq5_review.md)。来源包含Model-only 3739 Trial（2136位置、740／598、798缺分）、联合1237 Trial、历史3660 Trial、follow-up 82 Trial及两个RQ3批次各8个配置位置。两次新增批次的有效Reward均为0／0；Kev CPU批次4项未启动位置仍列入来源。派生结果均为`PARTIAL_RECORDED_RESULTS`，比较保留各自来源、评分与费用齐全分母。RQ2固定K=3、15项登记动作中14项有生成请求。RQ3同题同Seed有效完整任务配对仍为0；新批次Provider与Verifier失败及未知费用分别保留。
 
 12-05 13:51历史重析中，RQ5类别／难度分层表7492→6318行：既有相同比较合并减少1230个重复分层行，分层更新新增56行；该数量按分层记录计，实验数量沿四批原Trial记录。89个任务的属性继续沿原官方元数据；Joint独立软件工程层Terra High→训练Kev OFF仍24个评分对、21→20个通过，费用齐全12对、双方各11个通过。真实子任务来源及S1／S2／S3独立监督结果仍缺，未知成本保持空值。下列跨方法摘要仍取M 11:29:22，J内部取12:48:05。
 
