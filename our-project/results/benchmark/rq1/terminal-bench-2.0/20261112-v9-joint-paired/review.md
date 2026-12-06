@@ -1,6 +1,6 @@
 # Terminal-Bench 2.0 · Joint selection paired continuation
 
-官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：fdbb80d19b890adb22c310ed2477336c09ff080d。
+官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：213d4469。
 
 **Single-Agent；Luna/GLM-5.3-Flash/Terra；Model×Native Effort；完整T/M/H；AA精确档位能力；缓存连续性；Luna教师；Laya/Kev原始与最终训练版；A6000原Harbor；完整任务质量—总成本净收益。**
 
@@ -108,8 +108,8 @@ Provider报告输出超过请求额度60次；其中6个额度终止位置单列
 | joint_vs_model_only | kev_original_on → kev_original_on_model_only_max | 29 | 13/18 | 7 | 4/6 | 0.02938436 / 0.04844750 |
 | joint_vs_model_only | kev_trained_off → kev_trained_off_model_only_low | 74 | 53/53 | 37 | 27/24 | 2.20390060 / 2.52788940 |
 | joint_vs_model_only | kev_trained_off → kev_trained_off_model_only_high | 72 | 53/51 | 32 | 26/21 | 1.95579145 / 2.97997250 |
-| joint_vs_model_only | kev_trained_off → kev_trained_off_model_only_max | 61 | 48/41 | 19 | 17/13 | 1.16669792 / 3.85532450 |
-| joint_vs_model_only | kev_trained_on → kev_trained_on_model_only_low | 71 | 46/50 | 4 | 4/4 | 0.19970436 / 0.21537290 |
+| joint_vs_model_only | kev_trained_off → kev_trained_off_model_only_max | 63 | 49/42 | 19 | 17/13 | 1.16669792 / 3.85532450 |
+| joint_vs_model_only | kev_trained_on → kev_trained_on_model_only_low | 73 | 47/51 | 4 | 4/4 | 0.19970436 / 0.21537290 |
 | joint_vs_model_only | kev_trained_on → kev_trained_on_model_only_high | 67 | 43/51 | 7 | 7/7 | 0.32928409 / 0.26736980 |
 | joint_vs_model_only | kev_trained_on → kev_trained_on_model_only_max | 59 | 41/43 | 4 | 4/4 | 0.12497160 / 0.62623110 |
 | fixed_vs_router | glm_low → laya_original_off | 12 | 9/8 | 5 | 3/2 | 0.31519932 / 0.16269242 |
@@ -124,14 +124,14 @@ Provider报告输出超过请求额度60次；其中6个额度终止位置单列
 | fixed_vs_router | glm_low → laya_original_off_model_only_high | 44 | 25/26 | 14 | 14/12 | 0.10948467 / 0.15155643 |
 | fixed_vs_router | glm_low → laya_original_off_model_only_max | 46 | 26/28 | 11 | 11/10 | 0.06112457 / 0.24459076 |
 | fixed_vs_router | glm_low → laya_original_on_model_only_low | 41 | 25/17 | 10 | 8/9 | 0.10072038 / 0.04867473 |
-| fixed_vs_router | glm_low → laya_original_on_model_only_high | 42 | 24/22 | 12 | 11/10 | 0.12788904 / 0.08004478 |
+| fixed_vs_router | glm_low → laya_original_on_model_only_high | 43 | 25/22 | 12 | 11/10 | 0.12788904 / 0.08004478 |
 | fixed_vs_router | glm_low → laya_original_on_model_only_max | 44 | 26/20 | 9 | 8/6 | 0.08670468 / 0.20727087 |
 | fixed_vs_router | glm_low → laya_trained_off_model_only_low | 44 | 27/13 | 13 | 12/6 | 0.14836450 / 0.06633588 |
 | fixed_vs_router | glm_low → laya_trained_off_model_only_high | 44 | 26/24 | 13 | 11/9 | 0.18530743 / 0.35224659 |
 | fixed_vs_router | glm_low → laya_trained_off_model_only_max | 48 | 27/28 | 11 | 9/8 | 0.09527452 / 0.17753246 |
 | fixed_vs_router | glm_low → laya_trained_on_model_only_low | 43 | 27/17 | 14 | 13/8 | 0.11066502 / 0.05088584 |
-| fixed_vs_router | glm_low → laya_trained_on_model_only_high | 40 | 25/22 | 11 | 10/8 | 0.08823407 / 0.04314608 |
-| fixed_vs_router | glm_low → laya_trained_on_model_only_max | 43 | 23/24 | 8 | 8/6 | 0.06277511 / 0.13119777 |
+| fixed_vs_router | glm_low → laya_trained_on_model_only_high | 41 | 26/22 | 11 | 10/8 | 0.08823407 / 0.04314608 |
+| fixed_vs_router | glm_low → laya_trained_on_model_only_max | 44 | 24/25 | 8 | 8/6 | 0.06277511 / 0.13119777 |
 | fixed_vs_router | glm_low → kev_original_off_model_only_low | 51 | 30/13 | 19 | 17/8 | 0.20162747 / 0.09885136 |
 | fixed_vs_router | glm_low → kev_original_off_model_only_high | 50 | 30/26 | 18 | 16/14 | 0.18398479 / 0.13679858 |
 | fixed_vs_router | glm_low → kev_original_off_model_only_max | 41 | 28/24 | 13 | 12/9 | 0.14197535 / 0.13016612 |
@@ -140,8 +140,8 @@ Provider报告输出超过请求额度60次；其中6个额度终止位置单列
 | fixed_vs_router | glm_low → kev_original_on_model_only_max | 47 | 32/30 | 16 | 14/13 | 0.14669710 / 0.13564124 |
 | fixed_vs_router | glm_low → kev_trained_off_model_only_low | 76 | 40/55 | 34 | 21/25 | 1.17869922 / 2.14096540 |
 | fixed_vs_router | glm_low → kev_trained_off_model_only_high | 73 | 40/53 | 32 | 20/22 | 1.18006932 / 2.97028600 |
-| fixed_vs_router | glm_low → kev_trained_off_model_only_max | 65 | 37/44 | 22 | 15/17 | 0.58272252 / 3.81880390 |
-| fixed_vs_router | glm_low → kev_trained_on_model_only_low | 74 | 38/51 | 12 | 9/11 | 0.21678749 / 0.50903010 |
+| fixed_vs_router | glm_low → kev_trained_off_model_only_max | 67 | 39/45 | 22 | 15/17 | 0.58272252 / 3.81880390 |
+| fixed_vs_router | glm_low → kev_trained_on_model_only_low | 76 | 40/52 | 12 | 9/11 | 0.21678749 / 0.50903010 |
 | fixed_vs_router | glm_low → kev_trained_on_model_only_high | 70 | 36/53 | 14 | 11/13 | 0.23390914 / 0.68232840 |
 | fixed_vs_router | glm_low → kev_trained_on_model_only_max | 63 | 35/44 | 9 | 8/8 | 0.08354726 / 1.29433656 |
 | fixed_vs_router | luna_high → laya_original_off | 12 | 7/8 | 4 | 4/4 | 0.01714934 / 0.13041374 |
@@ -156,14 +156,14 @@ Provider报告输出超过请求额度60次；其中6个额度终止位置单列
 | fixed_vs_router | luna_high → laya_original_off_model_only_high | 46 | 26/28 | 3 | 3/3 | 0.01446218 / 0.00597012 |
 | fixed_vs_router | luna_high → laya_original_off_model_only_max | 49 | 28/28 | 1 | 1/1 | 0.01148994 / 0.01794657 |
 | fixed_vs_router | luna_high → laya_original_on_model_only_low | 42 | 24/17 | 3 | 3/3 | 0.01446218 / 0.00554765 |
-| fixed_vs_router | luna_high → laya_original_on_model_only_high | 46 | 23/23 | 3 | 3/2 | 0.01446218 / 0.01072316 |
+| fixed_vs_router | luna_high → laya_original_on_model_only_high | 47 | 23/23 | 3 | 3/2 | 0.01446218 / 0.01072316 |
 | fixed_vs_router | luna_high → laya_original_on_model_only_max | 47 | 25/21 | 1 | 1/1 | 0.00187274 / 0.01134179 |
 | fixed_vs_router | luna_high → laya_trained_off_model_only_low | 48 | 27/13 | 3 | 3/2 | 0.01446218 / 0.00355368 |
 | fixed_vs_router | luna_high → laya_trained_off_model_only_high | 48 | 24/27 | 2 | 2/2 | 0.01258944 / 0.00814146 |
 | fixed_vs_router | luna_high → laya_trained_off_model_only_max | 50 | 26/29 | 1 | 1/1 | 0.00187274 / 0.01194385 |
 | fixed_vs_router | luna_high → laya_trained_on_model_only_low | 46 | 23/18 | 2 | 2/1 | 0.00297224 / 0.00241099 |
-| fixed_vs_router | luna_high → laya_trained_on_model_only_high | 43 | 24/23 | 2 | 2/2 | 0.00297224 / 0.00377197 |
-| fixed_vs_router | luna_high → laya_trained_on_model_only_max | 44 | 27/24 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | luna_high → laya_trained_on_model_only_high | 44 | 24/23 | 2 | 2/2 | 0.00297224 / 0.00377197 |
+| fixed_vs_router | luna_high → laya_trained_on_model_only_max | 45 | 28/25 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_high → kev_original_off_model_only_low | 56 | 28/14 | 3 | 3/3 | 0.00565940 / 0.00689281 |
 | fixed_vs_router | luna_high → kev_original_off_model_only_high | 55 | 27/27 | 3 | 3/3 | 0.00565940 / 0.00857048 |
 | fixed_vs_router | luna_high → kev_original_off_model_only_max | 42 | 23/24 | 1 | 1/1 | 0.00187274 / 0.00180800 |
@@ -172,8 +172,8 @@ Provider报告输出超过请求额度60次；其中6个额度终止位置单列
 | fixed_vs_router | luna_high → kev_original_on_model_only_max | 51 | 28/32 | 3 | 3/2 | 0.01446218 / 0.01173330 |
 | fixed_vs_router | luna_high → kev_trained_off_model_only_low | 84 | 39/60 | 3 | 3/3 | 0.01446218 / 0.05154140 |
 | fixed_vs_router | luna_high → kev_trained_off_model_only_high | 81 | 38/58 | 3 | 3/2 | 0.01446218 / 0.05637600 |
-| fixed_vs_router | luna_high → kev_trained_off_model_only_max | 71 | 36/48 | 3 | 3/3 | 0.01446218 / 0.30960480 |
-| fixed_vs_router | luna_high → kev_trained_on_model_only_low | 82 | 37/56 | 1 | 1/1 | 0.00187274 / 0.03532380 |
+| fixed_vs_router | luna_high → kev_trained_off_model_only_max | 73 | 38/49 | 3 | 3/3 | 0.01446218 / 0.30960480 |
+| fixed_vs_router | luna_high → kev_trained_on_model_only_low | 84 | 39/57 | 1 | 1/1 | 0.00187274 / 0.03532380 |
 | fixed_vs_router | luna_high → kev_trained_on_model_only_high | 77 | 37/58 | 3 | 3/3 | 0.01446218 / 0.06776670 |
 | fixed_vs_router | luna_high → kev_trained_on_model_only_max | 69 | 36/48 | 2 | 2/2 | 0.01336268 / 0.30910010 |
 | fixed_vs_router | terra_high → laya_original_off | 12 | 9/8 | 4 | 3/4 | 0.16575620 / 0.13041374 |
@@ -188,14 +188,14 @@ Provider报告输出超过请求额度60次；其中6个额度终止位置单列
 | fixed_vs_router | terra_high → laya_original_off_model_only_high | 46 | 34/28 | 14 | 13/12 | 0.78581600 / 0.14788498 |
 | fixed_vs_router | terra_high → laya_original_off_model_only_max | 49 | 38/28 | 9 | 9/8 | 0.49252440 / 0.20525116 |
 | fixed_vs_router | terra_high → laya_original_on_model_only_low | 42 | 33/17 | 11 | 10/10 | 0.91177480 / 0.04976566 |
-| fixed_vs_router | terra_high → laya_original_on_model_only_high | 46 | 34/23 | 12 | 11/9 | 0.84563560 / 0.08313901 |
+| fixed_vs_router | terra_high → laya_original_on_model_only_high | 47 | 35/23 | 12 | 11/9 | 0.84563560 / 0.08313901 |
 | fixed_vs_router | terra_high → laya_original_on_model_only_max | 47 | 34/21 | 9 | 8/5 | 1.15485300 / 0.23135221 |
 | fixed_vs_router | terra_high → laya_trained_off_model_only_low | 48 | 36/13 | 14 | 13/6 | 1.03596600 / 0.06577535 |
 | fixed_vs_router | terra_high → laya_trained_off_model_only_high | 48 | 35/27 | 13 | 12/10 | 0.96069600 / 0.16472858 |
 | fixed_vs_router | terra_high → laya_trained_off_model_only_max | 50 | 36/29 | 8 | 8/6 | 0.56663060 / 0.12141666 |
 | fixed_vs_router | terra_high → laya_trained_on_model_only_low | 46 | 34/18 | 14 | 12/6 | 1.45456840 / 0.09184631 |
-| fixed_vs_router | terra_high → laya_trained_on_model_only_high | 43 | 32/23 | 11 | 10/8 | 0.76604340 / 0.04221460 |
-| fixed_vs_router | terra_high → laya_trained_on_model_only_max | 44 | 33/24 | 8 | 7/6 | 1.09001120 / 0.16772572 |
+| fixed_vs_router | terra_high → laya_trained_on_model_only_high | 44 | 33/23 | 11 | 10/8 | 0.76604340 / 0.04221460 |
+| fixed_vs_router | terra_high → laya_trained_on_model_only_max | 45 | 34/25 | 8 | 7/6 | 1.09001120 / 0.16772572 |
 | fixed_vs_router | terra_high → kev_original_off_model_only_low | 56 | 40/14 | 18 | 15/7 | 1.82013180 / 0.09588772 |
 | fixed_vs_router | terra_high → kev_original_off_model_only_high | 55 | 39/27 | 17 | 14/13 | 1.79134080 / 0.14534996 |
 | fixed_vs_router | terra_high → kev_original_off_model_only_max | 42 | 32/24 | 11 | 10/7 | 1.41500920 / 0.13488274 |
@@ -204,8 +204,8 @@ Provider报告输出超过请求额度60次；其中6个额度终止位置单列
 | fixed_vs_router | terra_high → kev_original_on_model_only_max | 51 | 40/32 | 15 | 13/11 | 1.57049720 / 0.12311584 |
 | fixed_vs_router | terra_high → kev_trained_off_model_only_low | 84 | 62/60 | 30 | 25/25 | 2.24148380 / 1.66023920 |
 | fixed_vs_router | terra_high → kev_trained_off_model_only_high | 81 | 60/58 | 26 | 22/19 | 2.09113820 / 1.64184940 |
-| fixed_vs_router | terra_high → kev_trained_off_model_only_max | 71 | 55/48 | 21 | 17/16 | 1.86411660 / 3.16892790 |
-| fixed_vs_router | terra_high → kev_trained_on_model_only_low | 82 | 60/56 | 12 | 11/11 | 1.37450900 / 0.61106270 |
+| fixed_vs_router | terra_high → kev_trained_off_model_only_max | 73 | 57/49 | 21 | 17/16 | 1.86411660 / 3.16892790 |
+| fixed_vs_router | terra_high → kev_trained_on_model_only_low | 84 | 62/57 | 12 | 11/11 | 1.37450900 / 0.61106270 |
 | fixed_vs_router | terra_high → kev_trained_on_model_only_high | 77 | 58/58 | 15 | 14/15 | 1.03117900 / 0.67982400 |
 | fixed_vs_router | terra_high → kev_trained_on_model_only_max | 69 | 54/48 | 11 | 11/10 | 0.75399080 / 1.48863806 |
 | fixed_vs_router | glm_high → laya_original_off | 2 | 2/2 | 1 | 1/1 | 0.02341415 / 0.00907836 |

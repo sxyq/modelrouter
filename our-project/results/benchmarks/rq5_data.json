@@ -7,11 +7,11 @@
       "per_episode": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/metrics/per_episode.csv",
       "config": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/config.json",
       "comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/metrics/comparisons.json",
-      "per_episode_mtime": "2026-12-05T07:49:40.290197+08:00",
+      "per_episode_mtime": "2026-12-06T16:21:18.713531+08:00",
       "positions": 2136,
-      "valid_reward_1": 737,
-      "valid_reward_0": 594,
-      "missing_reward": 805,
+      "valid_reward_1": 740,
+      "valid_reward_0": 598,
+      "missing_reward": 798,
       "benchmark_version": "2.0",
       "benchmark_commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c"
     },
@@ -20,7 +20,7 @@
       "per_episode": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/metrics/per_episode.csv",
       "config": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/config.json",
       "comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/metrics/comparisons.json",
-      "per_episode_mtime": "2026-12-05T10:35:52.455649+08:00",
+      "per_episode_mtime": "2026-12-06T16:22:04.928573+08:00",
       "positions": 957,
       "valid_reward_1": 296,
       "valid_reward_0": 207,
@@ -33,7 +33,7 @@
       "per_episode": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/metrics/per_episode.csv",
       "config": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/config.json",
       "comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/metrics/comparisons.json",
-      "per_episode_mtime": "2026-12-06T04:48:12.059637+08:00",
+      "per_episode_mtime": "2026-12-06T16:23:58.454590+08:00",
       "positions": 1513,
       "valid_reward_1": 512,
       "valid_reward_0": 545,
@@ -7188,7 +7188,7 @@
       "workload_field": "category",
       "workload": "debugging",
       "subset": "all",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "build-cython-ext",
@@ -7199,18 +7199,22 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "sqlite-db-truncate",
           43
         ]
       ],
-      "baseline_passed": 2,
+      "baseline_passed": 3,
       "router_passed": 2,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.25,
       "success_rate_difference_ci95": [
-        -0.6261163319162286,
-        0.6261163319162286
+        -0.740977196439174,
+        0.519343195468345
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -7219,12 +7223,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.016316544264554977,
-      "baseline_episode_wall_s": 2207.412792,
-      "baseline_attempts_wall_s": 2207.412792,
-      "router_router_wall_s": 73.49577385396528,
-      "router_episode_wall_s": 1521.292848,
-      "router_attempts_wall_s": 3265.547139
+      "baseline_router_wall_s": 0.03154462017118931,
+      "baseline_episode_wall_s": 2832.469055,
+      "baseline_attempts_wall_s": 4088.87295,
+      "router_router_wall_s": 359.4076555056946,
+      "router_episode_wall_s": 2395.012918,
+      "router_attempts_wall_s": 5068.892826
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -7234,7 +7238,7 @@
       "workload_field": "category",
       "workload": "debugging",
       "subset": "independent",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "build-cython-ext",
@@ -7245,18 +7249,22 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "sqlite-db-truncate",
           43
         ]
       ],
-      "baseline_passed": 2,
+      "baseline_passed": 3,
       "router_passed": 2,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.25,
       "success_rate_difference_ci95": [
-        -0.6261163319162286,
-        0.6261163319162286
+        -0.740977196439174,
+        0.519343195468345
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -7265,12 +7273,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.016316544264554977,
-      "baseline_episode_wall_s": 2207.412792,
-      "baseline_attempts_wall_s": 2207.412792,
-      "router_router_wall_s": 73.49577385396528,
-      "router_episode_wall_s": 1521.292848,
-      "router_attempts_wall_s": 3265.547139
+      "baseline_router_wall_s": 0.03154462017118931,
+      "baseline_episode_wall_s": 2832.469055,
+      "baseline_attempts_wall_s": 4088.87295,
+      "router_router_wall_s": 359.4076555056946,
+      "router_episode_wall_s": 2395.012918,
+      "router_attempts_wall_s": 5068.892826
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -8012,10 +8020,14 @@
       "workload_field": "difficulty",
       "workload": "easy",
       "subset": "all",
-      "scored_pairs": 2,
+      "scored_pairs": 3,
       "task_seeds": [
         [
           "fix-git",
+          43
+        ],
+        [
+          "overfull-hbox",
           43
         ],
         [
@@ -8023,14 +8035,14 @@
           43
         ]
       ],
-      "baseline_passed": 2,
+      "baseline_passed": 3,
       "router_passed": 2,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.3333333333333333,
       "success_rate_difference_ci95": [
-        -0.7152573451984472,
-        0.7152573451984472
+        -0.8250185394127485,
+        0.5757627606902342
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -8039,12 +8051,12 @@
       "router_reference_usd": 0.000996,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.002672538161277771,
-      "baseline_episode_wall_s": 1388.532512,
-      "baseline_attempts_wall_s": 1388.532512,
-      "router_router_wall_s": 16.259459683671594,
-      "router_episode_wall_s": 850.526059,
-      "router_attempts_wall_s": 1543.103807
+      "baseline_router_wall_s": 0.017900614067912102,
+      "baseline_episode_wall_s": 2013.588775,
+      "baseline_attempts_wall_s": 3269.99267,
+      "router_router_wall_s": 302.17134133540094,
+      "router_episode_wall_s": 1724.246129,
+      "router_attempts_wall_s": 3346.449494
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -8054,10 +8066,14 @@
       "workload_field": "difficulty",
       "workload": "easy",
       "subset": "independent",
-      "scored_pairs": 2,
+      "scored_pairs": 3,
       "task_seeds": [
         [
           "fix-git",
+          43
+        ],
+        [
+          "overfull-hbox",
           43
         ],
         [
@@ -8065,14 +8081,14 @@
           43
         ]
       ],
-      "baseline_passed": 2,
+      "baseline_passed": 3,
       "router_passed": 2,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.3333333333333333,
       "success_rate_difference_ci95": [
-        -0.7152573451984472,
-        0.7152573451984472
+        -0.8250185394127485,
+        0.5757627606902342
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -8081,12 +8097,12 @@
       "router_reference_usd": 0.000996,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.002672538161277771,
-      "baseline_episode_wall_s": 1388.532512,
-      "baseline_attempts_wall_s": 1388.532512,
-      "router_router_wall_s": 16.259459683671594,
-      "router_episode_wall_s": 850.526059,
-      "router_attempts_wall_s": 1543.103807
+      "baseline_router_wall_s": 0.017900614067912102,
+      "baseline_episode_wall_s": 2013.588775,
+      "baseline_attempts_wall_s": 3269.99267,
+      "router_router_wall_s": 302.17134133540094,
+      "router_episode_wall_s": 1724.246129,
+      "router_attempts_wall_s": 3346.449494
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -17488,7 +17504,7 @@
       "workload_field": "category",
       "workload": "debugging",
       "subset": "all",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "build-cython-ext",
@@ -17499,18 +17515,22 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "sqlite-db-truncate",
           43
         ]
       ],
-      "baseline_passed": 2,
+      "baseline_passed": 3,
       "router_passed": 2,
       "router_only_passed": 1,
-      "baseline_only_passed": 1,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 2,
+      "success_rate_difference": -0.25,
       "success_rate_difference_ci95": [
-        -0.7746649681867541,
-        0.7746649681867541
+        -0.8356835757960015,
+        0.6140495748251724
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -17519,12 +17539,12 @@
       "router_reference_usd": 0.0031534,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.016316544264554977,
-      "baseline_episode_wall_s": 2207.412792,
-      "baseline_attempts_wall_s": 2207.412792,
-      "router_router_wall_s": 52.150179432705045,
-      "router_episode_wall_s": 1682.602642,
-      "router_attempts_wall_s": 1830.097114
+      "baseline_router_wall_s": 0.03154462017118931,
+      "baseline_episode_wall_s": 2832.469055,
+      "baseline_attempts_wall_s": 4088.87295,
+      "router_router_wall_s": 106.93721231631935,
+      "router_episode_wall_s": 2634.100763,
+      "router_attempts_wall_s": 3740.8601169999997
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -17534,7 +17554,7 @@
       "workload_field": "category",
       "workload": "debugging",
       "subset": "independent",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "build-cython-ext",
@@ -17545,18 +17565,22 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "sqlite-db-truncate",
           43
         ]
       ],
-      "baseline_passed": 2,
+      "baseline_passed": 3,
       "router_passed": 2,
       "router_only_passed": 1,
-      "baseline_only_passed": 1,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 2,
+      "success_rate_difference": -0.25,
       "success_rate_difference_ci95": [
-        -0.7746649681867541,
-        0.7746649681867541
+        -0.8356835757960015,
+        0.6140495748251724
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -17565,12 +17589,12 @@
       "router_reference_usd": 0.0031534,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.016316544264554977,
-      "baseline_episode_wall_s": 2207.412792,
-      "baseline_attempts_wall_s": 2207.412792,
-      "router_router_wall_s": 52.150179432705045,
-      "router_episode_wall_s": 1682.602642,
-      "router_attempts_wall_s": 1830.097114
+      "baseline_router_wall_s": 0.03154462017118931,
+      "baseline_episode_wall_s": 2832.469055,
+      "baseline_attempts_wall_s": 4088.87295,
+      "router_router_wall_s": 106.93721231631935,
+      "router_episode_wall_s": 2634.100763,
+      "router_attempts_wall_s": 3740.8601169999997
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -18220,7 +18244,7 @@
       "workload_field": "difficulty",
       "workload": "easy",
       "subset": "all",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "cobol-modernization",
@@ -18231,18 +18255,22 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "prove-plus-comm",
           43
         ]
       ],
-      "baseline_passed": 3,
+      "baseline_passed": 4,
       "router_passed": 3,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.25,
       "success_rate_difference_ci95": [
-        -0.6261163319162286,
-        0.6261163319162286
+        -0.740977196439174,
+        0.519343195468345
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -18251,12 +18279,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.007154587656259537,
-      "baseline_episode_wall_s": 2046.873862,
-      "baseline_attempts_wall_s": 2046.873862,
-      "router_router_wall_s": 48.53693566285074,
-      "router_episode_wall_s": 1720.494996,
-      "router_attempts_wall_s": 3255.2330220000003
+      "baseline_router_wall_s": 0.022382663562893867,
+      "baseline_episode_wall_s": 2671.930125,
+      "baseline_attempts_wall_s": 3928.33402,
+      "router_router_wall_s": 103.32396854646504,
+      "router_episode_wall_s": 2671.993117,
+      "router_attempts_wall_s": 5165.996025
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -18266,7 +18294,7 @@
       "workload_field": "difficulty",
       "workload": "easy",
       "subset": "independent",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "cobol-modernization",
@@ -18277,18 +18305,22 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "prove-plus-comm",
           43
         ]
       ],
-      "baseline_passed": 3,
+      "baseline_passed": 4,
       "router_passed": 3,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.25,
       "success_rate_difference_ci95": [
-        -0.6261163319162286,
-        0.6261163319162286
+        -0.740977196439174,
+        0.519343195468345
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -18297,12 +18329,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.007154587656259537,
-      "baseline_episode_wall_s": 2046.873862,
-      "baseline_attempts_wall_s": 2046.873862,
-      "router_router_wall_s": 48.53693566285074,
-      "router_episode_wall_s": 1720.494996,
-      "router_attempts_wall_s": 3255.2330220000003
+      "baseline_router_wall_s": 0.022382663562893867,
+      "baseline_episode_wall_s": 2671.930125,
+      "baseline_attempts_wall_s": 3928.33402,
+      "router_router_wall_s": 103.32396854646504,
+      "router_episode_wall_s": 2671.993117,
+      "router_attempts_wall_s": 5165.996025
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -19540,8 +19572,12 @@
       "workload_field": "category",
       "workload": "software-engineering",
       "subset": "all",
-      "scored_pairs": 16,
+      "scored_pairs": 17,
       "task_seeds": [
+        [
+          "build-pmars",
+          43
+        ],
         [
           "cancel-async-tasks",
           43
@@ -19607,14 +19643,14 @@
           43
         ]
       ],
-      "baseline_passed": 8,
-      "router_passed": 9,
+      "baseline_passed": 9,
+      "router_passed": 10,
       "router_only_passed": 3,
       "baseline_only_passed": 2,
-      "success_rate_difference": 0.0625,
+      "success_rate_difference": 0.058823529411764705,
       "success_rate_difference_ci95": [
-        -0.3421681483730358,
-        0.4372980393066508
+        -0.32793714899837334,
+        0.41874764370352396
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -19623,12 +19659,12 @@
       "router_reference_usd": 0.02851449,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.1562465764582157,
-      "baseline_episode_wall_s": 13793.034453,
-      "baseline_attempts_wall_s": 21419.428892,
-      "router_router_wall_s": 2195.3076301618125,
-      "router_episode_wall_s": 17021.642192,
-      "router_attempts_wall_s": 21578.784634
+      "baseline_router_wall_s": 0.1676660943776369,
+      "baseline_episode_wall_s": 14921.456125,
+      "baseline_attempts_wall_s": 22547.850564,
+      "router_router_wall_s": 2249.979153328633,
+      "router_episode_wall_s": 18478.31691,
+      "router_attempts_wall_s": 24077.380554
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -19638,8 +19674,12 @@
       "workload_field": "category",
       "workload": "software-engineering",
       "subset": "independent",
-      "scored_pairs": 16,
+      "scored_pairs": 17,
       "task_seeds": [
+        [
+          "build-pmars",
+          43
+        ],
         [
           "cancel-async-tasks",
           43
@@ -19705,14 +19745,14 @@
           43
         ]
       ],
-      "baseline_passed": 8,
-      "router_passed": 9,
+      "baseline_passed": 9,
+      "router_passed": 10,
       "router_only_passed": 3,
       "baseline_only_passed": 2,
-      "success_rate_difference": 0.0625,
+      "success_rate_difference": 0.058823529411764705,
       "success_rate_difference_ci95": [
-        -0.3421681483730358,
-        0.4372980393066508
+        -0.32793714899837334,
+        0.41874764370352396
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -19721,12 +19761,12 @@
       "router_reference_usd": 0.02851449,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.1562465764582157,
-      "baseline_episode_wall_s": 13793.034453,
-      "baseline_attempts_wall_s": 21419.428892,
-      "router_router_wall_s": 2195.3076301618125,
-      "router_episode_wall_s": 17021.642192,
-      "router_attempts_wall_s": 21578.784634
+      "baseline_router_wall_s": 0.1676660943776369,
+      "baseline_episode_wall_s": 14921.456125,
+      "baseline_attempts_wall_s": 22547.850564,
+      "router_router_wall_s": 2249.979153328633,
+      "router_episode_wall_s": 18478.31691,
+      "router_attempts_wall_s": 24077.380554
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -20100,7 +20140,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 27,
+      "scored_pairs": 28,
       "task_seeds": [
         [
           "adaptive-rejection-sampler",
@@ -20108,6 +20148,10 @@
         ],
         [
           "break-filter-js-from-html",
+          43
+        ],
+        [
+          "build-pmars",
           43
         ],
         [
@@ -20211,14 +20255,14 @@
           43
         ]
       ],
-      "baseline_passed": 17,
-      "router_passed": 14,
+      "baseline_passed": 18,
+      "router_passed": 15,
       "router_only_passed": 1,
       "baseline_only_passed": 4,
-      "success_rate_difference": -0.1111111111111111,
+      "success_rate_difference": -0.10714285714285714,
       "success_rate_difference_ci95": [
-        -0.34908601166565445,
-        0.16172586540156098
+        -0.3388776430593382,
+        0.15719097038952035
       ],
       "reference_known_pairs": 7,
       "baseline_passed_reference_known": 7,
@@ -20227,12 +20271,12 @@
       "router_reference_usd": 0.11047439,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.12150092050433159,
-      "baseline_episode_wall_s": 20806.333587,
-      "baseline_attempts_wall_s": 22175.667646,
-      "router_router_wall_s": 2352.5610545630007,
-      "router_episode_wall_s": 27075.240139,
-      "router_attempts_wall_s": 31303.497304
+      "baseline_router_wall_s": 0.13292043842375278,
+      "baseline_episode_wall_s": 21934.755259,
+      "baseline_attempts_wall_s": 23304.089318,
+      "router_router_wall_s": 2407.232577729821,
+      "router_episode_wall_s": 28531.914857,
+      "router_attempts_wall_s": 33802.093224
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -20242,7 +20286,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 27,
+      "scored_pairs": 28,
       "task_seeds": [
         [
           "adaptive-rejection-sampler",
@@ -20250,6 +20294,10 @@
         ],
         [
           "break-filter-js-from-html",
+          43
+        ],
+        [
+          "build-pmars",
           43
         ],
         [
@@ -20353,14 +20401,14 @@
           43
         ]
       ],
-      "baseline_passed": 17,
-      "router_passed": 14,
+      "baseline_passed": 18,
+      "router_passed": 15,
       "router_only_passed": 1,
       "baseline_only_passed": 4,
-      "success_rate_difference": -0.1111111111111111,
+      "success_rate_difference": -0.10714285714285714,
       "success_rate_difference_ci95": [
-        -0.34908601166565445,
-        0.16172586540156098
+        -0.3388776430593382,
+        0.15719097038952035
       ],
       "reference_known_pairs": 7,
       "baseline_passed_reference_known": 7,
@@ -20369,12 +20417,12 @@
       "router_reference_usd": 0.11047439,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.12150092050433159,
-      "baseline_episode_wall_s": 20806.333587,
-      "baseline_attempts_wall_s": 22175.667646,
-      "router_router_wall_s": 2352.5610545630007,
-      "router_episode_wall_s": 27075.240139,
-      "router_attempts_wall_s": 31303.497304
+      "baseline_router_wall_s": 0.13292043842375278,
+      "baseline_episode_wall_s": 21934.755259,
+      "baseline_attempts_wall_s": 23304.089318,
+      "router_router_wall_s": 2407.232577729821,
+      "router_episode_wall_s": 28531.914857,
+      "router_attempts_wall_s": 33802.093224
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -37664,8 +37712,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "all",
-      "scored_pairs": 4,
+      "scored_pairs": 6,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "fix-code-vulnerability",
           43
@@ -37681,16 +37733,20 @@
         [
           "sanitize-git-repo",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 4,
-      "router_passed": 3,
+      "baseline_passed": 6,
+      "router_passed": 4,
       "router_only_passed": 0,
-      "baseline_only_passed": 1,
-      "success_rate_difference": -0.25,
+      "baseline_only_passed": 2,
+      "success_rate_difference": -0.3333333333333333,
       "success_rate_difference_ci95": [
-        -0.740977196439174,
-        0.519343195468345
+        -0.7364603710098583,
+        0.37361192246520886
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 2,
@@ -37699,12 +37755,12 @@
       "router_reference_usd": 0.2041222,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.013141825795173645,
-      "baseline_episode_wall_s": 1690.048097,
-      "baseline_attempts_wall_s": 1690.048097,
-      "router_router_wall_s": 785.2375315046695,
-      "router_episode_wall_s": 2461.594309,
-      "router_attempts_wall_s": 4564.585647
+      "baseline_router_wall_s": 0.01756698451936245,
+      "baseline_episode_wall_s": 2120.957982,
+      "baseline_attempts_wall_s": 2120.957982,
+      "router_router_wall_s": 1208.3123114493364,
+      "router_episode_wall_s": 4488.155822,
+      "router_attempts_wall_s": 8880.811131
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -37714,8 +37770,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "independent",
-      "scored_pairs": 4,
+      "scored_pairs": 6,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "fix-code-vulnerability",
           43
@@ -37731,16 +37791,20 @@
         [
           "sanitize-git-repo",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 4,
-      "router_passed": 3,
+      "baseline_passed": 6,
+      "router_passed": 4,
       "router_only_passed": 0,
-      "baseline_only_passed": 1,
-      "success_rate_difference": -0.25,
+      "baseline_only_passed": 2,
+      "success_rate_difference": -0.3333333333333333,
       "success_rate_difference_ci95": [
-        -0.740977196439174,
-        0.519343195468345
+        -0.7364603710098583,
+        0.37361192246520886
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 2,
@@ -37749,12 +37813,12 @@
       "router_reference_usd": 0.2041222,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.013141825795173645,
-      "baseline_episode_wall_s": 1690.048097,
-      "baseline_attempts_wall_s": 1690.048097,
-      "router_router_wall_s": 785.2375315046695,
-      "router_episode_wall_s": 2461.594309,
-      "router_attempts_wall_s": 4564.585647
+      "baseline_router_wall_s": 0.01756698451936245,
+      "baseline_episode_wall_s": 2120.957982,
+      "baseline_attempts_wall_s": 2120.957982,
+      "router_router_wall_s": 1208.3123114493364,
+      "router_episode_wall_s": 4488.155822,
+      "router_attempts_wall_s": 8880.811131
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -38520,8 +38584,12 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 41,
+      "scored_pairs": 43,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "build-cython-ext",
           43
@@ -38685,16 +38753,20 @@
         [
           "tune-mjcf",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 27,
-      "router_passed": 27,
+      "baseline_passed": 29,
+      "router_passed": 28,
       "router_only_passed": 8,
-      "baseline_only_passed": 8,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 9,
+      "success_rate_difference": -0.023255813953488372,
       "success_rate_difference_ci95": [
-        -0.27019095238542545,
-        0.27019095238542545
+        -0.2859482324722541,
+        0.24430229003021395
       ],
       "reference_known_pairs": 16,
       "baseline_passed_reference_known": 12,
@@ -38703,12 +38775,12 @@
       "router_reference_usd": 2.431247,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.2536548227071762,
-      "baseline_episode_wall_s": 36100.918264,
-      "baseline_attempts_wall_s": 37470.252323,
-      "router_router_wall_s": 16152.458955679684,
-      "router_episode_wall_s": 40411.625126,
-      "router_attempts_wall_s": 59259.5476
+      "baseline_router_wall_s": 0.258079981431365,
+      "baseline_episode_wall_s": 36531.828149,
+      "baseline_attempts_wall_s": 37901.162208,
+      "router_router_wall_s": 16575.53373562435,
+      "router_episode_wall_s": 42438.186639,
+      "router_attempts_wall_s": 63575.773084
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -38718,8 +38790,12 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 41,
+      "scored_pairs": 43,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "build-cython-ext",
           43
@@ -38883,16 +38959,20 @@
         [
           "tune-mjcf",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 27,
-      "router_passed": 27,
+      "baseline_passed": 29,
+      "router_passed": 28,
       "router_only_passed": 8,
-      "baseline_only_passed": 8,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 9,
+      "success_rate_difference": -0.023255813953488372,
       "success_rate_difference_ci95": [
-        -0.27019095238542545,
-        0.27019095238542545
+        -0.2859482324722541,
+        0.24430229003021395
       ],
       "reference_known_pairs": 16,
       "baseline_passed_reference_known": 12,
@@ -38901,12 +38981,12 @@
       "router_reference_usd": 2.431247,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.2536548227071762,
-      "baseline_episode_wall_s": 36100.918264,
-      "baseline_attempts_wall_s": 37470.252323,
-      "router_router_wall_s": 16152.458955679684,
-      "router_episode_wall_s": 40411.625126,
-      "router_attempts_wall_s": 59259.5476
+      "baseline_router_wall_s": 0.258079981431365,
+      "baseline_episode_wall_s": 36531.828149,
+      "baseline_attempts_wall_s": 37901.162208,
+      "router_router_wall_s": 16575.53373562435,
+      "router_episode_wall_s": 42438.186639,
+      "router_attempts_wall_s": 63575.773084
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -40020,8 +40100,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "all",
-      "scored_pairs": 5,
+      "scored_pairs": 7,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "filter-js-from-html",
           43
@@ -40041,16 +40125,20 @@
         [
           "sanitize-git-repo",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 4,
-      "router_passed": 4,
+      "baseline_passed": 6,
+      "router_passed": 5,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.14285714285714285,
       "success_rate_difference_ci95": [
-        -0.5011914634139165,
-        0.5011914634139165
+        -0.5630601006419425,
+        0.39672452752998266
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 2,
@@ -40059,12 +40147,12 @@
       "router_reference_usd": 0.082823,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.02651689387857914,
-      "baseline_episode_wall_s": 2222.771522,
-      "baseline_attempts_wall_s": 4068.322021,
-      "router_router_wall_s": 454.03779100626707,
-      "router_episode_wall_s": 2384.952688,
-      "router_attempts_wall_s": 4485.094778
+      "baseline_router_wall_s": 0.030942052602767944,
+      "baseline_episode_wall_s": 2653.681407,
+      "baseline_attempts_wall_s": 4499.231906,
+      "router_router_wall_s": 753.8706953991205,
+      "router_episode_wall_s": 3442.442535,
+      "router_attempts_wall_s": 7756.284852
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -40074,8 +40162,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "independent",
-      "scored_pairs": 5,
+      "scored_pairs": 7,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "filter-js-from-html",
           43
@@ -40095,16 +40187,20 @@
         [
           "sanitize-git-repo",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 4,
-      "router_passed": 4,
+      "baseline_passed": 6,
+      "router_passed": 5,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.14285714285714285,
       "success_rate_difference_ci95": [
-        -0.5011914634139165,
-        0.5011914634139165
+        -0.5630601006419425,
+        0.39672452752998266
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 2,
@@ -40113,12 +40209,12 @@
       "router_reference_usd": 0.082823,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.02651689387857914,
-      "baseline_episode_wall_s": 2222.771522,
-      "baseline_attempts_wall_s": 4068.322021,
-      "router_router_wall_s": 454.03779100626707,
-      "router_episode_wall_s": 2384.952688,
-      "router_attempts_wall_s": 4485.094778
+      "baseline_router_wall_s": 0.030942052602767944,
+      "baseline_episode_wall_s": 2653.681407,
+      "baseline_attempts_wall_s": 4499.231906,
+      "router_router_wall_s": 753.8706953991205,
+      "router_episode_wall_s": 3442.442535,
+      "router_attempts_wall_s": 7756.284852
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -40956,10 +41052,14 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 46,
+      "scored_pairs": 48,
       "task_seeds": [
         [
           "adaptive-rejection-sampler",
+          43
+        ],
+        [
+          "break-filter-js-from-html",
           43
         ],
         [
@@ -41141,16 +41241,20 @@
         [
           "tune-mjcf",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 28,
-      "router_passed": 35,
+      "baseline_passed": 30,
+      "router_passed": 36,
       "router_only_passed": 12,
-      "baseline_only_passed": 5,
-      "success_rate_difference": 0.15217391304347827,
+      "baseline_only_passed": 6,
+      "success_rate_difference": 0.125,
       "success_rate_difference_ci95": [
-        -0.10758541138698616,
-        0.38196670701398516
+        -0.13003917764574224,
+        0.35635227656889895
       ],
       "reference_known_pairs": 8,
       "baseline_passed_reference_known": 7,
@@ -41159,12 +41263,12 @@
       "router_reference_usd": 0.3698076,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.30101445876061916,
-      "baseline_episode_wall_s": 39724.961354,
-      "baseline_attempts_wall_s": 45465.533685,
-      "router_router_wall_s": 11101.292526877529,
-      "router_episode_wall_s": 28920.259625,
-      "router_attempts_wall_s": 45784.837319
+      "baseline_router_wall_s": 0.30543961748480797,
+      "baseline_episode_wall_s": 40155.871239,
+      "baseline_attempts_wall_s": 45896.44357,
+      "router_router_wall_s": 11401.125431270382,
+      "router_episode_wall_s": 29977.749472,
+      "router_attempts_wall_s": 49056.027393000004
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -41174,10 +41278,14 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 46,
+      "scored_pairs": 48,
       "task_seeds": [
         [
           "adaptive-rejection-sampler",
+          43
+        ],
+        [
+          "break-filter-js-from-html",
           43
         ],
         [
@@ -41359,16 +41467,20 @@
         [
           "tune-mjcf",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 28,
-      "router_passed": 35,
+      "baseline_passed": 30,
+      "router_passed": 36,
       "router_only_passed": 12,
-      "baseline_only_passed": 5,
-      "success_rate_difference": 0.15217391304347827,
+      "baseline_only_passed": 6,
+      "success_rate_difference": 0.125,
       "success_rate_difference_ci95": [
-        -0.10758541138698616,
-        0.38196670701398516
+        -0.13003917764574224,
+        0.35635227656889895
       ],
       "reference_known_pairs": 8,
       "baseline_passed_reference_known": 7,
@@ -41377,12 +41489,12 @@
       "router_reference_usd": 0.3698076,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.30101445876061916,
-      "baseline_episode_wall_s": 39724.961354,
-      "baseline_attempts_wall_s": 45465.533685,
-      "router_router_wall_s": 11101.292526877529,
-      "router_episode_wall_s": 28920.259625,
-      "router_attempts_wall_s": 45784.837319
+      "baseline_router_wall_s": 0.30543961748480797,
+      "baseline_episode_wall_s": 40155.871239,
+      "baseline_attempts_wall_s": 45896.44357,
+      "router_router_wall_s": 11401.125431270382,
+      "router_episode_wall_s": 29977.749472,
+      "router_attempts_wall_s": 49056.027393000004
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -53308,7 +53420,7 @@
       "workload_field": "category",
       "workload": "debugging",
       "subset": "all",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "build-cython-ext",
@@ -53323,6 +53435,10 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "sqlite-db-truncate",
           43
         ]
@@ -53333,8 +53449,8 @@
       "baseline_only_passed": 0,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.556731998058342,
-        0.556731998058342
+        -0.5011914634139165,
+        0.5011914634139165
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -53343,12 +53459,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.016737136989831924,
-      "baseline_episode_wall_s": 2969.106163,
-      "baseline_attempts_wall_s": 3567.521206,
-      "router_router_wall_s": 92.37628281884658,
-      "router_episode_wall_s": 2215.20518,
-      "router_attempts_wall_s": 4074.700445
+      "baseline_router_wall_s": 0.028257673606276512,
+      "baseline_episode_wall_s": 3568.641655,
+      "baseline_attempts_wall_s": 5006.075223,
+      "router_router_wall_s": 378.2881644705759,
+      "router_episode_wall_s": 3088.92525,
+      "router_attempts_wall_s": 5878.0461319999995
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -53358,7 +53474,7 @@
       "workload_field": "category",
       "workload": "debugging",
       "subset": "independent",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "build-cython-ext",
@@ -53373,6 +53489,10 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "sqlite-db-truncate",
           43
         ]
@@ -53383,8 +53503,8 @@
       "baseline_only_passed": 0,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.556731998058342,
-        0.556731998058342
+        -0.5011914634139165,
+        0.5011914634139165
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -53393,12 +53513,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.016737136989831924,
-      "baseline_episode_wall_s": 2969.106163,
-      "baseline_attempts_wall_s": 3567.521206,
-      "router_router_wall_s": 92.37628281884658,
-      "router_episode_wall_s": 2215.20518,
-      "router_attempts_wall_s": 4074.700445
+      "baseline_router_wall_s": 0.028257673606276512,
+      "baseline_episode_wall_s": 3568.641655,
+      "baseline_attempts_wall_s": 5006.075223,
+      "router_router_wall_s": 378.2881644705759,
+      "router_episode_wall_s": 3088.92525,
+      "router_attempts_wall_s": 5878.0461319999995
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -54232,10 +54352,14 @@
       "workload_field": "difficulty",
       "workload": "easy",
       "subset": "all",
-      "scored_pairs": 2,
+      "scored_pairs": 3,
       "task_seeds": [
         [
           "fix-git",
+          43
+        ],
+        [
+          "overfull-hbox",
           43
         ],
         [
@@ -54249,8 +54373,8 @@
       "baseline_only_passed": 0,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.7152573451984472,
-        0.7152573451984472
+        -0.6261163319162286,
+        0.6261163319162286
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -54259,12 +54383,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.003200111910700798,
-      "baseline_episode_wall_s": 634.672011,
-      "baseline_attempts_wall_s": 1071.74738,
-      "router_router_wall_s": 16.259459683671594,
-      "router_episode_wall_s": 850.526059,
-      "router_attempts_wall_s": 1543.103807
+      "baseline_router_wall_s": 0.014720648527145386,
+      "baseline_episode_wall_s": 1234.207503,
+      "baseline_attempts_wall_s": 2510.301397,
+      "router_router_wall_s": 302.17134133540094,
+      "router_episode_wall_s": 1724.246129,
+      "router_attempts_wall_s": 3346.449494
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -54274,10 +54398,14 @@
       "workload_field": "difficulty",
       "workload": "easy",
       "subset": "independent",
-      "scored_pairs": 2,
+      "scored_pairs": 3,
       "task_seeds": [
         [
           "fix-git",
+          43
+        ],
+        [
+          "overfull-hbox",
           43
         ],
         [
@@ -54291,8 +54419,8 @@
       "baseline_only_passed": 0,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.7152573451984472,
-        0.7152573451984472
+        -0.6261163319162286,
+        0.6261163319162286
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -54301,12 +54429,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.003200111910700798,
-      "baseline_episode_wall_s": 634.672011,
-      "baseline_attempts_wall_s": 1071.74738,
-      "router_router_wall_s": 16.259459683671594,
-      "router_episode_wall_s": 850.526059,
-      "router_attempts_wall_s": 1543.103807
+      "baseline_router_wall_s": 0.014720648527145386,
+      "baseline_episode_wall_s": 1234.207503,
+      "baseline_attempts_wall_s": 2510.301397,
+      "router_router_wall_s": 302.17134133540094,
+      "router_episode_wall_s": 1724.246129,
+      "router_attempts_wall_s": 3346.449494
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -64404,7 +64532,7 @@
       "workload_field": "category",
       "workload": "debugging",
       "subset": "all",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "build-cython-ext",
@@ -64412,6 +64540,10 @@
         ],
         [
           "merge-diff-arc-agi-task",
+          43
+        ],
+        [
+          "overfull-hbox",
           43
         ],
         [
@@ -64425,8 +64557,8 @@
       "baseline_only_passed": 1,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.7746649681867541,
-        0.7746649681867541
+        -0.7035883938491772,
+        0.7035883938491772
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -64435,12 +64567,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.012240126729011536,
-      "baseline_episode_wall_s": 1950.586013,
-      "baseline_attempts_wall_s": 2408.976053,
-      "router_router_wall_s": 52.150179432705045,
-      "router_episode_wall_s": 1682.602642,
-      "router_attempts_wall_s": 1830.097114
+      "baseline_router_wall_s": 0.023760663345456123,
+      "baseline_episode_wall_s": 2550.121505,
+      "baseline_attempts_wall_s": 3847.53007,
+      "router_router_wall_s": 106.93721231631935,
+      "router_episode_wall_s": 2634.100763,
+      "router_attempts_wall_s": 3740.8601169999997
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -64450,7 +64582,7 @@
       "workload_field": "category",
       "workload": "debugging",
       "subset": "independent",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "build-cython-ext",
@@ -64458,6 +64590,10 @@
         ],
         [
           "merge-diff-arc-agi-task",
+          43
+        ],
+        [
+          "overfull-hbox",
           43
         ],
         [
@@ -64471,8 +64607,8 @@
       "baseline_only_passed": 1,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.7746649681867541,
-        0.7746649681867541
+        -0.7035883938491772,
+        0.7035883938491772
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -64481,12 +64617,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.012240126729011536,
-      "baseline_episode_wall_s": 1950.586013,
-      "baseline_attempts_wall_s": 2408.976053,
-      "router_router_wall_s": 52.150179432705045,
-      "router_episode_wall_s": 1682.602642,
-      "router_attempts_wall_s": 1830.097114
+      "baseline_router_wall_s": 0.023760663345456123,
+      "baseline_episode_wall_s": 2550.121505,
+      "baseline_attempts_wall_s": 3847.53007,
+      "router_router_wall_s": 106.93721231631935,
+      "router_episode_wall_s": 2634.100763,
+      "router_attempts_wall_s": 3740.8601169999997
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -65296,7 +65432,7 @@
       "workload_field": "difficulty",
       "workload": "easy",
       "subset": "all",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "cobol-modernization",
@@ -65304,6 +65440,10 @@
         ],
         [
           "fix-git",
+          43
+        ],
+        [
+          "overfull-hbox",
           43
         ],
         [
@@ -65317,8 +65457,8 @@
       "baseline_only_passed": 0,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.6261163319162286,
-        0.6261163319162286
+        -0.556731998058342,
+        0.556731998058342
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -65327,12 +65467,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.0064417533576488495,
-      "baseline_episode_wall_s": 838.5915,
-      "baseline_attempts_wall_s": 1556.204745,
-      "router_router_wall_s": 48.53693566285074,
-      "router_episode_wall_s": 1720.494996,
-      "router_attempts_wall_s": 3255.2330220000003
+      "baseline_router_wall_s": 0.017962289974093437,
+      "baseline_episode_wall_s": 1438.126992,
+      "baseline_attempts_wall_s": 2994.758762,
+      "router_router_wall_s": 103.32396854646504,
+      "router_episode_wall_s": 2671.993117,
+      "router_attempts_wall_s": 5165.996025
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -65342,7 +65482,7 @@
       "workload_field": "difficulty",
       "workload": "easy",
       "subset": "independent",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "cobol-modernization",
@@ -65350,6 +65490,10 @@
         ],
         [
           "fix-git",
+          43
+        ],
+        [
+          "overfull-hbox",
           43
         ],
         [
@@ -65363,8 +65507,8 @@
       "baseline_only_passed": 0,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.6261163319162286,
-        0.6261163319162286
+        -0.556731998058342,
+        0.556731998058342
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -65373,12 +65517,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.0064417533576488495,
-      "baseline_episode_wall_s": 838.5915,
-      "baseline_attempts_wall_s": 1556.204745,
-      "router_router_wall_s": 48.53693566285074,
-      "router_episode_wall_s": 1720.494996,
-      "router_attempts_wall_s": 3255.2330220000003
+      "baseline_router_wall_s": 0.017962289974093437,
+      "baseline_episode_wall_s": 1438.126992,
+      "baseline_attempts_wall_s": 2994.758762,
+      "router_router_wall_s": 103.32396854646504,
+      "router_episode_wall_s": 2671.993117,
+      "router_attempts_wall_s": 5165.996025
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -66648,8 +66792,12 @@
       "workload_field": "category",
       "workload": "software-engineering",
       "subset": "all",
-      "scored_pairs": 16,
+      "scored_pairs": 17,
       "task_seeds": [
+        [
+          "build-pmars",
+          43
+        ],
         [
           "cancel-async-tasks",
           43
@@ -66715,14 +66863,14 @@
           43
         ]
       ],
-      "baseline_passed": 9,
-      "router_passed": 9,
+      "baseline_passed": 10,
+      "router_passed": 10,
       "router_only_passed": 2,
       "baseline_only_passed": 2,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.3696828704380367,
-        0.3696828704380367
+        -0.3537595012316469,
+        0.3537595012316469
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -66731,12 +66879,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.06391173228621483,
-      "baseline_episode_wall_s": 8182.936814,
-      "baseline_attempts_wall_s": 13626.643518,
-      "router_router_wall_s": 2195.3076301618125,
-      "router_episode_wall_s": 17021.642192,
-      "router_attempts_wall_s": 21578.784634
+      "baseline_router_wall_s": 0.07431810721755028,
+      "baseline_episode_wall_s": 8420.246782,
+      "baseline_attempts_wall_s": 14498.1587,
+      "router_router_wall_s": 2249.979153328633,
+      "router_episode_wall_s": 18478.31691,
+      "router_attempts_wall_s": 24077.380554
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -66746,8 +66894,12 @@
       "workload_field": "category",
       "workload": "software-engineering",
       "subset": "independent",
-      "scored_pairs": 16,
+      "scored_pairs": 17,
       "task_seeds": [
+        [
+          "build-pmars",
+          43
+        ],
         [
           "cancel-async-tasks",
           43
@@ -66813,14 +66965,14 @@
           43
         ]
       ],
-      "baseline_passed": 9,
-      "router_passed": 9,
+      "baseline_passed": 10,
+      "router_passed": 10,
       "router_only_passed": 2,
       "baseline_only_passed": 2,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.3696828704380367,
-        0.3696828704380367
+        -0.3537595012316469,
+        0.3537595012316469
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -66829,12 +66981,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.06391173228621483,
-      "baseline_episode_wall_s": 8182.936814,
-      "baseline_attempts_wall_s": 13626.643518,
-      "router_router_wall_s": 2195.3076301618125,
-      "router_episode_wall_s": 17021.642192,
-      "router_attempts_wall_s": 21578.784634
+      "baseline_router_wall_s": 0.07431810721755028,
+      "baseline_episode_wall_s": 8420.246782,
+      "baseline_attempts_wall_s": 14498.1587,
+      "router_router_wall_s": 2249.979153328633,
+      "router_episode_wall_s": 18478.31691,
+      "router_attempts_wall_s": 24077.380554
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -67216,7 +67368,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 27,
+      "scored_pairs": 28,
       "task_seeds": [
         [
           "adaptive-rejection-sampler",
@@ -67224,6 +67376,10 @@
         ],
         [
           "break-filter-js-from-html",
+          43
+        ],
+        [
+          "build-pmars",
           43
         ],
         [
@@ -67327,14 +67483,14 @@
           43
         ]
       ],
-      "baseline_passed": 19,
-      "router_passed": 14,
+      "baseline_passed": 20,
+      "router_passed": 15,
       "router_only_passed": 1,
       "baseline_only_passed": 6,
-      "success_rate_difference": -0.18518518518518517,
+      "success_rate_difference": -0.17857142857142858,
       "success_rate_difference_ci95": [
-        -0.4307283787290151,
-        0.1184614682888594
+        -0.41837827089067997,
+        0.11556714977431684
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -67343,12 +67499,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.11127922683954239,
-      "baseline_episode_wall_s": 12569.57919,
-      "baseline_attempts_wall_s": 21687.73415,
-      "router_router_wall_s": 2352.5610545630007,
-      "router_episode_wall_s": 27075.240139,
-      "router_attempts_wall_s": 31303.497304
+      "baseline_router_wall_s": 0.12168560177087784,
+      "baseline_episode_wall_s": 12806.889158,
+      "baseline_attempts_wall_s": 22559.249332,
+      "router_router_wall_s": 2407.232577729821,
+      "router_episode_wall_s": 28531.914857,
+      "router_attempts_wall_s": 33802.093224
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -67358,7 +67514,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 27,
+      "scored_pairs": 28,
       "task_seeds": [
         [
           "adaptive-rejection-sampler",
@@ -67366,6 +67522,10 @@
         ],
         [
           "break-filter-js-from-html",
+          43
+        ],
+        [
+          "build-pmars",
           43
         ],
         [
@@ -67469,14 +67629,14 @@
           43
         ]
       ],
-      "baseline_passed": 19,
-      "router_passed": 14,
+      "baseline_passed": 20,
+      "router_passed": 15,
       "router_only_passed": 1,
       "baseline_only_passed": 6,
-      "success_rate_difference": -0.18518518518518517,
+      "success_rate_difference": -0.17857142857142858,
       "success_rate_difference_ci95": [
-        -0.4307283787290151,
-        0.1184614682888594
+        -0.41837827089067997,
+        0.11556714977431684
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -67485,12 +67645,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.11127922683954239,
-      "baseline_episode_wall_s": 12569.57919,
-      "baseline_attempts_wall_s": 21687.73415,
-      "router_router_wall_s": 2352.5610545630007,
-      "router_episode_wall_s": 27075.240139,
-      "router_attempts_wall_s": 31303.497304
+      "baseline_router_wall_s": 0.12168560177087784,
+      "baseline_episode_wall_s": 12806.889158,
+      "baseline_attempts_wall_s": 22559.249332,
+      "router_router_wall_s": 2407.232577729821,
+      "router_episode_wall_s": 28531.914857,
+      "router_attempts_wall_s": 33802.093224
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -86040,8 +86200,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "all",
-      "scored_pairs": 4,
+      "scored_pairs": 6,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "fix-code-vulnerability",
           43
@@ -86057,16 +86221,20 @@
         [
           "sanitize-git-repo",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 4,
-      "router_passed": 3,
+      "baseline_passed": 6,
+      "router_passed": 4,
       "router_only_passed": 0,
-      "baseline_only_passed": 1,
-      "success_rate_difference": -0.25,
+      "baseline_only_passed": 2,
+      "success_rate_difference": -0.3333333333333333,
       "success_rate_difference_ci95": [
-        -0.740977196439174,
-        0.519343195468345
+        -0.7364603710098583,
+        0.37361192246520886
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -86075,12 +86243,12 @@
       "router_reference_usd": 0.1291004,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.008716234937310219,
-      "baseline_episode_wall_s": 969.50894,
-      "baseline_attempts_wall_s": 1155.847125,
-      "router_router_wall_s": 785.2375315046695,
-      "router_episode_wall_s": 2461.594309,
-      "router_attempts_wall_s": 4564.585647
+      "baseline_router_wall_s": 0.018284207209944725,
+      "baseline_episode_wall_s": 2101.094117,
+      "baseline_attempts_wall_s": 3855.316982,
+      "router_router_wall_s": 1208.3123114493364,
+      "router_episode_wall_s": 4488.155822,
+      "router_attempts_wall_s": 8880.811131
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -86090,8 +86258,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "independent",
-      "scored_pairs": 4,
+      "scored_pairs": 6,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "fix-code-vulnerability",
           43
@@ -86107,16 +86279,20 @@
         [
           "sanitize-git-repo",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 4,
-      "router_passed": 3,
+      "baseline_passed": 6,
+      "router_passed": 4,
       "router_only_passed": 0,
-      "baseline_only_passed": 1,
-      "success_rate_difference": -0.25,
+      "baseline_only_passed": 2,
+      "success_rate_difference": -0.3333333333333333,
       "success_rate_difference_ci95": [
-        -0.740977196439174,
-        0.519343195468345
+        -0.7364603710098583,
+        0.37361192246520886
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -86125,12 +86301,12 @@
       "router_reference_usd": 0.1291004,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.008716234937310219,
-      "baseline_episode_wall_s": 969.50894,
-      "baseline_attempts_wall_s": 1155.847125,
-      "router_router_wall_s": 785.2375315046695,
-      "router_episode_wall_s": 2461.594309,
-      "router_attempts_wall_s": 4564.585647
+      "baseline_router_wall_s": 0.018284207209944725,
+      "baseline_episode_wall_s": 2101.094117,
+      "baseline_attempts_wall_s": 3855.316982,
+      "router_router_wall_s": 1208.3123114493364,
+      "router_episode_wall_s": 4488.155822,
+      "router_attempts_wall_s": 8880.811131
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -86928,8 +87104,12 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 44,
+      "scored_pairs": 46,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "build-cython-ext",
           43
@@ -87103,18 +87283,22 @@
           43
         ],
         [
+          "vulnerable-secret",
+          43
+        ],
+        [
           "winning-avg-corewars",
           43
         ]
       ],
-      "baseline_passed": 28,
-      "router_passed": 29,
+      "baseline_passed": 30,
+      "router_passed": 30,
       "router_only_passed": 9,
-      "baseline_only_passed": 8,
-      "success_rate_difference": 0.022727272727272728,
+      "baseline_only_passed": 9,
+      "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.2399339237369888,
-        0.28073036309632926
+        -0.2560711530285643,
+        0.2560711530285643
       ],
       "reference_known_pairs": 3,
       "baseline_passed_reference_known": 3,
@@ -87123,12 +87307,12 @@
       "router_reference_usd": 0.3096048,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.2604622710496187,
-      "baseline_episode_wall_s": 26337.781886,
-      "baseline_attempts_wall_s": 39822.08402,
-      "router_router_wall_s": 17233.034602193373,
-      "router_episode_wall_s": 43824.94697,
-      "router_attempts_wall_s": 62759.883618
+      "baseline_router_wall_s": 0.2700302433222532,
+      "baseline_episode_wall_s": 27469.367063,
+      "baseline_attempts_wall_s": 42521.553877,
+      "router_router_wall_s": 17656.10938213804,
+      "router_episode_wall_s": 45851.508483,
+      "router_attempts_wall_s": 67076.109102
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -87138,8 +87322,12 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 44,
+      "scored_pairs": 46,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "build-cython-ext",
           43
@@ -87313,18 +87501,22 @@
           43
         ],
         [
+          "vulnerable-secret",
+          43
+        ],
+        [
           "winning-avg-corewars",
           43
         ]
       ],
-      "baseline_passed": 28,
-      "router_passed": 29,
+      "baseline_passed": 30,
+      "router_passed": 30,
       "router_only_passed": 9,
-      "baseline_only_passed": 8,
-      "success_rate_difference": 0.022727272727272728,
+      "baseline_only_passed": 9,
+      "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.2399339237369888,
-        0.28073036309632926
+        -0.2560711530285643,
+        0.2560711530285643
       ],
       "reference_known_pairs": 3,
       "baseline_passed_reference_known": 3,
@@ -87333,12 +87525,12 @@
       "router_reference_usd": 0.3096048,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.2604622710496187,
-      "baseline_episode_wall_s": 26337.781886,
-      "baseline_attempts_wall_s": 39822.08402,
-      "router_router_wall_s": 17233.034602193373,
-      "router_episode_wall_s": 43824.94697,
-      "router_attempts_wall_s": 62759.883618
+      "baseline_router_wall_s": 0.2700302433222532,
+      "baseline_episode_wall_s": 27469.367063,
+      "baseline_attempts_wall_s": 42521.553877,
+      "router_router_wall_s": 17656.10938213804,
+      "router_episode_wall_s": 45851.508483,
+      "router_attempts_wall_s": 67076.109102
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -88508,8 +88700,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "all",
-      "scored_pairs": 5,
+      "scored_pairs": 7,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "filter-js-from-html",
           43
@@ -88529,16 +88725,20 @@
         [
           "sanitize-git-repo",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 4,
-      "router_passed": 4,
+      "baseline_passed": 6,
+      "router_passed": 5,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.14285714285714285,
       "success_rate_difference_ci95": [
-        -0.5011914634139165,
-        0.5011914634139165
+        -0.5630601006419425,
+        0.39672452752998266
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -88547,12 +88747,12 @@
       "router_reference_usd": 0.0353238,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.010366924107074738,
-      "baseline_episode_wall_s": 1718.359424,
-      "baseline_attempts_wall_s": 1995.963526,
-      "router_router_wall_s": 454.03779100626707,
-      "router_episode_wall_s": 2384.952688,
-      "router_attempts_wall_s": 4485.094778
+      "baseline_router_wall_s": 0.019934896379709244,
+      "baseline_episode_wall_s": 2849.944601,
+      "baseline_attempts_wall_s": 4695.433383,
+      "router_router_wall_s": 753.8706953991205,
+      "router_episode_wall_s": 3442.442535,
+      "router_attempts_wall_s": 7756.284852
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -88562,8 +88762,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "independent",
-      "scored_pairs": 5,
+      "scored_pairs": 7,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "filter-js-from-html",
           43
@@ -88583,16 +88787,20 @@
         [
           "sanitize-git-repo",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 4,
-      "router_passed": 4,
+      "baseline_passed": 6,
+      "router_passed": 5,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.14285714285714285,
       "success_rate_difference_ci95": [
-        -0.5011914634139165,
-        0.5011914634139165
+        -0.5630601006419425,
+        0.39672452752998266
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -88601,12 +88809,12 @@
       "router_reference_usd": 0.0353238,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.010366924107074738,
-      "baseline_episode_wall_s": 1718.359424,
-      "baseline_attempts_wall_s": 1995.963526,
-      "router_router_wall_s": 454.03779100626707,
-      "router_episode_wall_s": 2384.952688,
-      "router_attempts_wall_s": 4485.094778
+      "baseline_router_wall_s": 0.019934896379709244,
+      "baseline_episode_wall_s": 2849.944601,
+      "baseline_attempts_wall_s": 4695.433383,
+      "router_router_wall_s": 753.8706953991205,
+      "router_episode_wall_s": 3442.442535,
+      "router_attempts_wall_s": 7756.284852
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -89492,10 +89700,14 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 49,
+      "scored_pairs": 51,
       "task_seeds": [
         [
           "adaptive-rejection-sampler",
+          43
+        ],
+        [
+          "break-filter-js-from-html",
           43
         ],
         [
@@ -89687,18 +89899,22 @@
           43
         ],
         [
+          "vulnerable-secret",
+          43
+        ],
+        [
           "winning-avg-corewars",
           43
         ]
       ],
-      "baseline_passed": 28,
-      "router_passed": 37,
+      "baseline_passed": 30,
+      "router_passed": 38,
       "router_only_passed": 11,
-      "baseline_only_passed": 2,
-      "success_rate_difference": 0.1836734693877551,
+      "baseline_only_passed": 3,
+      "success_rate_difference": 0.1568627450980392,
       "success_rate_difference_ci95": [
-        -0.037119323475626714,
-        0.3703052764000295
+        -0.06378773230784143,
+        0.3493802016789286
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -89707,12 +89923,12 @@
       "router_reference_usd": 0.0353238,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.28117404505610466,
-      "baseline_episode_wall_s": 29670.217662,
-      "baseline_attempts_wall_s": 43539.428833,
-      "router_router_wall_s": 11876.066956115008,
-      "router_episode_wall_s": 31271.002241,
-      "router_attempts_wall_s": 48220.467298
+      "baseline_router_wall_s": 0.29074201732873917,
+      "baseline_episode_wall_s": 30801.802839,
+      "baseline_attempts_wall_s": 46238.89869,
+      "router_router_wall_s": 12175.899860507861,
+      "router_episode_wall_s": 32328.492088,
+      "router_attempts_wall_s": 51491.657372
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -89722,10 +89938,14 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 49,
+      "scored_pairs": 51,
       "task_seeds": [
         [
           "adaptive-rejection-sampler",
+          43
+        ],
+        [
+          "break-filter-js-from-html",
           43
         ],
         [
@@ -89917,18 +90137,22 @@
           43
         ],
         [
+          "vulnerable-secret",
+          43
+        ],
+        [
           "winning-avg-corewars",
           43
         ]
       ],
-      "baseline_passed": 28,
-      "router_passed": 37,
+      "baseline_passed": 30,
+      "router_passed": 38,
       "router_only_passed": 11,
-      "baseline_only_passed": 2,
-      "success_rate_difference": 0.1836734693877551,
+      "baseline_only_passed": 3,
+      "success_rate_difference": 0.1568627450980392,
       "success_rate_difference_ci95": [
-        -0.037119323475626714,
-        0.3703052764000295
+        -0.06378773230784143,
+        0.3493802016789286
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -89937,12 +90161,12 @@
       "router_reference_usd": 0.0353238,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.28117404505610466,
-      "baseline_episode_wall_s": 29670.217662,
-      "baseline_attempts_wall_s": 43539.428833,
-      "router_router_wall_s": 11876.066956115008,
-      "router_episode_wall_s": 31271.002241,
-      "router_attempts_wall_s": 48220.467298
+      "baseline_router_wall_s": 0.29074201732873917,
+      "baseline_episode_wall_s": 30801.802839,
+      "baseline_attempts_wall_s": 46238.89869,
+      "router_router_wall_s": 12175.899860507861,
+      "router_episode_wall_s": 32328.492088,
+      "router_attempts_wall_s": 51491.657372
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -102076,7 +102300,7 @@
       "workload_field": "category",
       "workload": "debugging",
       "subset": "all",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "build-cython-ext",
@@ -102091,18 +102315,22 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "sqlite-db-truncate",
           43
         ]
       ],
-      "baseline_passed": 3,
+      "baseline_passed": 4,
       "router_passed": 3,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.2,
       "success_rate_difference_ci95": [
-        -0.556731998058342,
-        0.556731998058342
+        -0.6709787009768645,
+        0.47145528634243106
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -102111,12 +102339,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.028768625110387802,
-      "baseline_episode_wall_s": 2226.160306,
-      "baseline_attempts_wall_s": 4725.450796,
-      "router_router_wall_s": 92.37628281884658,
-      "router_episode_wall_s": 2215.20518,
-      "router_attempts_wall_s": 4074.700445
+      "baseline_router_wall_s": 0.03475501947104931,
+      "baseline_episode_wall_s": 2487.290503,
+      "baseline_attempts_wall_s": 5602.080969,
+      "router_router_wall_s": 378.2881644705759,
+      "router_episode_wall_s": 3088.92525,
+      "router_attempts_wall_s": 5878.0461319999995
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -102126,7 +102354,7 @@
       "workload_field": "category",
       "workload": "debugging",
       "subset": "independent",
-      "scored_pairs": 4,
+      "scored_pairs": 5,
       "task_seeds": [
         [
           "build-cython-ext",
@@ -102141,18 +102369,22 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "sqlite-db-truncate",
           43
         ]
       ],
-      "baseline_passed": 3,
+      "baseline_passed": 4,
       "router_passed": 3,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.2,
       "success_rate_difference_ci95": [
-        -0.556731998058342,
-        0.556731998058342
+        -0.6709787009768645,
+        0.47145528634243106
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -102161,12 +102393,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.028768625110387802,
-      "baseline_episode_wall_s": 2226.160306,
-      "baseline_attempts_wall_s": 4725.450796,
-      "router_router_wall_s": 92.37628281884658,
-      "router_episode_wall_s": 2215.20518,
-      "router_attempts_wall_s": 4074.700445
+      "baseline_router_wall_s": 0.03475501947104931,
+      "baseline_episode_wall_s": 2487.290503,
+      "baseline_attempts_wall_s": 5602.080969,
+      "router_router_wall_s": 378.2881644705759,
+      "router_episode_wall_s": 3088.92525,
+      "router_attempts_wall_s": 5878.0461319999995
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -103000,10 +103232,14 @@
       "workload_field": "difficulty",
       "workload": "easy",
       "subset": "all",
-      "scored_pairs": 2,
+      "scored_pairs": 3,
       "task_seeds": [
         [
           "fix-git",
+          43
+        ],
+        [
+          "overfull-hbox",
           43
         ],
         [
@@ -103011,14 +103247,14 @@
           43
         ]
       ],
-      "baseline_passed": 2,
+      "baseline_passed": 3,
       "router_passed": 2,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.3333333333333333,
       "success_rate_difference_ci95": [
-        -0.7152573451984472,
-        0.7152573451984472
+        -0.8250185394127485,
+        0.5757627606902342
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -103027,12 +103263,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.006579352542757988,
-      "baseline_episode_wall_s": 762.184182,
-      "baseline_attempts_wall_s": 2996.479496,
-      "router_router_wall_s": 16.259459683671594,
-      "router_episode_wall_s": 850.526059,
-      "router_attempts_wall_s": 1543.103807
+      "baseline_router_wall_s": 0.012565746903419495,
+      "baseline_episode_wall_s": 1023.314379,
+      "baseline_attempts_wall_s": 3873.109669,
+      "router_router_wall_s": 302.17134133540094,
+      "router_episode_wall_s": 1724.246129,
+      "router_attempts_wall_s": 3346.449494
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -103042,10 +103278,14 @@
       "workload_field": "difficulty",
       "workload": "easy",
       "subset": "independent",
-      "scored_pairs": 2,
+      "scored_pairs": 3,
       "task_seeds": [
         [
           "fix-git",
+          43
+        ],
+        [
+          "overfull-hbox",
           43
         ],
         [
@@ -103053,14 +103293,14 @@
           43
         ]
       ],
-      "baseline_passed": 2,
+      "baseline_passed": 3,
       "router_passed": 2,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.3333333333333333,
       "success_rate_difference_ci95": [
-        -0.7152573451984472,
-        0.7152573451984472
+        -0.8250185394127485,
+        0.5757627606902342
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -103069,12 +103309,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.006579352542757988,
-      "baseline_episode_wall_s": 762.184182,
-      "baseline_attempts_wall_s": 2996.479496,
-      "router_router_wall_s": 16.259459683671594,
-      "router_episode_wall_s": 850.526059,
-      "router_attempts_wall_s": 1543.103807
+      "baseline_router_wall_s": 0.012565746903419495,
+      "baseline_episode_wall_s": 1023.314379,
+      "baseline_attempts_wall_s": 3873.109669,
+      "router_router_wall_s": 302.17134133540094,
+      "router_episode_wall_s": 1724.246129,
+      "router_attempts_wall_s": 3346.449494
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -113172,7 +113412,7 @@
       "workload_field": "category",
       "workload": "debugging",
       "subset": "all",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "build-cython-ext",
@@ -113183,18 +113423,22 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "sqlite-db-truncate",
           43
         ]
       ],
-      "baseline_passed": 2,
+      "baseline_passed": 3,
       "router_passed": 2,
       "router_only_passed": 1,
-      "baseline_only_passed": 1,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 2,
+      "success_rate_difference": -0.25,
       "success_rate_difference_ci95": [
-        -0.7746649681867541,
-        0.7746649681867541
+        -0.8356835757960015,
+        0.6140495748251724
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -113203,12 +113447,12 @@
       "router_reference_usd": 0.0031534,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.025658566504716873,
-      "baseline_episode_wall_s": 1793.87212,
-      "baseline_attempts_wall_s": 1793.87212,
-      "router_router_wall_s": 52.150179432705045,
-      "router_episode_wall_s": 1682.602642,
-      "router_attempts_wall_s": 1830.097114
+      "baseline_router_wall_s": 0.03164496086537838,
+      "baseline_episode_wall_s": 2055.002317,
+      "baseline_attempts_wall_s": 2670.502293,
+      "router_router_wall_s": 106.93721231631935,
+      "router_episode_wall_s": 2634.100763,
+      "router_attempts_wall_s": 3740.8601169999997
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -113218,7 +113462,7 @@
       "workload_field": "category",
       "workload": "debugging",
       "subset": "independent",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "build-cython-ext",
@@ -113229,18 +113473,22 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "sqlite-db-truncate",
           43
         ]
       ],
-      "baseline_passed": 2,
+      "baseline_passed": 3,
       "router_passed": 2,
       "router_only_passed": 1,
-      "baseline_only_passed": 1,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 2,
+      "success_rate_difference": -0.25,
       "success_rate_difference_ci95": [
-        -0.7746649681867541,
-        0.7746649681867541
+        -0.8356835757960015,
+        0.6140495748251724
       ],
       "reference_known_pairs": 1,
       "baseline_passed_reference_known": 1,
@@ -113249,12 +113497,12 @@
       "router_reference_usd": 0.0031534,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.025658566504716873,
-      "baseline_episode_wall_s": 1793.87212,
-      "baseline_attempts_wall_s": 1793.87212,
-      "router_router_wall_s": 52.150179432705045,
-      "router_episode_wall_s": 1682.602642,
-      "router_attempts_wall_s": 1830.097114
+      "baseline_router_wall_s": 0.03164496086537838,
+      "baseline_episode_wall_s": 2055.002317,
+      "baseline_attempts_wall_s": 2670.502293,
+      "router_router_wall_s": 106.93721231631935,
+      "router_episode_wall_s": 2634.100763,
+      "router_attempts_wall_s": 3740.8601169999997
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -114064,7 +114312,7 @@
       "workload_field": "difficulty",
       "workload": "easy",
       "subset": "all",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "cobol-modernization",
@@ -114075,18 +114323,22 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "prove-plus-comm",
           43
         ]
       ],
-      "baseline_passed": 3,
+      "baseline_passed": 4,
       "router_passed": 3,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.25,
       "success_rate_difference_ci95": [
-        -0.6261163319162286,
-        0.6261163319162286
+        -0.740977196439174,
+        0.519343195468345
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -114095,12 +114347,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.011704586446285248,
-      "baseline_episode_wall_s": 1412.440827,
-      "baseline_attempts_wall_s": 3646.736141,
-      "router_router_wall_s": 48.53693566285074,
-      "router_episode_wall_s": 1720.494996,
-      "router_attempts_wall_s": 3255.2330220000003
+      "baseline_router_wall_s": 0.017690980806946754,
+      "baseline_episode_wall_s": 1673.571024,
+      "baseline_attempts_wall_s": 4523.366314,
+      "router_router_wall_s": 103.32396854646504,
+      "router_episode_wall_s": 2671.993117,
+      "router_attempts_wall_s": 5165.996025
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -114110,7 +114362,7 @@
       "workload_field": "difficulty",
       "workload": "easy",
       "subset": "independent",
-      "scored_pairs": 3,
+      "scored_pairs": 4,
       "task_seeds": [
         [
           "cobol-modernization",
@@ -114121,18 +114373,22 @@
           43
         ],
         [
+          "overfull-hbox",
+          43
+        ],
+        [
           "prove-plus-comm",
           43
         ]
       ],
-      "baseline_passed": 3,
+      "baseline_passed": 4,
       "router_passed": 3,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.25,
       "success_rate_difference_ci95": [
-        -0.6261163319162286,
-        0.6261163319162286
+        -0.740977196439174,
+        0.519343195468345
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -114141,12 +114397,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.011704586446285248,
-      "baseline_episode_wall_s": 1412.440827,
-      "baseline_attempts_wall_s": 3646.736141,
-      "router_router_wall_s": 48.53693566285074,
-      "router_episode_wall_s": 1720.494996,
-      "router_attempts_wall_s": 3255.2330220000003
+      "baseline_router_wall_s": 0.017690980806946754,
+      "baseline_episode_wall_s": 1673.571024,
+      "baseline_attempts_wall_s": 4523.366314,
+      "router_router_wall_s": 103.32396854646504,
+      "router_episode_wall_s": 2671.993117,
+      "router_attempts_wall_s": 5165.996025
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -115416,8 +115672,12 @@
       "workload_field": "category",
       "workload": "software-engineering",
       "subset": "all",
-      "scored_pairs": 16,
+      "scored_pairs": 17,
       "task_seeds": [
+        [
+          "build-pmars",
+          43
+        ],
         [
           "cancel-async-tasks",
           43
@@ -115483,14 +115743,14 @@
           43
         ]
       ],
-      "baseline_passed": 12,
-      "router_passed": 9,
+      "baseline_passed": 13,
+      "router_passed": 10,
       "router_only_passed": 2,
       "baseline_only_passed": 5,
-      "success_rate_difference": -0.1875,
+      "success_rate_difference": -0.17647058823529413,
       "success_rate_difference_ci95": [
-        -0.5585054311257139,
-        0.27311575832486895
+        -0.5357258110406564,
+        0.2632943269252045
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 1,
@@ -115499,12 +115759,12 @@
       "router_reference_usd": 0.06739134,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.09693513996899128,
-      "baseline_episode_wall_s": 15041.827569,
-      "baseline_attempts_wall_s": 32597.432033,
-      "router_router_wall_s": 2195.3076301618125,
-      "router_episode_wall_s": 17021.642192,
-      "router_attempts_wall_s": 21578.784634
+      "baseline_router_wall_s": 0.10661999508738518,
+      "baseline_episode_wall_s": 15976.310813,
+      "baseline_attempts_wall_s": 33531.915277,
+      "router_router_wall_s": 2249.979153328633,
+      "router_episode_wall_s": 18478.31691,
+      "router_attempts_wall_s": 24077.380554
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -115514,8 +115774,12 @@
       "workload_field": "category",
       "workload": "software-engineering",
       "subset": "independent",
-      "scored_pairs": 16,
+      "scored_pairs": 17,
       "task_seeds": [
+        [
+          "build-pmars",
+          43
+        ],
         [
           "cancel-async-tasks",
           43
@@ -115581,14 +115845,14 @@
           43
         ]
       ],
-      "baseline_passed": 12,
-      "router_passed": 9,
+      "baseline_passed": 13,
+      "router_passed": 10,
       "router_only_passed": 2,
       "baseline_only_passed": 5,
-      "success_rate_difference": -0.1875,
+      "success_rate_difference": -0.17647058823529413,
       "success_rate_difference_ci95": [
-        -0.5585054311257139,
-        0.27311575832486895
+        -0.5357258110406564,
+        0.2632943269252045
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 1,
@@ -115597,12 +115861,12 @@
       "router_reference_usd": 0.06739134,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.09693513996899128,
-      "baseline_episode_wall_s": 15041.827569,
-      "baseline_attempts_wall_s": 32597.432033,
-      "router_router_wall_s": 2195.3076301618125,
-      "router_episode_wall_s": 17021.642192,
-      "router_attempts_wall_s": 21578.784634
+      "baseline_router_wall_s": 0.10661999508738518,
+      "baseline_episode_wall_s": 15976.310813,
+      "baseline_attempts_wall_s": 33531.915277,
+      "router_router_wall_s": 2249.979153328633,
+      "router_episode_wall_s": 18478.31691,
+      "router_attempts_wall_s": 24077.380554
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -115984,7 +116248,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 27,
+      "scored_pairs": 28,
       "task_seeds": [
         [
           "adaptive-rejection-sampler",
@@ -115992,6 +116256,10 @@
         ],
         [
           "break-filter-js-from-html",
+          43
+        ],
+        [
+          "build-pmars",
           43
         ],
         [
@@ -116095,14 +116363,14 @@
           43
         ]
       ],
-      "baseline_passed": 21,
-      "router_passed": 14,
+      "baseline_passed": 22,
+      "router_passed": 15,
       "router_only_passed": 0,
       "baseline_only_passed": 7,
-      "success_rate_difference": -0.25925925925925924,
+      "success_rate_difference": -0.25,
       "success_rate_difference_ci95": [
-        -0.4746612037477858,
-        0.037487529131567776
+        -0.4611524358986824,
+        0.037216866335774146
       ],
       "reference_known_pairs": 6,
       "baseline_passed_reference_known": 6,
@@ -116111,12 +116379,12 @@
       "router_reference_usd": 0.10812549,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.12346472963690758,
-      "baseline_episode_wall_s": 17383.90296,
-      "baseline_attempts_wall_s": 29965.190157,
-      "router_router_wall_s": 2352.5610545630007,
-      "router_episode_wall_s": 27075.240139,
-      "router_attempts_wall_s": 31303.497304
+      "baseline_router_wall_s": 0.13314958475530148,
+      "baseline_episode_wall_s": 18318.386204,
+      "baseline_attempts_wall_s": 30899.673401,
+      "router_router_wall_s": 2407.232577729821,
+      "router_episode_wall_s": 28531.914857,
+      "router_attempts_wall_s": 33802.093224
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -116126,7 +116394,7 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 27,
+      "scored_pairs": 28,
       "task_seeds": [
         [
           "adaptive-rejection-sampler",
@@ -116134,6 +116402,10 @@
         ],
         [
           "break-filter-js-from-html",
+          43
+        ],
+        [
+          "build-pmars",
           43
         ],
         [
@@ -116237,14 +116509,14 @@
           43
         ]
       ],
-      "baseline_passed": 21,
-      "router_passed": 14,
+      "baseline_passed": 22,
+      "router_passed": 15,
       "router_only_passed": 0,
       "baseline_only_passed": 7,
-      "success_rate_difference": -0.25925925925925924,
+      "success_rate_difference": -0.25,
       "success_rate_difference_ci95": [
-        -0.4746612037477858,
-        0.037487529131567776
+        -0.4611524358986824,
+        0.037216866335774146
       ],
       "reference_known_pairs": 6,
       "baseline_passed_reference_known": 6,
@@ -116253,12 +116525,12 @@
       "router_reference_usd": 0.10812549,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.12346472963690758,
-      "baseline_episode_wall_s": 17383.90296,
-      "baseline_attempts_wall_s": 29965.190157,
-      "router_router_wall_s": 2352.5610545630007,
-      "router_episode_wall_s": 27075.240139,
-      "router_attempts_wall_s": 31303.497304
+      "baseline_router_wall_s": 0.13314958475530148,
+      "baseline_episode_wall_s": 18318.386204,
+      "baseline_attempts_wall_s": 30899.673401,
+      "router_router_wall_s": 2407.232577729821,
+      "router_episode_wall_s": 28531.914857,
+      "router_attempts_wall_s": 33802.093224
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -134808,8 +135080,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "all",
-      "scored_pairs": 4,
+      "scored_pairs": 6,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "fix-code-vulnerability",
           43
@@ -134825,16 +135101,20 @@
         [
           "sanitize-git-repo",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 4,
-      "router_passed": 3,
+      "baseline_passed": 6,
+      "router_passed": 4,
       "router_only_passed": 0,
-      "baseline_only_passed": 1,
-      "success_rate_difference": -0.25,
+      "baseline_only_passed": 2,
+      "success_rate_difference": -0.3333333333333333,
       "success_rate_difference_ci95": [
-        -0.740977196439174,
-        0.519343195468345
+        -0.7364603710098583,
+        0.37361192246520886
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 2,
@@ -134843,12 +135123,12 @@
       "router_reference_usd": 0.2041222,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.008460961282253265,
-      "baseline_episode_wall_s": 1254.018187,
-      "baseline_attempts_wall_s": 1254.018187,
-      "router_router_wall_s": 785.2375315046695,
-      "router_episode_wall_s": 2461.594309,
-      "router_attempts_wall_s": 4564.585647
+      "baseline_router_wall_s": 0.014400938525795937,
+      "baseline_episode_wall_s": 2405.262239,
+      "baseline_attempts_wall_s": 5873.447652,
+      "router_router_wall_s": 1208.3123114493364,
+      "router_episode_wall_s": 4488.155822,
+      "router_attempts_wall_s": 8880.811131
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -134858,8 +135138,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "independent",
-      "scored_pairs": 4,
+      "scored_pairs": 6,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "fix-code-vulnerability",
           43
@@ -134875,16 +135159,20 @@
         [
           "sanitize-git-repo",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 4,
-      "router_passed": 3,
+      "baseline_passed": 6,
+      "router_passed": 4,
       "router_only_passed": 0,
-      "baseline_only_passed": 1,
-      "success_rate_difference": -0.25,
+      "baseline_only_passed": 2,
+      "success_rate_difference": -0.3333333333333333,
       "success_rate_difference_ci95": [
-        -0.740977196439174,
-        0.519343195468345
+        -0.7364603710098583,
+        0.37361192246520886
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 2,
@@ -134893,12 +135181,12 @@
       "router_reference_usd": 0.2041222,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.008460961282253265,
-      "baseline_episode_wall_s": 1254.018187,
-      "baseline_attempts_wall_s": 1254.018187,
-      "router_router_wall_s": 785.2375315046695,
-      "router_episode_wall_s": 2461.594309,
-      "router_attempts_wall_s": 4564.585647
+      "baseline_router_wall_s": 0.014400938525795937,
+      "baseline_episode_wall_s": 2405.262239,
+      "baseline_attempts_wall_s": 5873.447652,
+      "router_router_wall_s": 1208.3123114493364,
+      "router_episode_wall_s": 4488.155822,
+      "router_attempts_wall_s": 8880.811131
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -135696,8 +135984,12 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 44,
+      "scored_pairs": 46,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "build-cython-ext",
           43
@@ -135871,18 +136163,22 @@
           43
         ],
         [
+          "vulnerable-secret",
+          43
+        ],
+        [
           "winning-avg-corewars",
           43
         ]
       ],
-      "baseline_passed": 36,
-      "router_passed": 29,
+      "baseline_passed": 38,
+      "router_passed": 30,
       "router_only_passed": 3,
-      "baseline_only_passed": 10,
-      "success_rate_difference": -0.1590909090909091,
+      "baseline_only_passed": 11,
+      "success_rate_difference": -0.17391304347826086,
       "success_rate_difference_ci95": [
-        -0.371848855067827,
-        0.08627377955244378
+        -0.3815946495627341,
+        0.06801602598902093
       ],
       "reference_known_pairs": 15,
       "baseline_passed_reference_known": 12,
@@ -135891,12 +136187,12 @@
       "router_reference_usd": 2.1431866,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.29417116753757,
-      "baseline_episode_wall_s": 31412.673583,
-      "baseline_attempts_wall_s": 66747.159875,
-      "router_router_wall_s": 17233.034602193373,
-      "router_episode_wall_s": 43824.94697,
-      "router_attempts_wall_s": 62759.883618
+      "baseline_router_wall_s": 0.30011114478111267,
+      "baseline_episode_wall_s": 32563.917635,
+      "baseline_attempts_wall_s": 71366.58934,
+      "router_router_wall_s": 17656.10938213804,
+      "router_episode_wall_s": 45851.508483,
+      "router_attempts_wall_s": 67076.109102
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -135906,8 +136202,12 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 44,
+      "scored_pairs": 46,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "build-cython-ext",
           43
@@ -136081,18 +136381,22 @@
           43
         ],
         [
+          "vulnerable-secret",
+          43
+        ],
+        [
           "winning-avg-corewars",
           43
         ]
       ],
-      "baseline_passed": 36,
-      "router_passed": 29,
+      "baseline_passed": 38,
+      "router_passed": 30,
       "router_only_passed": 3,
-      "baseline_only_passed": 10,
-      "success_rate_difference": -0.1590909090909091,
+      "baseline_only_passed": 11,
+      "success_rate_difference": -0.17391304347826086,
       "success_rate_difference_ci95": [
-        -0.371848855067827,
-        0.08627377955244378
+        -0.3815946495627341,
+        0.06801602598902093
       ],
       "reference_known_pairs": 15,
       "baseline_passed_reference_known": 12,
@@ -136101,12 +136405,12 @@
       "router_reference_usd": 2.1431866,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.29417116753757,
-      "baseline_episode_wall_s": 31412.673583,
-      "baseline_attempts_wall_s": 66747.159875,
-      "router_router_wall_s": 17233.034602193373,
-      "router_episode_wall_s": 43824.94697,
-      "router_attempts_wall_s": 62759.883618
+      "baseline_router_wall_s": 0.30011114478111267,
+      "baseline_episode_wall_s": 32563.917635,
+      "baseline_attempts_wall_s": 71366.58934,
+      "router_router_wall_s": 17656.10938213804,
+      "router_episode_wall_s": 45851.508483,
+      "router_attempts_wall_s": 67076.109102
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -137276,8 +137580,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "all",
-      "scored_pairs": 5,
+      "scored_pairs": 7,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "filter-js-from-html",
           43
@@ -137297,16 +137605,20 @@
         [
           "sanitize-git-repo",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 4,
-      "router_passed": 4,
+      "baseline_passed": 6,
+      "router_passed": 5,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.14285714285714285,
       "success_rate_difference_ci95": [
-        -0.5011914634139165,
-        0.5011914634139165
+        -0.5630601006419425,
+        0.39672452752998266
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 2,
@@ -137315,12 +137627,12 @@
       "router_reference_usd": 0.082823,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.012381130829453468,
-      "baseline_episode_wall_s": 1647.123852,
-      "baseline_attempts_wall_s": 4930.742351999999,
-      "router_router_wall_s": 454.03779100626707,
-      "router_episode_wall_s": 2384.952688,
-      "router_attempts_wall_s": 4485.094778
+      "baseline_router_wall_s": 0.01832110807299614,
+      "baseline_episode_wall_s": 2798.367904,
+      "baseline_attempts_wall_s": 9550.171817,
+      "router_router_wall_s": 753.8706953991205,
+      "router_episode_wall_s": 3442.442535,
+      "router_attempts_wall_s": 7756.284852
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -137330,8 +137642,12 @@
       "workload_field": "category",
       "workload": "security",
       "subset": "independent",
-      "scored_pairs": 5,
+      "scored_pairs": 7,
       "task_seeds": [
+        [
+          "break-filter-js-from-html",
+          43
+        ],
         [
           "filter-js-from-html",
           43
@@ -137351,16 +137667,20 @@
         [
           "sanitize-git-repo",
           43
+        ],
+        [
+          "vulnerable-secret",
+          43
         ]
       ],
-      "baseline_passed": 4,
-      "router_passed": 4,
+      "baseline_passed": 6,
+      "router_passed": 5,
       "router_only_passed": 0,
-      "baseline_only_passed": 0,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 1,
+      "success_rate_difference": -0.14285714285714285,
       "success_rate_difference_ci95": [
-        -0.5011914634139165,
-        0.5011914634139165
+        -0.5630601006419425,
+        0.39672452752998266
       ],
       "reference_known_pairs": 2,
       "baseline_passed_reference_known": 2,
@@ -137369,12 +137689,12 @@
       "router_reference_usd": 0.082823,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.012381130829453468,
-      "baseline_episode_wall_s": 1647.123852,
-      "baseline_attempts_wall_s": 4930.742351999999,
-      "router_router_wall_s": 454.03779100626707,
-      "router_episode_wall_s": 2384.952688,
-      "router_attempts_wall_s": 4485.094778
+      "baseline_router_wall_s": 0.01832110807299614,
+      "baseline_episode_wall_s": 2798.367904,
+      "baseline_attempts_wall_s": 9550.171817,
+      "router_router_wall_s": 753.8706953991205,
+      "router_episode_wall_s": 3442.442535,
+      "router_attempts_wall_s": 7756.284852
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -138260,10 +138580,14 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 49,
+      "scored_pairs": 51,
       "task_seeds": [
         [
           "adaptive-rejection-sampler",
+          43
+        ],
+        [
+          "break-filter-js-from-html",
           43
         ],
         [
@@ -138455,18 +138779,22 @@
           43
         ],
         [
+          "vulnerable-secret",
+          43
+        ],
+        [
           "winning-avg-corewars",
           43
         ]
       ],
-      "baseline_passed": 37,
-      "router_passed": 37,
+      "baseline_passed": 39,
+      "router_passed": 38,
       "router_only_passed": 6,
-      "baseline_only_passed": 6,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 7,
+      "success_rate_difference": -0.0196078431372549,
       "success_rate_difference_ci95": [
-        -0.21189973626982633,
-        0.21189973626982633
+        -0.2283025112670397,
+        0.1926034525956538
       ],
       "reference_known_pairs": 8,
       "baseline_passed_reference_known": 8,
@@ -138475,12 +138803,12 @@
       "router_reference_usd": 0.3698076,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.3241021316498518,
-      "baseline_episode_wall_s": 35505.452214,
-      "baseline_attempts_wall_s": 82311.599092,
-      "router_router_wall_s": 11876.066956115008,
-      "router_episode_wall_s": 31271.002241,
-      "router_attempts_wall_s": 48220.467298
+      "baseline_router_wall_s": 0.33004210889339447,
+      "baseline_episode_wall_s": 36656.696266,
+      "baseline_attempts_wall_s": 86931.028557,
+      "router_router_wall_s": 12175.899860507861,
+      "router_episode_wall_s": 32328.492088,
+      "router_attempts_wall_s": 51491.657372
     },
     {
       "source_run_id": "20261112-v9-model-only",
@@ -138490,10 +138818,14 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 49,
+      "scored_pairs": 51,
       "task_seeds": [
         [
           "adaptive-rejection-sampler",
+          43
+        ],
+        [
+          "break-filter-js-from-html",
           43
         ],
         [
@@ -138685,18 +139017,22 @@
           43
         ],
         [
+          "vulnerable-secret",
+          43
+        ],
+        [
           "winning-avg-corewars",
           43
         ]
       ],
-      "baseline_passed": 37,
-      "router_passed": 37,
+      "baseline_passed": 39,
+      "router_passed": 38,
       "router_only_passed": 6,
-      "baseline_only_passed": 6,
-      "success_rate_difference": 0.0,
+      "baseline_only_passed": 7,
+      "success_rate_difference": -0.0196078431372549,
       "success_rate_difference_ci95": [
-        -0.21189973626982633,
-        0.21189973626982633
+        -0.2283025112670397,
+        0.1926034525956538
       ],
       "reference_known_pairs": 8,
       "baseline_passed_reference_known": 8,
@@ -138705,12 +139041,12 @@
       "router_reference_usd": 0.3698076,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 0.3241021316498518,
-      "baseline_episode_wall_s": 35505.452214,
-      "baseline_attempts_wall_s": 82311.599092,
-      "router_router_wall_s": 11876.066956115008,
-      "router_episode_wall_s": 31271.002241,
-      "router_attempts_wall_s": 48220.467298
+      "baseline_router_wall_s": 0.33004210889339447,
+      "baseline_episode_wall_s": 36656.696266,
+      "baseline_attempts_wall_s": 86931.028557,
+      "router_router_wall_s": 12175.899860507861,
+      "router_episode_wall_s": 32328.492088,
+      "router_attempts_wall_s": 51491.657372
     },
     {
       "source_run_id": "20261112-v9-model-only",
