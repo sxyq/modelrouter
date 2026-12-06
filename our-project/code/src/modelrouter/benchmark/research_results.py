@@ -367,6 +367,9 @@ def analyze_rq3(data, batches):
         ) else "NO_INTERNAL_SUBTASKS_IN_SELECTED_TASKS" if boundary_observations and all(
             row["subtask_boundary_status"] == "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION"
             for row in boundary_observations
+        ) else "OFFICIAL_SOURCE_DEFINED_TRANSITION_NOT_OBSERVED" if any(
+            row["subtask_tracking_status"] == "OFFICIAL_INSTRUCTION_TARGETS"
+            for observation in boundary_observations for row in observation["generations"]
         ) else "NOT_RECORDED"
     )
     return {"analysis_target": "RQ3 single-agent routing granularity",
@@ -377,8 +380,8 @@ def analyze_rq3(data, batches):
             "subtask_boundary_observations": boundary_observations,
             "subtask_boundary_status": boundary_status,
             "source_subtask_boundary_statements": {run_id: data["configs"][run_id].get("subtask_boundary_status") for run_id in grain_batches},
-            "pending": [] if boundary_status == "DECISION_TIME_BOUNDARIES_RECORDED" else [
-                "原任务中真实子任务边界及决策前来源", "固定条件下的真实子任务边界成对完整任务结果"],
+            "pending": [] if scored_boundary_pairs else [
+                "固定条件下的真实子任务边界成对完整任务结果"],
             "limitations": ["OpenSSL 有 6 项原文要求；regex-log 为单一整体目标。",
                             "新 subtask 状态标为 FEATURE_NOT_TRAINED；结果仅覆盖 Seed43。"],
             "scope": "task_start/phase/subtask/generation；只使用原任务要求与决策前成功工具目标；不含多 Agent 数量/角色/handoff。"}, episodes, details
