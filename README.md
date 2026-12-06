@@ -6,7 +6,7 @@ ModelRouter 是面向长程 Agent 任务的模型、推理档位与成本研究�
 
 ## 统一文献入口
 
-文献唯一根目录位于 Project-Code-Generation v2；线上管理规则固定到 [v2 commit f8468e0115](https://github.com/sxyq/Project-Code-Generation/tree/e83111d31a504d1970f7890161c85cd57388b47e/论文与汇报/参考文献)，正式记录使用 `library_id` 与 `version_id`。本仓库通过 `python3 scripts/literature.py L0038 v01` 解析共享 PDF；本机可设置 `LITERATURE_ROOT`，未设置时从共同父目录发现 v2 根。历史 PDF、Manifest 与笔记仍在迁移，不作为第二套现行库；独有方法论述和实现血统保留至证据迁入完成。
+文献唯一根目录位于 Project-Code-Generation v2；线上管理规则固定到 [v2 commit d89bb1b7ed](https://github.com/sxyq/Project-Code-Generation/tree/d89bb1b7ed273bd423f34e06ac44a59ac8d773f5/论文与汇报/参考文献)，正式记录使用 `library_id` 与 `version_id`。本仓库通过 `python3 scripts/literature.py L0038 v01` 解析共享 PDF；本机可设置 `LITERATURE_ROOT`，未设置时从共同父目录发现 v2 根。历史 PDF、Manifest 与笔记仍在迁移，不作为第二套现行库；独有方法论述和实现血统保留至证据迁入完成。
 新增 L0117/v01（Paper2Code，80/A），证据与统一索引见 [Project-Code-Generation v2 内容提交 ec896622](https://github.com/sxyq/Project-Code-Generation/tree/ec896622289664d96b08ae02ef1171c70e7bb7b6/论文与汇报/参考文献)。
 新增 L0118/v01（RepoClassBench，69/B），证据与统一索引见 [Project-Code-Generation v2 内容提交 55d7fee](https://github.com/sxyq/Project-Code-Generation/tree/55d7feea499c83b4dd57a2391928b267cdce23ba/论文与汇报/参考文献)。
 新增 L0119/v01（软件工程综述，58/B），证据与统一索引见 [Project-Code-Generation v2 内容提交 1c9614e](https://github.com/sxyq/Project-Code-Generation/tree/1c9614e6f29fc111b843bcc3a8c36cb575c4207a/论文与汇报/参考文献)。
