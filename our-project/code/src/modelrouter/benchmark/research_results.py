@@ -356,8 +356,25 @@ def analyze_rq3(data, batches):
                     "teacher_requests", "source_csv", "source_record")})
             details.append(detail)
     subtask_comparisons = [row for row in comparisons if "_subtask" in (row["left"] + row["right"])]
-    subtask_pairs = [row for row in details if row["task_id"] == "openssl-selfsigned-cert"
-                     and "_subtask" in (row["left"] + row["right"])]
+    episode_lookup = {(row["task_id"], row["strategy_id"], row["seed"]): row for row in episodes}
+    subtask_pairs = []
+    for comparison in subtask_comparisons:
+        for task, seed in sorted({(row["task_id"], row["seed"]) for row in batches[comparison["source_batch"]]
+                                  if row["strategy_id"] in (comparison["left"], comparison["right"])}):
+            left = episode_lookup.get((task, comparison["left"], seed))
+            right = episode_lookup.get((task, comparison["right"], seed))
+            if left is None or right is None:
+                continue
+            paired = (left["reward"] in (0, 1) and right["reward"] in (0, 1)
+                      and left["effort_comparison_eligible"] is True
+                      and right["effort_comparison_eligible"] is True)
+            subtask_pairs.append({"source_batch": comparison["source_batch"], "left": comparison["left"],
+                                  "right": comparison["right"], "task_id": task, "seed": seed,
+                                  "valid_pair": paired,
+                                  **{f"{side}_{field}": record.get(field) for side, record in
+                                     (("left", left), ("right", right)) for field in
+                                     ("trial_id", "reward", "official_reward", "technical_fault", "reference_cost_usd",
+                                      "router_wall_s", "generator_requests", "provider_retry_count")}})
     granularity_policies = {row[side] for row in comparisons for side in ("left", "right")
                             if row["factor"] == "granularity"}
     boundary_observations = [
@@ -365,6 +382,12 @@ def analyze_rq3(data, batches):
         for run_id, run in data.get("rq3_boundaries", {}).items()
         for row in run.get("observations", []) if row["policy"] in granularity_policies
     ]
+    for row in boundary_observations:
+        record = episode_lookup.get((row["task_id"], row["policy"], row["seed"]))
+        if record is not None:
+            row.update({field: record.get(field) for field in
+                        ("reference_cost_usd", "generator_known_reference_usd", "generator_requests",
+                         "provider_retry_count", "router_wall_s", "attempts_wall_s")})
     boundary_status = (
         "DECISION_TIME_BOUNDARIES_RECORDED" if any(
             row["subtask_boundary_status"] == "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS"
@@ -384,7 +407,7 @@ def analyze_rq3(data, batches):
             "subtask_boundary_pairs": subtask_pairs,
             "subtask_boundary_observations": boundary_observations,
             "subtask_boundary_status": boundary_status,
-            "valid_subtask_pair_count": len(subtask_pairs),
+            "valid_subtask_pair_count": sum(row["valid_pair"] for row in subtask_pairs),
             "decomposition_comparison_status": "RECORDED_OFFICIAL_PAIRED_EPISODES" if subtask_pairs else "NOT_EVALUATED",
             "official_subtasks_by_task": next(
                 (run.get("official_subtasks_by_task") for run in data.get("rq3_boundaries", {}).values()), {}),
@@ -471,10 +494,13 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
             ("真实子任务边界与决策前来源", rq3["subtask_boundary_observations"],
              ["source_batch", "task_id", "policy", "seed", "reward", "official_reward", "technical_fault",
               "subtask_boundary_status", "implemented_subtask_ids", "subtask_boundaries", "subtask_source",
-              "router_call_count", "generation_count"]),
+              "router_call_count", "generation_count", "reference_cost_usd", "generator_known_reference_usd",
+              "generator_requests", "provider_retry_count", "router_wall_s", "attempts_wall_s"]),
             ("真实子任务边界成对结果（OpenSSL）", rq3["subtask_boundary_pairs"],
-             ["source_batch", "left", "right", "task_id", "seed", "left_reward", "right_reward",
-              "left_reference_cost_usd", "right_reference_cost_usd", "left_router_wall_s", "right_router_wall_s"]),
+             ["source_batch", "left", "right", "task_id", "seed", "valid_pair",
+              "left_reward", "left_official_reward", "left_technical_fault", "left_reference_cost_usd",
+              "left_router_wall_s", "left_generator_requests", "right_reward", "right_official_reward",
+              "right_technical_fault", "right_reference_cost_usd", "right_router_wall_s", "right_generator_requests"]),
         ]),
         ("rq4", OUTPUT / "rq4_review.md", [("输入", rq4["table_4_information_ablation"], pair_columns),
             ("训练版本", rq4["table_11_checkpoint_comparison"], pair_columns),
