@@ -221,6 +221,24 @@ def rq3_task_state(task_id):
     return None
 
 
+def official_subtask_targets(task_id, command):
+    if task_id != "openssl-selfsigned-cert":
+        return []
+    targets = []
+    if re.search(r"\bmkdir\b[^;&|]*?(?:^|\s)/app/ssl/?(?:\s|$)", command):
+        targets.append("openssl-01-directory")
+    for subtask_id, path in RQ3_SUBTASK_TARGETS[task_id]:
+        escaped = re.escape(path)
+        output = (rf"(?:-keyout|-out)\s+['\"]?{escaped}['\"]?(?=\s|[;&|]|$)|"
+                  rf"(?<!\d)>>?\s*['\"]?{escaped}['\"]?(?=\s|[;&|]|$)|"
+                  rf"\btee\s+['\"]?{escaped}['\"]?(?=\s|[;&|]|$)|"
+                  rf"\bopen\(\s*['\"]{escaped}['\"]\s*,\s*['\"][wax]|"
+                  rf"\bPath\(\s*['\"]{escaped}['\"]\s*\)\.write_text\s*\(")
+        if re.search(output, command):
+            targets.append(subtask_id)
+    return targets
+
+
 def record_tool_result(state, record_dir, action, output, duration_ms, *, submission=False):
     """Keep the upstream result and attach it to its generating decision."""
     from modelrouter.benchmark.iterations import append, event, now
@@ -230,11 +248,7 @@ def record_tool_result(state, record_dir, action, output, duration_ms, *, submis
     exit_code = extra.get("actual_exit_code", output["returncode"])
     agent_state = state.agent_state
     if exit_code == 0 and agent_state.get("subtask_tracking_status") == "OFFICIAL_INSTRUCTION_TARGETS":
-        command_targets = []
-        if re.search(r"\bmkdir\b[^;&|]*?(?:^|\s)/app/ssl/?(?:\s|$)", command):
-            command_targets.append("openssl-01-directory")
-        command_targets.extend(subtask_id for subtask_id, path in RQ3_SUBTASK_TARGETS[state.task_id]
-                               if path in command)
+        command_targets = official_subtask_targets(state.task_id, command)
         if command_targets:
             agent_state["subtask_id"] = command_targets[-1]
             agent_state["subtask_ids"] = list(dict.fromkeys(agent_state["subtask_ids"] + command_targets))

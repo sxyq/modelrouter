@@ -12,29 +12,50 @@ def compute_decomposition_benchmarks(
 ) -> Dict[str, Any]:
     """Report decision-time sources for task, phase, generation and subtask boundaries."""
     by_episode = defaultdict(list)
+    tools_by_episode = defaultdict(list)
     requested = {(str(e["episode_id"]), e.get("decision_id")) for e in events or []
                  if e.get("event") == "GENERATOR_START" and e.get("episode_id") is not None}
     returned = {(str(e["episode_id"]), e.get("decision_id")) for e in events or []
                 if e.get("event") == "GENERATOR_END" and e.get("episode_id") is not None}
-    for event in events or []:
+    from modelrouter.v9.runtime.context import official_subtask_targets, rq3_task_state
+    for event_index, event in enumerate(events or []):
         if event.get("event") in ("ROUTER_END", "ROUTER_REUSE") and event.get("episode_id") is not None:
-            by_episode[str(event["episode_id"])].append(event)
+            by_episode[str(event["episode_id"])].append((event_index, event))
+        elif event.get("event") == "TOOL_END" and event.get("episode_id") is not None:
+            tools_by_episode[str(event["episode_id"])].append((event_index, event))
 
     observations = []
     for trial in base_records or []:
         if trial.get("agent") == "oracle" or not trial.get("trial_id"):
             continue
         decisions = sorted(by_episode[str(trial["trial_id"])],
-                           key=lambda row: row.get("decision_sequence", row.get("step", 0)))
+                           key=lambda item: item[1].get("decision_sequence", item[1].get("step", 0)))
         generations = []
         subtask_ids = []
         subtask_boundaries = []
         previous_subtask = None
-        for index, decision in enumerate(decisions):
+        task_id = trial.get("task_name") or trial.get("task_id")
+        initial_state = rq3_task_state(task_id)
+        for index, (event_order, decision) in enumerate(decisions):
             state = decision.get("pre_decision_state") or {}
             phase = state.get("phase")
             agent_state = state.get("agent_state") or {}
             subtask_id = agent_state.get("subtask_id") or agent_state.get("subtask")
+            subtask_source = agent_state.get("subtask_source")
+            subtask_evidence_step = agent_state.get("subtask_evidence_step")
+            tracking_status = agent_state.get("subtask_tracking_status")
+            if initial_state is not None and tracking_status is None:
+                tracking_status = initial_state["subtask_tracking_status"]
+                if tracking_status == "OFFICIAL_INSTRUCTION_TARGETS":
+                    prior_targets = [target for order, tool in tools_by_episode[str(trial["trial_id"])]
+                                     if order < event_order and tool.get("exit_code") == 0
+                                     for target in official_subtask_targets(task_id, tool.get("command", ""))]
+                    subtask_id = prior_targets[-1] if prior_targets else initial_state["subtask_id"]
+                    subtask_source = ("OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS"
+                                      if prior_targets else "OFFICIAL_INSTRUCTION_INITIAL_TARGET")
+                    subtask_evidence_step = next((tool.get("step") for order, tool in reversed(
+                        tools_by_episode[str(trial["trial_id"])]) if order < event_order and
+                        tool.get("exit_code") == 0 and official_subtask_targets(task_id, tool.get("command", ""))), None)
             if subtask_id is not None and (not subtask_ids or subtask_ids[-1] != subtask_id):
                 subtask_ids.append(subtask_id)
             if subtask_id is not None and previous_subtask is not None and subtask_id != previous_subtask:
@@ -49,9 +70,9 @@ def compute_decomposition_benchmarks(
                 "phase_source": (agent_state.get("progress") or {}).get("phase_source"),
                 "selected_action": decision.get("selected_action"),
                 "subtask_id": subtask_id,
-                "subtask_source": agent_state.get("subtask_source"),
-                "subtask_evidence_step": agent_state.get("subtask_evidence_step"),
-                "subtask_tracking_status": agent_state.get("subtask_tracking_status"),
+                "subtask_source": subtask_source,
+                "subtask_evidence_step": subtask_evidence_step,
+                "subtask_tracking_status": tracking_status,
                 "task_start": index == 0 and state.get("step_index", 0) == 0,
                 "model_request_started": (str(trial["trial_id"]), decision.get("decision_id")) in requested,
                 "model_response_recorded": (str(trial["trial_id"]), decision.get("decision_id")) in returned,
@@ -66,7 +87,7 @@ def compute_decomposition_benchmarks(
                 previous_phase = row["phase"]
         observations.append({
             "trial_id": str(trial["trial_id"]),
-            "task_id": trial.get("task_name") or trial.get("task_id"),
+            "task_id": task_id,
             "policy": trial.get("strategy_id") or trial.get("policy"),
             "seed": trial.get("seed"),
             "status": trial.get("status"),
@@ -107,7 +128,7 @@ def compute_decomposition_benchmarks(
         for subtask, start in subtask_pairs
     )
     from modelrouter.v9.runtime.context import RQ3_SUBTASK_TARGETS, rq3_task_state
-    task_ids = sorted({row["task_id"] for row in observations})
+    task_ids = sorted({row["task_id"] for row in observations if rq3_task_state(row["task_id"]) is not None})
     source_defined_subtasks = {
         task_id: ([rq3_task_state(task_id)["subtask_id"]] +
                   [subtask_id for subtask_id, _ in RQ3_SUBTASK_TARGETS[task_id]]

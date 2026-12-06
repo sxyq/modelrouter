@@ -100,9 +100,9 @@ def load_batches(root=ROOT):
         data["batches"][run_id] = list(csv.DictReader(io.StringIO(read_text(root / episode_path))))
         data["configs"][run_id] = json.loads(read_text(root / folder / "config.json"))
         data["comparisons"][run_id] = json.loads(read_text(root / folder / "metrics/comparisons.json"))
-        if run_id == "20261206-v9-rq3-subtask":
-            data["rq3_boundaries"][run_id] = json.loads(
-                read_text(root / folder / "analysis/rq3_single_agent_observations.json"))
+        boundary_path = root / folder / "analysis/rq3_single_agent_observations.json"
+        if boundary_path.is_file():
+            data["rq3_boundaries"][run_id] = json.loads(read_text(boundary_path))
         data["sources"][run_id] = {
             "per_episode": str(episode_path), "config": str(folder / "config.json"),
             "comparisons": str(folder / "metrics/comparisons.json"),
@@ -358,8 +358,13 @@ def analyze_rq3(data, batches):
     subtask_comparisons = [row for row in comparisons if "_subtask" in (row["left"] + row["right"])]
     subtask_pairs = [row for row in details if row["task_id"] == "openssl-selfsigned-cert"
                      and "_subtask" in (row["left"] + row["right"])]
-    boundary_observations = [row for run in data.get("rq3_boundaries", {}).values()
-                             for row in run.get("observations", [])]
+    granularity_policies = {row[side] for row in comparisons for side in ("left", "right")
+                            if row["factor"] == "granularity"}
+    boundary_observations = [
+        {"source_batch": run_id, **row}
+        for run_id, run in data.get("rq3_boundaries", {}).items()
+        for row in run.get("observations", []) if row["policy"] in granularity_policies
+    ]
     boundary_status = (
         "DECISION_TIME_BOUNDARIES_RECORDED" if any(
             row["subtask_boundary_status"] == "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS"
@@ -439,8 +444,10 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
     write_json(root / GRAIN_OUTPUT / "table7_decomposition.json", rq3["table7_decomposition_matrix"])
     write_json(root / GRAIN_OUTPUT / "fig6_decomposition.json", {**common, "series": rq3["table7_decomposition_matrix"]})
     write_json(root / GRAIN_OUTPUT / "subtask_boundary_pairs.json", rq3["subtask_boundary_pairs"])
+    write_csv(root / GRAIN_OUTPUT / "subtask_boundary_observations.csv", rq3["subtask_boundary_observations"])
     for name, rows in (("table7_decomposition", rq3["table7_decomposition_matrix"]),
                        ("subtask_boundary_pairs", rq3["subtask_boundary_pairs"]),
+                       ("subtask_boundary_observations", rq3["subtask_boundary_observations"]),
                        ("granularity_episodes", grain_episodes), ("paired_episodes", grain_details)):
         write_csv(root / GRAIN_OUTPUT / f"{name}.csv", rows)
     write_json(root / OUTPUT / "rq4_data.json", results["rq4"])
@@ -462,8 +469,9 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
         ("rq3", GRAIN_OUTPUT / "review.md", [
             ("同题同 seed 粒度比较", rq3["table7_decomposition_matrix"], pair_columns),
             ("真实子任务边界与决策前来源", rq3["subtask_boundary_observations"],
-             ["task_id", "policy", "reward", "subtask_boundary_status", "implemented_subtask_ids",
-              "subtask_boundaries", "subtask_source", "router_call_count", "generation_count"]),
+             ["source_batch", "task_id", "policy", "seed", "reward", "official_reward", "technical_fault",
+              "subtask_boundary_status", "implemented_subtask_ids", "subtask_boundaries", "subtask_source",
+              "router_call_count", "generation_count"]),
             ("真实子任务边界成对结果（OpenSSL）", rq3["subtask_boundary_pairs"],
              ["source_batch", "left", "right", "task_id", "seed", "left_reward", "right_reward",
               "left_reference_cost_usd", "right_reference_cost_usd", "left_router_wall_s", "right_router_wall_s"]),
