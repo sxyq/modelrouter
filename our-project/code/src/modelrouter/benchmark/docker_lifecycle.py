@@ -14,9 +14,9 @@ This module adds the missing half of the lifecycle:
   so a benchmark that runs longer than a day keeps its protection;
 * a **queue** registry for units that are explicitly waiting, using the same
   ``gc.lock`` as leases and collection;
-* a **mutex** shared with maintenance: collection and maintenance take the
-  exclusive lock, task start takes the shared lock.  A task can therefore never
-  start between maintenance's "host is idle" check and its VM restart;
+* a **mutex** shared with maintenance: task start and collection use ``gc.lock``;
+  VM maintenance has a separate mutex and holds ``gc.lock`` only across the
+  idle recheck and VM operation, never while invoking a command that locks it;
 * an **ownership** ledger that attributes newly appeared images to the unit that
   produced them;
 * **evidence** capture for self-built images, plus an optional verified ``docker
@@ -65,6 +65,7 @@ QUEUED = STATE / "queued"
 REMOTE = STATE / "remote.json"
 LOCK = STATE / "gc.lock"
 ARCHIVES = STATE / "archives"
+LOCK_WAIT_SECONDS = 60
 
 # Images that come from a public registry and can in principle be pulled again.
 PUBLIC_PREFIXES = (
@@ -351,15 +352,20 @@ class Docker:
             self.env["DOCKER_HOST"] = self.host
         self._daemon: Optional[str] = None
 
-    def run(self, args: Sequence[str], timeout: int = 180,
+    def run(self, args: Sequence[str], timeout: int = 60,
             env: Optional[Dict[str, str]] = None) -> subprocess.CompletedProcess:
-        return subprocess.run(["docker", *args], env=env or self.env, text=True,
-                              capture_output=True, timeout=timeout)
+        try:
+            return subprocess.run(["docker", *args], env=env or self.env, text=True,
+                                  capture_output=True, timeout=timeout)
+        except (OSError, subprocess.SubprocessError) as exc:
+            reason = f"timed out after {timeout}s" if isinstance(exc, subprocess.TimeoutExpired) else type(exc).__name__
+            _event("DOCKER_API_ERROR", command=args[0], timeout_seconds=timeout, reason=reason)
+            raise DockerError(f"docker {args[0]} failed: {reason}") from exc
 
-    def ok(self, args: Sequence[str], timeout: int = 180) -> Optional[str]:
+    def ok(self, args: Sequence[str], timeout: int = 60) -> Optional[str]:
         try:
             proc = self.run(args, timeout=timeout)
-        except (OSError, subprocess.SubprocessError):
+        except (OSError, subprocess.SubprocessError, DockerError):
             return None
         return proc.stdout if proc.returncode == 0 else None
 
@@ -418,14 +424,20 @@ class Docker:
             return []
 
     def image_inspect(self, ref: str) -> Optional[Dict[str, Any]]:
-        out = self.ok(["image", "inspect", ref])
-        if not out:
-            return None
+        proc = self.run(["image", "inspect", ref])
+        if proc.returncode != 0:
+            if "No such image" in (proc.stderr or ""):
+                return None
+            raise DockerError((proc.stderr or "docker image inspect failed").strip()[:400])
+        if not proc.stdout:
+            raise DockerError("docker image inspect returned no data")
         try:
-            data = json.loads(out)
-        except ValueError:
-            return None
-        return data[0] if data else None
+            data = json.loads(proc.stdout)
+        except ValueError as exc:
+            raise DockerError("docker image inspect returned invalid JSON") from exc
+        if not data:
+            raise DockerError("docker image inspect returned an empty result")
+        return data[0]
 
     def image_history(self, ref: str) -> List[Dict[str, Any]]:
         out = self.ok(["history", ref, "--no-trunc",
@@ -466,7 +478,7 @@ class Docker:
         if _DIRECT_REGISTRY_OK is not False:
             try:
                 proc = self.run(["manifest", "inspect", "--verbose", ref], timeout=timeout, env=env)
-            except (OSError, subprocess.SubprocessError):
+            except (OSError, subprocess.SubprocessError, DockerError):
                 proc = None
             if proc is not None and proc.returncode == 0:
                 globals()["_DIRECT_REGISTRY_OK"] = True
@@ -481,7 +493,7 @@ class Docker:
             try:
                 proc = self.run(["manifest", "inspect", "--verbose", ref],
                                 timeout=timeout, env=env)
-            except (OSError, subprocess.SubprocessError):
+            except (OSError, subprocess.SubprocessError, DockerError):
                 return None
         if proc is None or proc.returncode != 0:
             return None
@@ -514,29 +526,41 @@ class Docker:
         return found or None
 
     def rmi(self, refs: Sequence[str]) -> bool:
-        proc = self.run(["rmi", *refs], timeout=300)
+        try:
+            proc = self.run(["rmi", *refs], timeout=300)
+        except DockerError:
+            return False
         return proc.returncode == 0
 
-    def pull_probe(self, ref: str = "hello-world:latest", timeout: int = 90) -> bool:
+    def pull_probe(self, ref: str = "hello-world:latest", timeout: int = 90,
+                   protected_refs: Iterable[str] = ()) -> bool:
         """Prove the daemon itself can still fetch an image.
 
         A matching remote manifest is not enough: the daemon may be unable to
         reach the registry (this VM currently gets EOF from Docker Hub).  Pulling
         a tiny public image is the only honest test of "re-obtainable".
         """
-        existed = self.image_inspect(ref) is not None
+        try:
+            existed = self.image_inspect(ref) is not None
+        except DockerError:
+            return False
+        _event("GC_PHASE", phase="pull_probe", timeout_seconds=timeout)
         try:
             proc = self.run(["pull", ref], timeout=timeout)
-        except (OSError, subprocess.SubprocessError):
+        except (OSError, subprocess.SubprocessError, DockerError):
             return False
         if proc.returncode != 0:
             return False
-        if not existed:
-            self.rmi([ref])
+        if not existed and ref not in protected_refs and not self.rmi([ref]):
+            _event("GC_PHASE", phase="pull_probe_cleanup_failed")
+            return False
         return True
 
     def rm_container(self, cid: str) -> bool:
-        proc = self.run(["rm", "-f", cid], timeout=120)
+        try:
+            proc = self.run(["rm", "-f", cid], timeout=120)
+        except DockerError:
+            return False
         return proc.returncode == 0
 
 
@@ -609,15 +633,31 @@ def unit_declared_images(config: Dict[str, Any], units: Iterable[Dict[str, Any]]
 # locking
 # --------------------------------------------------------------------------- #
 class _FileLock:
-    def __init__(self, mode: int) -> None:
+    def __init__(self, mode: int, timeout: float = LOCK_WAIT_SECONDS) -> None:
         self.mode = mode
+        self.timeout = timeout
         self.handle = None
 
     def __enter__(self):
         _ensure_state()
         self.handle = LOCK.open("a+")
-        fcntl.flock(self.handle, self.mode)
-        return self.handle
+        deadline = time.monotonic() + self.timeout
+        try:
+            while True:
+                try:
+                    fcntl.flock(self.handle, self.mode | fcntl.LOCK_NB)
+                    return self.handle
+                except BlockingIOError:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        kind = "exclusive" if self.mode == fcntl.LOCK_EX else "shared"
+                        _event("GC_LOCK_TIMEOUT", mode=kind, timeout_seconds=self.timeout)
+                        raise DockerError(f"timed out waiting {self.timeout:g}s for {kind} gc.lock")
+                    time.sleep(min(0.05, remaining))
+        except BaseException:
+            self.handle.close()
+            self.handle = None
+            raise
 
     def __exit__(self, *exc):
         if self.handle is not None:
@@ -628,11 +668,11 @@ class _FileLock:
 
 
 def _shared_lock() -> _FileLock:
-    return _FileLock(fcntl.LOCK_SH)
+    return _FileLock(fcntl.LOCK_SH, LOCK_WAIT_SECONDS)
 
 
 def _exclusive_lock() -> _FileLock:
-    return _FileLock(fcntl.LOCK_EX)
+    return _FileLock(fcntl.LOCK_EX, LOCK_WAIT_SECONDS)
 
 
 # --------------------------------------------------------------------------- #
@@ -961,6 +1001,7 @@ def _remote_verified(docker: Docker, ref: str, cache: Dict[str, Any],
     if not entry.get("ok") and checked and now - checked < REMOTE_RETRY:
         return False, entry
 
+    _event("GC_PHASE", phase="remote_digest", timeout_seconds=timeout)
     local = docker.local_digests(ref)
     remote = docker.manifest_digests(ref, timeout=timeout)
     if remote is None:
@@ -980,6 +1021,7 @@ def _remote_verified(docker: Docker, ref: str, cache: Dict[str, Any],
 
 def _registry_reachable(docker: Docker, timeout: int) -> bool:
     """One cheap probe so an offline registry costs one timeout, not 99."""
+    _event("GC_PHASE", phase="registry_reachability", timeout_seconds=min(timeout, 30))
     return docker.manifest_digests("ubuntu:22.04", timeout=min(timeout, 30)) is not None
 
 
@@ -1007,6 +1049,7 @@ def collect(dry_run: bool = False, min_age: int = DEFAULT_MIN_AGE,
         "freed_bytes": 0, "freed_exact": True, "aborted": False, "errors": [],
         "registry": "not_checked", "pull": "not_checked",
     }
+    _event("GC_PHASE", phase="inventory", dry_run=dry_run, scope=scope)
     if not docker.available():
         report["aborted"] = True
         report["errors"].append("docker_unavailable")
@@ -1137,7 +1180,7 @@ def collect(dry_run: bool = False, min_age: int = DEFAULT_MIN_AGE,
         # 3. re-obtainability: first prove the daemon can pull at all, then
         #    compare the tag's real remote digest with the local one.
         if public_refs:
-            if not docker.pull_probe():
+            if not docker.pull_probe(timeout=90, protected_refs=protected_refs):
                 report["pull"] = "unavailable"
                 for candidate in candidates:
                     if candidate["needs_remote"]:

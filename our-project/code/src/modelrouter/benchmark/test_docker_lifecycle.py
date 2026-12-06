@@ -76,7 +76,7 @@ class FakeDocker:
         value = self._remote.get(ref)
         return set(value) if value else None
 
-    def pull_probe(self, ref="hello-world:latest", timeout=90):
+    def pull_probe(self, ref="hello-world:latest", timeout=90, protected_refs=()):
         return self._pull
 
     def rmi(self, refs):
@@ -440,6 +440,137 @@ def test_task_start_waits_for_exclusive_maintenance_lock(monkeypatch):
         finally:
             holder.kill()
             holder.wait()
+
+
+def test_gc_lock_wait_is_bounded(monkeypatch):
+    import pytest
+
+    with tempfile.TemporaryDirectory() as tmp:
+        with_state(Path(tmp))
+        holder = subprocess.Popen(
+            [sys.executable, "-c",
+             "import fcntl,sys,time; f=open(sys.argv[1],'a+'); "
+             "fcntl.flock(f,fcntl.LOCK_EX); print('locked',flush=True); time.sleep(2)",
+             str(dl.LOCK)], stdout=subprocess.PIPE, text=True)
+        try:
+            assert holder.stdout.readline().strip() == "locked"
+            monkeypatch.setattr(dl, "LOCK_WAIT_SECONDS", 0.05)
+            with pytest.raises(dl.DockerError, match="timed out waiting"):
+                with dl._exclusive_lock():
+                    pass
+        finally:
+            holder.kill()
+            holder.wait()
+
+
+def test_docker_api_timeout_aborts_collection(monkeypatch):
+    with tempfile.TemporaryDirectory() as tmp:
+        with_state(Path(tmp))
+        docker = dl.Docker(host="fake://daemon")
+
+        def timed_out(argv, **kwargs):
+            assert kwargs["timeout"] == 60
+            raise subprocess.TimeoutExpired(argv, kwargs["timeout"])
+
+        monkeypatch.setattr(dl, "Docker", lambda: docker)
+        monkeypatch.setattr(dl.subprocess, "run", timed_out)
+        report = dl.collect()
+        assert report["aborted"] is True
+        assert report["errors"] == ["docker_unavailable"]
+        assert report["removed"] == []
+
+
+def test_pull_probe_timeout_is_unavailable(monkeypatch):
+    with tempfile.TemporaryDirectory() as tmp:
+        with_state(Path(tmp))
+        docker = dl.Docker(host="fake://daemon")
+        calls = []
+
+        def timed_out(argv, **kwargs):
+            calls.append((argv[1], kwargs["timeout"]))
+            raise subprocess.TimeoutExpired(argv, kwargs["timeout"])
+
+        monkeypatch.setattr(dl.subprocess, "run", timed_out)
+        assert docker.pull_probe(timeout=0.05) is False
+        assert calls == [("image", 60)]
+
+
+def test_pull_probe_keeps_a_leased_or_queued_probe_image(monkeypatch):
+    with tempfile.TemporaryDirectory() as tmp:
+        with_state(Path(tmp))
+        docker = dl.Docker(host="fake://daemon")
+        calls = []
+
+        def run(argv, **kwargs):
+            calls.append(argv[1])
+            if argv[1:3] == ["image", "inspect"]:
+                return subprocess.CompletedProcess(argv, 1, "", "Error response: No such image: hello-world:latest")
+            return subprocess.CompletedProcess(argv, 0, "pulled", "")
+
+        monkeypatch.setattr(dl.subprocess, "run", run)
+        assert docker.pull_probe(protected_refs={"hello-world:latest"}) is True
+        assert calls == ["image", "pull"]
+
+
+def test_maintenance_rechecks_queue_without_nested_gc_lock():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        runtime = root / ".runtime"
+        vm = runtime / "docker-vm"
+        bin_dir = root / "bin"
+        python = runtime / "benchmark-venv" / "bin" / "python"
+        vm.mkdir(parents=True)
+        bin_dir.mkdir()
+        python.parent.mkdir(parents=True)
+        (vm / "docker.qcow2").touch()
+        (vm / "qemu.pid").write_text("123456789\n")
+        (vm / "guest_ed25519").touch()
+        (vm / "guest_known_hosts").touch()
+        start_marker = root / "start-ran"
+        (vm / "start.sh").write_text(f"#!/bin/sh\ntouch '{start_marker}'\n")
+
+        flock = bin_dir / "flock"
+        flock.write_text(f"""#!/bin/sh
+exec {sys.executable!r} -c 'import fcntl,os,sys,time
+a=sys.argv[1:]
+fd=int(a[-1])
+if "-u" in a: fcntl.flock(fd,fcntl.LOCK_UN); raise SystemExit(0)
+t=time.monotonic()+float(a[a.index("-w")+1])
+while True:
+ try: fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB); break
+ except BlockingIOError:
+  if time.monotonic()>=t: raise SystemExit(1)
+  time.sleep(.01)' "$@"
+""" )
+        (bin_dir / "timeout").write_text("#!/bin/sh\nshift\nexec \"$@\"\n")
+        (bin_dir / "docker").write_text("#!/bin/sh\ncase \"$1\" in info) printf fake;; ps) :;; *) exit 1;; esac\n")
+        (bin_dir / "pgrep").write_text("#!/bin/sh\nexit 1\n")
+        python.write_text(f"""#!/bin/sh
+REAL_PY={sys.executable!r}
+if [ "$1" = -c ]; then exec "$REAL_PY" "$@"; fi
+if [ "$3" = docker-gc ]; then
+  exec "$REAL_PY" -c 'import fcntl,os,sys
+p=os.path.join(os.environ["MODELROUTER_ROOT"],".runtime/docker-lifecycle/gc.lock")
+f=open(p,"a+"); fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)'
+fi
+if [ "$3" = docker-status ]; then
+  printf '{{"leases":[],"queued_images":["new-task-image"]}}\\n'
+  exit 0
+fi
+exit 2
+""")
+        for path in (flock, bin_dir / "timeout", bin_dir / "docker", bin_dir / "pgrep", python):
+            path.chmod(0o755)
+
+        env = {**os.environ, "MODELROUTER_ROOT": str(root),
+               "PATH": f"{bin_dir}:{os.environ['PATH']}"}
+        maintenance = Path(__file__).resolve().parents[5] / "scripts" / "docker_maintenance.sh"
+        proc = subprocess.run(["/bin/sh", str(maintenance)], env=env,
+                              capture_output=True, text=True, timeout=20)
+        assert proc.returncode == 3, proc.stdout + proc.stderr
+        assert "queued images remain" in proc.stderr
+        assert (vm / "qemu.pid").exists()
+        assert not start_marker.exists()
 
 
 def test_watcher_success_writes_done_only_on_success(monkeypatch):

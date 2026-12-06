@@ -76,7 +76,7 @@ await self._run_docker_compose_command(["down", "--rmi", "local", "--volumes", "
 6. 自建镜像：`rebuildable=true` 才删；不能精确重建的默认 `HELD`，可用 `--archive-dir` 先做**校验过的** `docker save`（tar 内 config 的 SHA-256 必须等于 image id）再删；
 7. 删除时同一 image id 的所有 tag 一次性删除，不单独删 tag，不破坏任务引用；容量按唯一 rootfs 层累计，共享层只算一次。
 
-**并发安全**：`collect` 与维护脚本持 `gc.lock` 排他锁；`acquire`、`register_queue` 持共享锁。维护在锁内再次确认空闲后才停 VM，新 unit 的 `acquire` 会阻塞到维护结束，因此不会出现"检查空闲后突然启动新任务"。
+**并发安全**：`collect` 持 `gc.lock` 排他锁；`acquire`、`register_queue` 持共享锁。维护另用 `maintenance.lock` 防止维护任务重叠，GC 子进程独立持有 `gc.lock`；GC 结束后读回 lease/queue，再取得 `gc.lock`、复查容器与 benchmark，直到 VM 恢复后释放。等待中的 benchmark 进程会在复查时取消维护，新任务在 VM 恢复前不能取得 lease。
 
 触发点：`run_iteration` 每个 unit 结束后 `record_new` → `release` → `collect`；`rq1_batch.main` 与 `run_iteration` 启动时 `register_queue`。环境变量 `MODELROUTER_DOCKER_GC=off` 可整体关闭。
 
@@ -116,15 +116,14 @@ cd /home/syy/路由
 
 `scripts/docker_maintenance.sh` 的顺序与安全约束：
 
-1. 取 `gc.lock` 排他锁，校验 Docker 可查询；失败退出 6，不删不重启；
-2. 校验无容器、无 `modelrouter.benchmark` 进程；忙则退出 3；
-3. `docker-gc` 回收空闲镜像；失败退出 6，不碰 VM；
-4. `sync; poweroff` 优雅停机，180 秒未退出 → **取消维护并保留 VM 运行**（退出 5），**绝不 TERM/KILL QEMU**；
-5. 用 `discard=unmap,detect-zeroes=unmap` 启动；
-6. 300 秒内客户机未恢复 → 回滚到 `start.sh.nodiscard`；回滚时只对新启动失败的 QEMU 发 TERM，仍不退出则人工处理（退出 4）；
-7. `fstrim -v /`，报告逻辑大小、分配块、`du`、宿主可用空间四项前后值；
-8. 校验 Docker 服务与 lease/queue 镜像（`docker-verify`）；失败退出 7；
-9. 回收不足 1 GiB 才提示离线 `qemu-img convert -O qcow2 -c`，不自动执行；最终只保留唯一正式 qcow2。
+1. 以 `maintenance.lock` 独占维护流程，等待最长 60 秒；Docker `info` 与 `ps` 单次最长 60 秒；失败退出 6；
+2. 初次确认无运行容器及 `modelrouter.benchmark` 进程；忙则退出 3；维护父进程不持有 `gc.lock`；
+3. `docker-gc` 子进程自行取得 `gc.lock`，最多等待 60 秒；结束后读回 lease、queue 与受保护镜像，再取得 `gc.lock` 并复查活动容器和 benchmark，任何新增任务都退出 3；
+4. 释放锁文件描述符后再启动可能常驻的 QEMU 子进程；`sync; poweroff` 优雅停机，180 秒未退出 → 取消并保留原 VM（退出 5），不向原 QEMU 发信号；
+5. 用 `discard=unmap,detect-zeroes=unmap` 启动；300 秒内客户机未恢复则回滚到 `start.sh.nodiscard`，只对新启动失败的 QEMU 发 TERM；仍未退出则人工处理（退出 4）；
+6. `fstrim -v /`，记录逻辑大小、分配块、`du`、宿主可用空间前后值；
+7. 释放 `gc.lock` 后执行 `docker-verify`，失败退出 7；维护失败不会写 `.done`；
+8. 回收不足 1 GiB 才提示离线 `qemu-img convert -O qcow2 -c`，不自动执行。
 
 `--force` 已移除，脚本明确拒绝该参数。`--trim-only` 只做 GC + fstrim，不重启 VM，供 discard 已启用后的每批收尾使用。
 
@@ -136,7 +135,7 @@ cd /home/syy/路由
 - **只有维护退出 0 才写 `.done`**；退出 4/5/6/7 写 `.failed` 并停止看护，避免反复尝试危险动作；
 - 活跃批次不会因运行时长被放弃（每次观测到活动都会重置计时）；只有连续 72 小时无法正常查询/持续异常才放弃并留日志。
 
-预期回收：客户机已用 135.4 GB，qcow2 占 197 GiB；历史删除留下的僵尸块约 **70 GiB**，启用 discard 后一次 TRIM 即可归还宿主。公共镜像唯一层 81.2 GiB 只有在真实拉取探测通过后才会删除；当前拉取通路不可用，因此本轮不删公共镜像，避免下一批实验无法启动。若 TRIM 收益足够，不执行 qcow2 转换。
+当前读取（2026-12-06 14:33 台北）：Docker 客户机有 2 个 `train-fasttext` 容器运行，根文件系统已用 137,221,459,968 B；宿主 qcow2 分配 211,179,126,784 B、逻辑长度 211,177,635,840 B。活动容器期间不执行 GC、TRIM、关机或重启；本轮宿主回收量未知。历史 `fstrim` 的 75,416,797,184 B 是客户机报告值，不是宿主实收值；不得将其当作当前可回收量。镜像 `reclaimable` 只代表 Docker 报告的客户机层，不能代替宿主 qcow2 实际缩减值。
 
 ## 8 HOME 容量对照
 

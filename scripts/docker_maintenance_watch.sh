@@ -10,8 +10,8 @@
 #   * a Docker query failure is treated as "busy", never as zero containers;
 #   * the idle condition must hold continuously, so a gap between units cannot be
 #     mistaken for the end of a batch;
-#   * the maintenance script holds the same gc.lock as task start, so a new task
-#     cannot slip in between the idle check and the VM restart;
+#   * maintenance has a separate mutex; after GC it rechecks leases, queue,
+#     containers and benchmark processes before holding gc.lock for VM changes;
 #   * .done is written only after a successful maintenance; a failed attempt
 #     writes .failed and stops the watcher instead of retrying a risky action;
 #   * the watcher itself never kills QEMU or a benchmark.

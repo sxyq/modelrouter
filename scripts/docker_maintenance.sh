@@ -12,8 +12,9 @@
 # bytes, host docker.qcow2 stayed at 211,176,980,480 bytes.  That is the defect.
 #
 # This script performs the repair, or a cheap trim-only pass once discard is on.
-# It refuses to act while a benchmark or container is active, holds the same
-# `gc.lock` as the image collector and task start, and never force-kills QEMU.
+# It refuses to act while a benchmark or container is active, serializes
+# maintenance separately, and holds `gc.lock` only during the VM maintenance
+# window. The GC child owns that lock while collecting; the parent never does.
 #
 # Usage:
 #   docker_maintenance.sh --dry-run              # report only, no VM change
@@ -40,7 +41,10 @@ GUEST_KNOWN="$VM/guest_known_hosts"
 PY="$ROOT/.runtime/benchmark-venv/bin/python"
 SOCK="$VM/docker.sock"
 START="$VM/start.sh"
-LOCK="$ROOT/.runtime/docker-lifecycle/gc.lock"
+GC_LOCK="$ROOT/.runtime/docker-lifecycle/gc.lock"
+MAINTENANCE_LOCK="$ROOT/.runtime/docker-lifecycle/maintenance.lock"
+LOCK_WAIT_SECONDS=60
+DOCKER_API_TIMEOUT=60
 
 DRY=0
 TRIM_ONLY=0
@@ -66,7 +70,7 @@ abort() {
 
 guest() {
   ssh -i "$GUEST_KEY" -o StrictHostKeyChecking=no -o UserKnownHostsFile="$GUEST_KNOWN" \
-      -o BatchMode=yes -o ConnectTimeout=10 -p 12222 root@127.0.0.1 "$@"
+      -o BatchMode=yes -o ConnectTimeout=10 -p 12222 root@127.0.0.1 "$@" 8>&- 9>&-
 }
 
 qcow_logical() { stat -c %s "$QCOW" 2>/dev/null || echo 0; }
@@ -84,11 +88,11 @@ metrics() {
 }
 
 docker_ok() {
-  DOCKER_HOST="unix://$SOCK" docker info --format '{{.ID}}' >/dev/null 2>&1
+  DOCKER_HOST="unix://$SOCK" timeout "${DOCKER_API_TIMEOUT}s" docker info --format '{{.ID}}' >/dev/null 2>&1
 }
 
 containers() {
-  out=$(DOCKER_HOST="unix://$SOCK" docker ps -q 2>/dev/null) || return 1
+  out=$(DOCKER_HOST="unix://$SOCK" timeout "${DOCKER_API_TIMEOUT}s" docker ps -q 2>/dev/null) || return 1
   printf '%s\n' "$out" | sed '/^$/d' | wc -l
 }
 
@@ -133,7 +137,7 @@ rollback() {
   if [ -f "$PIDFILE" ] && ! stop_failed_qemu; then
     abort 4 "failed QEMU did not stop after TERM; VM needs manual attention"
   fi
-  "$START" || abort 4 "rollback start failed; VM is DOWN"
+  "$START" 8>&- 9>&- || abort 4 "rollback start failed; VM is DOWN"
   wait_guest || abort 4 "rollback guest did not return; VM needs manual attention"
   say "ROLLBACK OK: VM is running on the old (no-discard) configuration"
   exit 4
@@ -143,39 +147,57 @@ rollback() {
 [ -f "$START" ] || abort 6 "missing $START"
 [ -f "$QCOW" ] || abort 6 "missing $QCOW"
 [ -f "$PIDFILE" ] || abort 6 "VM is not running (no pidfile); start it first"
-command -v flock >/dev/null 2>&1 || abort 6 "flock is required for the maintenance mutex"
-mkdir -p "$(dirname "$LOCK")"
+command -v flock >/dev/null 2>&1 || abort 6 "flock is required for maintenance"
+mkdir -p "$(dirname "$MAINTENANCE_LOCK")"
+exec 8>"$MAINTENANCE_LOCK"
+flock -w "$LOCK_WAIT_SECONDS" -x 8 || { say "another maintenance run holds $MAINTENANCE_LOCK; treating as busy"; exit 3; }
 
-# The same lock the collector and task start use.  Holding it for the whole
-# maintenance closes the race where a task starts after the idle check.
-exec 9>"$LOCK"
-flock -w 60 -x 9 || { say "another collection holds $LOCK; treating as busy"; exit 3; }
+check_idle() {
+  docker_ok || abort 6 "docker daemon unreachable; refusing to act"
+  RUNNING=$(containers) || abort 6 "docker ps failed; refusing to act"
+  ACTIVE=$(benchmarks) || abort 6 "cannot count benchmark processes; refusing to act"
+  say "containers=$RUNNING benchmark_processes=$ACTIVE"
+  [ "$RUNNING" -eq 0 ] || abort 3 "containers are running; maintenance cancelled"
+  [ "$ACTIVE" -eq 0 ] || abort 3 "benchmark processes are active; maintenance cancelled"
+}
 
-# A failed Docker query must never be read as "zero containers".
-docker_ok || abort 6 "docker daemon unreachable; refusing to act"
-RUNNING=$(containers) || abort 6 "docker ps failed; refusing to act"
-ACTIVE=$(benchmarks) || abort 6 "cannot count benchmark processes; refusing to act"
-say "containers=$RUNNING benchmark_processes=$ACTIVE"
+check_ledger_idle() {
+  status=$(DOCKER_HOST="unix://$SOCK" "$PY" -m modelrouter.benchmark docker-status 8>&- 9>&-) \
+    || abort 6 "Docker lease/queue status failed"
+  state=$(printf '%s\n' "$status" | "$PY" -c 'import json,sys; d=json.load(sys.stdin); print("busy" if d.get("leases") or d.get("queued_images") else "idle")' 8>&- 9>&-) \
+    || abort 6 "Docker lease/queue status was invalid"
+  [ "$state" = idle ] || abort 3 "Docker leases or queued images remain; maintenance cancelled"
+}
+
+# The maintenance mutex is distinct from `gc.lock`; the collector child must
+# acquire `gc.lock` itself and must not inherit a parent-held collector lock.
+check_idle
 metrics "before"
-
-[ "$RUNNING" -eq 0 ] || { say "containers are running; maintenance cancelled"; exit 3; }
-[ "$ACTIVE" -eq 0 ] || { say "benchmark processes are active; maintenance cancelled"; exit 3; }
 
 # ---------------------------------------------------------------- image reclaim
 GC_ARGS=""
 [ "$ALLOW_PUBLIC" -eq 1 ] || GC_ARGS="--no-public"
 if [ "$DRY" -eq 1 ]; then
   say "dry-run: collecting image report only"
-  DOCKER_HOST="unix://$SOCK" "$PY" -m modelrouter.benchmark docker-gc --dry-run $GC_ARGS \
+  DOCKER_HOST="unix://$SOCK" "$PY" -m modelrouter.benchmark docker-gc --dry-run $GC_ARGS 8>&- 9>&- \
     || abort 6 "image inventory failed; nothing was changed"
   say "dry-run: skipping shutdown/restart/trim"
   exit 0
 fi
 
-say "collecting idle images"
-if ! DOCKER_HOST="unix://$SOCK" "$PY" -m modelrouter.benchmark docker-gc $GC_ARGS; then
+say "GC start"
+if ! DOCKER_HOST="unix://$SOCK" "$PY" -m modelrouter.benchmark docker-gc $GC_ARGS 8>&- 9>&-; then
   abort 6 "image collection failed; refusing to touch the VM"
 fi
+say "GC complete; rechecking leases and queue"
+check_ledger_idle
+
+# Reacquire only after the GC child released its own lock. Benchmark processes
+# that began between stages are counted after this lock, before any VM change.
+exec 9>"$GC_LOCK"
+flock -w "$LOCK_WAIT_SECONDS" -x 9 || { say "GC/task lock wait timed out; VM left running"; exit 3; }
+say "GC lock acquired; rechecking active work before VM maintenance"
+check_idle
 
 # ---------------------------------------------------------------- trim only
 if [ "$TRIM_ONLY" -eq 1 ]; then
@@ -210,7 +232,7 @@ fi
 # ---------------------------------------------------------------- restart
 say "starting with discard=unmap,detect-zeroes=unmap"
 grep -q "discard=unmap" "$START" || abort 6 "$START does not enable discard; refusing to continue"
-if ! "$START"; then
+if ! "$START" 8>&- 9>&-; then
   say "start script failed"
   rollback
 fi
@@ -239,7 +261,9 @@ if ! docker_ok; then
   say "ERROR: docker daemon did not come back after the restart"
   exit 7
 fi
-if ! DOCKER_HOST="unix://$SOCK" "$PY" -m modelrouter.benchmark docker-verify; then
+flock -u 9
+exec 9>&-
+if ! DOCKER_HOST="unix://$SOCK" "$PY" -m modelrouter.benchmark docker-verify 8>&- 9>&-; then
   say "ERROR: a leased or queued image is missing after the restart"
   exit 7
 fi
