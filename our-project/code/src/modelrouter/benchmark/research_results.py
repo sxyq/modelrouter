@@ -368,13 +368,13 @@ def analyze_rq3(data, batches):
                     "teacher_requests", "source_csv", "source_record")})
             details.append(detail)
     subtask_comparisons = [row for row in comparisons if "_subtask" in (row["left"] + row["right"])]
-    episode_lookup = {(row["task_id"], row["strategy_id"], row["seed"]): row for row in episodes}
+    episode_lookup = {(row["run_id"], row["task_id"], row["strategy_id"], row["seed"]): row for row in episodes}
     subtask_pairs = []
     for comparison in subtask_comparisons:
         for task, seed in sorted({(row["task_id"], row["seed"]) for row in batches[comparison["source_batch"]]
                                   if row["strategy_id"] in (comparison["left"], comparison["right"])}):
-            left = episode_lookup.get((task, comparison["left"], seed))
-            right = episode_lookup.get((task, comparison["right"], seed))
+            left = episode_lookup.get((comparison["source_batch"], task, comparison["left"], seed))
+            right = episode_lookup.get((comparison["source_batch"], task, comparison["right"], seed))
             if left is None or right is None:
                 continue
             paired = (left["reward"] in (0, 1) and right["reward"] in (0, 1)
@@ -395,7 +395,7 @@ def analyze_rq3(data, batches):
         for row in run.get("observations", []) if row["policy"] in granularity_policies
     ]
     for row in boundary_observations:
-        record = episode_lookup.get((row["task_id"], row["policy"], row["seed"]))
+        record = episode_lookup.get((run_id, row["task_id"], row["policy"], row["seed"]))
         if record is not None:
             row.update({field: record.get(field) for field in
                         ("reference_cost_usd", "generator_known_reference_usd", "generator_requests",

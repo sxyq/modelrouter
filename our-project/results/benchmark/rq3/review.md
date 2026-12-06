@@ -14,8 +14,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 296 | 207 | 454 | 2026-12-06T16:22:04+08:00 |
 | 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 512 | 545 | 456 | 2026-12-07T02:39:28+08:00 |
 | 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
-| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 2026-12-07T00:11:20+08:00 |
-| 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 0 | 0 | 4 | 2026-12-07T01:11:46+08:00 |
+| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T03:42:24+08:00 |
+| 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 4 | 0 | 0 | 2026-12-07T04:25:12+08:00 |
 
 ## 同题同 seed 粒度比较
 
@@ -26,9 +26,9 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261111-v9-joint-followup | 14 | kev_trained_on | kev_trained_task_start | 2 | 2 | 2 | 2 | 2 | 0.0318371 | 0.031103 | 139.74823989 | 30.89312422 |
 | 20261111-v9-joint-followup | 15 | kev_trained_on | kev_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.0100474 | 0.0098763 | 139.74823989 | 296.64335003 |
 | 20261206-v9-rq3-subtask | 1 | laya_trained_subtask | laya_trained_task_start | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
-| 20261206-v9-rq3-subtask | 2 | kev_trained_subtask | kev_trained_task_start | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261206-v9-rq3-subtask | 2 | kev_trained_subtask | kev_trained_task_start | 2 | 2 | 2 | 2 | 1 | 0.0175634 | 0.0253614 | 1836.56865421 | 1565.32335417 |
 | 20261206-v9-rq3-subtask-kev-cpu | 1 | laya_trained_subtask | laya_trained_task_start | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
-| 20261206-v9-rq3-subtask-kev-cpu | 2 | kev_trained_subtask | kev_trained_task_start | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261206-v9-rq3-subtask-kev-cpu | 2 | kev_trained_subtask | kev_trained_task_start | 2 | 2 | 2 | 2 | 0 |  |  | 925.18530858 | 700.313412 |
 | 20261111-v9-joint-followup |  | laya_trained_task_start | laya_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.01836841 | 0.01365537 | 16.32503164 | 14.57268243 |
 | 20261111-v9-joint-followup |  | kev_trained_task_start | kev_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.0106916 | 0.0098763 | 30.89312422 | 296.64335003 |
 
@@ -214,47 +214,43 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261108-v9-rq1-glm | sam-cell-seg | kev_trained_on | 42 |  |  | VERIFIER_REPORT_ABSENT | NOT_RECORDED |  |  |  | 37 | 37 |  |  |  |  |  |  |
 | 20261108-v9-rq1-glm | build-pov-ray | laya_trained_on | 42 | 1 | 1 |  | NOT_RECORDED |  |  |  | 32 | 32 |  |  |  |  |  |  |
 | 20261108-v9-rq1-glm | build-pov-ray | kev_trained_on | 42 |  |  | PROVIDER_REQUEST_FAILED | NOT_RECORDED |  |  |  | 24 | 24 |  |  |  |  |  |  |
-| 20261111-v9-joint-followup | openssl-selfsigned-cert | laya_trained_on | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-03-certificate', 'openssl-05-verification', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-03-certificate', 'generation': 3}, {'from': 'openssl-03-certificate', 'to': 'openssl-05-verification', 'generation': 5}, {'from': 'openssl-05-verification', 'to': 'openssl-06-script', 'generation': 7}] |  | 12 | 12 | 0.00779292 | 0.00703792 | 12 |  | 84.19666446 | 553.155179 |
-| 20261111-v9-joint-followup | openssl-selfsigned-cert | kev_trained_on | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 4 | 4 | 0.0100474 | 0.0098278 | 4 |  | 50.15067529 | 396.359101 |
+| 20261111-v9-joint-followup | openssl-selfsigned-cert | laya_trained_on | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-03-certificate', 'openssl-05-verification', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-03-certificate', 'generation': 3}, {'from': 'openssl-03-certificate', 'to': 'openssl-05-verification', 'generation': 5}, {'from': 'openssl-05-verification', 'to': 'openssl-06-script', 'generation': 7}] |  | 12 | 12 |  |  |  |  |  |  |
+| 20261111-v9-joint-followup | openssl-selfsigned-cert | kev_trained_on | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 4 | 4 |  |  |  |  |  |  |
 | 20261111-v9-joint-followup | openssl-selfsigned-cert | laya_trained_task_start | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-03-certificate', 'openssl-06-script', 'openssl-05-verification'] | [{'from': 'openssl-01-directory', 'to': 'openssl-03-certificate', 'generation': 3}, {'from': 'openssl-03-certificate', 'to': 'openssl-06-script', 'generation': 6}, {'from': 'openssl-06-script', 'to': 'openssl-05-verification', 'generation': 13}] |  | 1 | 16 |  |  |  |  |  |  |
-| 20261111-v9-joint-followup | openssl-selfsigned-cert | laya_trained_phase | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-02-key', 'openssl-03-certificate', 'openssl-06-script', 'openssl-05-verification'] | [{'from': 'openssl-01-directory', 'to': 'openssl-02-key', 'generation': 2}, {'from': 'openssl-02-key', 'to': 'openssl-03-certificate', 'generation': 3}, {'from': 'openssl-03-certificate', 'to': 'openssl-06-script', 'generation': 7}, {'from': 'openssl-06-script', 'to': 'openssl-05-verification', 'generation': 8}] |  | 5 | 11 | 0.01365537 | 0.01318847 | 11 |  | 6.25125121 | 459.862754 |
-| 20261111-v9-joint-followup | openssl-selfsigned-cert | kev_trained_task_start | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 1 | 5 |  |  | 1 |  | 175.84809432 | 1055.474659 |
-| 20261111-v9-joint-followup | openssl-selfsigned-cert | kev_trained_phase | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 3 | 4 | 0.0098763 | 0.009624 | 4 |  | 39.89774558 | 248.425207 |
-| 20261111-v9-joint-followup | regex-log | laya_trained_on | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 7 | 7 | 0.0168728 | 0.0163944 | 7 |  | 9.11526331 | 685.287401 |
-| 20261111-v9-joint-followup | regex-log | kev_trained_on | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 7 | 7 | 0.0217897 | 0.0213026 | 7 |  | 89.5975646 | 420.472399 |
+| 20261111-v9-joint-followup | openssl-selfsigned-cert | laya_trained_phase | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-02-key', 'openssl-03-certificate', 'openssl-06-script', 'openssl-05-verification'] | [{'from': 'openssl-01-directory', 'to': 'openssl-02-key', 'generation': 2}, {'from': 'openssl-02-key', 'to': 'openssl-03-certificate', 'generation': 3}, {'from': 'openssl-03-certificate', 'to': 'openssl-06-script', 'generation': 7}, {'from': 'openssl-06-script', 'to': 'openssl-05-verification', 'generation': 8}] |  | 5 | 11 |  |  |  |  |  |  |
+| 20261111-v9-joint-followup | openssl-selfsigned-cert | kev_trained_task_start | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 1 | 5 |  | 0.016115 | 6 |  | 352.24234278 | 1354.034333 |
+| 20261111-v9-joint-followup | openssl-selfsigned-cert | kev_trained_phase | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 3 | 4 |  |  |  |  |  |  |
+| 20261111-v9-joint-followup | regex-log | laya_trained_on | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 7 | 7 |  |  |  |  |  |  |
+| 20261111-v9-joint-followup | regex-log | kev_trained_on | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 7 | 7 |  |  |  |  |  |  |
 | 20261111-v9-joint-followup | regex-log | laya_trained_task_start | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 10 |  |  |  |  |  |  |
-| 20261111-v9-joint-followup | regex-log | laya_trained_phase | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 5 | 7 |  | 0.01509794 | 7 |  | 8.32143123 | 453.426377 |
-| 20261111-v9-joint-followup | regex-log | kev_trained_task_start | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 6 |  |  | 1 |  | 170.91360753 | 1074.721746 |
-| 20261111-v9-joint-followup | regex-log | kev_trained_phase | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 3 | 6 |  | 0.0291386 | 11 |  | 256.74560446 | 652.530967 |
+| 20261111-v9-joint-followup | regex-log | laya_trained_phase | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 5 | 7 |  |  |  |  |  |  |
+| 20261111-v9-joint-followup | regex-log | kev_trained_task_start | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 6 |  | 0.0196406 | 8 |  | 348.07106922 | 1387.186211 |
+| 20261111-v9-joint-followup | regex-log | kev_trained_phase | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 3 | 6 |  |  |  |  |  |  |
 | 20261206-v9-rq3-subtask | openssl-selfsigned-cert | laya_trained_task_start | 43 |  | 0 | PROVIDER_RETRY_DEADLINE | NO_SUBTASK_TRANSITION_OBSERVED | ['openssl-01-directory'] |  |  | 1 | 0 |  |  |  |  |  |  |
-| 20261206-v9-rq3-subtask | openssl-selfsigned-cert | kev_trained_task_start | 43 |  | 0 | ROUTER_BEFORE_GENERATION_TIMEOUT | NOT_RECORDED |  |  |  | 0 | 0 |  |  | 1 |  | 175.84809432 | 1055.474659 |
+| 20261206-v9-rq3-subtask | openssl-selfsigned-cert | kev_trained_task_start | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 1 | 4 |  | 0.016115 | 6 |  | 352.24234278 | 1354.034333 |
 | 20261206-v9-rq3-subtask | openssl-selfsigned-cert | laya_trained_subtask | 43 |  | 0 | PROVIDER_RETRY_DEADLINE | NO_SUBTASK_TRANSITION_OBSERVED | ['openssl-01-directory'] |  |  | 1 | 0 |  |  |  |  |  |  |
-| 20261206-v9-rq3-subtask | openssl-selfsigned-cert | kev_trained_subtask | 43 |  | 0 | ROUTER_BEFORE_GENERATION_TIMEOUT | NOT_RECORDED |  |  |  | 0 | 0 |  |  | 1 |  | 174.4961758 | 1076.362726 |
+| 20261206-v9-rq3-subtask | openssl-selfsigned-cert | kev_trained_subtask | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 2 | 4 |  | 0.0103084 | 5 |  | 575.81466591 | 1593.356055 |
 | 20261206-v9-rq3-subtask | regex-log | laya_trained_task_start | 43 |  | 0 | PROVIDER_RETRY_DEADLINE | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 0 |  |  |  |  |  |  |
-| 20261206-v9-rq3-subtask | regex-log | kev_trained_task_start | 43 |  | 0 | PROVIDER_RETRY_DEADLINE | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 0 |  |  | 1 |  | 170.91360753 | 1074.721746 |
+| 20261206-v9-rq3-subtask | regex-log | kev_trained_task_start | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 5 |  | 0.0196406 | 8 |  | 348.07106922 | 1387.186211 |
 | 20261206-v9-rq3-subtask | regex-log | laya_trained_subtask | 43 |  | 0 | PROVIDER_RETRY_DEADLINE | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 0 |  |  |  |  |  |  |
-| 20261206-v9-rq3-subtask | regex-log | kev_trained_subtask | 43 |  | 0 | ROUTER_BEFORE_GENERATION_TIMEOUT | NOT_RECORDED |  |  |  | 0 | 0 |  |  | 1 |  | 168.98416068 | 980.864734 |
-| 20261206-v9-rq3-subtask-kev-cpu | openssl-selfsigned-cert | kev_trained_task_start | 43 |  |  | VERIFIER_DEPENDENCY | NO_SUBTASK_TRANSITION_OBSERVED | ['openssl-01-directory'] |  |  | 1 | 0 |  |  | 1 |  | 175.84809432 | 1055.474659 |
-| 20261206-v9-rq3-subtask-kev-cpu | openssl-selfsigned-cert | kev_trained_subtask | 43 |  |  | VERIFIER_DEPENDENCY | NO_SUBTASK_TRANSITION_OBSERVED | ['openssl-01-directory'] |  |  | 1 | 0 |  |  | 1 |  | 174.4961758 | 1076.362726 |
-| 20261206-v9-rq3-subtask-kev-cpu | regex-log | kev_trained_task_start | 43 |  |  | VERIFIER_REPORT_ABSENT | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 0 |  |  | 1 |  | 170.91360753 | 1074.721746 |
-| 20261206-v9-rq3-subtask-kev-cpu | regex-log | kev_trained_subtask | 43 |  | 0 | PROVIDER_RETRY_DEADLINE | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 0 |  |  | 1 |  | 168.98416068 | 980.864734 |
+| 20261206-v9-rq3-subtask | regex-log | kev_trained_subtask | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 7 |  | 0.0215932 | 7 |  | 349.37064268 | 1299.57269 |
+| 20261206-v9-rq3-subtask-kev-cpu | openssl-selfsigned-cert | kev_trained_task_start | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 1 | 5 |  | 0.016115 | 6 |  | 352.24234278 | 1354.034333 |
+| 20261206-v9-rq3-subtask-kev-cpu | openssl-selfsigned-cert | kev_trained_subtask | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 2 | 4 |  | 0.0103084 | 5 |  | 575.81466591 | 1593.356055 |
+| 20261206-v9-rq3-subtask-kev-cpu | regex-log | kev_trained_task_start | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 7 |  | 0.0196406 | 8 |  | 348.07106922 | 1387.186211 |
+| 20261206-v9-rq3-subtask-kev-cpu | regex-log | kev_trained_subtask | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 6 |  | 0.0215932 | 7 |  | 349.37064268 | 1299.57269 |
 
 ## 真实子任务边界成对结果（OpenSSL）
 
 | source_batch | left | right | task_id | seed | valid_pair | left_reward | left_official_reward | left_technical_fault | left_reference_cost_usd | left_router_wall_s | left_generator_requests | right_reward | right_official_reward | right_technical_fault | right_reference_cost_usd | right_router_wall_s | right_generator_requests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20261206-v9-rq3-subtask | laya_trained_subtask | laya_trained_task_start | openssl-selfsigned-cert | 43 | False |  |  |  |  |  |  |  |  |  |  |  |  |
-| 20261206-v9-rq3-subtask | laya_trained_subtask | laya_trained_task_start | regex-log | 43 | False |  |  |  |  |  |  |  |  |  |  |  |  |
-| 20261206-v9-rq3-subtask | kev_trained_subtask | kev_trained_task_start | openssl-selfsigned-cert | 43 | False |  |  | VERIFIER_DEPENDENCY |  | 174.4961758 | 1 |  |  | VERIFIER_DEPENDENCY |  | 175.84809432 | 1 |
-| 20261206-v9-rq3-subtask | kev_trained_subtask | kev_trained_task_start | regex-log | 43 | False |  | 0 | PROVIDER_RETRY_DEADLINE |  | 168.98416068 | 1 |  |  | VERIFIER_REPORT_ABSENT |  | 170.91360753 | 1 |
+| 20261206-v9-rq3-subtask | laya_trained_subtask | laya_trained_task_start | openssl-selfsigned-cert | 43 | False |  | 0 | PROVIDER_RETRY_DEADLINE |  | 2.68233399 | 2 |  | 0 | PROVIDER_RETRY_DEADLINE |  | 11.4847616 | 2 |
+| 20261206-v9-rq3-subtask | laya_trained_subtask | laya_trained_task_start | regex-log | 43 | False |  | 0 | PROVIDER_RETRY_DEADLINE |  | 2.83304232 | 2 |  | 0 | PROVIDER_RETRY_DEADLINE |  | 1.76441178 | 2 |
+| 20261206-v9-rq3-subtask | kev_trained_subtask | kev_trained_task_start | openssl-selfsigned-cert | 43 | True | 1 | 1 |  | 0.0175634 | 925.80384991 | 4 | 1 | 1 |  | 0.0253614 | 942.04535591 | 4 |
+| 20261206-v9-rq3-subtask | kev_trained_subtask | kev_trained_task_start | regex-log | 43 | True | 1 | 1 |  | 0.0252206 | 910.76480429 | 7 | 1 | 1 |  |  | 623.27799826 | 6 |
 | 20261206-v9-rq3-subtask-kev-cpu | laya_trained_subtask | laya_trained_task_start | openssl-selfsigned-cert | 43 | False |  |  |  |  |  |  |  |  |  |  |  |  |
 | 20261206-v9-rq3-subtask-kev-cpu | laya_trained_subtask | laya_trained_task_start | regex-log | 43 | False |  |  |  |  |  |  |  |  |  |  |  |  |
-| 20261206-v9-rq3-subtask-kev-cpu | kev_trained_subtask | kev_trained_task_start | openssl-selfsigned-cert | 43 | False |  |  | VERIFIER_DEPENDENCY |  | 174.4961758 | 1 |  |  | VERIFIER_DEPENDENCY |  | 175.84809432 | 1 |
-| 20261206-v9-rq3-subtask-kev-cpu | kev_trained_subtask | kev_trained_task_start | regex-log | 43 | False |  | 0 | PROVIDER_RETRY_DEADLINE |  | 168.98416068 | 1 |  |  | VERIFIER_REPORT_ABSENT |  | 170.91360753 | 1 |
-
-## 尚无结果
-
-- 固定条件下的真实子任务边界成对完整任务结果
+| 20261206-v9-rq3-subtask-kev-cpu | kev_trained_subtask | kev_trained_task_start | openssl-selfsigned-cert | 43 | True | 1 | 1 |  |  | 575.81466591 | 5 | 1 | 1 |  |  | 352.24234278 | 6 |
+| 20261206-v9-rq3-subtask-kev-cpu | kev_trained_subtask | kev_trained_task_start | regex-log | 43 | True | 1 | 1 |  |  | 349.37064268 | 7 | 1 | 1 |  |  | 348.07106922 | 8 |
 
 ## 运行
 

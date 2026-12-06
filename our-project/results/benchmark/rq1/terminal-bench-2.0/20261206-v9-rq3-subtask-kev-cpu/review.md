@@ -1,18 +1,18 @@
 # Terminal-Bench 2.0 RQ1
 
-官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：ce3cf73cc68ccb1e4b19845c34b1bfdb7c97bd36。
+官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：3e33f04f1828f7ee79acb15c8b49108c451d5f6e。
 
 **Single-Agent；Luna/GLM-5.3-Flash/Terra；Model×Native Effort；完整T/M/H；AA精确档位能力；缓存连续性；Luna教师；Laya/Kev原始与最终训练版；A6000原Harbor；完整任务质量—总成本净收益。**
 
-共8个任务/策略/seed位置；已结束4，运行中0，未开始4，渠道档位不可用0。有效官方任务评分1/0为0/0，缺有效评分 2，原Verifier依赖失败2位置另列；固定组已报告档位不符另列，Router组保留实际Reward及内部请求/返回档位差异。
+共8个任务/策略/seed位置；已结束4，运行中0，未开始4，渠道档位不可用0。有效官方任务评分1/0为4/0，缺有效评分 0，原Verifier依赖失败0位置另列；固定组已报告档位不符另列，Router组保留实际Reward及内部请求/返回档位差异。
 
-已保存原Harbor Trial 4次。恢复尝试保留原Trial、原失败及费用；逐位置评分采用最后有效Trial；无有效评分时列最新Trial，全部尝试计入费用与时长。
+已保存原Harbor Trial 8次。恢复尝试保留原Trial、原失败及费用；逐位置评分采用最后有效Trial；无有效评分时列最新Trial，全部尝试计入费用与时长。
 
-已知模型参考费$0.00000000、教师$0.00000000，合计$0.00000000；4次请求费用未知。供应商实收、Router、工具、CPU/GPU和VM美元价缺失，完整现金费用未知。
+已知模型参考费$0.06765720、教师$0.00000000，合计$0.06765720；4次请求费用未知。供应商实收、Router、工具、CPU/GPU和VM美元价缺失，完整现金费用未知。
 
 费用主表包含全部已结束尝试。逐Episode表的latest_trial_*字段单列最后一次运行的参考费和API Token。official_reward保留原分数；缺有效评分包含未返回Reward及已记录请求/资源故障的原0。官方测试依赖缺失且未执行任务断言的尝试另列。
 
-Harbor命令累计墙钟4206.253217秒，内含官方Trial累计4187.423865秒；差值包含CLI启动、退出及已发生的等待。以上是并发尝试时长之和。
+Harbor命令累计墙钟5672.602628秒，内含官方Trial累计5634.149289秒；差值包含CLI启动、退出及已发生的等待。以上是并发尝试时长之和。
 
 按逐题表：2/2题已有结束记录；0题已结束全部4个策略。
 
@@ -23,24 +23,24 @@ GLM Low/High/Max按请求档位分组，返回档位未报告；Luna/Terra的请
 | 策略 | 已结束 | Reward1 | Reward0 | 有效评分通过率 | 评分覆盖 | 2题通过率区间 | 缺有效评分 | 运行中 | 未开始 | 渠道档位不可用 | 已知模型+教师USD |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | laya_trained_task_start | 0 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 0 | 0 | 2 | 0 | UNKNOWN |
-| kev_trained_task_start | 2 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 1 | 0 | 0 | 0 | UNKNOWN |
+| kev_trained_task_start | 2 | 2 | 0 | 2/2 = 100.00% | 2/2 | 100.00%—100.00% | 0 | 0 | 0 | 0 | 0.03575560 |
 | laya_trained_subtask | 0 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 0 | 0 | 2 | 0 | UNKNOWN |
-| kev_trained_subtask | 2 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 1 | 0 | 0 | 0 | UNKNOWN |
+| kev_trained_subtask | 2 | 2 | 0 | 2/2 = 100.00% | 2/2 | 100.00%—100.00% | 0 | 0 | 0 | 0 | 0.03190160 |
 
-实际执行跨度：2026-12-06T16:01:33.423851+00:00至2026-12-06T17:11:44.512701+00:00，4211.088850秒；按最早COMMAND_START与最晚COMMAND_END计算，包含批次间等待。
+实际执行跨度：2026-12-06T16:01:33.423851+00:00至2026-12-06T20:25:08.491053+00:00，15815.067202秒；按最早COMMAND_START与最晚COMMAND_END计算，包含批次间等待。
 
 
 评分覆盖是已取得有效官方评分的任务数/2；通过率区间把其余位置分别按全部未通过或全部通过计算。
 
-已报告输入0、输出0 Token；4次请求缺用量。推理包含在输出内，缓存读取包含在输入内，各只计一次；数值包含模型、教师及全部已发生尝试。
+已报告输入134,258、输出7,060 Token；4次请求缺用量。推理包含在输出内，缓存读取包含在输入内，各只计一次；数值包含模型、教师及全部已发生尝试。
 
-Router本地前向另报告输入24,772、输出1,259 Token；0次决策缺用量。其计算费用按A6000资源计量，美元单价未知。
+Router本地前向另报告输入57,172、输出2,838 Token；0次决策缺用量。其计算费用按A6000资源计量，美元单价未知。
 
-Provider实际报告缓存读取0 Token；4次请求未报告缓存读取；跨模型物理KV共享未知。
+Provider实际报告缓存读取107,264 Token；4次请求未报告缓存读取；跨模型物理KV共享未知。
 
 教师请求0次，短评实际输入Router 0次；同一短评可由多次决策消费。
 
-Provider实际额外重试98次；已记录技术恢复0次，涉及0个位置。最多额外100次，原任务时限有效，4096输出耗尽不重试；逐尝试原因、耗时及已知消费沿PROVIDER_ATTEMPT和account_attempts保存。
+Provider实际额外重试98次；已记录技术恢复4次，涉及4个位置。最多额外100次，原任务时限有效，4096输出耗尽不重试；逐尝试原因、耗时及已知消费沿PROVIDER_ATTEMPT和account_attempts保存。
 
 Provider报告输出超过请求额度0次；其中0个额度终止位置单列渠道故障，原官方Reward及全部费用保留。请求额度内的正常length原0继续保留；不因本项重复已评分任务。
 
@@ -60,7 +60,7 @@ Provider报告输出超过请求额度0次；其中0个额度终止位置单列�
 
 | 原异常类型 | Reward1 | Reward0 | 缺有效评分 |
 |---|---:|---:|---:|
-| AgentTimeoutError | 0 | 0 | 4 |
+| NO_RECORDED_ERROR | 4 | 0 | 0 |
 
 ## 同题训练、教师与消融对照
 
@@ -69,13 +69,13 @@ Provider报告输出超过请求额度0次；其中0个额度终止位置单列�
 | 因素 | 左侧 → 右侧 | 评分对 | 通过数左/右 | 费用齐全对 | 费用对通过数左/右 | 参考费左/右USD |
 |---|---|---:|---:|---:|---:|---|
 | granularity | laya_trained_subtask → laya_trained_task_start | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| granularity | kev_trained_subtask → kev_trained_task_start | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| granularity | kev_trained_subtask → kev_trained_task_start | 2 | 2/2 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 
 ## 实际Router动作
 
 以下登记实际选中模型及请求Native Effort；Model-only组固定档位、只选择模型。教师短评输入Router，不直接写入执行模型消息。
 
 - laya_trained_task_start: `{}`
-- kev_trained_task_start: `{"gpt-6.1-terra:medium": 2}`
+- kev_trained_task_start: `{"gpt-6.1-terra:medium": 4}`
 - laya_trained_subtask: `{}`
-- kev_trained_subtask: `{"gpt-6.1-terra:medium": 2}`
+- kev_trained_subtask: `{"gpt-6.1-terra:medium": 5}`

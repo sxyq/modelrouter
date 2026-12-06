@@ -14,8 +14,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 296 | 207 | 454 | 2026-12-06T16:22:04+08:00 |
 | 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 512 | 545 | 456 | 2026-12-07T02:39:28+08:00 |
 | 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
-| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 2026-12-07T00:11:20+08:00 |
-| 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 0 | 0 | 4 | 2026-12-07T01:11:46+08:00 |
+| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T03:42:24+08:00 |
+| 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 4 | 0 | 0 | 2026-12-07T04:25:12+08:00 |
 
 ## 费用与路由计量（已报告部分）
 
@@ -25,8 +25,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261112-v9-joint-paired | 29.900509 | 0.10590622 | 1435 | 266 | 76118.74695882 | 957 |  |
 | 20261108-v9-rq1-glm | 78.28261361 | 0.18308422 | 2441 | 552 | 110235.14570453 | 1513 |  |
 | 20261111-v9-joint-followup | 0.83143993 | 0.00845 | 13 | 42 | 1813.40404779 | 54 |  |
-| 20261206-v9-rq3-subtask |  |  | 9 | 3 | 3329.32493831 | 8 |  |
-| 20261206-v9-rq3-subtask-kev-cpu |  |  | 4 | 0 | 690.24203834 | 4 |  |
+| 20261206-v9-rq3-subtask | 0.0926552 |  | 9 | 3 | 3420.65655806 | 8 |  |
+| 20261206-v9-rq3-subtask-kev-cpu | 0.0676572 |  | 4 | 0 | 1625.49872058 | 4 |  |
 
 ## 动作覆盖
 
@@ -104,7 +104,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261206-v9-rq3-subtask | gpt-6.1-terra | high | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261206-v9-rq3-subtask | gpt-6.1-terra | medium | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 20261206-v9-rq3-subtask | gpt-6.1-terra | medium | 21 | 20 | 0 | 1 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask-kev-cpu | glm-5.3-flash | high | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -119,7 +119,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261206-v9-rq3-subtask-kev-cpu | gpt-6.1-terra | high | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask-kev-cpu | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask-kev-cpu | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261206-v9-rq3-subtask-kev-cpu | gpt-6.1-terra | medium | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| 20261206-v9-rq3-subtask-kev-cpu | gpt-6.1-terra | medium | 26 | 22 | 0 | 4 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask-kev-cpu | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask-kev-cpu | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
