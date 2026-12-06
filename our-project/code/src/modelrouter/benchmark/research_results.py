@@ -380,7 +380,7 @@ def analyze_rq3(data, batches):
             "subtask_boundary_observations": boundary_observations,
             "subtask_boundary_status": boundary_status,
             "source_subtask_boundary_statements": {run_id: data["configs"][run_id].get("subtask_boundary_status") for run_id in grain_batches},
-            "pending": [] if scored_boundary_pairs else [
+            "pending": [] if subtask_pairs else [
                 "固定条件下的真实子任务边界成对完整任务结果"],
             "limitations": ["OpenSSL 有 6 项原文要求；regex-log 为单一整体目标。",
                             "新 subtask 状态标为 FEATURE_NOT_TRAINED；结果仅覆盖 Seed43。"],
