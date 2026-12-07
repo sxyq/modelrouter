@@ -6,15 +6,7 @@ ModelRouter 是面向长程 Agent 任务的模型、推理档位与成本研究�
 
 ## 统一文献入口
 
-文献唯一根目录位于 Project-Code-Generation v2；线上管理规则固定到 [v2 commit 03fc0c9b5788](https://github.com/sxyq/Project-Code-Generation/tree/03fc0c9b578840c3ccdc88a1c74e5e4c83e4ebbd/论文与汇报/参考文献)，正式记录使用 `library_id` 与 `version_id`。本仓库通过 `python3 scripts/literature.py L0038 v01` 解析共享 PDF；本机可设置 `LITERATURE_ROOT`，未设置时从共同父目录发现 v2 根。历史 PDF、Manifest 与笔记仍在迁移，不作为第二套现行库；独有方法论述和实现血统保留至证据迁入完成。
-新增 L0117/v01（Paper2Code，80/A），证据与统一索引见 [Project-Code-Generation v2 内容提交 ec896622](https://github.com/sxyq/Project-Code-Generation/tree/ec896622289664d96b08ae02ef1171c70e7bb7b6/论文与汇报/参考文献)。
-新增 L0118/v01（RepoClassBench，69/B），证据与统一索引见 [Project-Code-Generation v2 内容提交 55d7fee](https://github.com/sxyq/Project-Code-Generation/tree/55d7feea499c83b4dd57a2391928b267cdce23ba/论文与汇报/参考文献)。
-新增 L0119/v01（软件工程综述，58/B），证据与统一索引见 [Project-Code-Generation v2 内容提交 1c9614e](https://github.com/sxyq/Project-Code-Generation/tree/1c9614e6f29fc111b843bcc3a8c36cb575c4207a/论文与汇报/参考文献)。
-新增 L0120/v01（CIAO，73/A），证据与统一索引见 [Project-Code-Generation v2 内容提交 72ad338](https://github.com/sxyq/Project-Code-Generation/tree/72ad338ad03674d7b50d49e4db9b9c1d10b20e7b/论文与汇报/参考文献)。
-新增 L0121/v01（RAD-AI，62/B），证据与统一索引见 [Project-Code-Generation v2 内容提交 65b5ce9](https://github.com/sxyq/Project-Code-Generation/tree/65b5ce9cc41cc050a36bde504bf9947625edb668/论文与汇报/参考文献)。
-新增 L0122/v01（Generating Software Architecture Description from Source Code using Reverse Engineering and Large Language Model，63/B），证据与统一索引见 [Project-Code-Generation v2 内容提交 69e470b](https://github.com/sxyq/Project-Code-Generation/tree/69e470b3750ec19bc11630a8a4cf12dc3c778a45/论文与汇报/参考文献)。
-新增 L0123/v01（Using LLMs to Evaluate Architecture Documents: Results from a Digital Marketplace Environment，72/A），证据与统一索引见 [Project-Code-Generation v2 内容提交 af5dfd1](https://github.com/sxyq/Project-Code-Generation/tree/af5dfd122801a72a90bf0c804879a8e039c61eb0/论文与汇报/参考文献)。
-新增 L0124/v01（The ARDoCo Tool Landscape: REST API, TraceView, and TraceViz for Architecture Traceability，55/B），证据与统一索引见 [Project-Code-Generation v2 内容提交 4f1082de4d](https://github.com/sxyq/Project-Code-Generation/tree/4f1082de4d4fe39831562dda069719d1402e4f0a/论文与汇报/参考文献)。
+文献唯一根目录位于 Project-Code-Generation v2；线上唯一入口固定到 [v2 文献库提交 f3cb720f10](https://github.com/sxyq/Project-Code-Generation/tree/f3cb720f10/论文与汇报/参考文献)，正式记录使用 `library_id` 与 `version_id`。本仓库通过 `python3 scripts/literature.py L0038 v01` 解析共享 PDF；本机可设置 `LITERATURE_ROOT`，未设置时从共同父目录发现 v2 根。历史 PDF、Manifest 与笔记迁移状态以该文献库及本仓库实际依赖为准，不另设现行库；独有方法论述和实现血统继续保留。
 
 
 **当前进度与正式结果**见[Benchmark 汇总](our-project/results/benchmark/README.md)及[原队列接续](our-project/results/iterations/20261107-v9-full-method/next_execution.md)。[RQ2](our-project/results/benchmarks/rq2_review.md)、[RQ3](our-project/results/benchmark/rq3/review.md)、[RQ4](our-project/results/benchmarks/rq4_review.md)、[RQ5](our-project/results/benchmarks/rq5_review.md)复用四批真实记录。下方数字保留2026-11-30历史快照。
