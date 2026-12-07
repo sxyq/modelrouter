@@ -18,6 +18,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 4 | 0 | 0 | 2026-12-07T04:25:12+08:00 |
 | 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
+| 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
 
 ## 输入
 
@@ -95,6 +96,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-effort-only | 1 | laya_trained_off | laya_effort_only_luna | 2 | 2 | 2 | 2 | 1 | 0.03054435 | 0.0033742 | 25.48611276 | 17.3999211 |
 | 20261207-v9-rq4-effort-only | 2 | kev_trained_off | kev_effort_only_luna | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
 | 20261207-v9-rq4-effort-only-kev-cpu | 1 | kev_trained_off | kev_effort_only_luna | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261207-v9-rq4-effort-only-kev-cpu-vm | 1 | kev_trained_off | kev_effort_only_luna | 2 | 2 | 2 | 2 | 2 | 0.0455176 | 0.01107338 | 1477.89097233 | 1172.54047683 |
 
 ## 联合动作与 Model-only
 
