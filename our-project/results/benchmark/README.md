@@ -40,14 +40,14 @@ RQ3补充批次独立于三批主矩阵：
 
 | 批次 | 配置位置 | 已结束 | 未开始 | 有效Reward 1／0 | 其他缺分 | Verifier依赖失败 | Harbor Trial | 费用未知请求 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Laya Seed43 task-start／subtask](rq1/terminal-bench-2.0/20261206-v9-rq3-subtask/review.md) | 8 | 8 | 0 | 0／0 | 8 | 0 | 12 | 9 |
-| [Kev CPU Seed43 task-start／subtask](rq1/terminal-bench-2.0/20261206-v9-rq3-subtask-kev-cpu/review.md) | 8 | 4 | 4 | 0／0 | 2 | 2 | 4 | 4 |
+| [GPU Seed43 task-start／subtask](rq1/terminal-bench-2.0/20261206-v9-rq3-subtask/review.md) | 8 | 8 | 0 | 4／0 | 4 | 0 | 16 | 9 |
+| [CPU Seed43 task-start／subtask](rq1/terminal-bench-2.0/20261206-v9-rq3-subtask-kev-cpu/review.md) | 8 | 4 | 4 | 4／0 | 0 | 0 | 8 | 4 |
 
-两个批次共16个配置位置，均无有效Reward；Kev CPU批次4个未开始位置属于Laya策略。新批次的Kev/Laya同题比较均无双方有效评分，不能计算子任务粒度质量差异。
+两个批次共16个配置位置，形成4组Kev有效同题配对（每批2组）。Laya未形成有效配对：GPU批4个位置均为`PROVIDER_RETRY_DEADLINE`，CPU批4个位置未启动。
 
 原两题follow-up另列：12-05 08:32:45本地正式输出为54位置、82个Trial、有效46／5、缺分3，运行及未开始均0；已知模型／教师参考费$0.83143993／$0.00845000、合计$0.83988993，费用未知请求13次，198条比较。该补充批独立于三批总表，跨批重复任务不累加。
 
-RQ2—RQ5已按六批4676个Episode位置及原task-metadata重析并同步本机，纳入Model-only 3739 Trial、联合1237 Trial、历史3660 Trial、follow-up 82 Trial及两个RQ3补充批次各8个配置位置。四份review均为`PARTIAL_RECORDED_RESULTS`；各比较保留自身来源与评分／费用齐全分母。RQ2固定K=3、15项登记动作中14项有请求；RQ3真实子任务完整任务配对仍缺有效评分。
+RQ2—RQ5已按8批4688个Episode位置及原task-metadata重析；四份review均为`PARTIAL_RECORDED_RESULTS`，各比较保留自身来源与评分／费用齐全分母。RQ3真实子任务边界现有4组Kev有效配对；RQ4固定模型Effort-only对照有2组Laya有效配对，Kev GPU批因7.84 GiB检查点需求高于5.31 GiB可用显存而无有效配对，Kev CPU批四个位置在Harbor启动前因Docker虚拟机停机而退出。
 
 12-05 13:51历史重析中，RQ5类别／难度分层表7492→6318行：既有相同比较合并减少1230个重复分层行，分层更新新增56行；该数量按分层记录计，实验数量沿四批原Trial记录。89个任务的属性继续沿原官方元数据；Joint独立软件工程层Terra High→训练Kev OFF仍24个评分对、21→20个通过，费用齐全12对、双方各11个通过。真实子任务边界及独立S1／S2／S3监督结果仍缺，未知成本保持空值。
 
@@ -1824,11 +1824,11 @@ AA使用同批v7快照，130公开指标；GLM Low/High缺测、Max有独立成�
 
 ## 历史结果来源
 
-RQ2—RQ5已由四批Terminal-Bench 2.0正式逐题表和同题比较重新汇总，生成入口为`our-project/code/src/modelrouter/benchmark/research_results.py --task-metadata our-project/results/benchmarks/rq5_task_metadata.json`。各行保留来源、有效评分与缺分、费用齐全子集和路由耗时；旧模拟数值保留于Git历史。
+RQ2—RQ5已由8批Terminal-Bench 2.0正式逐题表和同题比较重新汇总，共4688个Episode位置；生成入口为`PYTHONPATH=our-project/code/src python3 -m modelrouter.benchmark.research_results --task-metadata our-project/results/benchmarks/rq5_task_metadata.json`。各行保留来源、有效评分与缺分、费用齐全子集和路由耗时；旧模拟数值保留于Git历史。
 
-当前成果：[RQ2固定K=3动作覆盖](../benchmarks/rq2_review.md)、[RQ3单Agent生成粒度](rq3/review.md)、[RQ4输入、训练、教师与动作对照](../benchmarks/rq4_review.md)、[RQ5任务属性分层](../benchmarks/rq5_review.md)。RQ3的task-start与phase在Laya／Kev各有1个有效同题Seed43配对，双方均通过；真实子任务边界对照仍缺来源。RQ4原始／训练版本比较按实际权重报告，S1／S2／S3独立监督贡献保持未测。
+当前成果：[RQ2固定K=3动作覆盖](../benchmarks/rq2_review.md)、[RQ3单Agent生成粒度](rq3/review.md)、[RQ4输入、训练、教师与动作对照](../benchmarks/rq4_review.md)、[RQ5任务属性分层](../benchmarks/rq5_review.md)。RQ3的task-start与phase在Laya／Kev各有1个有效同题Seed43配对；真实子任务边界有4组Kev有效配对。RQ4固定模型Effort-only对照中Laya有2组有效配对、两侧均通过，费用齐全子集为1组；Kev尚无有效配对。S1／S2／S3独立监督贡献保持未测。
 
-RQ5类别、难度取A6000原89题`task.toml`，采集时间为2026-12-04 22:23:50 +08；metadata定义时间未知。新增5992行描述性对照，分别保留全部及原表标记独立于训练和选参的位置。联合Seed43的Terra High／训练Kev OFF在69个同题有效位置通过52／50；简单、中等、困难题分别为4／4、34／33、14／13。41个费用齐全位置通过32／31，累计参考费$3.00375820／$2.29393258。完整现金费用及稳定适用边界仍缺实测字段。
+RQ5类别、难度取A6000原89题`task.toml`，采集时间为2026-12-04 22:23:50 +08；metadata定义时间未知。当前导出6334行描述性对照，分别保留全部及原表标记独立于训练和选参的位置。联合Seed43的Terra High／训练Kev OFF在69个同题有效位置通过52／50；简单、中等、困难题分别为4／4、34／33、14／13。41个费用齐全位置通过32／31，累计参考费$3.00375820／$2.29393258。`fig_8_phase_diagram.boundary_status=NOT_ESTIMATED`；稳定适用边界仍待独立重复与预设阈值数据。
 
 | 内容 | 来源 | 标签 |
 |---|---|---|

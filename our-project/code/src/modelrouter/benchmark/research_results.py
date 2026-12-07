@@ -17,7 +17,7 @@ BATCH_IDS = (
     "20261112-v9-model-only", "20261112-v9-joint-paired",
     "20261108-v9-rq1-glm", "20261111-v9-joint-followup",
     "20261206-v9-rq3-subtask", "20261206-v9-rq3-subtask-kev-cpu",
-    "20261207-v9-rq4-effort-only",
+    "20261207-v9-rq4-effort-only", "20261207-v9-rq4-effort-only-kev-cpu",
 )
 BASE = Path("our-project/results/benchmark/rq1/terminal-bench-2.0")
 OUTPUT = Path("our-project/results/benchmarks")

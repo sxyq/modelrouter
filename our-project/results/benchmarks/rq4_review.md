@@ -17,6 +17,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T03:42:24+08:00 |
 | 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 4 | 0 | 0 | 2026-12-07T04:25:12+08:00 |
 | 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
+| 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
 
 ## 输入
 
@@ -93,6 +94,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 20261207-v9-rq4-effort-only | 1 | laya_trained_off | laya_effort_only_luna | 2 | 2 | 2 | 2 | 1 | 0.03054435 | 0.0033742 | 25.48611276 | 17.3999211 |
 | 20261207-v9-rq4-effort-only | 2 | kev_trained_off | kev_effort_only_luna | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261207-v9-rq4-effort-only-kev-cpu | 1 | kev_trained_off | kev_effort_only_luna | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
 
 ## 联合动作与 Model-only
 
@@ -126,6 +128,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 ## 尚无结果
 
 - 20261207-v9-rq4-effort-only: kev_trained_off vs kev_effort_only_luna 无有效配对
+- 20261207-v9-rq4-effort-only-kev-cpu: kev_trained_off vs kev_effort_only_luna 无有效配对
 - Model→Effort 分层动作对照
 - T-only、M-only、H-only 的任务级成对结果
 - 相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果
