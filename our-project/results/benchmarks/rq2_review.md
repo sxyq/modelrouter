@@ -16,6 +16,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
 | 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T03:42:24+08:00 |
 | 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 4 | 0 | 0 | 2026-12-07T04:25:12+08:00 |
+| 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
 
 ## 费用与路由计量（已报告部分）
 
@@ -27,6 +28,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261111-v9-joint-followup | 0.83143993 | 0.00845 | 13 | 42 | 1813.40404779 | 54 |  |
 | 20261206-v9-rq3-subtask | 0.0926552 |  | 9 | 3 | 3420.65655806 | 8 |  |
 | 20261206-v9-rq3-subtask-kev-cpu | 0.0676572 |  | 4 | 0 | 1625.49872058 | 4 |  |
+| 20261207-v9-rq4-effort-only | 0.15476079 |  | 3 | 7 | 3642.26072786 | 8 |  |
 
 ## 动作覆盖
 
@@ -122,6 +124,21 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261206-v9-rq3-subtask-kev-cpu | gpt-6.1-terra | medium | 26 | 22 | 0 | 4 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask-kev-cpu | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask-kev-cpu | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | glm-5.3-flash | high | 3 | 0 | 0 | 3 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | glm-5.3-flash | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | glm-5.3-flash | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | gpt-6-luna | high | 11 | 11 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | gpt-6-luna | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | gpt-6-luna | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | gpt-6-luna | medium | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | gpt-6-luna | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | gpt-6-luna | xhigh | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | gpt-6.1-terra | high | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | gpt-6.1-terra | medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-effort-only | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## 尚无结果
 

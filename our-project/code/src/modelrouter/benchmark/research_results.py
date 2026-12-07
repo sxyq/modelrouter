@@ -17,6 +17,7 @@ BATCH_IDS = (
     "20261112-v9-model-only", "20261112-v9-joint-paired",
     "20261108-v9-rq1-glm", "20261111-v9-joint-followup",
     "20261206-v9-rq3-subtask", "20261206-v9-rq3-subtask-kev-cpu",
+    "20261207-v9-rq4-effort-only",
 )
 BASE = Path("our-project/results/benchmark/rq1/terminal-bench-2.0")
 OUTPUT = Path("our-project/results/benchmarks")
@@ -257,7 +258,7 @@ def analyze_rq2(data, batches):
                 action_stats[key]["requesting_positions"] += 1
                 action_stats[key][f"requesting_episode_{outcome}"] += 1
             strategy = strategies[row["strategy_id"]]
-            if strategy.get("model") is not None:
+            if strategy.get("model") is not None and strategy.get("effort") is not None:
                 stats = action_stats[(strategy["model"], strategy["effort"])]
                 stats["fixed_positions"] += 1
                 stats[f"fixed_position_{outcome}"] += 1
@@ -444,7 +445,8 @@ def analyze_rq4(data, batches):
             "table_8_supervision_ablation": [],
             "table_11_checkpoint_comparison": comparisons_for(data, batches, {"training"}),
             "teacher_comparisons": comparisons_for(data, batches, {"teacher"}),
-            "pending": (["固定模型的动态 Effort-only 策略尚无有效配对"] if not any(row["scored_pairs"] for row in effort_only) else []) +
+            "pending": [f'{row["source_batch"]}: {row["left"]} vs {row["right"]} 无有效配对'
+                        for row in effort_only if not row["scored_pairs"]] +
                        ["Model→Effort 分层动作对照",
                         "T-only、M-only、H-only 的任务级成对结果",
                         "相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果",

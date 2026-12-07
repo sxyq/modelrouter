@@ -16,6 +16,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
 | 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T03:42:24+08:00 |
 | 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 4 | 0 | 0 | 2026-12-07T04:25:12+08:00 |
+| 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
 
 ## 输入
 
@@ -86,6 +87,13 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261111-v9-joint-followup | 3 | kev_original_off | kev_original_on | 2 | 2 | 1 | 1 | 1 | 0.00152466 | 0.0017495 | 197.32804872 | 122.05339282 |
 | 20261111-v9-joint-followup | 4 | kev_trained_off | kev_trained_on | 2 | 2 | 2 | 2 | 2 | 0.0294412 | 0.0318371 | 184.58347157 | 139.74823989 |
 
+## 固定模型的动态 Effort-only
+
+| source_batch | source_comparison_record | left | right | scored_pairs | declared_common_task_seeds | left_reward_1 | right_reward_1 | reference_known_pairs | left_reference_known_pairs_usd | right_reference_known_pairs_usd | left_router_wall_s_sum | right_router_wall_s_sum |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261207-v9-rq4-effort-only | 1 | laya_trained_off | laya_effort_only_luna | 2 | 2 | 2 | 2 | 1 | 0.03054435 | 0.0033742 | 25.48611276 | 17.3999211 |
+| 20261207-v9-rq4-effort-only | 2 | kev_trained_off | kev_effort_only_luna | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+
 ## 联合动作与 Model-only
 
 | source_batch | source_comparison_record | left | right | scored_pairs | declared_common_task_seeds | left_reward_1 | right_reward_1 | reference_known_pairs | left_reference_known_pairs_usd | right_reference_known_pairs_usd | left_router_wall_s_sum | right_router_wall_s_sum |
@@ -117,7 +125,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 ## 尚无结果
 
-- 固定模型的动态 Effort-only 和 Model→Effort 分层动作对照
+- 20261207-v9-rq4-effort-only: kev_trained_off vs kev_effort_only_luna 无有效配对
+- Model→Effort 分层动作对照
 - T-only、M-only、H-only 的任务级成对结果
 - 相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果
 - 确定性摘要与独立教师短评的成对结果
