@@ -295,7 +295,7 @@ flowchart LR
 
 **RQ4-B｜决策信息与组合贡献**（表 T4）：
 - 分组T=任务需求／已有阶段与真实子任务资料；M=候选模型能力与经济性；H=决策前已有Trace／上下文／KV／验证反馈／预算。
-- 原follow-up已执行Full与`without_T/M/H`，共6条信息剔除配对：Laya每项2对，Kev分别2／1／2对，双方有效评分均为1。T-only／M-only／H-only、确定性摘要对独立教师、能力卡细分剔除仍无对应任务级结果；原研究目标保留，本轮不另造策略。
+- 原follow-up已执行Full与`without_T/M/H`，共6条信息剔除配对：Laya每项2对，Kev分别2／1／2对，双方有效评分均为1。新增`20261207-v9-rq4-info-only`在两题Seed43上比较T-only／M-only／H-only：Laya三组各2对，Kev T/M各2对、H组1对；Kev H组另一位置因AgentTimeoutError缺评分。该批共11个有效对，不能视作11个独立任务；独立任务与新Seed复现仍待完成。确定性摘要对独立教师、能力卡细分剔除仍无对应任务级结果。
 - 信息组本身不是动作类别；当前大规模异构训练数据不具备完整八类状态同一条真实联合监督，无法把缺测字段硬填成“所有变量均可用”。允许无效变量从最终实现中删除，但已测负结果须保留记录。
 
 **RQ4-C｜训练数据与监督方式**（表 T8、附录 T11）：
@@ -303,7 +303,7 @@ flowchart LR
 - Laya / Kev 的不同训练阶段、代表性 Checkpoint/数据配比可在同条件下对照，但不能把异质数据行当独立决策标签，更不能由已执行轨迹生成未选动作的最优答案。
 - 训练配方本身与学习器架构差异应分开对照；若资源不足先做最能判别因果的重点对照，不为 92 种组合穷举而耗费大量 API。
 
-**已有结果与未完范围**：四批已汇总原始／训练权重、Teacher OFF／ON、固定档位及Joint／Model-only的同题比较。`table_8_supervision_ablation`仍空，固定模型动态Effort-only、分层Model→Effort及S1/S2/S3独立组合贡献仍缺结果；这些研究变量保留未完，本轮不重训。已有训练版本对照只回答已保存权重之间的差异。
+**已有结果与未完范围**：已汇总原始／训练权重、Teacher OFF／ON、固定档位及Joint／Model-only的同题比较。固定模型动态Effort-only现有Laya与Kev各2个Seed43有效配对且双方均通过；T/M/H单组现有两题Seed43结果，Kev H组一题缺评分。`table_8_supervision_ablation`仍空；独立任务／Seed确认、分层Model→Effort及S1/S2/S3独立组合贡献仍待完成。已有训练版本对照只回答已保存权重之间的差异。
 
 **RQ4-D｜净费用与必要性**（Fig.7）：
 - 汇总每个消融配置的 Task Success、完整 Episode USD、Cost/Resolved、Router 延迟与额外费用；真实 token、reasoning、cache、失败重试费用可从 T10 复用。
@@ -463,7 +463,7 @@ flowchart LR
 | Full minus per-effort Benchmark ability evidence |   |   |   |   |   |
 | Full minus both teacher and capability evidence |   |   |   |   |   |
 
-**T4已测来源**：原follow-up的Full→without_T／M／H对应M+H／T+H／T+M，Laya有效配对2／2／2，Kev为2／1／2，双方通过数与费用子集见RQ4报告第22–27行；T-only／M-only／H-only仍空。
+**T4已测来源**：原follow-up的Full→without_T／M／H对应M+H／T+H／T+M，Laya有效配对2／2／2，Kev为2／1／2；T-only／M-only／H-only见`20261207-v9-rq4-info-only`及RQ4报告。
 
 教师/能力卡重点比较**无二者、仅教师、仅能力卡、两者共同使用**，复用上述条件和同一实际编码。价格、授权、上下文等必要约束保留；新增特征未学习记 `FEATURE_NOT_TRAINED`，不能把相同旧权重接受不同 JSON 记作有效训练消融。依据：下载讨论行 28858–28866。
 

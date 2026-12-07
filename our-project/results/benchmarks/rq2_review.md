@@ -19,6 +19,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
+| 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 10 | 1 | 1 | 2026-12-08T00:14:05+08:00 |
 
 ## 费用与路由计量（已报告部分）
 
@@ -33,6 +34,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-effort-only | 0.15476079 |  | 3 | 7 | 3642.26072786 | 8 |  |
 | 20261207-v9-rq4-effort-only-kev-cpu |  |  | 0 | 4 | 0 | 4 |  |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 0.05659098 |  | 0 | 4 | 2650.43144917 | 4 |  |
+| 20261207-v9-rq4-info-only | 0.26265203 |  | 4 | 10 | 476.93897276 | 12 |  |
 
 ## 动作覆盖
 
@@ -173,6 +175,21 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | gpt-6.1-terra | medium | 7 | 7 | 0 | 0 | 0 | 0 | 0 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | glm-5.3-flash | high | 30 | 0 | 0 | 30 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | glm-5.3-flash | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | glm-5.3-flash | max | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | gpt-6-luna | high | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | gpt-6-luna | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | gpt-6-luna | max | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | gpt-6-luna | medium | 18 | 18 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | gpt-6-luna | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | gpt-6-luna | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | gpt-6.1-terra | high | 17 | 17 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | gpt-6.1-terra | medium | 12 | 12 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## 尚无结果
 

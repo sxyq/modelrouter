@@ -19,6 +19,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
+| 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 10 | 1 | 1 | 2026-12-08T00:14:05+08:00 |
 
 ## 输入
 
@@ -30,6 +31,12 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261111-v9-joint-followup | 16 | kev_trained_on | kev_trained_without_T | 2 | 2 | 2 | 2 | 2 | 0.0318371 | 0.0258835 | 139.74823989 | 125.7577437 |
 | 20261111-v9-joint-followup | 17 | kev_trained_on | kev_trained_without_M | 1 | 2 | 1 | 1 | 1 | 0.0217897 | 0.00568519 | 89.5975646 | 110.88182323 |
 | 20261111-v9-joint-followup | 18 | kev_trained_on | kev_trained_without_H | 2 | 2 | 2 | 2 | 2 | 0.0318371 | 0.0265662 | 139.74823989 | 122.94066327 |
+| 20261207-v9-rq4-info-only | 1 | laya_trained_off | laya_trained_T_only | 2 | 2 | 2 | 2 | 2 | 0.14018755 | 0.0523192 | 25.48611276 | 28.38904102 |
+| 20261207-v9-rq4-info-only | 2 | laya_trained_off | laya_trained_M_only | 2 | 2 | 2 | 1 | 2 | 0.14018755 | 0.05100165 | 25.48611276 | 36.49325077 |
+| 20261207-v9-rq4-info-only | 3 | laya_trained_off | laya_trained_H_only | 2 | 2 | 2 | 2 | 2 | 0.14018755 | 0.0522072 | 25.48611276 | 12.32896828 |
+| 20261207-v9-rq4-info-only | 4 | kev_trained_off | kev_trained_T_only | 2 | 2 | 2 | 2 | 2 | 0.0455176 | 0.03442877 | 1477.89097233 | 225.12137475 |
+| 20261207-v9-rq4-info-only | 5 | kev_trained_off | kev_trained_M_only | 2 | 2 | 2 | 2 | 2 | 0.0455176 | 0.0558794 | 1477.89097233 | 90.72638398 |
+| 20261207-v9-rq4-info-only | 6 | kev_trained_off | kev_trained_H_only | 1 | 2 | 1 | 1 | 0 |  |  | 609.47811197 | 27.31046055 |
 
 ## 训练版本
 
@@ -132,7 +139,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 - 20261207-v9-rq4-effort-only: kev_trained_off vs kev_effort_only_luna 无有效配对
 - 20261207-v9-rq4-effort-only-kev-cpu: kev_trained_off vs kev_effort_only_luna 无有效配对
 - Model→Effort 分层动作对照
-- T-only、M-only、H-only 的任务级成对结果
+- T/M/H单组的独立任务与新增Seed复现
 - 相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果
 - 确定性摘要与独立教师短评的成对结果
 - 供应商实收及 Router/工具/计算资源 USD

@@ -449,7 +449,7 @@ def analyze_rq4(data, batches):
             "pending": [f'{row["source_batch"]}: {row["left"]} vs {row["right"]} 无有效配对'
                         for row in effort_only if not row["scored_pairs"]] +
                        ["Model→Effort 分层动作对照",
-                        "T-only、M-only、H-only 的任务级成对结果",
+                        "T/M/H单组的独立任务与新增Seed复现",
                         "相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果",
                         "确定性摘要与独立教师短评的成对结果",
                         "供应商实收及 Router/工具/计算资源 USD"],
