@@ -9,7 +9,7 @@
 | RQ1 完整任务质量与费用 | [三批汇总](../results/benchmark/README.md)及[两题follow-up](../results/benchmark/rq1/terminal-bench-2.0/20261111-v9-joint-followup/review.md)，含同题同Seed的质量、费用及全部恢复尝试 | 供应商实收及Router、工具、计算资源美元费用 |
 | RQ2 固定K=3的候选动作 | [动作、原生档位与请求返回身份](../results/benchmarks/rq2_review.md)，15个登记组合中14个有真实生成请求 | Luna none的实际请求；GLM返回Effort、Low/High独立能力测量及物理后端身份 |
 | RQ3 单Agent路由粒度 | [任务起点、阶段、子任务边界和逐生成比较](../results/benchmark/rq3/review.md)；新subtask两批Kev各有2个有效配对，共4个；Laya尚无有效配对 | 扩大同题同Seed范围并补足Laya有效结果 |
-| RQ4 系统组件 | [输入剔除、训练版本、教师及联合动作比较](../results/benchmarks/rq4_review.md)；T/M/H剔除六组共11个有效配对 | Effort-only固定模型身份、分层Model→Effort及T/M/H单组结果；S1/S2/S3独立训练数据与预算；确定性摘要对独立教师结果 |
+| RQ4 系统组件 | [输入剔除、训练版本、教师及联合动作比较](../results/benchmarks/rq4_review.md)；T/M/H剔除六组共11个有效配对；固定模型Effort-only中Laya与Kev各2个有效配对、双方均通过 | 分层Model→Effort及T/M/H单组结果；S1/S2/S3独立训练数据与预算；确定性摘要对独立教师结果 |
 | RQ5 适用工作负载 | [官方任务类别与难度的描述性分层](../results/benchmarks/rq5_review.md)，属性对应89题官方提交原件 | 预先定义的规模指标、阈值、独立重复范围及稳定适用边界 |
 
 RQ3子任务来源严格取官方任务原文及决策前已成功工具目标：`openssl-selfsigned-cert`有六项要求，`regex-log`是一个整体正则目标。旧Laya/Kev Task-start与phase轨迹有有效官方Reward及可追溯边界；两个新Seed43批次Kev各有2个有效完整任务配对，共4个，Laya在两批中均无有效配对。Laya位置保留Provider失败；Kev CPU批次的Laya/非目标位置未启动。官方原Reward与技术缺分分别保留，未知费用为空，见[RQ3报告](../results/benchmark/rq3/review.md)。
