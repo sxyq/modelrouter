@@ -434,13 +434,18 @@ def analyze_rq3(data, batches):
 
 
 def analyze_rq4(data, batches):
+    effort_only = comparisons_for(data, batches, {"fixed_model_effort_only"})
+    action_comparisons = comparisons_for(data, batches, {"joint_vs_model_only", "native_effort", "fixed_vs_router"})
+    action_comparisons.extend(effort_only)
     return {"experiment_id": "RQ4_RECORDED_SYSTEMATIC_ABLATION",
             "table_4_information_ablation": comparisons_for(data, batches, {"information"}),
-            "table_5_action_ablation": comparisons_for(data, batches, {"joint_vs_model_only", "native_effort", "fixed_vs_router"}),
+            "table_5_action_ablation": action_comparisons,
+            "fixed_model_effort_only_comparisons": effort_only,
             "table_8_supervision_ablation": [],
             "table_11_checkpoint_comparison": comparisons_for(data, batches, {"training"}),
             "teacher_comparisons": comparisons_for(data, batches, {"teacher"}),
-            "pending": ["固定模型的动态 Effort-only 和 Model→Effort 分层动作对照",
+            "pending": (["固定模型的动态 Effort-only 策略尚无有效配对"] if not any(row["scored_pairs"] for row in effort_only) else []) +
+                       ["Model→Effort 分层动作对照",
                         "T-only、M-only、H-only 的任务级成对结果",
                         "相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果",
                         "确定性摘要与独立教师短评的成对结果",
@@ -521,6 +526,7 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
         ("rq4", OUTPUT / "rq4_review.md", [("输入", rq4["table_4_information_ablation"], pair_columns),
             ("训练版本", rq4["table_11_checkpoint_comparison"], pair_columns),
             ("教师", rq4["teacher_comparisons"], pair_columns),
+            ("固定模型的动态 Effort-only", rq4["fixed_model_effort_only_comparisons"], pair_columns),
             ("联合动作与 Model-only", [row for row in rq4["table_5_action_ablation"] if row["factor"] == "joint_vs_model_only"], pair_columns)]),
     ):
         report = [f"# {rq.upper()} 真实公开结果", "", *SEMANTICS, "", "## 来源", "", source_table]
@@ -534,7 +540,7 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
             report.extend(["", rq2["outcome_scope"], "", rq2["cost_scope"]])
         write_text(root / path, "\n".join(report) + "\n")
     if task_metadata is not None:
-        from rq5_analysis import analyze_workloads
+        from .rq5_analysis import analyze_workloads
         rq5 = analyze_workloads(data["batches"], data["configs"], task_metadata, data["comparisons"])
         results["rq5"] = {**common, **rq5}
         write_json(root / OUTPUT / "rq5_data.json", results["rq5"])

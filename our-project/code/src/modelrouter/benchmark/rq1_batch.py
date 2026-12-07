@@ -209,7 +209,8 @@ def run_unit(root, config, unit, strategy, unavailable, recover_infrastructure=F
         actions = config["candidate_actions"]
         if strategy.get("model"):
             v9["fixed_model_id"] = strategy["model"]
-            actions = [a for a in actions if a["model"] == strategy["model"] and a["native_effort"] == strategy["effort"]]
+            actions = [a for a in actions if a["model"] == strategy["model"]
+                       and (not strategy.get("effort") or a["native_effort"] == strategy["effort"])]
         elif strategy.get("effort"):
             actions = [a for a in actions if a["native_effort"] == strategy["effort"]]
         if strategy.get("checkpoint"):

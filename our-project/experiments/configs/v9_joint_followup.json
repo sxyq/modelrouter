@@ -571,6 +571,46 @@
           "H"
         ]
       }
+    },
+    {
+      "id": "laya_effort_only_luna",
+      "stage": "router",
+      "policy": "joint_laya",
+      "model": "gpt-6-luna",
+      "teacher_enabled": false,
+      "checkpoint": {
+        "family": "laya",
+        "path": "/home/syy/路由/runs/V9-K3-GLM-LAYA-20261111",
+        "device": "cuda",
+        "gpu_lock_path": "/home/syy/ai-serving/state/gpu.lock",
+        "max_len": 8192,
+        "head_max_len": 512,
+        "command": ["env", "OMP_NUM_THREADS=40", "HF_HUB_OFFLINE=1", "/home/syy/路由/.runtime/benchmark-venv/bin/python", "-m", "modelrouter.v9.runtime.checkpoint"]
+      },
+      "v9_config": {
+        "fixed_model_id": "gpt-6-luna",
+        "feature_training_status": "MULTI_TASK_REAL_JOINT_PREFIX_TRAINING; EFFORT_ONLY_ACTION_RESTRICTION"
+      }
+    },
+    {
+      "id": "kev_effort_only_luna",
+      "stage": "router",
+      "policy": "joint_kev",
+      "model": "gpt-6-luna",
+      "teacher_enabled": false,
+      "checkpoint": {
+        "family": "kev",
+        "path": "/home/syy/路由/runs/V9-K3-GLM-KEV-20261111",
+        "device": "cuda",
+        "gpu_lock_path": "/home/syy/ai-serving/state/gpu.lock",
+        "max_len": 8192,
+        "head_max_len": 512,
+        "command": ["env", "OMP_NUM_THREADS=40", "HF_HUB_OFFLINE=1", "/home/syy/路由/.runtime/benchmark-venv/bin/python", "-m", "modelrouter.v9.runtime.checkpoint"]
+      },
+      "v9_config": {
+        "fixed_model_id": "gpt-6-luna",
+        "feature_training_status": "MULTI_TASK_REAL_JOINT_PREFIX_TRAINING; EFFORT_ONLY_ACTION_RESTRICTION"
+      }
     }
   ],
   "run_id": "20261111-v9-joint-followup",
@@ -597,7 +637,7 @@
     "laya": "runs/V9-K3-GLM-LAYA-20261111",
     "kev": "runs/V9-K3-GLM-KEV-20261111"
   },
-  "paired_comparisons": [{"left":"laya_trained_on","right":"laya_trained_task_start","factor":"granularity"},{"left":"laya_trained_on","right":"laya_trained_phase","factor":"granularity"},{"left":"laya_trained_on","right":"laya_trained_without_T","factor":"information"},{"left":"laya_trained_on","right":"laya_trained_without_M","factor":"information"},{"left":"laya_trained_on","right":"laya_trained_without_H","factor":"information"},{"left":"kev_trained_on","right":"kev_trained_task_start","factor":"granularity"},{"left":"kev_trained_on","right":"kev_trained_phase","factor":"granularity"},{"left":"kev_trained_on","right":"kev_trained_without_T","factor":"information"},{"left":"kev_trained_on","right":"kev_trained_without_M","factor":"information"},{"left":"kev_trained_on","right":"kev_trained_without_H","factor":"information"}],
+  "paired_comparisons": [{"left":"laya_trained_on","right":"laya_trained_task_start","factor":"granularity"},{"left":"laya_trained_on","right":"laya_trained_phase","factor":"granularity"},{"left":"laya_trained_on","right":"laya_trained_without_T","factor":"information"},{"left":"laya_trained_on","right":"laya_trained_without_M","factor":"information"},{"left":"laya_trained_on","right":"laya_trained_without_H","factor":"information"},{"left":"kev_trained_on","right":"kev_trained_task_start","factor":"granularity"},{"left":"kev_trained_on","right":"kev_trained_phase","factor":"granularity"},{"left":"kev_trained_on","right":"kev_trained_without_T","factor":"information"},{"left":"kev_trained_on","right":"kev_trained_without_M","factor":"information"},{"left":"kev_trained_on","right":"kev_trained_without_H","factor":"information"},{"left":"laya_trained_off","right":"laya_effort_only_luna","factor":"fixed_model_effort_only"},{"left":"kev_trained_off","right":"kev_effort_only_luna","factor":"fixed_model_effort_only"}],
   "subtask_boundary_status": "No explicit upstream subtask IDs; phase arms do not claim subtask boundary evidence",
   "capability_snapshot_source": "Existing v7 snapshot; fixed for this follow-up comparison"
 }
