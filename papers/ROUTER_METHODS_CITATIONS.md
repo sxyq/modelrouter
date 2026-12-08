@@ -118,3 +118,13 @@ This directory records external routing papers, upstream repository versions/lic
 - **Boundary**: budget is enforced through prompt-limited output length and truncation, not a provider-native reasoning-effort setting. Main tasks are not project-level Coding Agent runs. Main results use 16 discrete anchors; the introduction's six-anchor summary differs from the experimental configuration stated in §4.3.3.
 - **Code and data**: the paper's code link redirects to [loopleap-lab/R2-Router](https://github.com/loopleap-lab/R2-Router); current README describes 11-model Ridge checkpoints, whereas the paper describes 15 models and MLPs, and does not pin an experiment commit. [R2-Bench](https://huggingface.co/datasets/JiaqiXue/R2-Bench) is published separately; its card lists MIT, while the code README also states MIT.
 - **Unified identity**: ModelRouter #22 and proposal `R30`／[46] map to shared `L0319`; PMLR final is `v02`, arXiv v2 author manuscript is `v01`. Score 80/A.
+
+---
+
+## 7. MAAD Architecture Generation (Related; Not a Routing Baseline)
+
+- **Paper**: *MAAD: Automate Software Architecture Design through Knowledge-Driven Multi-Agent Collaboration*, Ruiyin Li et al., arXiv:2507.21382v1, submitted 2025-07-28; arXiv DOI `10.48550/arXiv.2507.21382`.
+- **Official Paper**: [arXiv v1](https://arxiv.org/abs/2507.21382v1) · [official PDF](https://arxiv.org/pdf/2507.21382v1) · [author replication repository](https://github.com/RuiyinL/MAAD).
+- **Method and Evidence**: Analyst, Modeler, Designer, and Evaluator agents transform an SRS into 4+1 architecture views, design documentation, and ATAM/mismatch reports. Within the same MAAD workflow, the authors compare GPT-4o, DeepSeek-R1, and Llama 3.3 on the Space Fraction System; reported mismatch rates are 0.188, 0.313, and 0.188 respectively. RAG/no-RAG conditions both report 0.188 on that case.
+- **Boundary**: The paper supports architecture-generation and foundation-model comparison, but does not implement query/task routing, compare per-agent model allocation, or report Coding Agent completion and cost outcomes. Keep it as adjacent architecture/model-evaluation evidence, not a routing-method baseline.
+- **Shared Library**: Project-Code-Generation `L0216` (82/A), [full-text evidence note](https://github.com/sxyq/Project-Code-Generation/blob/v2/论文与汇报/参考文献/证据与笔记/L0216.md). The distinct later MAAD manuscript is catalogued as `L0081` under arXiv:2606.01385.
