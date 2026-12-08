@@ -161,6 +161,8 @@ def main():
         selected = [[s for s in c['strategies'] if (not args.strategy or s['id'] in args.strategy)
                      and (not args.unit or s['id'] in unit_strategies)]
                     for c in configs]
+        uses_cuda = any(s.get('checkpoint', {}).get('device') == 'cuda'
+                        for group in selected for s in group)
         overrides = {'router': args.router_workers, 'fixed': args.fixed_workers}
         workers = max(overrides[s['stage']] if overrides[s['stage']] is not None
                       else c['concurrency'][s['stage']] for c, group in zip(configs, selected) for s in group)
@@ -169,15 +171,19 @@ def main():
         plan = resources['allocate']({
             'task': {'project': 'ModelRouter', 'tool': 'Harbor-RQ1', 'tool_version': revision,
                      'task_type': 'official-recovery' if args.recover_infrastructure or args.restored_provider else 'official-batch',
-                     'workload': {'unit': 'requested_positions' if args.task else 'batch_configs', 'amount': amount}},
+                     'workload': {'unit': 'requested_positions' if args.task or args.unit else 'batch_configs', 'amount': amount}},
             'candidates': [{'id': 'a6000-modelrouter', 'authorized': True, 'ready': True,
-                'cwd': '/home/syy/路由', 'gpu_index': 0,
+                'cwd': '/home/syy/路由', **({'gpu_index': 0} if uses_cuda else {}),
                 'ssh': {'host': 'syy@10.16.15.202',
                         'identity_file': str(Path.home() / '.ssh/id_ed25519_remote_server')},
                 'profiles': [{'workers': workers, 'threads': 40, 'cpu_cores': None, 'memory_gib': None,
                               'variant': json.dumps({'configs': args.configs, 'tasks': args.task,
                                                      'strategies': args.strategy, 'units': args.unit}, sort_keys=True),
-                              'argv': ['/home/syy/路由/.runtime/benchmark-venv/bin/python', '-c', REMOTE]}]}]
+                              'argv': (['/home/syy/ai-serving/services/gpu_scheduler.py', 'run',
+                                        '--owner', 'modelrouter-benchmark', '--model', 'ModelRouter',
+                                        '--minimum-mib', '10240', '--preferred-mib', '12288',
+                                        '--priority-class', 'benchmark', '--'] if uses_cuda else [])
+                                       + ['/home/syy/路由/.runtime/benchmark-venv/bin/python', '-c', REMOTE]}]}]
         }, history)
         print(json.dumps({'task_resources': {k: plan.get(k) for k in
               ('status', 'reason', 'settings', 'budget', 'prediction', 'budget_fit', 'warnings')}}), flush=True)
