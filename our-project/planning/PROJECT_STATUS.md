@@ -1,8 +1,22 @@
 # ModelRouter · 项目现状、资源条件与执行路线
 
+## 五个 RQ 当前整理 · 2026-12-09
+
+按 V9 五个 RQ 的最终论证标准，当前仍有 **5/5 个 RQ 未闭环**；已有真实结果，不代表论文问题已经全部回答。
+
+| RQ | 当前依据 | 剩余工作 |
+|---|---|---|
+| RQ1 总体质量与费用 | 三批主矩阵、两题 follow-up、同题同 Seed 比较已结束 | `complete_cost_usd`、供应商实收、Router/工具/计算资源美元费用及完整净收益 |
+| RQ2 模型池 | K=3；15 个 Model×Native Effort 组合中 14 个有真实生成请求 | K 变化、缺失动作、返回 Effort 与物理后端身份、逐档能力结果 |
+| RQ3 阶段与路由粒度 | 10 条粒度对照记录、16 个有效对照位置；新子任务边界有 4 组 Kev 有效配对；Laya 恢复为 1 个官方 1、3 个技术缺分，尚无 Laya 有效配对 | 更多同题同 Seed 与独立重复 |
+| RQ4 组件消融 | 12 条信息消融、24 条训练版本、24 条教师对照、4 条固定模型 Effort-only 对照、558 条动作记录 | Model→Effort、T/M/H 独立重复、S1/S2/S3 独立监督、确定性摘要与教师对照、现金费用 |
+| RQ5 工作负载边界 | 89 个官方任务属性、6,414 条类别/难度分层记录 | 预先规模指标、阈值、独立重复与稳定适用边界；当前 `boundary_status=NOT_ESTIMATED` |
+
+**当前 A6000 现场**：Blender GPU 渲染、QEMU、ModelRouter 8000 均在线；评测控制器为空。本页整理期间不启动 Benchmark，不干预渲染与共享服务。
+
 ## 本轮状态
 
-**2026-12-07 RQ3接续已收尾**：[RQ3报告](../results/benchmark/rq3/review.md)已纳入官方任务要求与决策前边界。`openssl-selfsigned-cert`原文六项要求中，既有成功轨迹可由成功工具命令定位目录、证书、验证文件和脚本目标；`regex-log`只有整体目标。27条旧策略轨迹观察到OpenSSL子任务转移。新Seed43 Laya批8个位置及其4次恢复均无有效Reward；Kev CPU批次尝试4个Kev位置，另4个Laya配置位置未启动。Kev两项OpenSSL位置因`VERIFIER_DEPENDENCY`无评分；`regex-log`任务起点缺Verifier报告，子任务位置保留官方0但因`PROVIDER_RETRY_DEADLINE`无有效Reward。四个Kev请求费用均未知，RQ3新批次没有有效成对评分。Kev CPU批次沿用原权重、1个worker和40线程，task-resources记录耗时4808.55秒、累计CPU 20898.38秒、最大RSS 16.24 GB、退出码0；平均内存、任务树峰值及GPU峰值未知。Laya恢复批次耗时4809.76秒、累计CPU 813.63秒、最大RSS 10.90 GB。
+**2026-12-07 RQ3接续已收尾**：[RQ3报告](../results/benchmark/rq3/review.md)已纳入官方任务要求与决策前边界。`openssl-selfsigned-cert`原文六项要求中，既有成功轨迹可由成功工具命令定位目录、证书、验证文件和脚本目标；`regex-log`只有整体目标。27条旧策略轨迹观察到OpenSSL子任务转移。新Seed43两个子任务边界批次形成4组Kev有效同题配对；Laya两批均无有效配对。GPU批的Laya位置为`PROVIDER_RETRY_DEADLINE`；CPU批的Laya配置位置未启动，Kev CPU批另有`VERIFIER_DEPENDENCY`和Provider期限记录。四个Kev请求费用均未知。Kev CPU批次沿用原权重、1个worker和40线程，task-resources记录耗时4808.55秒、累计CPU 20898.38秒、最大RSS 16.24 GB、退出码0；平均内存、任务树峰值及GPU峰值未知。Laya恢复批次耗时4809.76秒、累计CPU 813.63秒、最大RSS 10.90 GB。
 
 **2026-12-06最新正式结果（+08）。** Model-only末组后续2个`train-fasttext/43`位置已结束：Laya原始ON Low Trial `600a50a4-b3d1-4428-98e6-60a50a7cd4c0`为`PROVIDER_REQUEST_FAILED`，High Trial `93f0d5e7-6baf-4aa8-8c77-eb357bf0c932`为`VERIFIER_REPORT_ABSENT`；两项Reward均空，按正式CSV费用与尝试记录保留。Model-only共3739 Trial、有效Reward 740／598、其他缺分798。三批collect-only均退出0。
 
@@ -26,9 +40,11 @@ Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然�
 
 `59b2fb334`已推送，Huygens回执APT调整于2026-12-01 18:23:23 +08部署，Ubuntu／Bullseye沿自身源更新，Bookworm对齐USTC源与既有缓存。`f98e785e7`已推送，本地`prepare`对已有批次仅在返回内存配置更新`source_revision`，旧存档保留；主控于2026-12-01 19:11 +08读取Huygens回执，确认已部署，远端`prepare`第35行已读回，19:11为回执读取时间。当前Model-only、Joint、历史review的源码标签分别为`b9fba0a4`、`213d4469`、`cb4371da0`。
 
-## 当前正式导出（2026-12-07 +08）
+## 当前正式导出（2026-12-09 +08）
 
-RQ2—RQ5已按六批4676个Episode位置重析并同步本机：[固定K=3动作覆盖](../results/benchmarks/rq2_review.md)、[单Agent粒度](../results/benchmark/rq3/review.md)、[系统消融](../results/benchmarks/rq4_review.md)、[任务属性分层](../results/benchmarks/rq5_review.md)。来源包含Model-only 3739 Trial（2136位置、740／598、798缺分）、联合1237 Trial、历史3660 Trial、follow-up 82 Trial及两个RQ3批次各8个配置位置。两次新增批次的有效Reward均为0／0；Kev CPU批次4项未启动位置仍列入来源。派生结果均为`PARTIAL_RECORDED_RESULTS`，比较保留各自来源、评分与费用齐全分母。RQ2固定K=3、15项登记动作中14项有生成请求。RQ3同题同Seed有效完整任务配对仍为0；新批次Provider与Verifier失败及未知费用分别保留。
+RQ2—RQ5已按10个来源批次4704个Episode位置重析并同步本机：[固定K=3动作覆盖](../results/benchmarks/rq2_review.md)、[单Agent粒度](../results/benchmark/rq3/review.md)、[系统消融](../results/benchmarks/rq4_review.md)、[任务属性分层](../results/benchmarks/rq5_review.md)。来源包含Model-only 3739 Trial、联合1237 Trial、历史3660 Trial、follow-up 82 Trial、两个RQ3批次及三个RQ4补充批次。派生结果均为`PARTIAL_RECORDED_RESULTS`，比较保留各自来源、评分与费用齐全分母。RQ2固定K=3、15项登记动作中14项有生成请求。RQ3现有4组Kev有效子任务边界配对；Laya未形成有效配对。RQ4信息消融、固定模型Effort-only和训练/教师对照已导出；Model→Effort、S1/S2/S3及现金费用仍缺。
+
+2026-12-09 RQ3恢复结果：GPU Seed43 Laya 四个位置沿原任务期限完成，官方 Reward 为1／0／0／0；其中三个位置因 GLM-Colink 502 到期而技术缺分，Laya仍无有效成对评分。该批恢复使用1个worker、40线程，耗时4069.7689秒，累计CPU 902.8369秒，最大RSS 10.8785GB，退出码0；恢复原始失败和费用未知请求均保留。info-only批次现为12个位置、11／1有效Reward、0个缺有效评分。
 
 12-05 13:51历史重析中，RQ5类别／难度分层表7492→6318行：既有相同比较合并减少1230个重复分层行，分层更新新增56行；该数量按分层记录计，实验数量沿四批原Trial记录。89个任务的属性继续沿原官方元数据；Joint独立软件工程层Terra High→训练Kev OFF仍24个评分对、21→20个通过，费用齐全12对、双方各11个通过。真实子任务来源及S1／S2／S3独立监督结果仍缺，未知成本保持空值。下列跨方法摘要仍取M 11:29:22，J内部取12:48:05。
 

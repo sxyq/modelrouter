@@ -18,7 +18,7 @@
   "subtask_boundaries_implemented": true,
   "observations": [
     {
-      "trial_id": "3b8d0b86-b556-4ee7-a007-f37324ab7ce5",
+      "trial_id": "f3936bcc-276f-4e00-b964-bd46152690f2",
       "task_id": "openssl-selfsigned-cert",
       "policy": "laya_trained_task_start",
       "seed": 43,
@@ -44,7 +44,7 @@
       "generation_granularity": "task_start",
       "generations": [
         {
-          "decision_id": "3b8d0b86-b556-4ee7-a007-f37324ab7ce5-0",
+          "decision_id": "f3936bcc-276f-4e00-b964-bd46152690f2-0",
           "step": 0,
           "phase": "inspect",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
@@ -197,34 +197,83 @@
       ]
     },
     {
-      "trial_id": "ce69a92b-1ae6-4b26-b2b5-3fb012d88026",
+      "trial_id": "aadd9001-3a80-4164-9014-da7cffa382ee",
       "task_id": "openssl-selfsigned-cert",
       "policy": "laya_trained_subtask",
       "seed": 43,
       "status": "OFFICIAL_ARTIFACT_VERIFIED",
-      "reward": null,
-      "official_reward": 0.0,
-      "quality_valid": false,
-      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "reward": 1.0,
+      "official_reward": 1.0,
+      "quality_valid": true,
+      "technical_fault": null,
       "execution_model": "singleAgent",
       "task_scope": "WHOLE_TASK_SINGLE_AGENT",
       "task_start_observed": true,
       "phase_changes": [],
       "implemented_subtask_ids": [
-        "openssl-01-directory"
+        "openssl-01-directory",
+        "openssl-06-script"
       ],
-      "subtask_boundaries": null,
-      "subtask_boundary_status": "NO_SUBTASK_TRANSITION_OBSERVED",
-      "generation_count": 0,
+      "subtask_boundaries": [
+        {
+          "from": "openssl-01-directory",
+          "to": "openssl-06-script",
+          "generation": 2
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
+      "generation_count": 2,
       "generation_count_source": "RECORDED_GENERATOR_END",
-      "generator_request_count": 1,
-      "decision_boundary_count": 1,
-      "router_call_count": 1,
+      "generator_request_count": 3,
+      "decision_boundary_count": 3,
+      "router_call_count": 2,
       "generation_granularity": "subtask",
       "generations": [
         {
-          "decision_id": "ce69a92b-1ae6-4b26-b2b5-3fb012d88026-0",
+          "decision_id": "aadd9001-3a80-4164-9014-da7cffa382ee-0",
           "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-01-directory",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "aadd9001-3a80-4164-9014-da7cffa382ee-1",
+          "step": 1,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-01-directory",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "aadd9001-3a80-4164-9014-da7cffa382ee-2",
+          "step": 2,
           "phase": "inspect",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
           "selected_action": {
@@ -235,11 +284,11 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": "openssl-01-directory",
+          "subtask_id": "openssl-06-script",
           "subtask_source": "OFFICIAL_INSTRUCTION_AND_SUCCESSFUL_TOOL_TARGETS",
-          "subtask_evidence_step": null,
+          "subtask_evidence_step": 2,
           "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
-          "task_start": true,
+          "task_start": false,
           "model_request_started": true,
           "model_response_recorded": false
         }
@@ -371,7 +420,7 @@
       ]
     },
     {
-      "trial_id": "dd559ecd-447d-4637-beb4-fc83e87060e0",
+      "trial_id": "d67714d2-b86c-458d-bbd8-49b51f933874",
       "task_id": "regex-log",
       "policy": "laya_trained_task_start",
       "seed": 43,
@@ -395,7 +444,7 @@
       "generation_granularity": "task_start",
       "generations": [
         {
-          "decision_id": "dd559ecd-447d-4637-beb4-fc83e87060e0-0",
+          "decision_id": "d67714d2-b86c-458d-bbd8-49b51f933874-0",
           "step": 0,
           "phase": "inspect",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
@@ -555,7 +604,7 @@
       ]
     },
     {
-      "trial_id": "3f60ccd9-c487-4e0d-a68c-cdbecef4995e",
+      "trial_id": "564845cb-f635-4b11-bdb8-2ff06903897a",
       "task_id": "regex-log",
       "policy": "laya_trained_subtask",
       "seed": 43,
@@ -579,7 +628,7 @@
       "generation_granularity": "subtask",
       "generations": [
         {
-          "decision_id": "3f60ccd9-c487-4e0d-a68c-cdbecef4995e-0",
+          "decision_id": "564845cb-f635-4b11-bdb8-2ff06903897a-0",
           "step": 0,
           "phase": "inspect",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",

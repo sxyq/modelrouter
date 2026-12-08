@@ -1,18 +1,22 @@
 # ModelRouter · 研究总纲、相关工作与方法设计
 
-## 当前研究与结果入口 · 2026-12-07
+## 当前研究与结果入口 · 2026-12-09
 
 正式执行沿Harbor → ModelRouterMiniSweAgent → DefaultAgent及原Evaluator，研究对象为单Agent的Model×Native Effort路由。固定候选池为Luna、GLM-5.3-Flash、Terra；Laya/Kev采用各批原权重，T/M/H、教师、4096输出上限及任务期限保持原实验身份。
 
+按 V9 五个 RQ 的最终论证标准，当前仍有 **5/5 个 RQ 未闭环**。真实 Harbor 结果、官方 0/1、技术缺分、请求费用和分层结果均已入库；剩余工作集中在完整现金费用、K 变化、独立重复、监督消融和稳定适用边界。
+
 | 研究问题 | 现有正式来源与已覆盖内容 | 尚缺的结果或定义 |
 |---|---|---|
-| RQ1 完整任务质量与费用 | [三批汇总](../results/benchmark/README.md)及[两题follow-up](../results/benchmark/rq1/terminal-bench-2.0/20261111-v9-joint-followup/review.md)，含同题同Seed的质量、费用及全部恢复尝试 | 供应商实收及Router、工具、计算资源美元费用 |
-| RQ2 固定K=3的候选动作 | [动作、原生档位与请求返回身份](../results/benchmarks/rq2_review.md)，15个登记组合中14个有真实生成请求 | Luna none的实际请求；GLM返回Effort、Low/High独立能力测量及物理后端身份 |
-| RQ3 单Agent路由粒度 | [任务起点、阶段、子任务边界和逐生成比较](../results/benchmark/rq3/review.md)；新subtask两批Kev各有2个有效配对，共4个；Laya尚无有效配对 | 扩大同题同Seed范围并补足Laya有效结果 |
+| RQ1 完整任务质量与费用 | [三批汇总](../results/benchmark/README.md)及[两题follow-up](../results/benchmark/rq1/terminal-bench-2.0/20261111-v9-joint-followup/review.md)，含同题同Seed的质量、费用及全部恢复尝试 | `complete_cost_usd`、供应商实收、Router/工具/计算资源美元费用及完整净收益 |
+| RQ2 固定K=3的候选动作 | [动作、原生档位与请求返回身份](../results/benchmarks/rq2_review.md)，15个登记组合中14个有真实生成请求 | K变化对照、Luna none实际请求、GLM返回Effort、Low/High独立能力测量及物理后端身份 |
+| RQ3 单Agent路由粒度 | [任务起点、阶段、子任务边界和逐生成比较](../results/benchmark/rq3/review.md)；已有10条粒度比较记录、16个有效对照位置；新增子任务边界Kev 4组有效配对；Laya恢复为1个官方1、3个技术缺分 | 扩大同题同Seed范围并补足Laya有效配对 |
 | RQ4 系统组件 | [输入剔除、训练版本、教师及联合动作比较](../results/benchmarks/rq4_review.md)；T/M/H剔除六组共11个有效配对；固定模型Effort-only中Laya与Kev各2个有效配对、双方均通过；T/M/H单组Seed43结果已入表，Kev H组一题超时 | 独立任务与新增Seed复现、分层Model→Effort、S1/S2/S3独立训练数据与预算、确定性摘要对独立教师结果 |
-| RQ5 适用工作负载 | [官方任务类别与难度的描述性分层](../results/benchmarks/rq5_review.md)，属性对应89题官方提交原件 | 预先定义的规模指标、阈值、独立重复范围及稳定适用边界 |
+| RQ5 适用工作负载 | [官方任务类别与难度的描述性分层](../results/benchmarks/rq5_review.md)，89题、6,414条分层记录 | 预先定义的规模指标、阈值、独立重复范围及稳定适用边界；当前`boundary_status=NOT_ESTIMATED` |
 
 RQ3子任务来源严格取官方任务原文及决策前已成功工具目标：`openssl-selfsigned-cert`有六项要求，`regex-log`是一个整体正则目标。旧Laya/Kev Task-start与phase轨迹有有效官方Reward及可追溯边界；两个新Seed43批次Kev各有2个有效完整任务配对，共4个，Laya在两批中均无有效配对。Laya位置保留Provider失败；Kev CPU批次的Laya/非目标位置未启动。官方原Reward与技术缺分分别保留，未知费用为空，见[RQ3报告](../results/benchmark/rq3/review.md)。
+
+2026-12-09 GPU批Laya四个位置完成一次技术恢复：`openssl-selfsigned-cert`子任务位置取得官方1，任务起点位置及两个`regex-log`位置分别为官方0、技术缺分、技术缺分；GLM-Colink 502在原任务期限内耗尽重试。四个位置仍未形成Laya有效配对，Kev两组原有效配对保持。
 
 当前恢复位置及控制器进度见[原队列接续](../results/iterations/20261107-v9-full-method/next_execution.md)；聚合与配对使用各报告列明的来源时点，费用齐全对另列分母。已有有效官方0／1保留，技术缺分为空值，全部尝试费用继续累计。批次及原生Router不使用GPU文件锁，两批各1个worker并行，总Router并发2；CUDA按实际可用显存与原任务deadline处理。
 

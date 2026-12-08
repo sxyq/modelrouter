@@ -1,5 +1,11 @@
 # Terminal-Bench正式2.0与历史2.1结果
 
+## RQ2—RQ5 当前导出 · 2026-12-09
+
+按 V9 五题完成度，当前仍有 **5/5 个 RQ 未闭环**。RQ2—RQ5已按10个来源批次、4704个Episode位置重析；各正式报告均为`PARTIAL_RECORDED_RESULTS`。RQ3新子任务边界对照有4组Kev有效配对，Laya无有效配对。RQ4信息消融、固定模型Effort-only与既有训练/教师比较均已导出；Model→Effort、独立任务与Seed复现、S1/S2/S3独立监督及确定性摘要对照仍缺。RQ5类别/难度分层有6414条记录，`boundary_status=NOT_ESTIMATED`。
+
+2026-12-09 RQ3 GPU恢复：四个Laya Seed43位置均已结束，官方Reward为1／0／0／0；三个技术缺分位置均在GLM-Colink 502后达到原任务期限，Laya仍无有效成对评分。该批恢复耗时4069.7689秒、累计CPU 902.8369秒、最大RSS 10.8785GB、退出码0。RQ3有效子任务边界配对仍为4组Kev；info-only批次为11／1有效Reward、0个缺分。
+
 ## 本轮恢复与正式汇总
 
 **2026-12-07 RQ3补充批次收尾（+08）。** Laya Seed43批次8个位置及4次恢复均无有效Reward；Kev CPU批次实际尝试4个Kev位置，另外4个Laya配置位置未启动。Kev CPU的OpenSSL两位置为`VERIFIER_DEPENDENCY`，`regex-log`任务起点缺Verifier报告，子任务位置保留官方0但因Provider期限无有效Reward。四个Kev请求费用未知。task-resources记录该批1个worker、40线程、耗时4808.55秒、累计CPU 20898.38秒、最大RSS 16.24 GB，退出码0。两个批次的Harbor `--collect-only`均退出0，RQ2—RQ5更新覆盖4676个来源位置；RQ3新批次有效配对数为0。
@@ -26,7 +32,7 @@ Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然�
 
 `59b2fb334`已推送，Huygens回执APT补丁于2026-12-01 18:23:23 +08部署：Ubuntu／Bullseye沿自身源更新，Bookworm将USTC源与既有缓存对齐。`f98e785e7`已推送，本地`rq1_batch.prepare`对已有批次仅在返回的内存配置更新`source_revision`，保留旧存档；主控于2026-12-01 19:11 +08读取Huygens回执，确认已部署，远端`prepare`第35行已读回，19:11为回执读取时间。当前Model-only、Joint、历史review的源码标签分别为`b9fba0a4`、`213d4469`、`cb4371da0`，与部署回执分别保存。
 
-## 当前正式导出 · 2026-12-07 +08
+## 当前正式导出 · 2026-12-09 +08
 
 | 批次／review文件mtime | 原计划 | 已结束 | 运行中 | PENDING | Reward 1／0 | 其他缺有效评分 | Verifier依赖失败 | Trial | 已知参考费 USD | 费用未知请求 | Provider额外重试 | 技术恢复／位置 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -47,7 +53,7 @@ RQ3补充批次独立于三批主矩阵：
 
 原两题follow-up另列：12-05 08:32:45本地正式输出为54位置、82个Trial、有效46／5、缺分3，运行及未开始均0；已知模型／教师参考费$0.83143993／$0.00845000、合计$0.83988993，费用未知请求13次，198条比较。该补充批独立于三批总表，跨批重复任务不累加。
 
-RQ2—RQ5已按8批4688个Episode位置及原task-metadata重析；四份review均为`PARTIAL_RECORDED_RESULTS`，各比较保留自身来源与评分／费用齐全分母。RQ3真实子任务边界现有4组Kev有效配对；RQ4固定模型Effort-only对照有2组Laya有效配对，Kev GPU批因7.84 GiB检查点需求高于5.31 GiB可用显存而无有效配对，Kev CPU批四个位置在Harbor启动前因Docker虚拟机停机而退出。
+RQ2—RQ5已按10个来源批次4704个Episode位置及原task-metadata重析；四份review均为`PARTIAL_RECORDED_RESULTS`，各比较保留自身来源与评分／费用齐全分母。RQ3真实子任务边界现有4组Kev有效配对；RQ4固定模型Effort-only对照有2组Laya有效配对和2组Kev有效配对，另两次Kev批次分别保留显存不足与Docker虚拟机停机记录。
 
 12-05 13:51历史重析中，RQ5类别／难度分层表7492→6318行：既有相同比较合并减少1230个重复分层行，分层更新新增56行；该数量按分层记录计，实验数量沿四批原Trial记录。89个任务的属性继续沿原官方元数据；Joint独立软件工程层Terra High→训练Kev OFF仍24个评分对、21→20个通过，费用齐全12对、双方各11个通过。真实子任务边界及独立S1／S2／S3监督结果仍缺，未知成本保持空值。
 

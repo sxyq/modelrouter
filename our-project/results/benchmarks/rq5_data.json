@@ -7,7 +7,7 @@
       "per_episode": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/metrics/per_episode.csv",
       "config": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/config.json",
       "comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-model-only/metrics/comparisons.json",
-      "per_episode_mtime": "2026-12-06T16:21:18+08:00",
+      "per_episode_mtime": "2026-12-08T06:20:29.091753+08:00",
       "positions": 2136,
       "ended": 2136,
       "running": 0,
@@ -23,7 +23,7 @@
       "per_episode": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/metrics/per_episode.csv",
       "config": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/config.json",
       "comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261112-v9-joint-paired/metrics/comparisons.json",
-      "per_episode_mtime": "2026-12-06T16:22:04+08:00",
+      "per_episode_mtime": "2026-12-08T06:20:29.033339+08:00",
       "positions": 957,
       "ended": 957,
       "running": 0,
@@ -39,7 +39,7 @@
       "per_episode": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/metrics/per_episode.csv",
       "config": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/config.json",
       "comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/metrics/comparisons.json",
-      "per_episode_mtime": "2026-12-07T02:39:28+08:00",
+      "per_episode_mtime": "2026-12-08T06:20:28.899847+08:00",
       "positions": 1513,
       "ended": 1513,
       "running": 0,
@@ -71,14 +71,14 @@
       "per_episode": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261206-v9-rq3-subtask/metrics/per_episode.csv",
       "config": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261206-v9-rq3-subtask/config.json",
       "comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261206-v9-rq3-subtask/metrics/comparisons.json",
-      "per_episode_mtime": "2026-12-07T03:42:24+08:00",
+      "per_episode_mtime": "2026-12-09T05:16:17+08:00",
       "positions": 8,
       "ended": 8,
       "running": 0,
       "not_started": 0,
-      "valid_reward_1": 4,
+      "valid_reward_1": 5,
       "valid_reward_0": 0,
-      "missing_reward": 4,
+      "missing_reward": 3,
       "benchmark_version": "2.0",
       "benchmark_commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c"
     },
@@ -151,14 +151,14 @@
       "per_episode": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261207-v9-rq4-info-only/metrics/per_episode.csv",
       "config": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261207-v9-rq4-info-only/config.json",
       "comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261207-v9-rq4-info-only/metrics/comparisons.json",
-      "per_episode_mtime": "2026-12-08T00:14:05+08:00",
+      "per_episode_mtime": "2026-12-09T03:42:32+08:00",
       "positions": 12,
       "ended": 12,
       "running": 0,
       "not_started": 0,
-      "valid_reward_1": 10,
+      "valid_reward_1": 11,
       "valid_reward_0": 1,
-      "missing_reward": 1,
+      "missing_reward": 0,
       "benchmark_version": "2.0",
       "benchmark_commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c"
     }
@@ -338394,6 +338394,82 @@
       "baseline": "laya_effort_only_luna",
       "router": "kev_trained_H_only",
       "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          43
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 10.112882036715746,
+      "baseline_episode_wall_s": 398.563226,
+      "baseline_attempts_wall_s": 398.563226,
+      "router_router_wall_s": 119.33301429797211,
+      "router_episode_wall_s": 542.819292,
+      "router_attempts_wall_s": 1551.0466390000001
+    },
+    {
+      "source_run_id": "20261207-v9-rq4-info-only",
+      "source_comparison_record": 12,
+      "baseline": "laya_effort_only_luna",
+      "router": "kev_trained_H_only",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          43
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 10.112882036715746,
+      "baseline_episode_wall_s": 398.563226,
+      "baseline_attempts_wall_s": 398.563226,
+      "router_router_wall_s": 119.33301429797211,
+      "router_episode_wall_s": 542.819292,
+      "router_attempts_wall_s": 1551.0466390000001
+    },
+    {
+      "source_run_id": "20261207-v9-rq4-info-only",
+      "source_comparison_record": 12,
+      "baseline": "laya_effort_only_luna",
+      "router": "kev_trained_H_only",
+      "workload_field": "category",
       "workload": "security",
       "subset": "all",
       "scored_pairs": 1,
@@ -338472,21 +338548,25 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 1,
+      "scored_pairs": 2,
       "task_seeds": [
         [
           "openssl-selfsigned-cert",
           43
+        ],
+        [
+          "regex-log",
+          43
         ]
       ],
-      "baseline_passed": 1,
-      "router_passed": 1,
+      "baseline_passed": 2,
+      "router_passed": 2,
       "router_only_passed": 0,
       "baseline_only_passed": 0,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.8339942075755348,
-        0.8339942075755348
+        -0.7152573451984472,
+        0.7152573451984472
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -338495,12 +338575,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 7.2870390601456165,
-      "baseline_episode_wall_s": 278.949349,
-      "baseline_attempts_wall_s": 278.949349,
-      "router_router_wall_s": 27.31046055400293,
-      "router_episode_wall_s": 222.478688,
-      "router_attempts_wall_s": 222.478688
+      "baseline_router_wall_s": 17.399921096861362,
+      "baseline_episode_wall_s": 677.512575,
+      "baseline_attempts_wall_s": 677.512575,
+      "router_router_wall_s": 146.64347485197504,
+      "router_episode_wall_s": 765.29798,
+      "router_attempts_wall_s": 1773.525327
     },
     {
       "source_run_id": "20261207-v9-rq4-info-only",
@@ -338510,21 +338590,25 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 1,
+      "scored_pairs": 2,
       "task_seeds": [
         [
           "openssl-selfsigned-cert",
           43
+        ],
+        [
+          "regex-log",
+          43
         ]
       ],
-      "baseline_passed": 1,
-      "router_passed": 1,
+      "baseline_passed": 2,
+      "router_passed": 2,
       "router_only_passed": 0,
       "baseline_only_passed": 0,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.8339942075755348,
-        0.8339942075755348
+        -0.7152573451984472,
+        0.7152573451984472
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -338533,12 +338617,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 7.2870390601456165,
-      "baseline_episode_wall_s": 278.949349,
-      "baseline_attempts_wall_s": 278.949349,
-      "router_router_wall_s": 27.31046055400293,
-      "router_episode_wall_s": 222.478688,
-      "router_attempts_wall_s": 222.478688
+      "baseline_router_wall_s": 17.399921096861362,
+      "baseline_episode_wall_s": 677.512575,
+      "baseline_attempts_wall_s": 677.512575,
+      "router_router_wall_s": 146.64347485197504,
+      "router_episode_wall_s": 765.29798,
+      "router_attempts_wall_s": 1773.525327
     },
     {
       "source_run_id": "20261207-v9-rq4-info-only",
@@ -339726,6 +339810,82 @@
       "baseline": "kev_effort_only_luna",
       "router": "kev_trained_H_only",
       "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          43
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 718.4250466789981,
+      "baseline_episode_wall_s": 1029.267109,
+      "baseline_attempts_wall_s": 1029.267109,
+      "router_router_wall_s": 119.33301429797211,
+      "router_episode_wall_s": 542.819292,
+      "router_attempts_wall_s": 1551.0466390000001
+    },
+    {
+      "source_run_id": "20261207-v9-rq4-info-only",
+      "source_comparison_record": 18,
+      "baseline": "kev_effort_only_luna",
+      "router": "kev_trained_H_only",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          43
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 718.4250466789981,
+      "baseline_episode_wall_s": 1029.267109,
+      "baseline_attempts_wall_s": 1029.267109,
+      "router_router_wall_s": 119.33301429797211,
+      "router_episode_wall_s": 542.819292,
+      "router_attempts_wall_s": 1551.0466390000001
+    },
+    {
+      "source_run_id": "20261207-v9-rq4-info-only",
+      "source_comparison_record": 18,
+      "baseline": "kev_effort_only_luna",
+      "router": "kev_trained_H_only",
+      "workload_field": "category",
       "workload": "security",
       "subset": "all",
       "scored_pairs": 1,
@@ -339804,21 +339964,25 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "all",
-      "scored_pairs": 1,
+      "scored_pairs": 2,
       "task_seeds": [
         [
           "openssl-selfsigned-cert",
           43
+        ],
+        [
+          "regex-log",
+          43
         ]
       ],
-      "baseline_passed": 1,
-      "router_passed": 1,
+      "baseline_passed": 2,
+      "router_passed": 2,
       "router_only_passed": 0,
       "baseline_only_passed": 0,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.8339942075755348,
-        0.8339942075755348
+        -0.7152573451984472,
+        0.7152573451984472
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -339827,12 +339991,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 454.11543015300055,
-      "baseline_episode_wall_s": 619.421204,
-      "baseline_attempts_wall_s": 619.421204,
-      "router_router_wall_s": 27.31046055400293,
-      "router_episode_wall_s": 222.478688,
-      "router_attempts_wall_s": 222.478688
+      "baseline_router_wall_s": 1172.5404768319986,
+      "baseline_episode_wall_s": 1648.688313,
+      "baseline_attempts_wall_s": 1648.688313,
+      "router_router_wall_s": 146.64347485197504,
+      "router_episode_wall_s": 765.29798,
+      "router_attempts_wall_s": 1773.525327
     },
     {
       "source_run_id": "20261207-v9-rq4-info-only",
@@ -339842,21 +340006,25 @@
       "workload_field": "difficulty",
       "workload": "medium",
       "subset": "independent",
-      "scored_pairs": 1,
+      "scored_pairs": 2,
       "task_seeds": [
         [
           "openssl-selfsigned-cert",
           43
+        ],
+        [
+          "regex-log",
+          43
         ]
       ],
-      "baseline_passed": 1,
-      "router_passed": 1,
+      "baseline_passed": 2,
+      "router_passed": 2,
       "router_only_passed": 0,
       "baseline_only_passed": 0,
       "success_rate_difference": 0.0,
       "success_rate_difference_ci95": [
-        -0.8339942075755348,
-        0.8339942075755348
+        -0.7152573451984472,
+        0.7152573451984472
       ],
       "reference_known_pairs": 0,
       "baseline_passed_reference_known": 0,
@@ -339865,12 +340033,12 @@
       "router_reference_usd": null,
       "baseline_complete_cash_usd": null,
       "router_complete_cash_usd": null,
-      "baseline_router_wall_s": 454.11543015300055,
-      "baseline_episode_wall_s": 619.421204,
-      "baseline_attempts_wall_s": 619.421204,
-      "router_router_wall_s": 27.31046055400293,
-      "router_episode_wall_s": 222.478688,
-      "router_attempts_wall_s": 222.478688
+      "baseline_router_wall_s": 1172.5404768319986,
+      "baseline_episode_wall_s": 1648.688313,
+      "baseline_attempts_wall_s": 1648.688313,
+      "router_router_wall_s": 146.64347485197504,
+      "router_episode_wall_s": 765.29798,
+      "router_attempts_wall_s": 1773.525327
     }
   ],
   "fig_8_phase_diagram": {

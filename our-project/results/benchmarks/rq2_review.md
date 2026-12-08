@@ -10,31 +10,31 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 | run_id | positions | ended | running | not_started | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20261112-v9-model-only | 2136 | 2136 | 0 | 0 | 740 | 598 | 798 | 2026-12-06T16:21:18+08:00 |
-| 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 296 | 207 | 454 | 2026-12-06T16:22:04+08:00 |
-| 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 512 | 545 | 456 | 2026-12-07T02:39:28+08:00 |
+| 20261112-v9-model-only | 2136 | 2136 | 0 | 0 | 740 | 598 | 798 | 2026-12-08T06:20:29.091753+08:00 |
+| 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 296 | 207 | 454 | 2026-12-08T06:20:29.033339+08:00 |
+| 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 512 | 545 | 456 | 2026-12-08T06:20:28.899847+08:00 |
 | 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
-| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T03:42:24+08:00 |
+| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 5 | 0 | 3 | 2026-12-09T05:16:17+08:00 |
 | 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 4 | 0 | 0 | 2026-12-07T04:25:12+08:00 |
 | 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
-| 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 10 | 1 | 1 | 2026-12-08T00:14:05+08:00 |
+| 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
 
 ## 费用与路由计量（已报告部分）
 
 | run_id | generator_known_reference_usd_known_sum | teacher_known_reference_usd_known_sum | unknown_provider_cost_requests_known_sum | reference_complete_positions | router_wall_s_known_sum | router_wall_s_reported_positions | complete_cost_usd |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 20261112-v9-model-only | 86.95712872 | 0.68687204 | 4154 | 490 | 438337.4062545 | 2136 |  |
-| 20261112-v9-joint-paired | 29.900509 | 0.10590622 | 1435 | 266 | 76118.74695882 | 957 |  |
-| 20261108-v9-rq1-glm | 78.28261361 | 0.18308422 | 2441 | 552 | 110235.14570453 | 1513 |  |
+| 20261112-v9-joint-paired | 29.900509 | 0.10590621 | 1435 | 266 | 76118.74695882 | 957 |  |
+| 20261108-v9-rq1-glm | 78.2826136 | 0.18308422 | 2441 | 552 | 110235.14570453 | 1513 |  |
 | 20261111-v9-joint-followup | 0.83143993 | 0.00845 | 13 | 42 | 1813.40404779 | 54 |  |
-| 20261206-v9-rq3-subtask | 0.0926552 |  | 9 | 3 | 3420.65655806 | 8 |  |
+| 20261206-v9-rq3-subtask | 0.0944204 |  | 13 | 3 | 3440.57999759 | 8 |  |
 | 20261206-v9-rq3-subtask-kev-cpu | 0.0676572 |  | 4 | 0 | 1625.49872058 | 4 |  |
 | 20261207-v9-rq4-effort-only | 0.15476079 |  | 3 | 7 | 3642.26072786 | 8 |  |
 | 20261207-v9-rq4-effort-only-kev-cpu |  |  | 0 | 4 | 0 | 4 |  |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 0.05659098 |  | 0 | 4 | 2650.43144917 | 4 |  |
-| 20261207-v9-rq4-info-only | 0.26265203 |  | 4 | 10 | 476.93897276 | 12 |  |
+| 20261207-v9-rq4-info-only | 0.26434842 |  | 8 | 10 | 539.70249365 | 12 |  |
 
 ## 动作覆盖
 
@@ -100,16 +100,16 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261111-v9-joint-followup | gpt-6.1-terra | medium | 66 | 65 | 0 | 1 | 0 | 0 | 0 |
 | 20261111-v9-joint-followup | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261111-v9-joint-followup | gpt-6.1-terra | xhigh | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
-| 20261206-v9-rq3-subtask | glm-5.3-flash | high | 6 | 0 | 0 | 6 | 0 | 0 | 0 |
+| 20261206-v9-rq3-subtask | glm-5.3-flash | high | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | glm-5.3-flash | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | glm-5.3-flash | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261206-v9-rq3-subtask | gpt-6-luna | high | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261206-v9-rq3-subtask | gpt-6-luna | high | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6-luna | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6-luna | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6-luna | medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6-luna | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6-luna | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261206-v9-rq3-subtask | gpt-6.1-terra | high | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
+| 20261206-v9-rq3-subtask | gpt-6.1-terra | high | 3 | 0 | 0 | 3 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6.1-terra | medium | 21 | 20 | 0 | 1 | 0 | 0 | 0 |
@@ -181,7 +181,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-info-only | gpt-6-luna | high | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
 | 20261207-v9-rq4-info-only | gpt-6-luna | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261207-v9-rq4-info-only | gpt-6-luna | max | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
-| 20261207-v9-rq4-info-only | gpt-6-luna | medium | 18 | 18 | 0 | 0 | 0 | 0 | 0 |
+| 20261207-v9-rq4-info-only | gpt-6-luna | medium | 22 | 22 | 0 | 0 | 0 | 0 | 0 |
 | 20261207-v9-rq4-info-only | gpt-6-luna | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261207-v9-rq4-info-only | gpt-6-luna | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261207-v9-rq4-info-only | gpt-6.1-terra | high | 17 | 17 | 0 | 0 | 0 | 0 | 0 |
