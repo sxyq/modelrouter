@@ -55,7 +55,7 @@ for index, config_path in enumerate(payload['configs']):
     export = Path(tempfile.mkdtemp(prefix='rq1-watch-export.', dir=root / '.runtime'))
     def observe(pid):
         return subprocess.Popen(command + ['--watch-pids', str(pid), '--watch-interval',
-                                '1200', '--export-dir', str(export)], env=env)
+                                str(payload['watch_interval']), '--export-dir', str(export)], env=env)
     if index == 0 and payload['attach_pid']:
         print(json.dumps({'attached_controller_pid': payload['attach_pid'],
                           'run_id': config['run_id'], 'export_dir': str(export)}), flush=True)
@@ -75,7 +75,8 @@ for index, config_path in enumerate(payload['configs']):
         with (result / '.private/controller.log').open('a') as output:
             runner = subprocess.Popen(command, env=env, stdout=output, stderr=subprocess.STDOUT)
             print(json.dumps({'run_id': config['run_id'], 'controller_pid': runner.pid,
-                              'credential_holder_pid': os.getpid(), 'watch_interval_sec': 1200,
+                              'credential_holder_pid': os.getpid(),
+                              'watch_interval_sec': payload['watch_interval'],
                               'export_dir': str(export)}), flush=True)
             observer = observe(runner.pid)
             status = runner.wait()
@@ -100,6 +101,8 @@ def main():
     parser.add_argument('--task', action='append', default=[], help='Include a task in the batch command')
     parser.add_argument('--strategy', action='append', default=[], help='Include a strategy in the batch command')
     parser.add_argument('--unit', action='append', default=[], help='Include an exact existing task/strategy/seed unit ID')
+    parser.add_argument('--watch-interval', type=int, default=1200,
+                        help='Seconds between observer snapshots; default 20 minutes')
     parser.add_argument('--router-workers', type=int, help='Router concurrency for this invocation')
     parser.add_argument('--fixed-workers', type=int, help='Fixed strategy concurrency for this invocation')
     parser.add_argument('--reuse-proxy', action='store_true', help='Use the existing remote 17898 forwarding')
@@ -202,6 +205,7 @@ def main():
                             'restored_providers': args.restored_provider, 'excluded_tasks': args.exclude_task,
                             'tasks': args.task, 'strategies': args.strategy,
                             'units': args.unit,
+                            'watch_interval': args.watch_interval,
                             'docker_gc': os.environ.get('MODELROUTER_DOCKER_GC', 'auto'),
                             'router_workers': args.router_workers,
                             'fixed_workers': args.fixed_workers,
