@@ -47,7 +47,7 @@
 - **证据**：F2 记录在 SWE-bench Verified 的 Route-AUC 0.780（某模型对），比 K=0 非时序基线 +15.3pp；不能套用到我们的任务/模型池。
 - **图**：`swe_router_flow.png`，原仓库已有 `visual_report_assets/crops/swe-flow.png`；**原 Fig.号需复核**。
 - **PPT P06**：画面左侧，明确“已经付出 K 步探索成本”，不是每次调用都重新选模型。
-- PDF：https://arxiv.org/pdf/2607.00053
+- PDF：中央文献库 L0300/v01；在 ModelRouter 仓库根目录运行 `python3 scripts/literature.py L0300 v01` 获取路径；https://arxiv.org/pdf/2607.00053v1
 
 ## 6. TACIT-Switch｜何时把控制权永久交给强模型
 
