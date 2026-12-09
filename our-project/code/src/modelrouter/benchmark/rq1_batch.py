@@ -193,9 +193,7 @@ def recovery_reason(path, restored_providers=()):
     return None
 
 
-def run_unit(root, config, unit, strategy, unavailable, recover_infrastructure=False, restored_providers=()):
-    if unit["strategy_id"] in unavailable and not recover_infrastructure:
-        return dict(unit, status="UNAVAILABLE_PROVIDER_EFFORT", cause=unavailable[unit["strategy_id"]])
+def run_unit(root, config, unit, strategy, recover_infrastructure=False, restored_providers=()):
     path = root / ".private/episodes" / unit["task_id"] / unit["strategy_id"] / str(unit["seed"])
     job = path / "jobs" / unit["unit_id"]
     observed = audit_job(job)
@@ -342,7 +340,6 @@ def main(argv=None):
         print(json.dumps({"run_id": config["run_id"], "selected_units": [u["unit_id"] for u in units],
                           "concurrency": config["concurrency"]}), flush=True)
     worker = None
-    unavailable = {r["strategy_id"]: r["unit_id"] for r in iterations.rows(root / "jobs.jsonl") if r.get("unsupported_effort")}
     try:
         for stage in ([args.stage] if args.stage else ("fixed", "router")):
             strategies = [s for s in config["strategies"] if s["stage"] == stage]
@@ -363,7 +360,7 @@ def main(argv=None):
                         raise RuntimeError("Native Router worker exited before accepting requests")
                     select.select([], [], [], .1)
             with ThreadPoolExecutor(max_workers=config["concurrency"][stage]) as pool:
-                futures = [pool.submit(run_unit, root, config, u, by_id[u["strategy_id"]], unavailable,
+                futures = [pool.submit(run_unit, root, config, u, by_id[u["strategy_id"]],
                                        args.recover_infrastructure, args.restored_provider) for u in pending]
                 for future in as_completed(futures):
                     try:
@@ -372,8 +369,6 @@ def main(argv=None):
                         unit = pending[futures.index(future)]
                         record = dict(unit, status="UNKNOWN", error_type=type(exc).__name__,
                                       error=str(exc), timestamp=iterations.now())
-                    if record.get("unsupported_effort"):
-                        unavailable[record["strategy_id"]] = record["unit_id"]
                     iterations.append(root / "jobs.jsonl", record)
                     print(json.dumps(record, ensure_ascii=False), flush=True)
     finally:
