@@ -206,7 +206,7 @@ def run_unit(root, config, unit, strategy, unavailable, recover_infrastructure=F
         v9.update(strategy.get("v9_config", {}))
         v9.update(teacher_enabled=strategy.get("teacher_enabled", False),
                   capability_snapshot=config["capability_snapshot"])
-        actions = config["candidate_actions"]
+        actions = [a for a in config["candidate_actions"] if a["model"] in v9.get("formal_model_ids", V9_MODEL_IDS)]
         if strategy.get("model"):
             v9["fixed_model_id"] = strategy["model"]
             actions = [a for a in actions if a["model"] == strategy["model"]

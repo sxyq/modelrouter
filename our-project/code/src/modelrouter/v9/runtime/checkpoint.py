@@ -23,6 +23,7 @@ class CheckpointRouterClient:
         self.checkpoint = config["router_checkpoint"]
         self.record_dir = str(record_dir)
         self.family = self.checkpoint.get("family", "laya")
+        self.selection_scope = config.get("selection_scope", "MODEL_NATIVE_EFFORT")
         self.timeout = config.get("router_timeout_sec", 20.0)
         self.process = None
 
@@ -45,6 +46,8 @@ class CheckpointRouterClient:
             "router_head_max_len": self.checkpoint.get("head_max_len", 512),
             "state": PreDecisionState.model_validate(pre_decision_state).router_text(),
             "questions": route_questions([LegalAction.model_validate(a) for a in actions.values()]),
+            "selection_scope": self.selection_scope,
+            "action_models": {key: action["model"] for key, action in actions.items()},
             "deadline": time.monotonic() + timeout if timeout is not None else None,
         }
         started = time.perf_counter()
@@ -89,6 +92,8 @@ class CheckpointRouterClient:
                              "router_question_id": target,
                              "router_candidate_order": list(payload["questions"][target]["criteria"]),
                              "router_input_usage": body["usage"],
+                             "router_selection_scope": self.selection_scope,
+                             "router_model_stage": body["model_stage"],
                              "router_identity_source": "SERVER_NATIVE_ADAPTER_OVER_SSH_STDIO",
                              "router_identity_status": "SERVER_NATIVE_CHECKPOINT_METADATA"},
         )
@@ -173,7 +178,23 @@ def answer(payload, adapters):
                 event(record_dir, "ROUTER_NATIVE_TRANSFER_END", target_device="cuda", **identity)
             event(record_dir, "ROUTER_NATIVE_FORWARD_START", **identity)
             with torch.inference_mode():
-                answers, latency, usage = adapter.system_one(payload["state"], payload["questions"])
+                questions = payload["questions"]
+                model_stage = None
+                if payload.get("selection_scope") == "MODEL_THEN_EFFORT":
+                    model_answers, model_latency, model_usage = adapter.system_one(payload["state"], {
+                        "route_model": {"type": "choice", "instructions":
+                            "Select the model for the next agent generation. Prioritize task quality; "
+                            "among adequate models, prefer lower cost. Native effort will be selected next.",
+                            "criteria": {model: model for model in sorted(set(payload["action_models"].values()))}}})
+                    model_stage = {"answer": model_answers["route_model"],
+                                   "inference_latency_ms": model_latency, "usage": model_usage}
+                    event(record_dir, "ROUTER_MODEL_SELECTION", **identity, **model_stage)
+                    questions = {"route_decision": {**questions["route_decision"], "criteria": {
+                        key: text for key, text in questions["route_decision"]["criteria"].items()
+                        if payload["action_models"][key] == model_stage["answer"]["choice"]}}}
+                answers, latency, usage = adapter.system_one(payload["state"], questions)
+                if model_stage is not None:
+                    latency += model_stage["inference_latency_ms"]
             event(record_dir, "ROUTER_NATIVE_FORWARD_END", inference_latency_ms=latency, **identity)
             break
         except torch.cuda.OutOfMemoryError as exc:
@@ -204,7 +225,7 @@ def answer(payload, adapters):
                 transfer_ms += (time.perf_counter() - before) * 1000
                 event(record_dir, "ROUTER_NATIVE_TRANSFER_END", target_device="cpu", **identity)
     cpu_end = resource.getrusage(resource.RUSAGE_SELF)
-    return {"answers": answers, "decision_latency_ms": latency, "usage": usage,
+    return {"answers": answers, "decision_latency_ms": latency, "usage": usage, "model_stage": model_stage,
             "initialization_latency_ms": initialization_ms, "process_reused": reused,
             "device": device, "gpu_wait_ms": gpu_wait_ms, "device_transfer_ms": transfer_ms,
             "gpu_oom_retries": gpu_oom_retries,
