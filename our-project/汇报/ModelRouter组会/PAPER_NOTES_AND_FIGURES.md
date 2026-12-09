@@ -90,7 +90,7 @@
 
 - **Google CATS**：`cats_fig1_p02.png`、`cats_cost_definition_p04.png`；任务成本含工具使用/轨迹分配的证据。放 P03 只讲成本账本，旧版三页无需重做。
 - **OpenSquilla / Agentic Routing**：`opensquilla_fig2_p06.png`；harness-native routing 已有先例，放 P05/P09 小图，不能宣称“我们首次看 Agent 状态”。
-- **TRACE-Router**：`trace_router_key.png`（原 Fig.号未确认），其 admission 时选择固定后端的任务级 bandit 与当前逐次动态策略不同，可放 P09 备选。
+- **TRACE-Router v2 / ORACLE v4**：同一 arXiv:2607.22465 版本链。v2 在任务准入时用上下文 bandit 选择一次模型并固定后续调用；v4 增加任务类型适配验证器、延迟反馈与 DISC 并发派发。二者分别支持任务级反馈和并发调度对照，不等同本项目逐调用 Model×Effort 策略。当前 PDF：`python3 scripts/literature.py L0303 v04`；[v2](https://arxiv.org/abs/2607.22465v2) · [v4](https://arxiv.org/abs/2607.22465v4)。现有 `trace_router_key.png` 的来源版本与原图编号未确认，不作为 v4 原图。
 - **EvoRoute**：`evo_route_trilemma.png`（原 Fig.号未确认），在线经验路由近邻，备选。
 - **Price Reversal**：`price_reversal_eq2_p04.png`；成本计量公式来源，P03 小图。公式属于论文，不是本地实验。
 - **MTRouter Table 3**：`mtrouter_table3_p06.png`；若结果页需要学术参考可用，注意不能当我们的数据。
