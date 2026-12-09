@@ -194,7 +194,7 @@ def recovery_reason(path, restored_providers=()):
 
 
 def run_unit(root, config, unit, strategy, unavailable, recover_infrastructure=False, restored_providers=()):
-    if unit["strategy_id"] in unavailable:
+    if unit["strategy_id"] in unavailable and not recover_infrastructure:
         return dict(unit, status="UNAVAILABLE_PROVIDER_EFFORT", cause=unavailable[unit["strategy_id"]])
     path = root / ".private/episodes" / unit["task_id"] / unit["strategy_id"] / str(unit["seed"])
     job = path / "jobs" / unit["unit_id"]
