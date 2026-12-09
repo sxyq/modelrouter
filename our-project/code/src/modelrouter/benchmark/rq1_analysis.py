@@ -1048,7 +1048,7 @@ def _export_batch_results(root, config, output_root):
                "| 因素 | 左侧 → 右侧 | 评分对 | 通过数左/右 | 费用齐全对 | 费用对通过数左/右 | 参考费左/右USD |",
                "|---|---|---:|---:|---:|---:|---|"]
     for r in comparisons:
-        if r["factor"] in ("training", "teacher", "native_effort", "granularity", "information", "joint_vs_model_only", "fixed_vs_router"):
+        if r["factor"] in ("training", "teacher", "native_effort", "granularity", "information", "joint_vs_model_only", "fixed_vs_router", "model_pool", "model_then_effort"):
             costs = ["UNKNOWN" if r[key] is None else f"{r[key]:.8f}"
                      for key in ("left_reference_known_pairs_usd", "right_reference_known_pairs_usd")]
             report.append(f"| {r['factor']} | {r['left']} → {r['right']} | {r['scored_pairs']} | {r['left_reward_1']}/{r['right_reward_1']} | {r['reference_known_pairs']} | {r['left_reward_1_reference_known_pairs']}/{r['right_reward_1_reference_known_pairs']} | {' / '.join(costs)} |")

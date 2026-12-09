@@ -19,6 +19,7 @@ BATCH_IDS = (
     "20261206-v9-rq3-subtask", "20261206-v9-rq3-subtask-kev-cpu",
     "20261207-v9-rq4-effort-only", "20261207-v9-rq4-effort-only-kev-cpu",
     "20261207-v9-rq4-effort-only-kev-cpu-vm", "20261207-v9-rq4-info-only",
+    "20261210-v9-rq2-rq4-followup",
 )
 BASE = Path("our-project/results/benchmark/rq1/terminal-bench-2.0")
 OUTPUT = Path("our-project/results/benchmarks")
@@ -296,7 +297,9 @@ def analyze_rq2(data, batches):
                              "router_wall_s_reported_positions": sum(row["router_wall_s"] is not None for row in rows),
                              "reference_cost_usd": total(rows, "reference_cost_usd"),
                              "complete_cost_usd": total(rows, "complete_cost_usd")})
-    result = {"experiment_id": "RQ2_FIXED_K3_MODEL_NATIVE_EFFORT", "fixed_k": 3,
+    pool_comparisons = comparisons_for(data, batches, {"model_pool"})
+    result = {"experiment_id": "RQ2_MODEL_POOL_NATIVE_EFFORT", "fixed_k": None if pool_comparisons else 3,
+              "model_pool_comparisons": pool_comparisons,
               "declared_model_effort_count": len(declared_keys),
               "requested_model_effort_count": len(requested_keys),
               "unrequested_declared_actions": [{"model": key[0], "native_effort": key[1]}
@@ -437,19 +440,29 @@ def analyze_rq3(data, batches):
 
 def analyze_rq4(data, batches):
     effort_only = comparisons_for(data, batches, {"fixed_model_effort_only"})
+    hierarchical = comparisons_for(data, batches, {"model_then_effort"})
+    information = comparisons_for(data, batches, {"information"})
+    information_seeds = sorted({seed for records in data["comparisons"].values()
+                                for row in records if row["factor"] == "information"
+                                for _, seed in row["scored_task_seeds"]})
     action_comparisons = comparisons_for(data, batches, {"joint_vs_model_only", "native_effort", "fixed_vs_router"})
-    action_comparisons.extend(effort_only)
+    action_comparisons.extend(effort_only + hierarchical)
     return {"experiment_id": "RQ4_RECORDED_SYSTEMATIC_ABLATION",
-            "table_4_information_ablation": comparisons_for(data, batches, {"information"}),
+            "table_4_information_ablation": information,
+            "information_scored_seeds": information_seeds,
             "table_5_action_ablation": action_comparisons,
             "fixed_model_effort_only_comparisons": effort_only,
+            "model_then_effort_comparisons": hierarchical,
             "table_8_supervision_ablation": [],
             "table_11_checkpoint_comparison": comparisons_for(data, batches, {"training"}),
             "teacher_comparisons": comparisons_for(data, batches, {"teacher"}),
             "pending": [f'{row["source_batch"]}: {row["left"]} vs {row["right"]} 无有效配对'
-                        for row in effort_only if not row["scored_pairs"]] +
-                       ["Model→Effort 分层动作对照",
-                        "T/M/H单组的独立任务与新增Seed复现",
+                        for row in effort_only + hierarchical if not any(
+                            other["left"] == row["left"] and other["right"] == row["right"]
+                            and other["scored_pairs"] for other in effort_only + hierarchical)] +
+                       ([] if any(row["scored_pairs"] for row in hierarchical) else ["Model→Effort 分层动作对照"]) +
+                       ([] if len(information_seeds) > 1 else ["T/M/H单组的新增Seed复现"]) +
+                       [
                         "相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果",
                         "确定性摘要与独立教师短评的成对结果",
                         "供应商实收及 Router/工具/计算资源 USD"],
@@ -483,6 +496,7 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
     for name, rows in (("action_coverage", rq2["table_6_action_coverage"]),
                        ("request_return_identities", rq2["request_return_identities"]),
                        ("native_effort_comparisons", rq2["native_effort_comparisons"]),
+                       ("model_pool_comparisons", rq2["model_pool_comparisons"]),
                        ("episode_measurements", rq2["episode_measurements"])):
         write_csv(root / OUTPUT / f"rq2_{name}.csv", rows)
     write_json(root / GRAIN_OUTPUT / "rq3_summary.json", results["rq3"])
@@ -512,7 +526,8 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
              "unknown_provider_cost_requests_known_sum", "reference_complete_positions", "router_wall_s_known_sum",
              "router_wall_s_reported_positions", "complete_cost_usd"]), ("动作覆盖", rq2["table_6_action_coverage"],
             ["run_id", "model", "native_effort", "generator_request_records", "returned_effort_matched",
-             "returned_effort_different", "returned_effort_not_reported", "fixed_position_valid_1", "fixed_position_valid_0", "fixed_position_missing_reward"])]),
+             "returned_effort_different", "returned_effort_not_reported", "fixed_position_valid_1", "fixed_position_valid_0", "fixed_position_missing_reward"]),
+            ("K=3 与 K=2 模型池", rq2["model_pool_comparisons"], pair_columns)]),
         ("rq3", GRAIN_OUTPUT / "review.md", [
             ("同题同 seed 粒度比较", rq3["table7_decomposition_matrix"], pair_columns),
             ("真实子任务边界与决策前来源", rq3["subtask_boundary_observations"],
@@ -530,6 +545,7 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
             ("训练版本", rq4["table_11_checkpoint_comparison"], pair_columns),
             ("教师", rq4["teacher_comparisons"], pair_columns),
             ("固定模型的动态 Effort-only", rq4["fixed_model_effort_only_comparisons"], pair_columns),
+            ("联合动作与 Model→Effort", rq4["model_then_effort_comparisons"], pair_columns),
             ("联合动作与 Model-only", [row for row in rq4["table_5_action_ablation"] if row["factor"] == "joint_vs_model_only"], pair_columns)]),
     ):
         report = [f"# {rq.upper()} 真实公开结果", "", *SEMANTICS, "", "## 来源", "", source_table]
