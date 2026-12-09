@@ -114,6 +114,14 @@ def recovery_reason(path, restored_providers=()):
                 return "PROVIDER_ACCESS_RESTORED"
     if kind == "PermissionError" and "/proc/self/fd/" in message:
         return "PRIVATE_CONFIG_DESCRIPTOR_UNAVAILABLE"
+    if kind == "NonZeroAgentExitCodeError":
+        request = next((e for e in reversed(events)
+                        if e.get("episode_id") == trial.get("trial_id")
+                        and e.get("event") == "ERROR"
+                        and e.get("http_status") is not None), {})
+        status = request.get("http_status")
+        if status in (408, 429, 500, 501, 502, 503, 504, 509, 520, 522, 524):
+            return "PROVIDER_HTTP"
     if "FileExistsError" in message and "provider_responses" in message:
         return "PROVIDER_CAPTURE_COLLISION"
     if kind == "NonZeroAgentExitCodeError" and any(e.get("episode_id") == trial["trial_id"]
