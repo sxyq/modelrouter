@@ -11,7 +11,7 @@
 - **对应真实截图**：`assets/paper-figures/gateway_fig2_p03.png`（旧 PDF 物理 p.3 Fig.2）；`gateway_fig4_p05.png`（p.5 Fig.4）。
 - **新版 PPT P04**：只展示 Fig.2 的传统 vs 联合对照，配 INFRAMIND 原图；Fig.4 作为备用放大。
 - **我们的边界**：不假设跨 provider 或跨模型的物理 KV 可直接复用；将 reported cache usage、估算前缀重合、模拟命中严格分开。
-- PDF：`research/task-level-cost-routing/literature/pdfs/38_Unified_AI_Gateway_A_Framework_for_Joint_Model_Routing_and_KV_Cache_Management.pdf`；https://arxiv.org/abs/2609.06940
+- PDF：中央文献库 `L0335/v01`；在 ModelRouter 仓库根目录运行 `python3 scripts/literature.py L0335 v01` 获取路径；https://arxiv.org/abs/2609.06940v1
 
 ## 2. INFRAMIND｜基础设施感知的多 Agent 编排
 

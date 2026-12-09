@@ -502,7 +502,7 @@ TRACE-Router、TwinRouterBench、SWE-Router、TACIT-Switch、Route-to-Reason（+
 13. BAGEN — https://arxiv.org/abs/2606.00198  
 14. SWE-bench Verified（OpenAI） — https://openai.com/index/introducing-swe-bench-verified/ ；SWE-bench — https://arxiv.org/abs/2310.06770  
 15. SWE-Rebench — https://arxiv.org/abs/2505.20411  
-16. Unified AI Gateway — 本地 papers/unified-ai-gateway.pdf（arXiv 2609.06940）  
+16. Unified AI Gateway — 中央文献库 `L0335/v01`；`python3 scripts/literature.py L0335 v01`（arXiv 2609.06940v1）  
 17. FrugalGPT — https://arxiv.org/abs/2305.05176  
 18. AutoMix — https://arxiv.org/abs/2310.12963  
 19. RouteLLM — https://arxiv.org/abs/2406.18665  
