@@ -50,7 +50,7 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
             for task, seed in comparison["scored_task_seeds"]:
                 key = (task, seed)
                 left, right = (side[key] for side in sides)
-                for field in ("category", "difficulty"):
+                for field in ("category", "difficulty", "instruction_characters"):
                     label = tasks[task][field]
                     independent = all(flag(row, "independent_of_training_and_selection")
                                       for row in (left, right))
@@ -97,6 +97,8 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
         "data_origin": "OFFICIAL_HARBOR_PAIRED_RESULTS",
         "analysis_design": "DESCRIPTIVE_STRATIFICATION_OF_EXISTING_RUNS",
         "workload_source": "UPSTREAM_TERMINAL_BENCH_2_0_TASK_TOML_METADATA",
+        "size_measure": "UPSTREAM_INSTRUCTION_MD_CHARACTERS_BEFORE_EXECUTION",
+        "size_grouping": "EXACT_OBSERVED_LENGTH; NO_FITTED_THRESHOLD",
         "workload_grouping_preregistered": False,
         "paired_interval_method": "BONFERRONI_WILSON_WIN_LOSS_MARGINALS_Z_2_2414027276",
         "task_metadata_source": "our-project/results/benchmarks/rq5_task_metadata.json",

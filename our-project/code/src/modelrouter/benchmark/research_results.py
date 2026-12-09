@@ -573,13 +573,13 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
                     and row["baseline"] == "terra_high" and row["router"] == "kev_trained_off"]
         write_text(root / OUTPUT / "rq5_review.md", "\n".join([
             "# RQ5 官方任务属性与同题收益", "",
-            "类别和难度取原Terminal-Bench 2.0 task.toml；本轮对已有结果作描述性分层。", "",
+            "类别和难度取原Terminal-Bench 2.0 task.toml；任务规模取执行前 instruction.md 的字符数，按原长度分层。", "",
             "评分、费用分别采用原对照的有效同题同Seed集合与费用齐全子集；费用累计全部尝试。", "",
             "all含已有训练/选参暴露位置；independent只含原表标记独立于训练和选参的双方位置。", "",
             "完整现金费用、真实子任务边界的收益分层及稳定适用边界仍缺实测字段。", "",
             "## 来源", "", source_table, "",
             "## Terra High与训练Kev OFF：独立任务类别", "", markdown_table(headline, columns), "",
-            "全部固定模型与Router的类别、难度对照见rq5_workload_comparisons.csv；同题集合见JSON，原比较序号对应双方Trial和费用子集。", "",
+            "全部固定模型与Router的类别、难度、指令长度对照见rq5_workload_comparisons.csv；同题集合见JSON，原比较序号对应双方Trial和费用子集。", "",
             "成功率差的95%区间采用配对胜/负概率的Bonferroni Wilson区间；不按事后轨迹生成类别或边界。", "",
         ]) + "\n")
     return results
