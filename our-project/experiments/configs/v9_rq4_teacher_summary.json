@@ -1,0 +1,133 @@
+{
+  "run_id": "20261210-v9-rq4-teacher-summary",
+  "benchmark": "terminal-bench@2.0",
+  "registry_path": "external/benchmarks/harbor/registry.json",
+  "task_source": "external/benchmarks/terminal-bench-2-0",
+  "dataset_commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+  "result_dir": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-teacher-summary",
+  "execution_scope": "SINGLE_AGENT_REAL_RQ4_EXTRACTIVE_SUMMARY_AND_TEACHER_SEED44",
+  "task_ids": ["openssl-selfsigned-cert", "regex-log"],
+  "seeds": [44],
+  "historically_exposed_tasks": ["openssl-selfsigned-cert", "regex-log"],
+  "current_training_tasks": [],
+  "model_selection_tasks": [],
+  "exposure_basis": "Previously observed official tasks; seed44 independent of training and checkpoint selection",
+  "max_steps": 0,
+  "max_steps_semantics": "UPSTREAM_UNLIMITED_STEPS_OFFICIAL_AGENT_TIMEOUT_RETAINED",
+  "max_output_tokens": 4096,
+  "timeout_multiplier": 1,
+  "concurrency": {"fixed": 1, "router": 1},
+  "resources": {
+    "docker_host": "unix:///home/syy/路由/.runtime/docker-vm/docker.sock",
+    "vm_cpus": 16,
+    "vm_memory_mib": 40960,
+    "task_resources": "ORIGINAL_2_0_TASK_TOML_UNCHANGED",
+    "router_threads": 40,
+    "router_gpu_worker_count": 1,
+    "router_deployment": "NATIVE_ADAPTER_VIA_A6000_RUN_SCHEDULER",
+    "cpu_usd_per_core_hour": null,
+    "gpu_usd_per_hour": null,
+    "vm_usd_per_hour": null,
+    "supplier_billed_usd": "UNKNOWN",
+    "training_cost": "SEPARATE_FROM_ONLINE_COST"
+  },
+  "v9_config": {
+    "execution_scope": "REAL_K3_JOINT_RESEARCH",
+    "execution_mode": "REAL_API",
+    "execution_model": "singleAgent",
+    "selection_scope": "MODEL_NATIVE_EFFORT",
+    "router_endpoint": "http://127.0.0.1:8000",
+    "router_timeout_sec": null,
+    "router_context_chars": 6000,
+    "router_max_len": 8192,
+    "router_head_max_len": 512,
+    "generator_protocol": "responses",
+    "generator_stream": false,
+    "formal_model_ids": ["gpt-6-luna", "glm-5.3-flash", "gpt-6.1-terra"],
+    "teacher_model_id": "gpt-6-luna",
+    "teacher_native_effort": "low",
+    "teacher_max_output_tokens": 4096,
+    "teacher_context_chars": 8000,
+    "routing_granularity": "generation",
+    "disabled_information_groups": [],
+    "feature_training_status": "MULTI_TASK_REAL_JOINT_PREFIX_TRAINING; ORIGINAL_ENTITIES_HAVE_NO_NEW_POOL_UPDATES"
+  },
+  "strategies": [
+    {
+      "id": "laya_trained_on",
+      "stage": "router",
+      "policy": "joint_laya",
+      "teacher_enabled": true,
+      "checkpoint": {
+        "family": "laya",
+        "path": "/home/syy/路由/runs/V9-K3-GLM-LAYA-20261111",
+        "device": "cuda",
+        "max_len": 8192,
+        "head_max_len": 512,
+        "command": ["env", "OMP_NUM_THREADS=40", "HF_HUB_OFFLINE=1", "/home/syy/路由/.runtime/benchmark-venv/bin/python", "-m", "modelrouter.v9.runtime.checkpoint"]
+      }
+    },
+    {
+      "id": "laya_extractive_summary",
+      "stage": "router",
+      "policy": "joint_laya",
+      "teacher_enabled": true,
+      "v9_config": {"summary_mode": "extractive"},
+      "checkpoint": {
+        "family": "laya",
+        "path": "/home/syy/路由/runs/V9-K3-GLM-LAYA-20261111",
+        "device": "cuda",
+        "max_len": 8192,
+        "head_max_len": 512,
+        "command": ["env", "OMP_NUM_THREADS=40", "HF_HUB_OFFLINE=1", "/home/syy/路由/.runtime/benchmark-venv/bin/python", "-m", "modelrouter.v9.runtime.checkpoint"]
+      }
+    },
+    {
+      "id": "kev_trained_on",
+      "stage": "router",
+      "policy": "joint_kev",
+      "teacher_enabled": true,
+      "checkpoint": {
+        "family": "kev",
+        "path": "/home/syy/路由/runs/V9-K3-GLM-KEV-20261111",
+        "device": "cuda",
+        "max_len": 8192,
+        "head_max_len": 512,
+        "command": ["env", "OMP_NUM_THREADS=40", "HF_HUB_OFFLINE=1", "/home/syy/路由/.runtime/benchmark-venv/bin/python", "-m", "modelrouter.v9.runtime.checkpoint"]
+      }
+    },
+    {
+      "id": "kev_extractive_summary",
+      "stage": "router",
+      "policy": "joint_kev",
+      "teacher_enabled": true,
+      "v9_config": {"summary_mode": "extractive"},
+      "checkpoint": {
+        "family": "kev",
+        "path": "/home/syy/路由/runs/V9-K3-GLM-KEV-20261111",
+        "device": "cuda",
+        "max_len": 8192,
+        "head_max_len": 512,
+        "command": ["env", "OMP_NUM_THREADS=40", "HF_HUB_OFFLINE=1", "/home/syy/路由/.runtime/benchmark-venv/bin/python", "-m", "modelrouter.v9.runtime.checkpoint"]
+      }
+    }
+  ],
+  "environment_kwargs": {"apt_mirrors": {"regex-log": "http://mirrors.ustc.edu.cn/ubuntu/"}},
+  "environment_change_reason": "Reuse the followup batch apt mirror with the unchanged official image, evaluator and task resources",
+  "capability_snapshot_path": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq2-rq4-followup/config.json",
+  "comparison_batches": ["our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq2-rq4-followup"],
+  "paired_comparisons": [
+    {"left": "laya_trained_off", "right": "laya_trained_on", "factor": "teacher"},
+    {"left": "laya_trained_off", "right": "laya_extractive_summary", "factor": "teacher_summary"},
+    {"left": "laya_extractive_summary", "right": "laya_trained_on", "factor": "teacher_summary"},
+    {"left": "kev_trained_off", "right": "kev_trained_on", "factor": "teacher"},
+    {"left": "kev_trained_off", "right": "kev_extractive_summary", "factor": "teacher_summary"},
+    {"left": "kev_extractive_summary", "right": "kev_trained_on", "factor": "teacher_summary"}
+  ],
+  "training_selection": {
+    "rule": "Reuse the unchanged Nov-11 checkpoints; evaluation outcomes do not select weights",
+    "laya": "runs/V9-K3-GLM-LAYA-20261111",
+    "kev": "runs/V9-K3-GLM-KEV-20261111"
+  },
+  "summary_scope": "Deterministic extraction of observed generations, phase, tool results and Agent state; same trigger and router fields as teacher; no model request"
+}

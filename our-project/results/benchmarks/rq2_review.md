@@ -14,27 +14,29 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 296 | 207 | 454 | 2026-12-08T06:20:29.033339+08:00 |
 | 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 512 | 545 | 456 | 2026-12-08T06:20:28.899847+08:00 |
 | 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
-| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 5 | 0 | 3 | 2026-12-09T05:16:17+08:00 |
+| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T07:13:28+08:00 |
 | 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 4 | 0 | 0 | 2026-12-07T04:25:12+08:00 |
 | 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
+| 20261210-v9-rq2-rq4-followup | 40 | 39 | 0 | 1 | 35 | 1 | 3 | 2026-12-10T06:13:41+08:00 |
 
 ## 费用与路由计量（已报告部分）
 
 | run_id | generator_known_reference_usd_known_sum | teacher_known_reference_usd_known_sum | unknown_provider_cost_requests_known_sum | reference_complete_positions | router_wall_s_known_sum | router_wall_s_reported_positions | complete_cost_usd |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 20261112-v9-model-only | 86.95712872 | 0.68687204 | 4154 | 490 | 438337.4062545 | 2136 |  |
-| 20261112-v9-joint-paired | 29.900509 | 0.10590621 | 1435 | 266 | 76118.74695882 | 957 |  |
-| 20261108-v9-rq1-glm | 78.2826136 | 0.18308422 | 2441 | 552 | 110235.14570453 | 1513 |  |
+| 20261112-v9-joint-paired | 29.900509 | 0.10590622 | 1435 | 266 | 76118.74695882 | 957 |  |
+| 20261108-v9-rq1-glm | 78.28261361 | 0.18308422 | 2441 | 552 | 110235.14570453 | 1513 |  |
 | 20261111-v9-joint-followup | 0.83143993 | 0.00845 | 13 | 42 | 1813.40404779 | 54 |  |
-| 20261206-v9-rq3-subtask | 0.0944204 |  | 13 | 3 | 3440.57999759 | 8 |  |
+| 20261206-v9-rq3-subtask | 0.18319903 |  | 14 | 3 | 3448.68088771 | 8 |  |
 | 20261206-v9-rq3-subtask-kev-cpu | 0.0676572 |  | 4 | 0 | 1625.49872058 | 4 |  |
 | 20261207-v9-rq4-effort-only | 0.15476079 |  | 3 | 7 | 3642.26072786 | 8 |  |
 | 20261207-v9-rq4-effort-only-kev-cpu |  |  | 0 | 4 | 0 | 4 |  |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 0.05659098 |  | 0 | 4 | 2650.43144917 | 4 |  |
 | 20261207-v9-rq4-info-only | 0.26434842 |  | 8 | 10 | 539.70249365 | 12 |  |
+| 20261210-v9-rq2-rq4-followup | 0.52540067 |  | 27 | 25 | 1304.46737173 | 39 |  |
 
 ## 动作覆盖
 
@@ -100,10 +102,10 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261111-v9-joint-followup | gpt-6.1-terra | medium | 66 | 65 | 0 | 1 | 0 | 0 | 0 |
 | 20261111-v9-joint-followup | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261111-v9-joint-followup | gpt-6.1-terra | xhigh | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
-| 20261206-v9-rq3-subtask | glm-5.3-flash | high | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 20261206-v9-rq3-subtask | glm-5.3-flash | high | 62 | 0 | 0 | 62 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | glm-5.3-flash | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | glm-5.3-flash | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261206-v9-rq3-subtask | gpt-6-luna | high | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
+| 20261206-v9-rq3-subtask | gpt-6-luna | high | 14 | 13 | 0 | 1 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6-luna | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6-luna | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261206-v9-rq3-subtask | gpt-6-luna | medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -190,6 +192,32 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-info-only | gpt-6.1-terra | medium | 12 | 12 | 0 | 0 | 0 | 0 | 0 |
 | 20261207-v9-rq4-info-only | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261207-v9-rq4-info-only | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | glm-5.3-flash | high | 55 | 0 | 0 | 55 | 0 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | glm-5.3-flash | low | 19 | 0 | 0 | 19 | 2 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | glm-5.3-flash | max | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | gpt-6-luna | high | 30 | 19 | 0 | 11 | 1 | 0 | 1 |
+| 20261210-v9-rq2-rq4-followup | gpt-6-luna | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | gpt-6-luna | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | gpt-6-luna | medium | 35 | 34 | 0 | 1 | 0 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | gpt-6-luna | none | 2 | 0 | 0 | 2 | 0 | 0 | 2 |
+| 20261210-v9-rq2-rq4-followup | gpt-6-luna | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | high | 53 | 53 | 0 | 0 | 2 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | medium | 43 | 43 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | xhigh | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+
+## K=3 与 K=2 模型池
+
+| source_batch | source_comparison_record | left | right | scored_pairs | declared_common_task_seeds | left_reward_1 | right_reward_1 | reference_known_pairs | left_reference_known_pairs_usd | right_reference_known_pairs_usd | left_router_wall_s_sum | right_router_wall_s_sum |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261210-v9-rq2-rq4-followup | 5 | laya_trained_off | laya_pool2_luna_glm | 2 | 2 | 2 | 2 | 1 | 0.01758913 | 0.00608951 | 83.93022485 | 15.39706211 |
+| 20261210-v9-rq2-rq4-followup | 6 | laya_trained_off | laya_pool2_luna_terra | 2 | 2 | 2 | 2 | 1 | 0.01758913 | 0.0152224 | 83.93022485 | 14.06050659 |
+| 20261210-v9-rq2-rq4-followup | 7 | laya_trained_off | laya_pool2_glm_terra | 2 | 2 | 2 | 2 | 1 | 0.01758913 | 0.00599542 | 83.93022485 | 48.30220611 |
+| 20261210-v9-rq2-rq4-followup | 12 | kev_trained_off | kev_pool2_luna_glm | 2 | 2 | 2 | 2 | 0 |  |  | 137.45826312 | 112.57123407 |
+| 20261210-v9-rq2-rq4-followup | 13 | kev_trained_off | kev_pool2_luna_terra | 2 | 2 | 2 | 2 | 2 | 0.0535598 | 0.00638204 | 137.45826312 | 97.73330336 |
+| 20261210-v9-rq2-rq4-followup | 14 | kev_trained_off | kev_pool2_glm_terra | 2 | 2 | 2 | 2 | 2 | 0.0535598 | 0.0366934 | 137.45826312 | 116.28226211 |
 
 ## 尚无结果
 

@@ -14,12 +14,13 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 296 | 207 | 454 | 2026-12-08T06:20:29.033339+08:00 |
 | 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 512 | 545 | 456 | 2026-12-08T06:20:28.899847+08:00 |
 | 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
-| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 5 | 0 | 3 | 2026-12-09T05:16:17+08:00 |
+| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T07:13:28+08:00 |
 | 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 4 | 0 | 0 | 2026-12-07T04:25:12+08:00 |
 | 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
+| 20261210-v9-rq2-rq4-followup | 40 | 39 | 0 | 1 | 35 | 1 | 3 | 2026-12-10T06:13:41+08:00 |
 
 ## 输入
 
@@ -37,6 +38,12 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-info-only | 4 | kev_trained_off | kev_trained_T_only | 2 | 2 | 2 | 2 | 2 | 0.0455176 | 0.03442877 | 1477.89097233 | 225.12137475 |
 | 20261207-v9-rq4-info-only | 5 | kev_trained_off | kev_trained_M_only | 2 | 2 | 2 | 2 | 2 | 0.0455176 | 0.0558794 | 1477.89097233 | 90.72638398 |
 | 20261207-v9-rq4-info-only | 6 | kev_trained_off | kev_trained_H_only | 2 | 2 | 2 | 2 | 0 |  |  | 1477.89097233 | 146.64347485 |
+| 20261210-v9-rq2-rq4-followup | 1 | laya_trained_off | laya_trained_T_only | 1 | 2 | 1 | 1 | 1 | 0.01758913 | 0.0127734 | 54.08902831 | 3.58261198 |
+| 20261210-v9-rq2-rq4-followup | 2 | laya_trained_off | laya_trained_M_only | 2 | 2 | 2 | 2 | 1 | 0.01758913 | 0.00918798 | 83.93022485 | 27.51008958 |
+| 20261210-v9-rq2-rq4-followup | 3 | laya_trained_off | laya_trained_H_only | 2 | 2 | 2 | 2 | 1 | 0.01758913 | 0.0161522 | 83.93022485 | 9.11710305 |
+| 20261210-v9-rq2-rq4-followup | 8 | kev_trained_off | kev_trained_T_only | 2 | 2 | 2 | 2 | 1 | 0.0269944 | 0.00735523 | 137.45826312 | 218.94847183 |
+| 20261210-v9-rq2-rq4-followup | 9 | kev_trained_off | kev_trained_M_only | 2 | 2 | 2 | 2 | 2 | 0.0535598 | 0.0471634 | 137.45826312 | 118.8468188 |
+| 20261210-v9-rq2-rq4-followup | 10 | kev_trained_off | kev_trained_H_only | 2 | 2 | 2 | 2 | 0 |  |  | 137.45826312 | 138.32800979 |
 
 ## 训练版本
 
@@ -105,6 +112,18 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-effort-only-kev-cpu | 1 | kev_trained_off | kev_effort_only_luna | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 1 | kev_trained_off | kev_effort_only_luna | 2 | 2 | 2 | 2 | 2 | 0.0455176 | 0.01107338 | 1477.89097233 | 1172.54047683 |
 
+## 联合动作与 Model→Effort
+
+| source_batch | source_comparison_record | left | right | scored_pairs | declared_common_task_seeds | left_reward_1 | right_reward_1 | reference_known_pairs | left_reference_known_pairs_usd | right_reference_known_pairs_usd | left_router_wall_s_sum | right_router_wall_s_sum |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261210-v9-rq2-rq4-followup | 4 | laya_trained_off | laya_model_then_effort | 2 | 2 | 2 | 1 | 1 | 0.01758913 | 0.0046958 | 83.93022485 | 11.81549434 |
+| 20261210-v9-rq2-rq4-followup | 11 | kev_trained_off | kev_model_then_effort | 2 | 2 | 2 | 2 | 2 | 0.0535598 | 0.0372544 | 137.45826312 | 148.27845794 |
+
+## 确定性摘要与教师短评
+
+| source_batch | source_comparison_record | left | right | scored_pairs | declared_common_task_seeds | left_reward_1 | right_reward_1 | reference_known_pairs | left_reference_known_pairs_usd | right_reference_known_pairs_usd | left_router_wall_s_sum | right_router_wall_s_sum |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
 ## 联合动作与 Model-only
 
 | source_batch | source_comparison_record | left | right | scored_pairs | declared_common_task_seeds | left_reward_1 | right_reward_1 | reference_known_pairs | left_reference_known_pairs_usd | right_reference_known_pairs_usd | left_router_wall_s_sum | right_router_wall_s_sum |
@@ -136,12 +155,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 ## 尚无结果
 
-- 20261207-v9-rq4-effort-only: kev_trained_off vs kev_effort_only_luna 无有效配对
-- 20261207-v9-rq4-effort-only-kev-cpu: kev_trained_off vs kev_effort_only_luna 无有效配对
-- Model→Effort 分层动作对照
-- T/M/H单组的独立任务与新增Seed复现
-- 相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果
 - 确定性摘要与独立教师短评的成对结果
+- 相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果
 - 供应商实收及 Router/工具/计算资源 USD
 
 ## 运行

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 import json
+import time
 from pathlib import Path
 
 from modelrouter.benchmark.iterations import event, write_atomic
@@ -11,7 +12,7 @@ from modelrouter.v9.capabilities.features import capability_cards, DEFAULT_DATA_
 from modelrouter.v9.capabilities.refresh import ensure_current, DEFAULT_MAX_AGE_SECONDS
 from modelrouter.v9.teacher.assessor import TrajectoryAssessor, DEFAULT_REFERENCES
 from modelrouter.v9.teacher.trigger import TeacherTrigger
-from .context import compact_router_state, message_chars
+from .context import compact_router_state, message_chars, recent_tools
 
 
 class V9DecisionHook:
@@ -25,6 +26,7 @@ class V9DecisionHook:
                                 max_age_seconds=config.get("capability_max_age_seconds", DEFAULT_MAX_AGE_SECONDS),
                                 force=config.get("capability_force_refresh", False)))
         self.teacher_enabled = config.get("teacher_enabled", True)
+        self.extractive_summary = config.get("summary_mode") == "extractive"
         self.assessor = TrajectoryAssessor(
             provider, config.get("references_path", DEFAULT_REFERENCES),
             model_id=config.get("teacher_model_id", "gpt-6-luna"),
@@ -75,9 +77,24 @@ class V9DecisionHook:
             reason = self.trigger.reason(state)
             teacher_status = "CARRIED_ASSESSMENT" if self.assessment else "NOT_TRIGGERED"
             if reason and route_due:
-                event(self.record_dir, "TEACHER_START", episode_id=state.episode_id,
+                event(self.record_dir, "SUMMARY_START" if self.extractive_summary else "TEACHER_START", episode_id=state.episode_id,
                       decision_id=self.current_context["decision_id"], trigger_reason=reason)
-                self.assessment, metrics = self.assessor.assess(state, messages, reason)
+                if self.extractive_summary:
+                    started = time.perf_counter()
+                    self.assessment = {
+                        "progress_summary": f"Completed generations: {state.step_index}; recorded phase: {state.current_phase}.",
+                        "main_blocker": recent_tools(state, 256),
+                        "next_milestone": json.dumps(state.agent_state, ensure_ascii=False)[:256],
+                        "episode_id": state.episode_id, "phase": state.current_phase,
+                        "for_decision_id": self.current_context["decision_id"],
+                        "assessed_through_decision_id": state.last_decision_id,
+                        "assessed_through_step": state.step_index,
+                        "assessment_source": "DETERMINISTIC_OBSERVED_STATE_EXTRACTION"}
+                    metrics = {"status": "EXTRACTIVE", "provider_request_attempted": False,
+                               "cost_usd": 0.0, "assessment_consumed_by_router": False,
+                               "teacher_wall_ms": (time.perf_counter() - started) * 1000}
+                else:
+                    self.assessment, metrics = self.assessor.assess(state, messages, reason)
                 teacher_status = metrics["status"]
                 self.trigger.record_attempt(state)
                 self.teacher_metrics.append(metrics)
@@ -88,7 +105,8 @@ class V9DecisionHook:
                 if known_cost is not None:
                     state.accumulated_cost_usd += known_cost
                     result["budget_remaining_usd"] = state.budget_remaining_usd
-                event(self.record_dir, "TEACHER_END" if self.assessment is not None else "TEACHER_ERROR",
+                event(self.record_dir, "SUMMARY_END" if self.extractive_summary else
+                      "TEACHER_END" if self.assessment is not None else "TEACHER_ERROR",
                       assessment=self.assessment, **metrics)
             elif self.assessment is not None and not self.trigger.assessment_is_current(state):
                 self.assessment = None
@@ -127,7 +145,7 @@ class V9DecisionHook:
         coverage = usage.get("state_group_coverage", {})
         encoded = coverage.get("teacher_assessment", {}).get("status") == "FULL"
         self.teacher_metrics[-1]["assessment_consumed_by_router"] |= consumed and encoded
-        event(self.record_dir, "TEACHER_ROUTER_INPUT", **self.current_context,
+        event(self.record_dir, "SUMMARY_ROUTER_INPUT" if self.extractive_summary else "TEACHER_ROUTER_INPUT", **self.current_context,
               assessed_through_decision_id=self.assessment["assessed_through_decision_id"],
               checkpoint_id=decision.checkpoint_id, assessment_consumed_by_router=consumed and encoded,
               assessment_sent_to_router=consumed, teacher_encoding_status=coverage.get("teacher_assessment"))

@@ -1,6 +1,6 @@
 # RQ5 官方任务属性与同题收益
 
-类别和难度取原Terminal-Bench 2.0 task.toml；本轮对已有结果作描述性分层。
+类别和难度取原Terminal-Bench 2.0 task.toml；任务规模取执行前 instruction.md 的字符数，按原长度分层。
 
 评分、费用分别采用原对照的有效同题同Seed集合与费用齐全子集；费用累计全部尝试。
 
@@ -16,12 +16,13 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 296 | 207 | 454 | 2026-12-08T06:20:29.033339+08:00 |
 | 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 512 | 545 | 456 | 2026-12-08T06:20:28.899847+08:00 |
 | 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
-| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 5 | 0 | 3 | 2026-12-09T05:16:17+08:00 |
+| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T07:13:28+08:00 |
 | 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 4 | 0 | 0 | 2026-12-07T04:25:12+08:00 |
 | 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
+| 20261210-v9-rq2-rq4-followup | 40 | 39 | 0 | 1 | 35 | 1 | 3 | 2026-12-10T06:13:41+08:00 |
 
 ## Terra High与训练Kev OFF：独立任务类别
 
@@ -57,8 +58,10 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | 20261108-v9-rq1-glm | terra_high | kev_trained_off | category | system-administration | independent | 2 | 1 | 1 | 1 | 0 | 0 | 0.288662 | 0.5383532 |
 | 20261111-v9-joint-followup | terra_high | kev_trained_off | category | data-processing | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.074663 | 0.0139704 |
 | 20261111-v9-joint-followup | terra_high | kev_trained_off | category | security | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.0201214 | 0.0154708 |
+| 20261210-v9-rq2-rq4-followup | terra_high | kev_trained_off | category | data-processing | independent | 1 | 1 | 1 | 0 | 0 | 0 |  |  |
+| 20261210-v9-rq2-rq4-followup | terra_high | kev_trained_off | category | security | independent | 1 | 1 | 1 | 0 | 0 | 0 |  |  |
 
-全部固定模型与Router的类别、难度对照见rq5_workload_comparisons.csv；同题集合见JSON，原比较序号对应双方Trial和费用子集。
+全部固定模型与Router的类别、难度、指令长度对照见rq5_workload_comparisons.csv；同题集合见JSON，原比较序号对应双方Trial和费用子集。
 
 成功率差的95%区间采用配对胜/负概率的Bonferroni Wilson区间；不按事后轨迹生成类别或边界。
 

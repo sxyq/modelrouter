@@ -34,7 +34,7 @@ EPISODE_FIELDS = """run_id task_id strategy_id seed trial_id latest_trial_id
     status execution_status effort_comparison_eligible independent_of_training_and_selection
     historically_exposed used_for_current_training used_for_model_selection
     checkpoint_path router_device teacher_enabled aa_snapshot_id source_revision
-    harbor_trial_count generator_requests teacher_requests unknown_provider_cost_requests
+    harbor_trial_count generator_requests teacher_requests provider_retry_count unknown_provider_cost_requests
     reference_cost_usd generator_known_reference_usd teacher_known_reference_usd
     selected_trial_reference_usd latest_trial_reference_usd supplier_billed_usd
     router_compute_cost_usd environment_cost_usd complete_cost_usd
@@ -42,7 +42,7 @@ EPISODE_FIELDS = """run_id task_id strategy_id seed trial_id latest_trial_id
     teacher_wall_s generator_wall_s episode_wall_s attempts_wall_s harness_command_wall_s
     router_usage_unknown_decisions teacher_consumed_decisions evidence_path""".split()
 NUMBER_FIELDS = set("""seed reward official_reward harbor_trial_count
-    generator_requests teacher_requests unknown_provider_cost_requests
+    generator_requests teacher_requests provider_retry_count unknown_provider_cost_requests
     reference_cost_usd generator_known_reference_usd teacher_known_reference_usd
     selected_trial_reference_usd latest_trial_reference_usd supplier_billed_usd
     router_compute_cost_usd environment_cost_usd complete_cost_usd
@@ -309,7 +309,9 @@ def analyze_rq2(data, batches):
               "native_effort_comparisons": comparisons_for(data, batches, {"native_effort"}),
               "outcome_scope": "requesting_episode_* 是含该请求的整任务终局，不能作为动态单动作成功率；fixed_position_* 为固定动作策略。",
               "cost_scope": "动作归属费用为空；逐 Episode 的费用、未知请求数和路由耗时取 sources.per_episode 原字段。",
-              "pending": ["未报告的返回档位/物理后端身份", "登记但没有真实生成请求的动作", "缺失的逐档能力与任务结果"]}
+              "pending": ["未报告的返回档位/物理后端身份"] +
+                         (["登记但没有真实生成请求的动作"] if declared_keys - requested_keys else []) +
+                         ["缺失的逐档能力与任务结果"]}
     return result
 
 
@@ -400,7 +402,7 @@ def analyze_rq3(data, batches):
         for row in run.get("observations", []) if row["policy"] in granularity_policies
     ]
     for row in boundary_observations:
-        record = episode_lookup.get((run_id, row["task_id"], row["policy"], row["seed"]))
+        record = episode_lookup.get((row["source_batch"], row["task_id"], row["policy"], row["seed"]))
         if record is not None:
             row.update({field: record.get(field) for field in
                         ("reference_cost_usd", "generator_known_reference_usd", "generator_requests",
@@ -441,6 +443,7 @@ def analyze_rq3(data, batches):
 def analyze_rq4(data, batches):
     effort_only = comparisons_for(data, batches, {"fixed_model_effort_only"})
     hierarchical = comparisons_for(data, batches, {"model_then_effort"})
+    teacher_summary = comparisons_for(data, batches, {"teacher_summary"})
     information = comparisons_for(data, batches, {"information"})
     information_seeds = sorted({seed for records in data["comparisons"].values()
                                 for row in records if row["factor"] == "information"
@@ -453,6 +456,7 @@ def analyze_rq4(data, batches):
             "table_5_action_ablation": action_comparisons,
             "fixed_model_effort_only_comparisons": effort_only,
             "model_then_effort_comparisons": hierarchical,
+            "teacher_summary_comparisons": teacher_summary,
             "table_8_supervision_ablation": [],
             "table_11_checkpoint_comparison": comparisons_for(data, batches, {"training"}),
             "teacher_comparisons": comparisons_for(data, batches, {"teacher"}),
@@ -461,10 +465,10 @@ def analyze_rq4(data, batches):
                             other["left"] == row["left"] and other["right"] == row["right"]
                             and other["scored_pairs"] for other in effort_only + hierarchical)] +
                        ([] if any(row["scored_pairs"] for row in hierarchical) else ["Model→Effort 分层动作对照"]) +
+                       ([] if any(row["scored_pairs"] for row in teacher_summary) else ["确定性摘要与独立教师短评的成对结果"]) +
                        ([] if len(information_seeds) > 1 else ["T/M/H单组的新增Seed复现"]) +
                        [
                         "相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果",
-                        "确定性摘要与独立教师短评的成对结果",
                         "供应商实收及 Router/工具/计算资源 USD"],
             "training_scope": "原始/训练权重成对结果的批次与精确路径引用 source_comparisons；S1/S2/S3 独立监督贡献仍无对应结果。"}
 
@@ -546,6 +550,7 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
             ("教师", rq4["teacher_comparisons"], pair_columns),
             ("固定模型的动态 Effort-only", rq4["fixed_model_effort_only_comparisons"], pair_columns),
             ("联合动作与 Model→Effort", rq4["model_then_effort_comparisons"], pair_columns),
+            ("确定性摘要与教师短评", rq4["teacher_summary_comparisons"], pair_columns),
             ("联合动作与 Model-only", [row for row in rq4["table_5_action_ablation"] if row["factor"] == "joint_vs_model_only"], pair_columns)]),
     ):
         report = [f"# {rq.upper()} 真实公开结果", "", *SEMANTICS, "", "## 来源", "", source_table]
@@ -553,7 +558,7 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
             report.extend(["", "## " + title, "", markdown_table(rows, columns)])
         if results[rq]["pending"]:
             report.extend(["", "## 尚无结果", "", *["- " + item for item in results[rq]["pending"]]])
-        report.extend(["", "## 运行", "", "`python3 our-project/code/src/modelrouter/benchmark/research_results.py --root /Users/sunyiyang/Desktop/Project/路由`", "",
+        report.extend(["", "## 运行", "", "`PYTHONPATH=our-project/code/src python3 -m modelrouter.benchmark.research_results --root . --task-metadata our-project/results/benchmarks/rq5_task_metadata.json`", "",
                        "source_record 为 CSV 数据记录序号，source_comparison_record 为原 JSON 数组序号；合并行的全部原比较出处见 source_references。"])
         if rq == "rq2":
             report.extend(["", rq2["outcome_scope"], "", rq2["cost_scope"]])
