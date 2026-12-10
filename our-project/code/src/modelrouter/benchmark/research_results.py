@@ -479,11 +479,70 @@ def analyze_rq4(data, batches):
     teacher_summary = comparisons_for(data, batches, {"teacher_summary"})
     information = comparisons_for(data, batches, {"information"})
     supervision = comparisons_for(data, batches, {"supervision"})
+    training_runs, training_summary = [], []
+    training_evaluations = []
+    for run_id, training in data.get("training", {}).items():
+        runs = training["runs"]
+        training_summary.append({
+            "source_batch": run_id, "recorded_attempts": len(runs),
+            "new_successful_runs": sum(run.get("exit_code") == 0 for run in runs
+                                       if not run.get("reused_full_group")),
+            "failed_attempts": sum(run.get("exit_code") not in (None, 0) for run in runs),
+            "reused_full_groups": sum(bool(run.get("reused_full_group")) for run in runs),
+            "independent_joint_validation_rows": training["materials"]["independent_joint_validation_rows"],
+            "source": str(BASE / run_id / "analysis/supervision_training.json"),
+        })
+        for run in runs:
+            metrics = run.get("native_metrics", run)
+            steps_field = "native_metrics.optimizer_steps" if "native_metrics" in run else "optimizer_steps"
+            records_field = "train_items" if "train_items" in run else "records_seen"
+            training_runs.append({
+                "source_batch": run_id,
+                **{key: run.get(key) for key in (
+                    "family", "groups", "checkpoint", "parent_checkpoint", "training_material",
+                    "exit_code", "reused_full_group", "requested_optimizer_updates", "requested_rows",
+                    "independent_joint_validation_rows", "optimizer_steps_source", "source")},
+                "actual_optimizer_steps": metrics.get("optimizer_steps"),
+                "actual_optimizer_steps_field": steps_field if metrics.get("optimizer_steps") is not None else None,
+                "actual_training_records": metrics.get(records_field),
+                "actual_training_records_field": (
+                    ("native_metrics." if "native_metrics" in run else "") + records_field
+                    if metrics.get(records_field) is not None else None),
+            })
+        if run_id in batches:
+            strategies = {strategy["id"]: strategy for strategy in data["configs"][run_id]["strategies"]}
+            for strategy_id, strategy in strategies.items():
+                records = [record for record in batches[run_id] if record["strategy_id"] == strategy_id]
+                if not records:
+                    continue
+                status_counts = Counter(record["status"] for record in records)
+                training_evaluations.append({
+                    "source_batch": run_id, "strategy_id": strategy_id,
+                    "family": strategy["checkpoint"]["family"],
+                    "supervision_groups": strategy.get("supervision_groups"),
+                    "checkpoint": strategy["checkpoint"]["path"],
+                    "positions": len(records),
+                    "task_ids": sorted({record["task_id"] for record in records}),
+                    "seeds": sorted({record["seed"] for record in records}),
+                    "status_counts": dict(status_counts),
+                    "scored_positions": sum(record["reward"] in (0, 1) for record in records),
+                    "independent_joint_validation_rows": training["materials"]["independent_joint_validation_rows"],
+                    "source_csv": data["sources"][run_id]["per_episode"],
+                })
+    trained = {(run["source_batch"], run["family"], tuple(run["groups"])): run
+               for run in training_runs if run["exit_code"] == 0 or run["reused_full_group"]}
     for row in supervision:
         strategy = next(s for s in data["configs"][row["source_batch"]]["strategies"]
                         if s["id"] == row["right"])
         row["supervision_groups"] = strategy["supervision_groups"]
-        row["optimizer_updates"] = data["configs"][row["source_batch"]]["training_selection"]["optimizer_updates"]
+        row["requested_optimizer_updates"] = data["configs"][row["source_batch"]]["training_selection"]["optimizer_updates"]
+        for side, groups in (("left", ("S1", "S2", "S3")), ("right", tuple(row["supervision_groups"]))):
+            run = trained[(row["source_batch"], strategy["checkpoint"]["family"], groups)]
+            row[f"{side}_optimizer_steps"] = run["actual_optimizer_steps"]
+            row[f"{side}_optimizer_steps_field"] = run["actual_optimizer_steps_field"]
+            row[f"{side}_training_source"] = run["source"]
+            row[f"{side}_reused_full_group"] = run["reused_full_group"]
+        row["optimizer_updates"] = row["right_optimizer_steps"]
     information_seeds = sorted({seed for records in data["comparisons"].values()
                                 for row in records if row["factor"] == "information"
                                 for _, seed in row["scored_task_seeds"]})
@@ -498,6 +557,9 @@ def analyze_rq4(data, batches):
             "teacher_summary_comparisons": teacher_summary,
             "table_8_supervision_ablation": supervision,
             "supervision_training": data.get("training", {}),
+            "supervision_training_runs": training_runs,
+            "supervision_training_summary": training_summary,
+            "supervision_training_evaluations": training_evaluations,
             "table_11_checkpoint_comparison": comparisons_for(data, batches, {"training"}),
             "teacher_comparisons": comparisons_for(data, batches, {"teacher"}),
             "pending": [f'{row["source_batch"]}: {row["left"]} vs {row["right"]} 无有效配对'
@@ -511,7 +573,7 @@ def analyze_rq4(data, batches):
                         for row in supervision if row["scored_pairs"] < row["declared_common_task_seeds"]] +
                        ([] if supervision else ["相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果"]) +
                        ["供应商实收及 Router/工具/计算资源 USD"],
-            "training_scope": "S组对照各架构固定父权重、18次更新、seed42；两模型完整组复用11月同配方权重，Kev七组统一CUDA BF16。逐组重复来源、实际训练统计和独立验证数量见training_selection与训练记录。"}
+            "training_scope": "S组固定各架构父权重与seed42；requested字段仅为计划，实际更新及记录数取原训练日志或native_metrics，缺失保留为空。两模型完整组复用20261111-v9-rq4-joint权重，复用记录与新增训练、历史失败分列；kev_supervision_full在当前批的两题官方评测沿原记录统计。独立联合验证为0；官方任务评分另列，不计作训练验证。"}
 
 
 def markdown_table(rows, columns):
@@ -596,7 +658,21 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
         ]),
         ("rq4", OUTPUT / "rq4_review.md", [("输入", rq4["table_4_information_ablation"], pair_columns),
             ("训练版本", rq4["table_11_checkpoint_comparison"], pair_columns),
-            ("S1/S2/S3同父18次更新", rq4["table_8_supervision_ablation"], pair_columns),
+            ("S1/S2/S3同父监督对照", rq4["table_8_supervision_ablation"],
+             [*pair_columns, "requested_optimizer_updates", "left_optimizer_steps", "right_optimizer_steps",
+              "left_optimizer_steps_field", "right_optimizer_steps_field", "left_training_source", "right_training_source"]),
+            ("监督训练次数与独立验证", rq4["supervision_training_summary"],
+             ["source_batch", "recorded_attempts", "new_successful_runs", "failed_attempts",
+              "reused_full_groups", "independent_joint_validation_rows", "source"]),
+            ("当前官方监督评测范围", rq4["supervision_training_evaluations"],
+             ["source_batch", "strategy_id", "family", "supervision_groups", "checkpoint", "positions",
+              "task_ids", "seeds", "status_counts", "scored_positions",
+              "independent_joint_validation_rows", "source_csv"]),
+            ("逐次训练证据（含历史失败与完整组复用）", rq4["supervision_training_runs"],
+             ["source_batch", "family", "groups", "exit_code", "reused_full_group",
+              "requested_optimizer_updates", "actual_optimizer_steps", "actual_optimizer_steps_field",
+              "optimizer_steps_source", "requested_rows", "actual_training_records", "actual_training_records_field",
+              "independent_joint_validation_rows", "checkpoint", "source"]),
             ("教师", rq4["teacher_comparisons"], pair_columns),
             ("固定模型的动态 Effort-only", rq4["fixed_model_effort_only_comparisons"], pair_columns),
             ("联合动作与 Model→Effort", rq4["model_then_effort_comparisons"], pair_columns),
@@ -612,6 +688,8 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
                        "source_record 为 CSV 数据记录序号，source_comparison_record 为原 JSON 数组序号；合并行的全部原比较出处见 source_references。"])
         if rq == "rq2":
             report.extend(["", rq2["outcome_scope"], "", rq2["cost_scope"]])
+        if rq == "rq4":
+            report.extend(["", rq4["training_scope"]])
         write_text(root / path, "\n".join(report) + "\n")
     if task_metadata is not None:
         from .rq5_analysis import analyze_workloads
