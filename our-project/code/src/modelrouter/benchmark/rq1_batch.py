@@ -261,7 +261,7 @@ def main(argv=None):
     parser.add_argument("--stage", choices=("fixed", "router"), help="Execute one existing stage of the same comparison batch")
     parser.add_argument("--export-dir", type=Path, help="Public output directory")
     parser.add_argument("--watch-pids", type=int, nargs="+", help="Observe these existing batch processes without launching episodes")
-    parser.add_argument("--watch-interval", type=int, default=1200, help="Seconds between batch snapshots; default 20 minutes")
+    parser.add_argument("--watch-interval", type=int, default=30, help="Seconds between batch snapshots; default 30 seconds")
     parser.add_argument("--recover-infrastructure", action="store_true", help="One separate attempt after a recorded technical fault; retain valid scores")
     parser.add_argument("--restored-provider", action="append", choices=V9_MODEL_IDS, default=[],
                         help="Resume only access failures for the specified model after its account is restored")

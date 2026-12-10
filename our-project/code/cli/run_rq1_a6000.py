@@ -101,8 +101,8 @@ def main():
     parser.add_argument('--task', action='append', default=[], help='Include a task in the batch command')
     parser.add_argument('--strategy', action='append', default=[], help='Include a strategy in the batch command')
     parser.add_argument('--unit', action='append', default=[], help='Include an exact existing task/strategy/seed unit ID')
-    parser.add_argument('--watch-interval', type=int, default=1200,
-                        help='Seconds between observer snapshots; default 20 minutes')
+    parser.add_argument('--watch-interval', type=int, default=30,
+                        help='Seconds between observer snapshots; default 30 seconds')
     parser.add_argument('--router-workers', type=int, help='Router concurrency for this invocation')
     parser.add_argument('--fixed-workers', type=int, help='Fixed strategy concurrency for this invocation')
     parser.add_argument('--reuse-proxy', action='store_true', help='Use the existing remote 17898 forwarding')
