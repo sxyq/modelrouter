@@ -235,6 +235,290 @@
   "fixed_k": null,
   "model_pool_comparisons": [
     {
+      "source_batch": "20261207-v9-rq4-effort-only",
+      "factor": "fixed_model_effort_only",
+      "left": "laya_trained_off",
+      "right": "laya_effort_only_luna",
+      "scored_pairs": 2,
+      "left_reward_1": 2,
+      "right_reward_1": 2,
+      "reference_known_pairs": 1,
+      "left_reward_1_reference_known_pairs": 1,
+      "right_reward_1_reference_known_pairs": 1,
+      "left_reference_known_pairs_usd": 0.030544349999999998,
+      "right_reference_known_pairs_usd": 0.0033742,
+      "latest_trial_reference_known_pairs": 1,
+      "left_reward_1_latest_trial_reference_known_pairs": 1,
+      "right_reward_1_latest_trial_reference_known_pairs": 1,
+      "left_latest_trial_reference_usd": 0.030544349999999998,
+      "right_latest_trial_reference_usd": 0.0033742,
+      "reward_delta_sum": 0.0,
+      "generator_requests_delta_sum": -3,
+      "teacher_requests_delta_sum": 0,
+      "teacher_known_reference_usd_delta_sum": null,
+      "known_cache_read_tokens_delta_sum": 68967,
+      "logical_model_changes_delta_sum": -3,
+      "router_wall_s_delta_sum": -8.086191661655903,
+      "episode_wall_s_delta_sum": 37.82213599999997,
+      "harness_command_wall_s_delta_sum": 37.86828251928091,
+      "known_reference_delta_usd": null,
+      "complete_cash_net_benefit_usd": null,
+      "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261207-v9-rq4-effort-only/metrics/comparisons.json",
+      "source_comparison_record": 1,
+      "declared_common_task_seeds": 2,
+      "unpaired_or_ineligible_common_positions": 0,
+      "left_reward_0": 0,
+      "right_reward_0": 0,
+      "left_success_rate_on_pairs": 1.0,
+      "right_success_rate_on_pairs": 1.0,
+      "left_router_wall_s_sum": 25.486112758517265,
+      "left_generator_requests_sum": 17,
+      "left_teacher_requests_sum": 0,
+      "left_teacher_wall_s_sum": 0.0,
+      "left_generator_wall_s_sum": 312.39420795813203,
+      "left_attempts_wall_s_sum": 639.690439,
+      "left_teacher_consumed_decisions_sum": 0,
+      "left_recorded_router_returns": 17,
+      "right_router_wall_s_sum": 17.399921096861362,
+      "right_generator_requests_sum": 14,
+      "right_teacher_requests_sum": 0,
+      "right_teacher_wall_s_sum": 0.0,
+      "right_generator_wall_s_sum": 452.60344572365284,
+      "right_attempts_wall_s_sum": 677.512575,
+      "right_teacher_consumed_decisions_sum": 0,
+      "right_recorded_router_returns": 14,
+      "source_references": [
+        {
+          "source_batch": "20261207-v9-rq4-effort-only",
+          "source_comparison_record": 1,
+          "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261207-v9-rq4-effort-only/metrics/comparisons.json"
+        }
+      ],
+      "left_model_pool": [
+        "gpt-6-luna",
+        "glm-5.3-flash",
+        "gpt-6.1-terra"
+      ],
+      "left_k": 3,
+      "right_model_pool": [
+        "gpt-6-luna"
+      ],
+      "right_k": 1
+    },
+    {
+      "source_batch": "20261207-v9-rq4-effort-only",
+      "factor": "fixed_model_effort_only",
+      "left": "kev_trained_off",
+      "right": "kev_effort_only_luna",
+      "scored_pairs": 0,
+      "left_reward_1": 0,
+      "right_reward_1": 0,
+      "reference_known_pairs": 0,
+      "left_reward_1_reference_known_pairs": 0,
+      "right_reward_1_reference_known_pairs": 0,
+      "left_reference_known_pairs_usd": null,
+      "right_reference_known_pairs_usd": null,
+      "latest_trial_reference_known_pairs": 0,
+      "left_reward_1_latest_trial_reference_known_pairs": 0,
+      "right_reward_1_latest_trial_reference_known_pairs": 0,
+      "left_latest_trial_reference_usd": null,
+      "right_latest_trial_reference_usd": null,
+      "reward_delta_sum": 0,
+      "generator_requests_delta_sum": null,
+      "teacher_requests_delta_sum": null,
+      "teacher_known_reference_usd_delta_sum": null,
+      "known_cache_read_tokens_delta_sum": null,
+      "logical_model_changes_delta_sum": null,
+      "router_wall_s_delta_sum": null,
+      "episode_wall_s_delta_sum": null,
+      "harness_command_wall_s_delta_sum": null,
+      "known_reference_delta_usd": null,
+      "complete_cash_net_benefit_usd": null,
+      "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261207-v9-rq4-effort-only/metrics/comparisons.json",
+      "source_comparison_record": 2,
+      "declared_common_task_seeds": 2,
+      "unpaired_or_ineligible_common_positions": 2,
+      "left_reward_0": 0,
+      "right_reward_0": 0,
+      "left_success_rate_on_pairs": null,
+      "right_success_rate_on_pairs": null,
+      "left_router_wall_s_sum": null,
+      "left_generator_requests_sum": null,
+      "left_teacher_requests_sum": null,
+      "left_teacher_wall_s_sum": null,
+      "left_generator_wall_s_sum": null,
+      "left_attempts_wall_s_sum": null,
+      "left_teacher_consumed_decisions_sum": null,
+      "left_recorded_router_returns": null,
+      "right_router_wall_s_sum": null,
+      "right_generator_requests_sum": null,
+      "right_teacher_requests_sum": null,
+      "right_teacher_wall_s_sum": null,
+      "right_generator_wall_s_sum": null,
+      "right_attempts_wall_s_sum": null,
+      "right_teacher_consumed_decisions_sum": null,
+      "right_recorded_router_returns": null,
+      "source_references": [
+        {
+          "source_batch": "20261207-v9-rq4-effort-only",
+          "source_comparison_record": 2,
+          "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261207-v9-rq4-effort-only/metrics/comparisons.json"
+        }
+      ],
+      "left_model_pool": [
+        "gpt-6-luna",
+        "glm-5.3-flash",
+        "gpt-6.1-terra"
+      ],
+      "left_k": 3,
+      "right_model_pool": [
+        "gpt-6-luna"
+      ],
+      "right_k": 1
+    },
+    {
+      "source_batch": "20261207-v9-rq4-effort-only-kev-cpu",
+      "factor": "fixed_model_effort_only",
+      "left": "kev_trained_off",
+      "right": "kev_effort_only_luna",
+      "scored_pairs": 0,
+      "left_reward_1": 0,
+      "right_reward_1": 0,
+      "reference_known_pairs": 0,
+      "left_reward_1_reference_known_pairs": 0,
+      "right_reward_1_reference_known_pairs": 0,
+      "left_reference_known_pairs_usd": null,
+      "right_reference_known_pairs_usd": null,
+      "latest_trial_reference_known_pairs": 0,
+      "left_reward_1_latest_trial_reference_known_pairs": 0,
+      "right_reward_1_latest_trial_reference_known_pairs": 0,
+      "left_latest_trial_reference_usd": null,
+      "right_latest_trial_reference_usd": null,
+      "reward_delta_sum": 0,
+      "generator_requests_delta_sum": null,
+      "teacher_requests_delta_sum": null,
+      "teacher_known_reference_usd_delta_sum": null,
+      "known_cache_read_tokens_delta_sum": null,
+      "logical_model_changes_delta_sum": null,
+      "router_wall_s_delta_sum": null,
+      "episode_wall_s_delta_sum": null,
+      "harness_command_wall_s_delta_sum": null,
+      "known_reference_delta_usd": null,
+      "complete_cash_net_benefit_usd": null,
+      "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261207-v9-rq4-effort-only-kev-cpu/metrics/comparisons.json",
+      "source_comparison_record": 1,
+      "declared_common_task_seeds": 2,
+      "unpaired_or_ineligible_common_positions": 2,
+      "left_reward_0": 0,
+      "right_reward_0": 0,
+      "left_success_rate_on_pairs": null,
+      "right_success_rate_on_pairs": null,
+      "left_router_wall_s_sum": null,
+      "left_generator_requests_sum": null,
+      "left_teacher_requests_sum": null,
+      "left_teacher_wall_s_sum": null,
+      "left_generator_wall_s_sum": null,
+      "left_attempts_wall_s_sum": null,
+      "left_teacher_consumed_decisions_sum": null,
+      "left_recorded_router_returns": null,
+      "right_router_wall_s_sum": null,
+      "right_generator_requests_sum": null,
+      "right_teacher_requests_sum": null,
+      "right_teacher_wall_s_sum": null,
+      "right_generator_wall_s_sum": null,
+      "right_attempts_wall_s_sum": null,
+      "right_teacher_consumed_decisions_sum": null,
+      "right_recorded_router_returns": null,
+      "source_references": [
+        {
+          "source_batch": "20261207-v9-rq4-effort-only-kev-cpu",
+          "source_comparison_record": 1,
+          "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261207-v9-rq4-effort-only-kev-cpu/metrics/comparisons.json"
+        }
+      ],
+      "left_model_pool": [
+        "gpt-6-luna",
+        "glm-5.3-flash",
+        "gpt-6.1-terra"
+      ],
+      "left_k": 3,
+      "right_model_pool": [
+        "gpt-6-luna"
+      ],
+      "right_k": 1
+    },
+    {
+      "source_batch": "20261207-v9-rq4-effort-only-kev-cpu-vm",
+      "factor": "fixed_model_effort_only",
+      "left": "kev_trained_off",
+      "right": "kev_effort_only_luna",
+      "scored_pairs": 2,
+      "left_reward_1": 2,
+      "right_reward_1": 2,
+      "reference_known_pairs": 2,
+      "left_reward_1_reference_known_pairs": 2,
+      "right_reward_1_reference_known_pairs": 2,
+      "left_reference_known_pairs_usd": 0.0455176,
+      "right_reference_known_pairs_usd": 0.01107338,
+      "latest_trial_reference_known_pairs": 2,
+      "left_reward_1_latest_trial_reference_known_pairs": 2,
+      "right_reward_1_latest_trial_reference_known_pairs": 2,
+      "left_latest_trial_reference_usd": 0.0455176,
+      "right_latest_trial_reference_usd": 0.01107338,
+      "reward_delta_sum": 0.0,
+      "generator_requests_delta_sum": 3,
+      "teacher_requests_delta_sum": 0,
+      "teacher_known_reference_usd_delta_sum": null,
+      "known_cache_read_tokens_delta_sum": 111741,
+      "logical_model_changes_delta_sum": 0,
+      "router_wall_s_delta_sum": -305.3504955030002,
+      "episode_wall_s_delta_sum": -249.10379600000022,
+      "harness_command_wall_s_delta_sum": -248.80652041400015,
+      "known_reference_delta_usd": -0.03444422,
+      "complete_cash_net_benefit_usd": null,
+      "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261207-v9-rq4-effort-only-kev-cpu-vm/metrics/comparisons.json",
+      "source_comparison_record": 1,
+      "declared_common_task_seeds": 2,
+      "unpaired_or_ineligible_common_positions": 0,
+      "left_reward_0": 0,
+      "right_reward_0": 0,
+      "left_success_rate_on_pairs": 1.0,
+      "right_success_rate_on_pairs": 1.0,
+      "left_router_wall_s_sum": 1477.8909723349989,
+      "left_generator_requests_sum": 7,
+      "left_teacher_requests_sum": 0,
+      "left_teacher_wall_s_sum": 0.0,
+      "left_generator_wall_s_sum": 62.13822390999667,
+      "left_attempts_wall_s_sum": 1897.792109,
+      "left_teacher_consumed_decisions_sum": 0,
+      "left_recorded_router_returns": 7,
+      "right_router_wall_s_sum": 1172.5404768319986,
+      "right_generator_requests_sum": 10,
+      "right_teacher_requests_sum": 0,
+      "right_teacher_wall_s_sum": 0.0,
+      "right_generator_wall_s_sum": 193.0096022120033,
+      "right_attempts_wall_s_sum": 1648.6883129999999,
+      "right_teacher_consumed_decisions_sum": 0,
+      "right_recorded_router_returns": 10,
+      "source_references": [
+        {
+          "source_batch": "20261207-v9-rq4-effort-only-kev-cpu-vm",
+          "source_comparison_record": 1,
+          "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261207-v9-rq4-effort-only-kev-cpu-vm/metrics/comparisons.json"
+        }
+      ],
+      "left_model_pool": [
+        "gpt-6-luna",
+        "glm-5.3-flash",
+        "gpt-6.1-terra"
+      ],
+      "left_k": 3,
+      "right_model_pool": [
+        "gpt-6-luna"
+      ],
+      "right_k": 1
+    },
+    {
       "source_batch": "20261210-v9-rq2-rq4-followup",
       "factor": "model_pool",
       "left": "laya_trained_off",
@@ -293,7 +577,18 @@
           "source_comparison_record": 5,
           "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq2-rq4-followup/metrics/comparisons.json"
         }
-      ]
+      ],
+      "left_model_pool": [
+        "gpt-6-luna",
+        "glm-5.3-flash",
+        "gpt-6.1-terra"
+      ],
+      "left_k": 3,
+      "right_model_pool": [
+        "gpt-6-luna",
+        "glm-5.3-flash"
+      ],
+      "right_k": 2
     },
     {
       "source_batch": "20261210-v9-rq2-rq4-followup",
@@ -354,7 +649,18 @@
           "source_comparison_record": 6,
           "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq2-rq4-followup/metrics/comparisons.json"
         }
-      ]
+      ],
+      "left_model_pool": [
+        "gpt-6-luna",
+        "glm-5.3-flash",
+        "gpt-6.1-terra"
+      ],
+      "left_k": 3,
+      "right_model_pool": [
+        "gpt-6-luna",
+        "gpt-6.1-terra"
+      ],
+      "right_k": 2
     },
     {
       "source_batch": "20261210-v9-rq2-rq4-followup",
@@ -415,7 +721,18 @@
           "source_comparison_record": 7,
           "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq2-rq4-followup/metrics/comparisons.json"
         }
-      ]
+      ],
+      "left_model_pool": [
+        "gpt-6-luna",
+        "glm-5.3-flash",
+        "gpt-6.1-terra"
+      ],
+      "left_k": 3,
+      "right_model_pool": [
+        "glm-5.3-flash",
+        "gpt-6.1-terra"
+      ],
+      "right_k": 2
     },
     {
       "source_batch": "20261210-v9-rq2-rq4-followup",
@@ -476,7 +793,18 @@
           "source_comparison_record": 12,
           "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq2-rq4-followup/metrics/comparisons.json"
         }
-      ]
+      ],
+      "left_model_pool": [
+        "gpt-6-luna",
+        "glm-5.3-flash",
+        "gpt-6.1-terra"
+      ],
+      "left_k": 3,
+      "right_model_pool": [
+        "gpt-6-luna",
+        "glm-5.3-flash"
+      ],
+      "right_k": 2
     },
     {
       "source_batch": "20261210-v9-rq2-rq4-followup",
@@ -537,7 +865,18 @@
           "source_comparison_record": 13,
           "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq2-rq4-followup/metrics/comparisons.json"
         }
-      ]
+      ],
+      "left_model_pool": [
+        "gpt-6-luna",
+        "glm-5.3-flash",
+        "gpt-6.1-terra"
+      ],
+      "left_k": 3,
+      "right_model_pool": [
+        "gpt-6-luna",
+        "gpt-6.1-terra"
+      ],
+      "right_k": 2
     },
     {
       "source_batch": "20261210-v9-rq2-rq4-followup",
@@ -598,8 +937,24 @@
           "source_comparison_record": 14,
           "source_comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq2-rq4-followup/metrics/comparisons.json"
         }
-      ]
+      ],
+      "left_model_pool": [
+        "gpt-6-luna",
+        "glm-5.3-flash",
+        "gpt-6.1-terra"
+      ],
+      "left_k": 3,
+      "right_model_pool": [
+        "glm-5.3-flash",
+        "gpt-6.1-terra"
+      ],
+      "right_k": 2
     }
+  ],
+  "evaluated_model_pool_sizes": [
+    1,
+    2,
+    3
   ],
   "declared_model_effort_count": 15,
   "requested_model_effort_count": 15,

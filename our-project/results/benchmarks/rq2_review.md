@@ -242,16 +242,20 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261210-v9-rq4-supervision | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq4-supervision | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-## K=3 与 K=2 模型池
+## K=1、K=2 与 K=3 模型池
 
-| source_batch | source_comparison_record | left | right | scored_pairs | declared_common_task_seeds | left_reward_1 | right_reward_1 | reference_known_pairs | left_reference_known_pairs_usd | right_reference_known_pairs_usd | left_router_wall_s_sum | right_router_wall_s_sum |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20261210-v9-rq2-rq4-followup | 5 | laya_trained_off | laya_pool2_luna_glm | 2 | 2 | 2 | 2 | 1 | 0.01758913 | 0.00608951 | 83.93022485 | 15.39706211 |
-| 20261210-v9-rq2-rq4-followup | 6 | laya_trained_off | laya_pool2_luna_terra | 2 | 2 | 2 | 2 | 1 | 0.01758913 | 0.0152224 | 83.93022485 | 14.06050659 |
-| 20261210-v9-rq2-rq4-followup | 7 | laya_trained_off | laya_pool2_glm_terra | 2 | 2 | 2 | 2 | 1 | 0.01758913 | 0.00599542 | 83.93022485 | 48.30220611 |
-| 20261210-v9-rq2-rq4-followup | 12 | kev_trained_off | kev_pool2_luna_glm | 2 | 2 | 2 | 2 | 0 |  |  | 137.45826312 | 112.57123407 |
-| 20261210-v9-rq2-rq4-followup | 13 | kev_trained_off | kev_pool2_luna_terra | 2 | 2 | 2 | 2 | 2 | 0.0535598 | 0.00638204 | 137.45826312 | 97.73330336 |
-| 20261210-v9-rq2-rq4-followup | 14 | kev_trained_off | kev_pool2_glm_terra | 2 | 2 | 2 | 2 | 2 | 0.0535598 | 0.0366934 | 137.45826312 | 116.28226211 |
+| left_k | right_k | left_model_pool | right_model_pool | source_batch | source_comparison_record | left | right | scored_pairs | declared_common_task_seeds | left_reward_1 | right_reward_1 | reference_known_pairs | left_reference_known_pairs_usd | right_reference_known_pairs_usd | left_router_wall_s_sum | right_router_wall_s_sum |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | 1 | ['gpt-6-luna', 'glm-5.3-flash', 'gpt-6.1-terra'] | ['gpt-6-luna'] | 20261207-v9-rq4-effort-only | 1 | laya_trained_off | laya_effort_only_luna | 2 | 2 | 2 | 2 | 1 | 0.03054435 | 0.0033742 | 25.48611276 | 17.3999211 |
+| 3 | 1 | ['gpt-6-luna', 'glm-5.3-flash', 'gpt-6.1-terra'] | ['gpt-6-luna'] | 20261207-v9-rq4-effort-only | 2 | kev_trained_off | kev_effort_only_luna | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 3 | 1 | ['gpt-6-luna', 'glm-5.3-flash', 'gpt-6.1-terra'] | ['gpt-6-luna'] | 20261207-v9-rq4-effort-only-kev-cpu | 1 | kev_trained_off | kev_effort_only_luna | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 3 | 1 | ['gpt-6-luna', 'glm-5.3-flash', 'gpt-6.1-terra'] | ['gpt-6-luna'] | 20261207-v9-rq4-effort-only-kev-cpu-vm | 1 | kev_trained_off | kev_effort_only_luna | 2 | 2 | 2 | 2 | 2 | 0.0455176 | 0.01107338 | 1477.89097233 | 1172.54047683 |
+| 3 | 2 | ['gpt-6-luna', 'glm-5.3-flash', 'gpt-6.1-terra'] | ['gpt-6-luna', 'glm-5.3-flash'] | 20261210-v9-rq2-rq4-followup | 5 | laya_trained_off | laya_pool2_luna_glm | 2 | 2 | 2 | 2 | 1 | 0.01758913 | 0.00608951 | 83.93022485 | 15.39706211 |
+| 3 | 2 | ['gpt-6-luna', 'glm-5.3-flash', 'gpt-6.1-terra'] | ['gpt-6-luna', 'gpt-6.1-terra'] | 20261210-v9-rq2-rq4-followup | 6 | laya_trained_off | laya_pool2_luna_terra | 2 | 2 | 2 | 2 | 1 | 0.01758913 | 0.0152224 | 83.93022485 | 14.06050659 |
+| 3 | 2 | ['gpt-6-luna', 'glm-5.3-flash', 'gpt-6.1-terra'] | ['glm-5.3-flash', 'gpt-6.1-terra'] | 20261210-v9-rq2-rq4-followup | 7 | laya_trained_off | laya_pool2_glm_terra | 2 | 2 | 2 | 2 | 1 | 0.01758913 | 0.00599542 | 83.93022485 | 48.30220611 |
+| 3 | 2 | ['gpt-6-luna', 'glm-5.3-flash', 'gpt-6.1-terra'] | ['gpt-6-luna', 'glm-5.3-flash'] | 20261210-v9-rq2-rq4-followup | 12 | kev_trained_off | kev_pool2_luna_glm | 2 | 2 | 2 | 2 | 0 |  |  | 137.45826312 | 112.57123407 |
+| 3 | 2 | ['gpt-6-luna', 'glm-5.3-flash', 'gpt-6.1-terra'] | ['gpt-6-luna', 'gpt-6.1-terra'] | 20261210-v9-rq2-rq4-followup | 13 | kev_trained_off | kev_pool2_luna_terra | 2 | 2 | 2 | 2 | 2 | 0.0535598 | 0.00638204 | 137.45826312 | 97.73330336 |
+| 3 | 2 | ['gpt-6-luna', 'glm-5.3-flash', 'gpt-6.1-terra'] | ['glm-5.3-flash', 'gpt-6.1-terra'] | 20261210-v9-rq2-rq4-followup | 14 | kev_trained_off | kev_pool2_glm_terra | 2 | 2 | 2 | 2 | 2 | 0.0535598 | 0.0366934 | 137.45826312 | 116.28226211 |
 
 ## 尚无结果
 

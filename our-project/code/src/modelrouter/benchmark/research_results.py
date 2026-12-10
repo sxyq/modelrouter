@@ -301,9 +301,21 @@ def analyze_rq2(data, batches):
                              "router_wall_s_reported_positions": sum(row["router_wall_s"] is not None for row in rows),
                              "reference_cost_usd": total(rows, "reference_cost_usd"),
                              "complete_cost_usd": total(rows, "complete_cost_usd")})
-    pool_comparisons = comparisons_for(data, batches, {"model_pool"})
+    pool_comparisons = comparisons_for(data, batches, {"model_pool", "fixed_model_effort_only"})
+    for row in pool_comparisons:
+        pool = comparison_pool(data, batches, row["source_batch"])
+        for side in ("left", "right"):
+            episode = next(value for (policy, _, _), value in pool.items() if policy == row[side])
+            config = data["configs"][episode["run_id"]]
+            strategy = next(value for value in config["strategies"] if value["id"] == row[side])
+            models = ([strategy["model"]] if strategy.get("model") else
+                      strategy.get("v9_config", {}).get("formal_model_ids", config["v9_config"]["formal_model_ids"]))
+            row[f"{side}_model_pool"] = models
+            row[f"{side}_k"] = len(models)
     result = {"experiment_id": "RQ2_MODEL_POOL_NATIVE_EFFORT", "fixed_k": None if pool_comparisons else 3,
               "model_pool_comparisons": pool_comparisons,
+              "evaluated_model_pool_sizes": sorted({row[f"{side}_k"] for row in pool_comparisons
+                                                     if row["scored_pairs"] for side in ("left", "right")}),
               "declared_model_effort_count": len(declared_keys),
               "requested_model_effort_count": len(requested_keys),
               "unrequested_declared_actions": [{"model": key[0], "native_effort": key[1]}
@@ -543,7 +555,8 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
              "router_wall_s_reported_positions", "complete_cost_usd"]), ("动作覆盖", rq2["table_6_action_coverage"],
             ["run_id", "model", "native_effort", "generator_request_records", "returned_effort_matched",
              "returned_effort_different", "returned_effort_not_reported", "fixed_position_valid_1", "fixed_position_valid_0", "fixed_position_missing_reward"]),
-            ("K=3 与 K=2 模型池", rq2["model_pool_comparisons"], pair_columns)]),
+            ("K=1、K=2 与 K=3 模型池", rq2["model_pool_comparisons"],
+             ["left_k", "right_k", "left_model_pool", "right_model_pool", *pair_columns])]),
         ("rq3", GRAIN_OUTPUT / "review.md", [
             ("同题同 seed 粒度比较", rq3["table7_decomposition_matrix"], pair_columns),
             ("真实子任务边界与决策前来源", rq3["subtask_boundary_observations"],

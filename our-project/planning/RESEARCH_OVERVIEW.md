@@ -9,7 +9,7 @@
 | 研究问题 | 现有正式来源与已覆盖内容 | 尚缺的结果或定义 |
 |---|---|---|
 | RQ1 完整任务质量与费用 | [三批汇总](../results/benchmark/README.md)及[两题follow-up](../results/benchmark/rq1/terminal-bench-2.0/20261111-v9-joint-followup/review.md)，含同题同Seed的质量、费用及全部恢复尝试 | `complete_cost_usd`、供应商实收、Router/工具/计算资源美元费用及完整净收益 |
-| RQ2 候选池与原生档位 | [动作、档位、身份和模型池对照](../results/benchmarks/rq2_review.md)，15/15动作实际请求；K=3与三种K=2组成，两架构共12个有效评分对 | Luna none两题返回medium且技术缺分；GLM未报告返回Effort、逐档能力缺项及物理后端身份 |
+| RQ2 候选池与原生档位 | [动作、档位、身份和模型池对照](../results/benchmarks/rq2_review.md)，15/15动作实际请求；K=1对K=3有4个评分对，三种K=2组成对K=3有12个评分对 | Luna none两题返回medium且技术缺分；GLM未报告返回Effort、逐档能力缺项及物理后端身份 |
 | RQ3 单Agent路由粒度 | [任务起点、阶段、子任务边界和逐生成比较](../results/benchmark/rq3/review.md)；两批真实子任务边界已有Laya 4组、Kev 4组有效配对，16个位置全部通过 | 更多独立题目与Seed的真实边界重复 |
 | RQ4 系统组件 | [输入、训练版本、教师及动作比较](../results/benchmarks/rq4_review.md)；T/M/H覆盖Seed43/44，Model→Effort共4个有效评分对，确定性摘要与教师8个新增位置均通过 | 相同父权重和更新预算的S1/S2/S3独立及组合训练；完整现金费用 |
 | RQ5 适用工作负载 | [跨Seed同题方向与任务规模](../results/benchmarks/rq5_review.md)，209个任务策略组覆盖34题、418个来源配对；12组质量不降且参考费更低 | 一致收益观察覆盖9题、指令451–1912字符；连续阈值与完整现金收益未知 |
