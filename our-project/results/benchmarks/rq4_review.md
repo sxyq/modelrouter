@@ -22,6 +22,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
 | 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-10T12:58:19+08:00 |
 | 20261210-v9-rq4-teacher-summary | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T10:31:56+08:00 |
+| 20261210-v9-rq4-supervision | 24 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 2026-12-10T13:15:02+08:00 |
 
 ## 输入
 
@@ -74,6 +75,23 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261111-v9-joint-followup | 6 | laya_original_on | laya_trained_on | 2 | 2 | 2 | 2 | 2 | 0.033378 | 0.02466572 | 27.87098366 | 93.31192777 |
 | 20261111-v9-joint-followup | 7 | kev_original_off | kev_trained_off | 2 | 2 | 1 | 2 | 1 | 0.00152466 | 0.0154708 | 197.32804872 | 184.58347157 |
 | 20261111-v9-joint-followup | 8 | kev_original_on | kev_trained_on | 2 | 2 | 1 | 2 | 2 | 0.0030061 | 0.0318371 | 122.05339282 | 139.74823989 |
+
+## S1/S2/S3同父18次更新
+
+| source_batch | source_comparison_record | left | right | scored_pairs | declared_common_task_seeds | left_reward_1 | right_reward_1 | reference_known_pairs | left_reference_known_pairs_usd | right_reference_known_pairs_usd | left_router_wall_s_sum | right_router_wall_s_sum |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261210-v9-rq4-supervision | 1 | laya_trained_off | laya_supervision_S1 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 2 | laya_trained_off | laya_supervision_S2 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 3 | laya_trained_off | laya_supervision_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 4 | laya_trained_off | laya_supervision_S1_S2 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 5 | laya_trained_off | laya_supervision_S1_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 6 | laya_trained_off | laya_supervision_S2_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 7 | kev_trained_off | kev_supervision_S1 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 8 | kev_trained_off | kev_supervision_S2 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 9 | kev_trained_off | kev_supervision_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 10 | kev_trained_off | kev_supervision_S1_S2 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 11 | kev_trained_off | kev_supervision_S1_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 12 | kev_trained_off | kev_supervision_S2_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
 
 ## 教师
 
@@ -162,7 +180,18 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 ## 尚无结果
 
-- 相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果
+- laya_supervision_S1 与完整S组尚缺 2 个有效任务对
+- laya_supervision_S2 与完整S组尚缺 2 个有效任务对
+- laya_supervision_S3 与完整S组尚缺 2 个有效任务对
+- laya_supervision_S1_S2 与完整S组尚缺 2 个有效任务对
+- laya_supervision_S1_S3 与完整S组尚缺 2 个有效任务对
+- laya_supervision_S2_S3 与完整S组尚缺 2 个有效任务对
+- kev_supervision_S1 与完整S组尚缺 2 个有效任务对
+- kev_supervision_S2 与完整S组尚缺 2 个有效任务对
+- kev_supervision_S3 与完整S组尚缺 2 个有效任务对
+- kev_supervision_S1_S2 与完整S组尚缺 2 个有效任务对
+- kev_supervision_S1_S3 与完整S组尚缺 2 个有效任务对
+- kev_supervision_S2_S3 与完整S组尚缺 2 个有效任务对
 - 供应商实收及 Router/工具/计算资源 USD
 
 ## 运行

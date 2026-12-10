@@ -20,6 +20,7 @@ BATCH_IDS = (
     "20261207-v9-rq4-effort-only", "20261207-v9-rq4-effort-only-kev-cpu",
     "20261207-v9-rq4-effort-only-kev-cpu-vm", "20261207-v9-rq4-info-only",
     "20261210-v9-rq2-rq4-followup", "20261210-v9-rq4-teacher-summary",
+    "20261210-v9-rq4-supervision",
 )
 BASE = Path("our-project/results/benchmark/rq1/terminal-bench-2.0")
 OUTPUT = Path("our-project/results/benchmarks")
@@ -448,6 +449,12 @@ def analyze_rq4(data, batches):
     hierarchical = comparisons_for(data, batches, {"model_then_effort"})
     teacher_summary = comparisons_for(data, batches, {"teacher_summary"})
     information = comparisons_for(data, batches, {"information"})
+    supervision = comparisons_for(data, batches, {"supervision"})
+    for row in supervision:
+        strategy = next(s for s in data["configs"][row["source_batch"]]["strategies"]
+                        if s["id"] == row["right"])
+        row["supervision_groups"] = strategy["supervision_groups"]
+        row["optimizer_updates"] = data["configs"][row["source_batch"]]["training_selection"]["optimizer_updates"]
     information_seeds = sorted({seed for records in data["comparisons"].values()
                                 for row in records if row["factor"] == "information"
                                 for _, seed in row["scored_task_seeds"]})
@@ -460,7 +467,7 @@ def analyze_rq4(data, batches):
             "fixed_model_effort_only_comparisons": effort_only,
             "model_then_effort_comparisons": hierarchical,
             "teacher_summary_comparisons": teacher_summary,
-            "table_8_supervision_ablation": [],
+            "table_8_supervision_ablation": supervision,
             "table_11_checkpoint_comparison": comparisons_for(data, batches, {"training"}),
             "teacher_comparisons": comparisons_for(data, batches, {"teacher"}),
             "pending": [f'{row["source_batch"]}: {row["left"]} vs {row["right"]} 无有效配对'
@@ -470,10 +477,11 @@ def analyze_rq4(data, batches):
                        ([] if any(row["scored_pairs"] for row in hierarchical) else ["Model→Effort 分层动作对照"]) +
                        ([] if any(row["scored_pairs"] for row in teacher_summary) else ["确定性摘要与独立教师短评的成对结果"]) +
                        ([] if len(information_seeds) > 1 else ["T/M/H单组的新增Seed复现"]) +
-                       [
-                        "相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果",
-                        "供应商实收及 Router/工具/计算资源 USD"],
-            "training_scope": "原始/训练权重成对结果的批次与精确路径引用 source_comparisons；S1/S2/S3 独立监督贡献仍无对应结果。"}
+                       [f"{row['right']} 与完整S组尚缺 {row['declared_common_task_seeds'] - row['scored_pairs']} 个有效任务对"
+                        for row in supervision if row["scored_pairs"] < row["declared_common_task_seeds"]] +
+                       ([] if supervision else ["相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果"]) +
+                       ["供应商实收及 Router/工具/计算资源 USD"],
+            "training_scope": "S组对照各架构固定父权重、18次更新、seed42，完整组复用11月同配方权重与Seed44官方结果；逐组重复来源与独立验证数量见training_selection和materials.json。"}
 
 
 def markdown_table(rows, columns):
@@ -518,7 +526,8 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
         write_csv(root / GRAIN_OUTPUT / f"{name}.csv", rows)
     write_json(root / OUTPUT / "rq4_data.json", results["rq4"])
     for name, field in (("information", "table_4_information_ablation"), ("action", "table_5_action_ablation"),
-                        ("training", "table_11_checkpoint_comparison"), ("teacher", "teacher_comparisons")):
+                        ("training", "table_11_checkpoint_comparison"), ("teacher", "teacher_comparisons"),
+                        ("supervision", "table_8_supervision_ablation")):
         write_csv(root / OUTPUT / f"rq4_{name}_comparisons.csv", rq4[field])
     pair_columns = ["source_batch", "source_comparison_record", "left", "right", "scored_pairs", "declared_common_task_seeds",
                     "left_reward_1", "right_reward_1", "reference_known_pairs",
@@ -550,6 +559,7 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
         ]),
         ("rq4", OUTPUT / "rq4_review.md", [("输入", rq4["table_4_information_ablation"], pair_columns),
             ("训练版本", rq4["table_11_checkpoint_comparison"], pair_columns),
+            ("S1/S2/S3同父18次更新", rq4["table_8_supervision_ablation"], pair_columns),
             ("教师", rq4["teacher_comparisons"], pair_columns),
             ("固定模型的动态 Effort-only", rq4["fixed_model_effort_only_comparisons"], pair_columns),
             ("联合动作与 Model→Effort", rq4["model_then_effort_comparisons"], pair_columns),
