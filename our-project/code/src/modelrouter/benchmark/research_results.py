@@ -23,6 +23,7 @@ BATCH_IDS = (
     "20261210-v9-rq4-supervision",
     "20261210-v9-rq2-actions",
     "20261210-v9-rq3-seed44",
+    "20261211-v9-rq1-simple-controls",
 )
 BASE = Path("our-project/results/benchmark/rq1/terminal-bench-2.0")
 OUTPUT = Path("our-project/results/benchmarks")
