@@ -6550,6 +6550,53 @@
       ]
     },
     {
+      "trial_id": "2f916ba5-83ed-4855-837a-b0a1d46f36e3",
+      "task_id": "regex-log",
+      "policy": "luna_none",
+      "seed": 44,
+      "status": "OFFICIAL_ARTIFACT_VERIFIED",
+      "reward": null,
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "execution_model": "singleAgent",
+      "task_scope": "WHOLE_TASK_SINGLE_AGENT",
+      "task_start_observed": true,
+      "phase_changes": [],
+      "implemented_subtask_ids": null,
+      "subtask_boundaries": null,
+      "subtask_boundary_status": "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION",
+      "generation_count": 0,
+      "generation_count_source": "RECORDED_GENERATOR_END",
+      "generator_request_count": 1,
+      "decision_boundary_count": 1,
+      "router_call_count": 1,
+      "generation_granularity": "generation",
+      "generations": [
+        {
+          "decision_id": "2f916ba5-83ed-4855-837a-b0a1d46f36e3-0",
+          "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "none",
+            "action_id": "gpt-6-luna:none",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": false
+        }
+      ]
+    },
+    {
       "trial_id": "76a923e9-ec4e-4083-aace-7a45093465ae",
       "task_id": "regex-log",
       "policy": "luna_high",

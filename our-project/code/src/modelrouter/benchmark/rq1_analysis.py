@@ -771,7 +771,7 @@ def _export_batch_results(root, config, output_root):
                    raw_verifier_rewards=[a.get("rewards") for a in trial.get("verifier_artifacts", [])],
                    provider_output_budget_exceeded_requests=len(output_overruns),
                    latest_output_budget_exceeded_requests=len(latest_output_overruns),
-                   effort_comparison_eligible=not strategy.get("model") or not any(r.get("native_effort_status") == "PROVIDER_REPORTED_MISMATCH" for r in generator),
+                   effort_comparison_eligible=row["effort_comparison_eligible"] and (not strategy.get("model") or not any(r.get("native_effort_status") == "PROVIDER_REPORTED_MISMATCH" for r in generator)),
                    harbor_trial_count=len(trials),
                    attempts_wall_s=sum(t["duration_sec"] for t in trials),
                    harness_command_wall_s=command_wall_s,

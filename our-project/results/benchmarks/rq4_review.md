@@ -20,7 +20,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
-| 20261210-v9-rq2-rq4-followup | 40 | 39 | 0 | 0 | 1 | 37 | 1 | 1 | 2026-12-10T08:34:31+08:00 |
+| 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-10T12:58:19+08:00 |
+| 20261210-v9-rq4-teacher-summary | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T10:31:56+08:00 |
 
 ## 输入
 
@@ -102,6 +103,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261111-v9-joint-followup | 2 | laya_trained_off | laya_trained_on | 2 | 2 | 2 | 2 | 1 | 0.01114295 | 0.0168728 | 30.13788751 | 93.31192777 |
 | 20261111-v9-joint-followup | 3 | kev_original_off | kev_original_on | 2 | 2 | 1 | 1 | 1 | 0.00152466 | 0.0017495 | 197.32804872 | 122.05339282 |
 | 20261111-v9-joint-followup | 4 | kev_trained_off | kev_trained_on | 2 | 2 | 2 | 2 | 2 | 0.0294412 | 0.0318371 | 184.58347157 | 139.74823989 |
+| 20261210-v9-rq4-teacher-summary | 1 | laya_trained_off | laya_trained_on | 2 | 2 | 2 | 2 | 0 |  |  | 83.93022485 | 23.14918362 |
+| 20261210-v9-rq4-teacher-summary | 2 | kev_trained_off | kev_trained_on | 2 | 2 | 2 | 2 | 2 | 0.0535598 | 0.018298 | 137.45826312 | 90.18826461 |
 
 ## 固定模型的动态 Effort-only
 
@@ -123,6 +126,10 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 | source_batch | source_comparison_record | left | right | scored_pairs | declared_common_task_seeds | left_reward_1 | right_reward_1 | reference_known_pairs | left_reference_known_pairs_usd | right_reference_known_pairs_usd | left_router_wall_s_sum | right_router_wall_s_sum |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261210-v9-rq4-teacher-summary | 4 | laya_trained_off | laya_extractive_summary | 2 | 2 | 2 | 2 | 1 | 0.01758913 | 0.00310542 | 83.93022485 | 20.34137314 |
+| 20261210-v9-rq4-teacher-summary | 5 | laya_extractive_summary | laya_trained_on | 2 | 2 | 2 | 2 | 0 |  |  | 20.34137314 | 23.14918362 |
+| 20261210-v9-rq4-teacher-summary | 7 | kev_trained_off | kev_extractive_summary | 2 | 2 | 2 | 2 | 2 | 0.0535598 | 0.0248826 | 137.45826312 | 79.43458478 |
+| 20261210-v9-rq4-teacher-summary | 8 | kev_extractive_summary | kev_trained_on | 2 | 2 | 2 | 2 | 2 | 0.0248826 | 0.018298 | 79.43458478 | 90.18826461 |
 
 ## 联合动作与 Model-only
 
@@ -155,7 +162,6 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 ## 尚无结果
 
-- 确定性摘要与独立教师短评的成对结果
 - 相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果
 - 供应商实收及 Router/工具/计算资源 USD
 

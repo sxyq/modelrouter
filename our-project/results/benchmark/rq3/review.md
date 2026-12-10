@@ -20,7 +20,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
-| 20261210-v9-rq2-rq4-followup | 40 | 39 | 0 | 0 | 1 | 37 | 1 | 1 | 2026-12-10T08:34:31+08:00 |
+| 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-10T12:58:19+08:00 |
+| 20261210-v9-rq4-teacher-summary | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T10:31:56+08:00 |
 
 ## 同题同 seed 粒度比较
 
@@ -243,6 +244,10 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261206-v9-rq3-subtask-kev-cpu | openssl-selfsigned-cert | kev_trained_subtask | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 2 | 4 |  | 0.0103084 | 5 | 24 | 575.81466591 | 1593.356055 |
 | 20261206-v9-rq3-subtask-kev-cpu | regex-log | kev_trained_task_start | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 7 |  | 0.0196406 | 8 | 24 | 348.07106922 | 1387.186211 |
 | 20261206-v9-rq3-subtask-kev-cpu | regex-log | kev_trained_subtask | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 6 |  | 0.0215932 | 7 | 24 | 349.37064268 | 1299.57269 |
+| 20261210-v9-rq4-teacher-summary | openssl-selfsigned-cert | laya_trained_on | 44 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 3}] |  | 5 | 5 |  |  |  |  |  |  |
+| 20261210-v9-rq4-teacher-summary | openssl-selfsigned-cert | kev_trained_on | 44 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 3 | 3 |  |  |  |  |  |  |
+| 20261210-v9-rq4-teacher-summary | regex-log | laya_trained_on | 44 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 6 | 6 |  |  |  |  |  |  |
+| 20261210-v9-rq4-teacher-summary | regex-log | kev_trained_on | 44 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 4 | 4 |  |  |  |  |  |  |
 
 ## 真实子任务边界成对结果（OpenSSL）
 

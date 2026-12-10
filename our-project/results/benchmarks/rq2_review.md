@@ -20,7 +20,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
-| 20261210-v9-rq2-rq4-followup | 40 | 39 | 0 | 0 | 1 | 37 | 1 | 1 | 2026-12-10T08:34:31+08:00 |
+| 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-10T12:58:19+08:00 |
+| 20261210-v9-rq4-teacher-summary | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T10:31:56+08:00 |
 
 ## 费用与路由计量（已报告部分）
 
@@ -36,7 +37,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-effort-only-kev-cpu |  |  | 0 | 4 | 0 | 4 |  |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 0.05659098 |  | 0 | 4 | 2650.43144917 | 4 |  |
 | 20261207-v9-rq4-info-only | 0.26434842 |  | 8 | 10 | 539.70249365 | 12 |  |
-| 20261210-v9-rq2-rq4-followup | 0.54458455 |  | 28 | 25 | 1315.86089165 | 39 |  |
+| 20261210-v9-rq2-rq4-followup | 0.54515745 |  | 29 | 25 | 1315.86116577 | 40 |  |
+| 20261210-v9-rq4-teacher-summary | 0.07191158 | 0.0006088 | 7 | 5 | 213.11340616 | 8 |  |
 
 ## 动作覆盖
 
@@ -199,7 +201,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261210-v9-rq2-rq4-followup | gpt-6-luna | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | gpt-6-luna | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | gpt-6-luna | medium | 35 | 34 | 0 | 1 | 0 | 0 | 0 |
-| 20261210-v9-rq2-rq4-followup | gpt-6-luna | none | 3 | 0 | 0 | 3 | 0 | 0 | 2 |
+| 20261210-v9-rq2-rq4-followup | gpt-6-luna | none | 4 | 0 | 0 | 4 | 0 | 0 | 2 |
 | 20261210-v9-rq2-rq4-followup | gpt-6-luna | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | high | 54 | 54 | 0 | 0 | 2 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -207,6 +209,21 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | medium | 43 | 43 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | xhigh | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | glm-5.3-flash | high | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | glm-5.3-flash | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | glm-5.3-flash | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | gpt-6-luna | high | 18 | 18 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | gpt-6-luna | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | gpt-6-luna | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | gpt-6-luna | medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | gpt-6-luna | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | gpt-6-luna | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | gpt-6.1-terra | high | 6 | 6 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | gpt-6.1-terra | medium | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-teacher-summary | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## K=3 与 K=2 模型池
 

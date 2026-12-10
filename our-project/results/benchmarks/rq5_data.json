@@ -177,15 +177,32 @@
       "per_episode": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq2-rq4-followup/metrics/per_episode.csv",
       "config": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq2-rq4-followup/config.json",
       "comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq2-rq4-followup/metrics/comparisons.json",
-      "per_episode_mtime": "2026-12-10T08:34:31+08:00",
+      "per_episode_mtime": "2026-12-10T12:58:19+08:00",
       "positions": 40,
-      "ended": 39,
+      "ended": 40,
       "running": 0,
       "not_started": 0,
-      "unavailable": 1,
+      "unavailable": 0,
       "valid_reward_1": 37,
       "valid_reward_0": 1,
-      "missing_reward": 1,
+      "missing_reward": 2,
+      "benchmark_version": "2.0",
+      "benchmark_commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c"
+    },
+    {
+      "run_id": "20261210-v9-rq4-teacher-summary",
+      "per_episode": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-teacher-summary/metrics/per_episode.csv",
+      "config": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-teacher-summary/config.json",
+      "comparisons": "our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-teacher-summary/metrics/comparisons.json",
+      "per_episode_mtime": "2026-12-10T10:31:56+08:00",
+      "positions": 8,
+      "ended": 8,
+      "running": 0,
+      "not_started": 0,
+      "unavailable": 0,
+      "valid_reward_1": 8,
+      "valid_reward_0": 0,
+      "missing_reward": 0,
       "benchmark_version": "2.0",
       "benchmark_commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c"
     }
@@ -926168,6 +926185,4662 @@
       "router_router_wall_s": 45.71547381998971,
       "router_episode_wall_s": 167.090791,
       "router_attempts_wall_s": 167.090791
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 13,
+      "baseline": "luna_high",
+      "router": "laya_trained_on",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 12.16261513196514,
+      "router_episode_wall_s": 444.853441,
+      "router_attempts_wall_s": 444.853441
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 13,
+      "baseline": "luna_high",
+      "router": "laya_trained_on",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 12.16261513196514,
+      "router_episode_wall_s": 444.853441,
+      "router_attempts_wall_s": 444.853441
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 13,
+      "baseline": "luna_high",
+      "router": "laya_trained_on",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 10.986568489985075,
+      "router_episode_wall_s": 394.255216,
+      "router_attempts_wall_s": 394.255216
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 13,
+      "baseline": "luna_high",
+      "router": "laya_trained_on",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 10.986568489985075,
+      "router_episode_wall_s": 394.255216,
+      "router_attempts_wall_s": 394.255216
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 13,
+      "baseline": "luna_high",
+      "router": "laya_trained_on",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "all",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.005058883049059659,
+      "baseline_episode_wall_s": 938.815933,
+      "baseline_attempts_wall_s": 2302.190453,
+      "router_router_wall_s": 23.149183621950215,
+      "router_episode_wall_s": 839.108657,
+      "router_attempts_wall_s": 839.108657
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 13,
+      "baseline": "luna_high",
+      "router": "laya_trained_on",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "independent",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.005058883049059659,
+      "baseline_episode_wall_s": 938.815933,
+      "baseline_attempts_wall_s": 2302.190453,
+      "router_router_wall_s": 23.149183621950215,
+      "router_episode_wall_s": 839.108657,
+      "router_attempts_wall_s": 839.108657
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 13,
+      "baseline": "luna_high",
+      "router": "laya_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 12.16261513196514,
+      "router_episode_wall_s": 444.853441,
+      "router_attempts_wall_s": 444.853441
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 13,
+      "baseline": "luna_high",
+      "router": "laya_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 12.16261513196514,
+      "router_episode_wall_s": 444.853441,
+      "router_attempts_wall_s": 444.853441
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 13,
+      "baseline": "luna_high",
+      "router": "laya_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 10.986568489985075,
+      "router_episode_wall_s": 394.255216,
+      "router_attempts_wall_s": 394.255216
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 13,
+      "baseline": "luna_high",
+      "router": "laya_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 10.986568489985075,
+      "router_episode_wall_s": 394.255216,
+      "router_attempts_wall_s": 394.255216
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 14,
+      "baseline": "luna_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 10.734486595989438,
+      "router_episode_wall_s": 849.680697,
+      "router_attempts_wall_s": 849.680697
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 14,
+      "baseline": "luna_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 10.734486595989438,
+      "router_episode_wall_s": 849.680697,
+      "router_attempts_wall_s": 849.680697
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 14,
+      "baseline": "luna_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 9.606886547029717,
+      "router_episode_wall_s": 425.644931,
+      "router_attempts_wall_s": 425.644931
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 14,
+      "baseline": "luna_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 9.606886547029717,
+      "router_episode_wall_s": 425.644931,
+      "router_attempts_wall_s": 425.644931
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 14,
+      "baseline": "luna_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "all",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.005058883049059659,
+      "baseline_episode_wall_s": 938.815933,
+      "baseline_attempts_wall_s": 2302.190453,
+      "router_router_wall_s": 20.341373143019155,
+      "router_episode_wall_s": 1275.325628,
+      "router_attempts_wall_s": 1275.325628
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 14,
+      "baseline": "luna_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "independent",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.005058883049059659,
+      "baseline_episode_wall_s": 938.815933,
+      "baseline_attempts_wall_s": 2302.190453,
+      "router_router_wall_s": 20.341373143019155,
+      "router_episode_wall_s": 1275.325628,
+      "router_attempts_wall_s": 1275.325628
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 14,
+      "baseline": "luna_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 10.734486595989438,
+      "router_episode_wall_s": 849.680697,
+      "router_attempts_wall_s": 849.680697
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 14,
+      "baseline": "luna_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 10.734486595989438,
+      "router_episode_wall_s": 849.680697,
+      "router_attempts_wall_s": 849.680697
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 14,
+      "baseline": "luna_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 9.606886547029717,
+      "router_episode_wall_s": 425.644931,
+      "router_attempts_wall_s": 425.644931
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 14,
+      "baseline": "luna_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 9.606886547029717,
+      "router_episode_wall_s": 425.644931,
+      "router_attempts_wall_s": 425.644931
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 15,
+      "baseline": "luna_high",
+      "router": "kev_trained_on",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 50.07798511700821,
+      "router_episode_wall_s": 299.441167,
+      "router_attempts_wall_s": 299.441167
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 15,
+      "baseline": "luna_high",
+      "router": "kev_trained_on",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 50.07798511700821,
+      "router_episode_wall_s": 299.441167,
+      "router_attempts_wall_s": 299.441167
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 15,
+      "baseline": "luna_high",
+      "router": "kev_trained_on",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 40.11027949498384,
+      "router_episode_wall_s": 168.313187,
+      "router_attempts_wall_s": 168.313187
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 15,
+      "baseline": "luna_high",
+      "router": "kev_trained_on",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 40.11027949498384,
+      "router_episode_wall_s": 168.313187,
+      "router_attempts_wall_s": 168.313187
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 15,
+      "baseline": "luna_high",
+      "router": "kev_trained_on",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "all",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.005058883049059659,
+      "baseline_episode_wall_s": 938.815933,
+      "baseline_attempts_wall_s": 2302.190453,
+      "router_router_wall_s": 90.18826461199205,
+      "router_episode_wall_s": 467.754354,
+      "router_attempts_wall_s": 467.754354
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 15,
+      "baseline": "luna_high",
+      "router": "kev_trained_on",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "independent",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.005058883049059659,
+      "baseline_episode_wall_s": 938.815933,
+      "baseline_attempts_wall_s": 2302.190453,
+      "router_router_wall_s": 90.18826461199205,
+      "router_episode_wall_s": 467.754354,
+      "router_attempts_wall_s": 467.754354
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 15,
+      "baseline": "luna_high",
+      "router": "kev_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 50.07798511700821,
+      "router_episode_wall_s": 299.441167,
+      "router_attempts_wall_s": 299.441167
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 15,
+      "baseline": "luna_high",
+      "router": "kev_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 50.07798511700821,
+      "router_episode_wall_s": 299.441167,
+      "router_attempts_wall_s": 299.441167
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 15,
+      "baseline": "luna_high",
+      "router": "kev_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 40.11027949498384,
+      "router_episode_wall_s": 168.313187,
+      "router_attempts_wall_s": 168.313187
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 15,
+      "baseline": "luna_high",
+      "router": "kev_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 40.11027949498384,
+      "router_episode_wall_s": 168.313187,
+      "router_attempts_wall_s": 168.313187
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 16,
+      "baseline": "luna_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 48.305910549039254,
+      "router_episode_wall_s": 222.022422,
+      "router_attempts_wall_s": 222.022422
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 16,
+      "baseline": "luna_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 48.305910549039254,
+      "router_episode_wall_s": 222.022422,
+      "router_attempts_wall_s": 222.022422
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 16,
+      "baseline": "luna_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 31.128674233012134,
+      "router_episode_wall_s": 162.273148,
+      "router_attempts_wall_s": 162.273148
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 16,
+      "baseline": "luna_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 31.128674233012134,
+      "router_episode_wall_s": 162.273148,
+      "router_attempts_wall_s": 162.273148
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 16,
+      "baseline": "luna_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "all",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.005058883049059659,
+      "baseline_episode_wall_s": 938.815933,
+      "baseline_attempts_wall_s": 2302.190453,
+      "router_router_wall_s": 79.43458478205139,
+      "router_episode_wall_s": 384.29557,
+      "router_attempts_wall_s": 384.29557
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 16,
+      "baseline": "luna_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "independent",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.005058883049059659,
+      "baseline_episode_wall_s": 938.815933,
+      "baseline_attempts_wall_s": 2302.190453,
+      "router_router_wall_s": 79.43458478205139,
+      "router_episode_wall_s": 384.29557,
+      "router_attempts_wall_s": 384.29557
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 16,
+      "baseline": "luna_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 48.305910549039254,
+      "router_episode_wall_s": 222.022422,
+      "router_attempts_wall_s": 222.022422
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 16,
+      "baseline": "luna_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0035809710389003158,
+      "baseline_episode_wall_s": 587.935101,
+      "baseline_attempts_wall_s": 1654.6976670000001,
+      "router_router_wall_s": 48.305910549039254,
+      "router_episode_wall_s": 222.022422,
+      "router_attempts_wall_s": 222.022422
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 16,
+      "baseline": "luna_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 31.128674233012134,
+      "router_episode_wall_s": 162.273148,
+      "router_attempts_wall_s": 162.273148
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 16,
+      "baseline": "luna_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0014779120101593435,
+      "baseline_episode_wall_s": 350.880832,
+      "baseline_attempts_wall_s": 647.492786,
+      "router_router_wall_s": 31.128674233012134,
+      "router_episode_wall_s": 162.273148,
+      "router_attempts_wall_s": 162.273148
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 17,
+      "baseline": "glm_low",
+      "router": "laya_trained_on",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 12.16261513196514,
+      "router_episode_wall_s": 444.853441,
+      "router_attempts_wall_s": 444.853441
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 17,
+      "baseline": "glm_low",
+      "router": "laya_trained_on",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 12.16261513196514,
+      "router_episode_wall_s": 444.853441,
+      "router_attempts_wall_s": 444.853441
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 17,
+      "baseline": "glm_low",
+      "router": "laya_trained_on",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 10.986568489985075,
+      "router_episode_wall_s": 394.255216,
+      "router_attempts_wall_s": 394.255216
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 17,
+      "baseline": "glm_low",
+      "router": "laya_trained_on",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 10.986568489985075,
+      "router_episode_wall_s": 394.255216,
+      "router_attempts_wall_s": 394.255216
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 17,
+      "baseline": "glm_low",
+      "router": "laya_trained_on",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "all",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.004234852996887639,
+      "baseline_episode_wall_s": 354.87899,
+      "baseline_attempts_wall_s": 354.87899,
+      "router_router_wall_s": 23.149183621950215,
+      "router_episode_wall_s": 839.108657,
+      "router_attempts_wall_s": 839.108657
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 17,
+      "baseline": "glm_low",
+      "router": "laya_trained_on",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "independent",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.004234852996887639,
+      "baseline_episode_wall_s": 354.87899,
+      "baseline_attempts_wall_s": 354.87899,
+      "router_router_wall_s": 23.149183621950215,
+      "router_episode_wall_s": 839.108657,
+      "router_attempts_wall_s": 839.108657
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 17,
+      "baseline": "glm_low",
+      "router": "laya_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 12.16261513196514,
+      "router_episode_wall_s": 444.853441,
+      "router_attempts_wall_s": 444.853441
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 17,
+      "baseline": "glm_low",
+      "router": "laya_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 12.16261513196514,
+      "router_episode_wall_s": 444.853441,
+      "router_attempts_wall_s": 444.853441
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 17,
+      "baseline": "glm_low",
+      "router": "laya_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 10.986568489985075,
+      "router_episode_wall_s": 394.255216,
+      "router_attempts_wall_s": 394.255216
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 17,
+      "baseline": "glm_low",
+      "router": "laya_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 10.986568489985075,
+      "router_episode_wall_s": 394.255216,
+      "router_attempts_wall_s": 394.255216
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 18,
+      "baseline": "glm_low",
+      "router": "laya_extractive_summary",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 10.734486595989438,
+      "router_episode_wall_s": 849.680697,
+      "router_attempts_wall_s": 849.680697
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 18,
+      "baseline": "glm_low",
+      "router": "laya_extractive_summary",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 10.734486595989438,
+      "router_episode_wall_s": 849.680697,
+      "router_attempts_wall_s": 849.680697
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 18,
+      "baseline": "glm_low",
+      "router": "laya_extractive_summary",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0031054200000000002,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 9.606886547029717,
+      "router_episode_wall_s": 425.644931,
+      "router_attempts_wall_s": 425.644931
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 18,
+      "baseline": "glm_low",
+      "router": "laya_extractive_summary",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0031054200000000002,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 9.606886547029717,
+      "router_episode_wall_s": 425.644931,
+      "router_attempts_wall_s": 425.644931
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 18,
+      "baseline": "glm_low",
+      "router": "laya_extractive_summary",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "all",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0031054200000000002,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.004234852996887639,
+      "baseline_episode_wall_s": 354.87899,
+      "baseline_attempts_wall_s": 354.87899,
+      "router_router_wall_s": 20.341373143019155,
+      "router_episode_wall_s": 1275.325628,
+      "router_attempts_wall_s": 1275.325628
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 18,
+      "baseline": "glm_low",
+      "router": "laya_extractive_summary",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "independent",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0031054200000000002,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.004234852996887639,
+      "baseline_episode_wall_s": 354.87899,
+      "baseline_attempts_wall_s": 354.87899,
+      "router_router_wall_s": 20.341373143019155,
+      "router_episode_wall_s": 1275.325628,
+      "router_attempts_wall_s": 1275.325628
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 18,
+      "baseline": "glm_low",
+      "router": "laya_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 10.734486595989438,
+      "router_episode_wall_s": 849.680697,
+      "router_attempts_wall_s": 849.680697
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 18,
+      "baseline": "glm_low",
+      "router": "laya_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 10.734486595989438,
+      "router_episode_wall_s": 849.680697,
+      "router_attempts_wall_s": 849.680697
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 18,
+      "baseline": "glm_low",
+      "router": "laya_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0031054200000000002,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 9.606886547029717,
+      "router_episode_wall_s": 425.644931,
+      "router_attempts_wall_s": 425.644931
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 18,
+      "baseline": "glm_low",
+      "router": "laya_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0031054200000000002,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 9.606886547029717,
+      "router_episode_wall_s": 425.644931,
+      "router_attempts_wall_s": 425.644931
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 19,
+      "baseline": "glm_low",
+      "router": "kev_trained_on",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0059737,
+      "router_reference_usd": 0.0105542,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 50.07798511700821,
+      "router_episode_wall_s": 299.441167,
+      "router_attempts_wall_s": 299.441167
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 19,
+      "baseline": "glm_low",
+      "router": "kev_trained_on",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0059737,
+      "router_reference_usd": 0.0105542,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 50.07798511700821,
+      "router_episode_wall_s": 299.441167,
+      "router_attempts_wall_s": 299.441167
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 19,
+      "baseline": "glm_low",
+      "router": "kev_trained_on",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0077438,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 40.11027949498384,
+      "router_episode_wall_s": 168.313187,
+      "router_attempts_wall_s": 168.313187
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 19,
+      "baseline": "glm_low",
+      "router": "kev_trained_on",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0077438,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 40.11027949498384,
+      "router_episode_wall_s": 168.313187,
+      "router_attempts_wall_s": 168.313187
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 19,
+      "baseline": "glm_low",
+      "router": "kev_trained_on",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "all",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 2,
+      "baseline_passed_reference_known": 2,
+      "router_passed_reference_known": 2,
+      "baseline_reference_usd": 0.00872788,
+      "router_reference_usd": 0.018298,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.004234852996887639,
+      "baseline_episode_wall_s": 354.87899,
+      "baseline_attempts_wall_s": 354.87899,
+      "router_router_wall_s": 90.18826461199205,
+      "router_episode_wall_s": 467.754354,
+      "router_attempts_wall_s": 467.754354
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 19,
+      "baseline": "glm_low",
+      "router": "kev_trained_on",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "independent",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 2,
+      "baseline_passed_reference_known": 2,
+      "router_passed_reference_known": 2,
+      "baseline_reference_usd": 0.00872788,
+      "router_reference_usd": 0.018298,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.004234852996887639,
+      "baseline_episode_wall_s": 354.87899,
+      "baseline_attempts_wall_s": 354.87899,
+      "router_router_wall_s": 90.18826461199205,
+      "router_episode_wall_s": 467.754354,
+      "router_attempts_wall_s": 467.754354
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 19,
+      "baseline": "glm_low",
+      "router": "kev_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0059737,
+      "router_reference_usd": 0.0105542,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 50.07798511700821,
+      "router_episode_wall_s": 299.441167,
+      "router_attempts_wall_s": 299.441167
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 19,
+      "baseline": "glm_low",
+      "router": "kev_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0059737,
+      "router_reference_usd": 0.0105542,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 50.07798511700821,
+      "router_episode_wall_s": 299.441167,
+      "router_attempts_wall_s": 299.441167
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 19,
+      "baseline": "glm_low",
+      "router": "kev_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0077438,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 40.11027949498384,
+      "router_episode_wall_s": 168.313187,
+      "router_attempts_wall_s": 168.313187
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 19,
+      "baseline": "glm_low",
+      "router": "kev_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0077438,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 40.11027949498384,
+      "router_episode_wall_s": 168.313187,
+      "router_attempts_wall_s": 168.313187
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 20,
+      "baseline": "glm_low",
+      "router": "kev_extractive_summary",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0059737,
+      "router_reference_usd": 0.0172908,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 48.305910549039254,
+      "router_episode_wall_s": 222.022422,
+      "router_attempts_wall_s": 222.022422
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 20,
+      "baseline": "glm_low",
+      "router": "kev_extractive_summary",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0059737,
+      "router_reference_usd": 0.0172908,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 48.305910549039254,
+      "router_episode_wall_s": 222.022422,
+      "router_attempts_wall_s": 222.022422
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 20,
+      "baseline": "glm_low",
+      "router": "kev_extractive_summary",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0075918,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 31.128674233012134,
+      "router_episode_wall_s": 162.273148,
+      "router_attempts_wall_s": 162.273148
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 20,
+      "baseline": "glm_low",
+      "router": "kev_extractive_summary",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0075918,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 31.128674233012134,
+      "router_episode_wall_s": 162.273148,
+      "router_attempts_wall_s": 162.273148
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 20,
+      "baseline": "glm_low",
+      "router": "kev_extractive_summary",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "all",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 2,
+      "baseline_passed_reference_known": 2,
+      "router_passed_reference_known": 2,
+      "baseline_reference_usd": 0.00872788,
+      "router_reference_usd": 0.0248826,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.004234852996887639,
+      "baseline_episode_wall_s": 354.87899,
+      "baseline_attempts_wall_s": 354.87899,
+      "router_router_wall_s": 79.43458478205139,
+      "router_episode_wall_s": 384.29557,
+      "router_attempts_wall_s": 384.29557
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 20,
+      "baseline": "glm_low",
+      "router": "kev_extractive_summary",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "independent",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 2,
+      "baseline_passed_reference_known": 2,
+      "router_passed_reference_known": 2,
+      "baseline_reference_usd": 0.00872788,
+      "router_reference_usd": 0.0248826,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.004234852996887639,
+      "baseline_episode_wall_s": 354.87899,
+      "baseline_attempts_wall_s": 354.87899,
+      "router_router_wall_s": 79.43458478205139,
+      "router_episode_wall_s": 384.29557,
+      "router_attempts_wall_s": 384.29557
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 20,
+      "baseline": "glm_low",
+      "router": "kev_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0059737,
+      "router_reference_usd": 0.0172908,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 48.305910549039254,
+      "router_episode_wall_s": 222.022422,
+      "router_attempts_wall_s": 222.022422
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 20,
+      "baseline": "glm_low",
+      "router": "kev_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0059737,
+      "router_reference_usd": 0.0172908,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0023661719751544297,
+      "baseline_episode_wall_s": 202.176607,
+      "baseline_attempts_wall_s": 202.176607,
+      "router_router_wall_s": 48.305910549039254,
+      "router_episode_wall_s": 222.022422,
+      "router_attempts_wall_s": 222.022422
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 20,
+      "baseline": "glm_low",
+      "router": "kev_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0075918,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 31.128674233012134,
+      "router_episode_wall_s": 162.273148,
+      "router_attempts_wall_s": 162.273148
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 20,
+      "baseline": "glm_low",
+      "router": "kev_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 1,
+      "baseline_passed_reference_known": 1,
+      "router_passed_reference_known": 1,
+      "baseline_reference_usd": 0.0027541799999999997,
+      "router_reference_usd": 0.0075918,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0018686810217332095,
+      "baseline_episode_wall_s": 152.702383,
+      "baseline_attempts_wall_s": 152.702383,
+      "router_router_wall_s": 31.128674233012134,
+      "router_episode_wall_s": 162.273148,
+      "router_attempts_wall_s": 162.273148
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 21,
+      "baseline": "terra_high",
+      "router": "laya_trained_on",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 12.16261513196514,
+      "router_episode_wall_s": 444.853441,
+      "router_attempts_wall_s": 444.853441
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 21,
+      "baseline": "terra_high",
+      "router": "laya_trained_on",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 12.16261513196514,
+      "router_episode_wall_s": 444.853441,
+      "router_attempts_wall_s": 444.853441
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 21,
+      "baseline": "terra_high",
+      "router": "laya_trained_on",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 10.986568489985075,
+      "router_episode_wall_s": 394.255216,
+      "router_attempts_wall_s": 394.255216
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 21,
+      "baseline": "terra_high",
+      "router": "laya_trained_on",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 10.986568489985075,
+      "router_episode_wall_s": 394.255216,
+      "router_attempts_wall_s": 394.255216
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 21,
+      "baseline": "terra_high",
+      "router": "laya_trained_on",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "all",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.002434523979900405,
+      "baseline_episode_wall_s": 1372.20619,
+      "baseline_attempts_wall_s": 1372.20619,
+      "router_router_wall_s": 23.149183621950215,
+      "router_episode_wall_s": 839.108657,
+      "router_attempts_wall_s": 839.108657
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 21,
+      "baseline": "terra_high",
+      "router": "laya_trained_on",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "independent",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.002434523979900405,
+      "baseline_episode_wall_s": 1372.20619,
+      "baseline_attempts_wall_s": 1372.20619,
+      "router_router_wall_s": 23.149183621950215,
+      "router_episode_wall_s": 839.108657,
+      "router_attempts_wall_s": 839.108657
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 21,
+      "baseline": "terra_high",
+      "router": "laya_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 12.16261513196514,
+      "router_episode_wall_s": 444.853441,
+      "router_attempts_wall_s": 444.853441
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 21,
+      "baseline": "terra_high",
+      "router": "laya_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 12.16261513196514,
+      "router_episode_wall_s": 444.853441,
+      "router_attempts_wall_s": 444.853441
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 21,
+      "baseline": "terra_high",
+      "router": "laya_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 10.986568489985075,
+      "router_episode_wall_s": 394.255216,
+      "router_attempts_wall_s": 394.255216
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 21,
+      "baseline": "terra_high",
+      "router": "laya_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 10.986568489985075,
+      "router_episode_wall_s": 394.255216,
+      "router_attempts_wall_s": 394.255216
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 22,
+      "baseline": "terra_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 10.734486595989438,
+      "router_episode_wall_s": 849.680697,
+      "router_attempts_wall_s": 849.680697
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 22,
+      "baseline": "terra_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 10.734486595989438,
+      "router_episode_wall_s": 849.680697,
+      "router_attempts_wall_s": 849.680697
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 22,
+      "baseline": "terra_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 9.606886547029717,
+      "router_episode_wall_s": 425.644931,
+      "router_attempts_wall_s": 425.644931
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 22,
+      "baseline": "terra_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 9.606886547029717,
+      "router_episode_wall_s": 425.644931,
+      "router_attempts_wall_s": 425.644931
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 22,
+      "baseline": "terra_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "all",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.002434523979900405,
+      "baseline_episode_wall_s": 1372.20619,
+      "baseline_attempts_wall_s": 1372.20619,
+      "router_router_wall_s": 20.341373143019155,
+      "router_episode_wall_s": 1275.325628,
+      "router_attempts_wall_s": 1275.325628
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 22,
+      "baseline": "terra_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "independent",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.002434523979900405,
+      "baseline_episode_wall_s": 1372.20619,
+      "baseline_attempts_wall_s": 1372.20619,
+      "router_router_wall_s": 20.341373143019155,
+      "router_episode_wall_s": 1275.325628,
+      "router_attempts_wall_s": 1275.325628
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 22,
+      "baseline": "terra_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 10.734486595989438,
+      "router_episode_wall_s": 849.680697,
+      "router_attempts_wall_s": 849.680697
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 22,
+      "baseline": "terra_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 10.734486595989438,
+      "router_episode_wall_s": 849.680697,
+      "router_attempts_wall_s": 849.680697
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 22,
+      "baseline": "terra_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 9.606886547029717,
+      "router_episode_wall_s": 425.644931,
+      "router_attempts_wall_s": 425.644931
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 22,
+      "baseline": "terra_high",
+      "router": "laya_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 9.606886547029717,
+      "router_episode_wall_s": 425.644931,
+      "router_attempts_wall_s": 425.644931
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 23,
+      "baseline": "terra_high",
+      "router": "kev_trained_on",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 50.07798511700821,
+      "router_episode_wall_s": 299.441167,
+      "router_attempts_wall_s": 299.441167
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 23,
+      "baseline": "terra_high",
+      "router": "kev_trained_on",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 50.07798511700821,
+      "router_episode_wall_s": 299.441167,
+      "router_attempts_wall_s": 299.441167
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 23,
+      "baseline": "terra_high",
+      "router": "kev_trained_on",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 40.11027949498384,
+      "router_episode_wall_s": 168.313187,
+      "router_attempts_wall_s": 168.313187
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 23,
+      "baseline": "terra_high",
+      "router": "kev_trained_on",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 40.11027949498384,
+      "router_episode_wall_s": 168.313187,
+      "router_attempts_wall_s": 168.313187
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 23,
+      "baseline": "terra_high",
+      "router": "kev_trained_on",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "all",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.002434523979900405,
+      "baseline_episode_wall_s": 1372.20619,
+      "baseline_attempts_wall_s": 1372.20619,
+      "router_router_wall_s": 90.18826461199205,
+      "router_episode_wall_s": 467.754354,
+      "router_attempts_wall_s": 467.754354
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 23,
+      "baseline": "terra_high",
+      "router": "kev_trained_on",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "independent",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.002434523979900405,
+      "baseline_episode_wall_s": 1372.20619,
+      "baseline_attempts_wall_s": 1372.20619,
+      "router_router_wall_s": 90.18826461199205,
+      "router_episode_wall_s": 467.754354,
+      "router_attempts_wall_s": 467.754354
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 23,
+      "baseline": "terra_high",
+      "router": "kev_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 50.07798511700821,
+      "router_episode_wall_s": 299.441167,
+      "router_attempts_wall_s": 299.441167
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 23,
+      "baseline": "terra_high",
+      "router": "kev_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 50.07798511700821,
+      "router_episode_wall_s": 299.441167,
+      "router_attempts_wall_s": 299.441167
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 23,
+      "baseline": "terra_high",
+      "router": "kev_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 40.11027949498384,
+      "router_episode_wall_s": 168.313187,
+      "router_attempts_wall_s": 168.313187
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 23,
+      "baseline": "terra_high",
+      "router": "kev_trained_on",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 40.11027949498384,
+      "router_episode_wall_s": 168.313187,
+      "router_attempts_wall_s": 168.313187
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 24,
+      "baseline": "terra_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 48.305910549039254,
+      "router_episode_wall_s": 222.022422,
+      "router_attempts_wall_s": 222.022422
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 24,
+      "baseline": "terra_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "category",
+      "workload": "data-processing",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 48.305910549039254,
+      "router_episode_wall_s": 222.022422,
+      "router_attempts_wall_s": 222.022422
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 24,
+      "baseline": "terra_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 31.128674233012134,
+      "router_episode_wall_s": 162.273148,
+      "router_attempts_wall_s": 162.273148
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 24,
+      "baseline": "terra_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "category",
+      "workload": "security",
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 31.128674233012134,
+      "router_episode_wall_s": 162.273148,
+      "router_attempts_wall_s": 162.273148
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 24,
+      "baseline": "terra_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "all",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.002434523979900405,
+      "baseline_episode_wall_s": 1372.20619,
+      "baseline_attempts_wall_s": 1372.20619,
+      "router_router_wall_s": 79.43458478205139,
+      "router_episode_wall_s": 384.29557,
+      "router_attempts_wall_s": 384.29557
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 24,
+      "baseline": "terra_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "difficulty",
+      "workload": "medium",
+      "subset": "independent",
+      "scored_pairs": 2,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ],
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 2,
+      "router_passed": 2,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.7152573451984472,
+        0.7152573451984472
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.002434523979900405,
+      "baseline_episode_wall_s": 1372.20619,
+      "baseline_attempts_wall_s": 1372.20619,
+      "router_router_wall_s": 79.43458478205139,
+      "router_episode_wall_s": 384.29557,
+      "router_attempts_wall_s": 384.29557
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 24,
+      "baseline": "terra_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 48.305910549039254,
+      "router_episode_wall_s": 222.022422,
+      "router_attempts_wall_s": 222.022422
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 24,
+      "baseline": "terra_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1021,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "regex-log",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0015465009782928973,
+      "baseline_episode_wall_s": 799.519244,
+      "baseline_attempts_wall_s": 799.519244,
+      "router_router_wall_s": 48.305910549039254,
+      "router_episode_wall_s": 222.022422,
+      "router_attempts_wall_s": 222.022422
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 24,
+      "baseline": "terra_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "all",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 31.128674233012134,
+      "router_episode_wall_s": 162.273148,
+      "router_attempts_wall_s": 162.273148
+    },
+    {
+      "source_run_id": "20261210-v9-rq4-teacher-summary",
+      "source_comparison_record": 24,
+      "baseline": "terra_high",
+      "router": "kev_extractive_summary",
+      "workload_field": "instruction_characters",
+      "workload": 1381,
+      "subset": "independent",
+      "scored_pairs": 1,
+      "task_seeds": [
+        [
+          "openssl-selfsigned-cert",
+          44
+        ]
+      ],
+      "baseline_passed": 1,
+      "router_passed": 1,
+      "router_only_passed": 0,
+      "baseline_only_passed": 0,
+      "success_rate_difference": 0.0,
+      "success_rate_difference_ci95": [
+        -0.8339942075755348,
+        0.8339942075755348
+      ],
+      "reference_known_pairs": 0,
+      "baseline_passed_reference_known": 0,
+      "router_passed_reference_known": 0,
+      "baseline_reference_usd": null,
+      "router_reference_usd": null,
+      "baseline_complete_cash_usd": null,
+      "router_complete_cash_usd": null,
+      "baseline_router_wall_s": 0.0008880230016075075,
+      "baseline_episode_wall_s": 572.686946,
+      "baseline_attempts_wall_s": 572.686946,
+      "router_router_wall_s": 31.128674233012134,
+      "router_episode_wall_s": 162.273148,
+      "router_attempts_wall_s": 162.273148
     }
   ],
   "fig_8_phase_diagram": {

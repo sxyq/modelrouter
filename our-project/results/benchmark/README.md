@@ -1,12 +1,14 @@
 # Terminal-Bench正式2.0与历史2.1结果
 
-## RQ2—RQ5 当前导出 · 2026-12-09
+## RQ2—RQ5 当前导出 · 2026-12-10
 
-按 V9 五题完成度，当前仍有 **5/5 个 RQ 未闭环**。RQ2—RQ5已按10个来源批次、4704个Episode位置重析；各正式报告均为`PARTIAL_RECORDED_RESULTS`。RQ3新子任务边界对照有4组Kev有效配对，Laya无有效配对。RQ4信息消融、固定模型Effort-only与既有训练/教师比较均已导出；Model→Effort、独立任务与Seed复现、S1/S2/S3独立监督及确定性摘要对照仍缺。RQ5类别/难度分层有6414条记录，`boundary_status=NOT_ESTIMATED`。
+12个来源批次共4,752个位置；[40位置后续批次](rq1/terminal-bench-2.0/20261210-v9-rq2-rq4-followup/review.md)全部实际尝试，37通过、1失败、2个技术缺分。两题Luna none均返回medium，保持档位不可比较；原始官方0、技术故障和全部费用分别保存。从未启动的regex-log位置已单独执行，耗时1,030.0036秒、累计CPU71.6696秒、最大RSS336,646,144字节、退出码0。
 
-2026-12-09 RQ3 GPU恢复：四个Laya Seed43位置均已结束，官方Reward为1／0／0／0；三个技术缺分位置均在GLM-Colink 502后达到原任务期限，Laya仍无有效成对评分。该批恢复耗时4069.7689秒、累计CPU 902.8369秒、最大RSS 10.8785GB、退出码0。RQ3有效子任务边界配对仍为4组Kev；info-only批次为11／1有效Reward、0个缺分。
+RQ2已有15/15动作的真实请求，K=3与三种K=2组成的12个有效评分对均为双方通过。RQ3真实子任务边界有6组有效配对（Laya2、Kev4），原CPU批次另外四个Laya位置正在按题补跑。RQ4已增加Model→Effort、T/M/H Seed44及[确定性摘要与教师对照](rq1/terminal-bench-2.0/20261210-v9-rq4-teacher-summary/review.md)；后者8个新增位置全部通过。RQ5采用89题原类别、难度与执行前指令字符数，成功率差保留配对区间。
 
-## 本轮恢复与正式汇总
+仍待完成的是S1/S2/S3同父等更新训练与任务级评价、跨Seed适用范围，以及供应商实收、Router/工具/计算资源美元字段。
+
+## 按日期保留的执行记录
 
 **2026-12-07 RQ3补充批次收尾（+08）。** Laya Seed43批次8个位置及4次恢复均无有效Reward；Kev CPU批次实际尝试4个Kev位置，另外4个Laya配置位置未启动。Kev CPU的OpenSSL两位置为`VERIFIER_DEPENDENCY`，`regex-log`任务起点缺Verifier报告，子任务位置保留官方0但因Provider期限无有效Reward。四个Kev请求费用未知。task-resources记录该批1个worker、40线程、耗时4808.55秒、累计CPU 20898.38秒、最大RSS 16.24 GB，退出码0。两个批次的Harbor `--collect-only`均退出0，RQ2—RQ5更新覆盖4676个来源位置；RQ3新批次有效配对数为0。
 
