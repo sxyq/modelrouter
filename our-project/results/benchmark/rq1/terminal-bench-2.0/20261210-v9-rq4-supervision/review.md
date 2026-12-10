@@ -1,10 +1,10 @@
 # Terminal-Bench 2.0 RQ1
 
-官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：33e3cadc8f。
+官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：cc041af9c4。
 
 **Single-Agent；Luna/GLM-5.3-Flash/Terra；Model×Native Effort；完整T/M/H；AA精确档位能力；缓存连续性；Luna教师；Laya/Kev原始与最终训练版；A6000原Harbor；完整任务质量—总成本净收益。**
 
-共24个任务/策略/seed位置；已结束0，运行中0，未开始24，渠道档位不可用0。有效官方任务评分1/0为0/0，缺有效评分 0，原Verifier依赖失败0位置另列；固定组已报告档位不符另列，Router组保留实际Reward及内部请求/返回档位差异。
+共26个任务/策略/seed位置；已结束0，运行中0，未开始26，渠道档位不可用0。有效官方任务评分1/0为0/0，缺有效评分 0，原Verifier依赖失败0位置另列；固定组已报告档位不符另列，Router组保留实际Reward及内部请求/返回档位差异。
 
 已保存原Harbor Trial 0次。恢复尝试保留原Trial、原失败及费用；逐位置评分采用最后有效Trial；无有效评分时列最新Trial，全部尝试计入费用与时长。
 
@@ -14,7 +14,7 @@
 
 Harbor命令累计墙钟0.000000秒，内含官方Trial累计0.000000秒；差值包含CLI启动、退出及已发生的等待。以上是并发尝试时长之和。
 
-按逐题表：0/2题已有结束记录；0题已结束全部12个策略。
+按逐题表：0/2题已有结束记录；0题已结束全部13个策略。
 
 GLM Low/High/Max按请求档位分组，返回档位未报告；Luna/Terra的请求与返回档位逐次登记。
 
@@ -34,6 +34,7 @@ GLM Low/High/Max按请求档位分组，返回档位未报告；Luna/Terra的请
 | kev_supervision_S1_S2 | 0 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 0 | 0 | 2 | 0 | UNKNOWN |
 | kev_supervision_S1_S3 | 0 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 0 | 0 | 2 | 0 | UNKNOWN |
 | kev_supervision_S2_S3 | 0 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 0 | 0 | 2 | 0 | UNKNOWN |
+| kev_supervision_full | 0 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 0 | 0 | 2 | 0 | UNKNOWN |
 
 评分覆盖是已取得有效官方评分的任务数/2；通过率区间把其余位置分别按全部未通过或全部通过计算。
 
@@ -84,6 +85,7 @@ Provider报告输出超过请求额度0次；其中0个额度终止位置单列�
 | fixed_vs_router | luna_none → kev_supervision_S1_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_none → kev_supervision_S1_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_none → kev_supervision_S2_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | luna_none → kev_supervision_full | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_high → laya_supervision_S1 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_high → laya_supervision_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_high → laya_supervision_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
@@ -96,6 +98,7 @@ Provider报告输出超过请求额度0次；其中0个额度终止位置单列�
 | fixed_vs_router | luna_high → kev_supervision_S1_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_high → kev_supervision_S1_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_high → kev_supervision_S2_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | luna_high → kev_supervision_full | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | glm_low → laya_supervision_S1 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | glm_low → laya_supervision_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | glm_low → laya_supervision_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
@@ -108,6 +111,7 @@ Provider报告输出超过请求额度0次；其中0个额度终止位置单列�
 | fixed_vs_router | glm_low → kev_supervision_S1_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | glm_low → kev_supervision_S1_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | glm_low → kev_supervision_S2_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | glm_low → kev_supervision_full | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | terra_high → laya_supervision_S1 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | terra_high → laya_supervision_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | terra_high → laya_supervision_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
@@ -120,6 +124,7 @@ Provider报告输出超过请求额度0次；其中0个额度终止位置单列�
 | fixed_vs_router | terra_high → kev_supervision_S1_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | terra_high → kev_supervision_S1_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | terra_high → kev_supervision_S2_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | terra_high → kev_supervision_full | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 
 ## 实际Router动作
 
@@ -137,3 +142,4 @@ Provider报告输出超过请求额度0次；其中0个额度终止位置单列�
 - kev_supervision_S1_S2: `{}`
 - kev_supervision_S1_S3: `{}`
 - kev_supervision_S2_S3: `{}`
+- kev_supervision_full: `{}`

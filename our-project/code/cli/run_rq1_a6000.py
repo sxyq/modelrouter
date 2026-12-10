@@ -27,7 +27,7 @@ env = dict(os.environ, EXTERNAL_TEXT_MODEL_CONFIG=f'/proc/{os.getpid()}/fd/{fd}'
            MODELROUTER_DOCKER_GC=payload['docker_gc'],
            DOCKER_HOST='unix:///home/syy/路由/.runtime/docker-vm/docker.sock',
            LITELLM_LOCAL_MODEL_COST_MAP='true', HF_HUB_OFFLINE='1',
-           OMP_NUM_THREADS='40', HTTP_PROXY='http://127.0.0.1:17898',
+           OMP_NUM_THREADS=str(payload['router_threads']), HTTP_PROXY='http://127.0.0.1:17898',
            HTTPS_PROXY='http://127.0.0.1:17898', NO_PROXY='localhost,127.0.0.1')
 os.environ.update(env)
 from modelrouter.benchmark.rq1_batch import prepare
@@ -156,10 +156,11 @@ def main():
             time.sleep(5)
     remote = '/home/syy/路由/.runtime/benchmark-venv/bin/python -c ' + shlex.quote(REMOTE)
     plan = None
+    configs = [json.loads((root / path).read_text()) for path in args.configs]
+    threads = max(c['resources']['router_threads'] for c in configs)
     if not args.attach_pid or len(args.configs) > 1 or args.recover_infrastructure or args.restored_provider:
         resources = runpy.run_path(str(Path.home() / '.agents/skills/task-resources/scripts/task_resources.py'))
         history = Path(resources['DEFAULT_HISTORY']).expanduser()
-        configs = [json.loads((root / path).read_text()) for path in args.configs]
         unit_strategies = {unit.rsplit('--', 2)[1] for unit in args.unit}
         selected = [[s for s in c['strategies'] if (not args.strategy or s['id'] in args.strategy)
                      and (not args.unit or s['id'] in unit_strategies)]
@@ -179,7 +180,7 @@ def main():
                 'cwd': '/home/syy/路由', **({'gpu_index': 0} if uses_cuda else {}),
                 'ssh': {'host': 'syy@10.16.15.202',
                         'identity_file': str(Path.home() / '.ssh/id_ed25519_remote_server')},
-                'profiles': [{'workers': workers, 'threads': 40, 'cpu_cores': None, 'memory_gib': None,
+                'profiles': [{'workers': workers, 'threads': threads, 'cpu_cores': None, 'memory_gib': None,
                               'variant': json.dumps({'configs': args.configs, 'tasks': args.task,
                                                      'strategies': args.strategy, 'units': args.unit}, sort_keys=True),
                               'argv': (['/home/syy/ai-serving/services/gpu_scheduler.py', 'run',
@@ -208,6 +209,7 @@ def main():
                             'watch_interval': args.watch_interval,
                             'docker_gc': os.environ.get('MODELROUTER_DOCKER_GC', 'auto'),
                             'router_workers': args.router_workers,
+                            'router_threads': threads,
                             'fixed_workers': args.fixed_workers,
                             'revision': revision, 'credentials': credentials}), text=True,
                             stderr=subprocess.PIPE if plan else None)

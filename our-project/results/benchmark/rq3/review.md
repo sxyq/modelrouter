@@ -22,7 +22,9 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
 | 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-10T12:58:19+08:00 |
 | 20261210-v9-rq4-teacher-summary | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T10:31:56+08:00 |
-| 20261210-v9-rq4-supervision | 24 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 2026-12-10T13:15:02+08:00 |
+| 20261210-v9-rq4-supervision | 26 | 0 | 0 | 26 | 0 | 0 | 0 | 0 | 2026-12-10T16:33:03+08:00 |
+| 20261210-v9-rq2-actions | 12 | 4 | 1 | 7 | 0 | 2 | 0 | 2 | 2026-12-10T16:28:37+08:00 |
+| 20261210-v9-rq3-seed44 | 12 | 1 | 1 | 10 | 0 | 1 | 0 | 0 | 2026-12-10T16:28:57+08:00 |
 
 ## 同题同 seed 粒度比较
 
@@ -36,6 +38,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261206-v9-rq3-subtask | 2 | kev_trained_subtask | kev_trained_task_start | 2 | 2 | 2 | 2 | 1 | 0.0175634 | 0.0253614 | 1836.56865421 | 1565.32335417 |
 | 20261206-v9-rq3-subtask-kev-cpu | 1 | laya_trained_subtask | laya_trained_task_start | 2 | 2 | 2 | 2 | 0 |  |  | 4.70698256 | 12.44537256 |
 | 20261206-v9-rq3-subtask-kev-cpu | 2 | kev_trained_subtask | kev_trained_task_start | 2 | 2 | 2 | 2 | 0 |  |  | 925.18530858 | 700.313412 |
+| 20261210-v9-rq3-seed44 | 1 | laya_trained_subtask | laya_trained_task_start | 0 | 3 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq3-seed44 | 2 | kev_trained_subtask | kev_trained_task_start | 0 | 3 | 0 | 0 | 0 |  |  |  |  |
 | 20261111-v9-joint-followup |  | laya_trained_task_start | laya_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.01836841 | 0.01365537 | 16.32503164 | 14.57268243 |
 | 20261111-v9-joint-followup |  | kev_trained_task_start | kev_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.0106916 | 0.0098763 | 30.89312422 | 296.64335003 |
 
@@ -253,6 +257,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261210-v9-rq4-teacher-summary | openssl-selfsigned-cert | kev_trained_on | 44 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 3 | 3 |  |  |  |  |  |  |
 | 20261210-v9-rq4-teacher-summary | regex-log | laya_trained_on | 44 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 6 | 6 |  |  |  |  |  |  |
 | 20261210-v9-rq4-teacher-summary | regex-log | kev_trained_on | 44 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 4 | 4 |  |  |  |  |  |  |
+| 20261210-v9-rq3-seed44 | nginx-request-logging | laya_trained_task_start | 44 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['nginx-01-install', 'nginx-04-error-page', 'nginx-06-config-validation', 'nginx-07-http-validation', 'nginx-06-config-validation', 'nginx-07-http-validation', 'nginx-06-config-validation', 'nginx-07-http-validation', 'nginx-06-config-validation'] | [{'from': 'nginx-01-install', 'to': 'nginx-04-error-page', 'generation': 5}, {'from': 'nginx-04-error-page', 'to': 'nginx-06-config-validation', 'generation': 6}, {'from': 'nginx-06-config-validation', 'to': 'nginx-07-http-validation', 'generation': 8}, {'from': 'nginx-07-http-validation', 'to': 'nginx-06-config-validation', 'generation': 10}, {'from': 'nginx-06-config-validation', 'to': 'nginx-07-http-validation', 'generation': 11}, {'from': 'nginx-07-http-validation', 'to': 'nginx-06-config-validation', 'generation': 12}, {'from': 'nginx-06-config-validation', 'to': 'nginx-07-http-validation', 'generation': 13}, {'from': 'nginx-07-http-validation', 'to': 'nginx-06-config-validation', 'generation': 14}] |  | 1 | 15 | 0.00909495 | 0.00909495 | 15 | 0 | 16.67645369 | 336.585631 |
 
 ## 真实子任务边界成对结果（OpenSSL）
 
@@ -266,6 +271,12 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261206-v9-rq3-subtask-kev-cpu | laya_trained_subtask | laya_trained_task_start | regex-log | 43 | True | 1 | 1 |  | 0.03564732 | 1.99198247 | 19 | 1 | 1 |  |  | 5.83273467 | 6 |
 | 20261206-v9-rq3-subtask-kev-cpu | kev_trained_subtask | kev_trained_task_start | openssl-selfsigned-cert | 43 | True | 1 | 1 |  |  | 575.81466591 | 5 | 1 | 1 |  |  | 352.24234278 | 6 |
 | 20261206-v9-rq3-subtask-kev-cpu | kev_trained_subtask | kev_trained_task_start | regex-log | 43 | True | 1 | 1 |  |  | 349.37064268 | 7 | 1 | 1 |  |  | 348.07106922 | 8 |
+| 20261210-v9-rq3-seed44 | laya_trained_subtask | laya_trained_task_start | nginx-request-logging | 44 | False |  |  |  |  |  |  | 1 | 1 |  | 0.00909495 | 16.67645369 | 15 |
+| 20261210-v9-rq3-seed44 | laya_trained_subtask | laya_trained_task_start | openssl-selfsigned-cert | 44 | False |  |  |  |  |  |  |  |  |  |  |  |  |
+| 20261210-v9-rq3-seed44 | laya_trained_subtask | laya_trained_task_start | regex-log | 44 | False |  |  |  |  |  |  |  |  |  |  |  |  |
+| 20261210-v9-rq3-seed44 | kev_trained_subtask | kev_trained_task_start | nginx-request-logging | 44 | False |  |  |  |  |  |  |  |  |  |  |  |  |
+| 20261210-v9-rq3-seed44 | kev_trained_subtask | kev_trained_task_start | openssl-selfsigned-cert | 44 | False |  |  |  |  |  |  |  |  |  |  |  |  |
+| 20261210-v9-rq3-seed44 | kev_trained_subtask | kev_trained_task_start | regex-log | 44 | False |  |  |  |  |  |  |  |  |  |  |  |  |
 
 ## 运行
 

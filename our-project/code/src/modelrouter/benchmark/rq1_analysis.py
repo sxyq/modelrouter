@@ -873,6 +873,13 @@ def _export_batch_results(root, config, output_root, units):
     from .rq3_analysis import compute_decomposition_benchmarks
     write_atomic(output_root / "analysis/rq3_single_agent_observations.json",
                  compute_decomposition_benchmarks(rq3_trials, rq3_events))
+    if config.get("training_selection", {}).get("materials"):
+        material_path = ROOT / config["training_selection"]["materials"]
+        write_atomic(output_root / "analysis/supervision_training.json", {
+            "materials": json.loads(material_path.read_text()),
+            "runs": [dict(json.loads(path.read_text()), source=str(path.relative_to(ROOT)))
+                     for path in sorted((material_path.parent / "training").glob("*.json"))],
+        })
     metrics = output_root / "metrics"
     metrics.mkdir(exist_ok=True)
     def write_csv(name, records):

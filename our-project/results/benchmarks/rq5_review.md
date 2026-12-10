@@ -24,7 +24,9 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
 | 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-10T12:58:19+08:00 |
 | 20261210-v9-rq4-teacher-summary | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T10:31:56+08:00 |
-| 20261210-v9-rq4-supervision | 24 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 2026-12-10T13:15:02+08:00 |
+| 20261210-v9-rq4-supervision | 26 | 0 | 0 | 26 | 0 | 0 | 0 | 0 | 2026-12-10T16:33:03+08:00 |
+| 20261210-v9-rq2-actions | 12 | 4 | 1 | 7 | 0 | 2 | 0 | 2 | 2026-12-10T16:28:37+08:00 |
+| 20261210-v9-rq3-seed44 | 12 | 1 | 1 | 10 | 0 | 1 | 0 | 0 | 2026-12-10T16:28:57+08:00 |
 
 ## 任务规模
 
@@ -96,6 +98,12 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | 20261111-v9-joint-followup | terra_high | kev_trained_off | category | security | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.0201214 | 0.0154708 |
 | 20261210-v9-rq2-rq4-followup | terra_high | kev_trained_off | category | data-processing | independent | 1 | 1 | 1 | 0 | 0 | 0 |  |  |
 | 20261210-v9-rq2-rq4-followup | terra_high | kev_trained_off | category | security | independent | 1 | 1 | 1 | 0 | 0 | 0 |  |  |
+
+## 策略与任务属性的交互
+
+同批次、同固定策略和同Router的独立任务中，共13494组类别或难度之间的描述性对照。成功率交互为两层各自Router减固定策略的成功率差之差；费用交互采用各层费用齐全配对的每对参考费用差。
+
+逐层样本数、同题Seed集合和交互数值见rq5_policy_workload_interactions.csv；分层沿原官方属性。
 
 全部固定模型与Router的类别、难度及四种规模对照见rq5_workload_comparisons.csv；同题集合见JSON，原比较序号对应双方Trial和费用子集。
 

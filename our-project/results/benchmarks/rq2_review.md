@@ -22,7 +22,9 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
 | 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-10T12:58:19+08:00 |
 | 20261210-v9-rq4-teacher-summary | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T10:31:56+08:00 |
-| 20261210-v9-rq4-supervision | 24 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 2026-12-10T13:15:02+08:00 |
+| 20261210-v9-rq4-supervision | 26 | 0 | 0 | 26 | 0 | 0 | 0 | 0 | 2026-12-10T16:33:03+08:00 |
+| 20261210-v9-rq2-actions | 12 | 4 | 1 | 7 | 0 | 2 | 0 | 2 | 2026-12-10T16:28:37+08:00 |
+| 20261210-v9-rq3-seed44 | 12 | 1 | 1 | 10 | 0 | 1 | 0 | 0 | 2026-12-10T16:28:57+08:00 |
 
 ## 费用与路由计量（已报告部分）
 
@@ -41,6 +43,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261210-v9-rq2-rq4-followup | 0.54515745 |  | 29 | 25 | 1315.86116577 | 40 |  |
 | 20261210-v9-rq4-teacher-summary | 0.07191158 | 0.0006088 | 7 | 5 | 213.11340616 | 8 |  |
 | 20261210-v9-rq4-supervision |  |  |  | 0 |  | 0 |  |
+| 20261210-v9-rq2-actions | 0.0259132 |  | 1 | 3 | 0.00319581 | 4 |  |
+| 20261210-v9-rq3-seed44 | 0.00909495 |  | 0 | 1 | 16.67645369 | 1 |  |
 
 ## 动作覆盖
 
@@ -241,6 +245,36 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261210-v9-rq4-supervision | gpt-6.1-terra | medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq4-supervision | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq4-supervision | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-actions | glm-5.3-flash | high | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-actions | glm-5.3-flash | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-actions | glm-5.3-flash | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-actions | gpt-6-luna | high | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-actions | gpt-6-luna | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-actions | gpt-6-luna | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-actions | gpt-6-luna | medium | 1 | 0 | 0 | 1 | 0 | 0 | 2 |
+| 20261210-v9-rq2-actions | gpt-6-luna | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-actions | gpt-6-luna | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-actions | gpt-6.1-terra | high | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq2-actions | gpt-6.1-terra | low | 3 | 3 | 0 | 0 | 1 | 0 | 1 |
+| 20261210-v9-rq2-actions | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| 20261210-v9-rq2-actions | gpt-6.1-terra | medium | 3 | 3 | 0 | 0 | 1 | 0 | 1 |
+| 20261210-v9-rq2-actions | gpt-6.1-terra | none | 1 | 0 | 1 | 0 | 0 | 0 | 2 |
+| 20261210-v9-rq2-actions | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| 20261210-v9-rq3-seed44 | glm-5.3-flash | high | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | glm-5.3-flash | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | glm-5.3-flash | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | gpt-6-luna | high | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | gpt-6-luna | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | gpt-6-luna | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | gpt-6-luna | medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | gpt-6-luna | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | gpt-6-luna | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | gpt-6.1-terra | high | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | gpt-6.1-terra | medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq3-seed44 | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## K=1、K=2 与 K=3 模型池
 

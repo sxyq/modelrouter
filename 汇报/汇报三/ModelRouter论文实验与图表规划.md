@@ -1,15 +1,15 @@
-# ModelRouter · 论文研究问题、实验与图表规划（V9｜四批正式结果更新）
+# ModelRouter · 论文研究问题、实验与图表规划（V9｜2026-12-10结果）
 
-> **RQ2–RQ5当前事实来源**：[RQ2](../../our-project/results/benchmarks/rq2_review.md)、[RQ3](../../our-project/results/benchmark/rq3/review.md)、[RQ4](../../our-project/results/benchmarks/rq4_review.md)、[RQ5](../../our-project/results/benchmarks/rq5_review.md)已由原[research_results.py](../../our-project/code/src/modelrouter/benchmark/research_results.py)带原task-metadata从以下四批公开CSV、比较和官方任务属性更新；报告文件mtime为2026-12-05 06:41:39–06:41:41 +08。当前跨批比较取M 06:21:32，J内部取04:45:34；报告保留`source_batch`和各自时点，不把不同版本合成同一记录。
+> **RQ2–RQ5当前事实来源**：[RQ2](../../our-project/results/benchmarks/rq2_review.md)、[RQ3](../../our-project/results/benchmark/rq3/review.md)、[RQ4](../../our-project/results/benchmarks/rq4_review.md)、[RQ5](../../our-project/results/benchmarks/rq5_review.md)由原[research_results.py](../../our-project/code/src/modelrouter/benchmark/research_results.py)从15批、4,802个计划位置的公开CSV、配对和官方任务属性导出。每批来源时点、有效评分与缺分均单列；当前执行与研究余项见[研究总纲](../../our-project/planning/RESEARCH_OVERVIEW.md)。
 
 | 原批次 | 源per_episode mtime（+08） | 位置 | 有效1／有效0／缺分 |
 |---|---|---:|---:|
-| 20261112-v9-model-only | 12-05 06:21:32 | 2136 | 737／593／806（含1项运行） |
-| 20261112-v9-joint-paired | 12-05 04:45:34 | 957 | 295／206／456（含1项依赖失败） |
-| 20261108-v9-rq1-glm | 12-02 02:54:58 | 1513 | 504／539／470 |
-| 20261111-v9-joint-followup | 12-05 05:33:02 | 54 | 42／4／8 |
+| 20261112-v9-model-only | 12-10 15:04:42 | 2136 | 744／598／794 |
+| 20261112-v9-joint-paired | 12-08 06:20:29 | 957 | 296／207／454 |
+| 20261108-v9-rq1-glm | 12-08 06:20:28 | 1513 | 512／545／456 |
+| 20261111-v9-joint-followup | 12-05 08:32:45 | 54 | 46／5／3 |
 
-> 评分沿有效`reward`，原始`official_reward`和技术缺分另列；M的806个未获有效评分位置含805普通缺分与1项运行。比较限双方同题同Seed有效位置，费用另用双方费用齐全子集、累计全部尝试，供应商实收及资源费用未知继续留空。跨批重复任务不相加。两题follow-up完整原件重导已找回`regex-log/glm_low`与`luna_xhigh`的历史有效0，74个Trial及$0.73402850参考费保持，费用未知请求12次；8项已由控制器`2263379`沿原配置恢复，原件为6项HTTP502、1项连接中断及1项`get_channel_failed`。M20沿原矩阵继续，06:21:32后结果待组末导出；下方11月记录保留原时点身份。
+> 评分沿有效`reward`，原始`official_reward`和技术缺分另列。比较限双方同题同Seed有效位置，费用另用双方费用齐全子集并累计全部尝试；供应商实收及资源费用空值保留。跨批重复任务不相加。Model-only 的 git-leak-recovery 正在沿原位置补取技术缺分；下方带日期记录保留原时点身份。
 
 > **2026-11-09正式RQ1数据来源**：[Terminal-Bench 2.0批次](../../our-project/results/benchmark/rq1/terminal-bench-2.0/20261108-v9-rq1-glm/review.md)，官方89题×17策略；原Harbor/Verifier、固定四并发、Router两并发、四实体Teacher OFF/ON、4096输出与AA v7事前确定。Fig.3质量—费用、Fig.4费用构成及Model×Effort/教师/训练对照从本批真实终局读取；图中无Reward与未运行留空，模型参考费不命名为完整现金费用。旧2.1及历史预填图表保持原身份，八图十二表结构不变。
 
@@ -303,7 +303,7 @@ flowchart LR
 - Laya / Kev 的不同训练阶段、代表性 Checkpoint/数据配比可在同条件下对照，但不能把异质数据行当独立决策标签，更不能由已执行轨迹生成未选动作的最优答案。
 - 训练配方本身与学习器架构差异应分开对照；若资源不足先做最能判别因果的重点对照，不为 92 种组合穷举而耗费大量 API。
 
-**已有结果与未完范围**：已汇总原始／训练权重、Teacher OFF／ON、固定档位及Joint／Model-only的同题比较。固定模型动态Effort-only现有Laya与Kev各2个Seed43有效配对且双方均通过；T/M/H单组现有两题Seed43结果，Kev H组一题缺评分。`table_8_supervision_ablation`仍空；独立任务／Seed确认、分层Model→Effort及S1/S2/S3独立组合贡献仍待完成。已有训练版本对照只回答已保存权重之间的差异。
+**已有结果与未完范围**：已汇总原始／训练权重、Teacher OFF／ON、固定档位及Joint／Model-only同题比较。Effort-only、Model→Effort各有Laya/Kev两题有效配对；T/M/H单组覆盖Seed43/44；教师与确定性摘要新增8个位置全部通过。S1/S2/S3六种单组或两组组合的Laya各完成18次实际更新，Kev七种组合统一CPU FP32配方依次训练，目标各18次更新；26个官方评测位置等待对应权重。完整组Laya沿用11月同父同配方实体，Kev完整组重新训练。训练实际记录及未完成配对见RQ4导出。
 
 **RQ4-D｜净费用与必要性**（Fig.7）：
 - 汇总每个消融配置的 Task Success、完整 Episode USD、Cost/Resolved、Router 延迟与额外费用；真实 token、reasoning、cache、失败重试费用可从 T10 复用。

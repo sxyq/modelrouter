@@ -22,7 +22,9 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
 | 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-10T12:58:19+08:00 |
 | 20261210-v9-rq4-teacher-summary | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T10:31:56+08:00 |
-| 20261210-v9-rq4-supervision | 24 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 2026-12-10T13:15:02+08:00 |
+| 20261210-v9-rq4-supervision | 26 | 0 | 0 | 26 | 0 | 0 | 0 | 0 | 2026-12-10T16:33:03+08:00 |
+| 20261210-v9-rq2-actions | 12 | 4 | 1 | 7 | 0 | 2 | 0 | 2 | 2026-12-10T16:28:37+08:00 |
+| 20261210-v9-rq3-seed44 | 12 | 1 | 1 | 10 | 0 | 1 | 0 | 0 | 2026-12-10T16:28:57+08:00 |
 
 ## 输入
 
@@ -86,12 +88,12 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261210-v9-rq4-supervision | 4 | laya_trained_off | laya_supervision_S1_S2 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
 | 20261210-v9-rq4-supervision | 5 | laya_trained_off | laya_supervision_S1_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
 | 20261210-v9-rq4-supervision | 6 | laya_trained_off | laya_supervision_S2_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
-| 20261210-v9-rq4-supervision | 7 | kev_trained_off | kev_supervision_S1 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
-| 20261210-v9-rq4-supervision | 8 | kev_trained_off | kev_supervision_S2 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
-| 20261210-v9-rq4-supervision | 9 | kev_trained_off | kev_supervision_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
-| 20261210-v9-rq4-supervision | 10 | kev_trained_off | kev_supervision_S1_S2 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
-| 20261210-v9-rq4-supervision | 11 | kev_trained_off | kev_supervision_S1_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
-| 20261210-v9-rq4-supervision | 12 | kev_trained_off | kev_supervision_S2_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 7 | kev_supervision_full | kev_supervision_S1 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 8 | kev_supervision_full | kev_supervision_S2 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 9 | kev_supervision_full | kev_supervision_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 10 | kev_supervision_full | kev_supervision_S1_S2 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 11 | kev_supervision_full | kev_supervision_S1_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| 20261210-v9-rq4-supervision | 12 | kev_supervision_full | kev_supervision_S2_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
 
 ## 教师
 

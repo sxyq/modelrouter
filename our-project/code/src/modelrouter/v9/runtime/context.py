@@ -205,6 +205,14 @@ RQ3_SUBTASK_TARGETS = {
         ("openssl-05-verification", "/app/ssl/verification.txt"),
         ("openssl-06-script", "/app/check_cert.py"),
     ),
+    "nginx-request-logging": (
+        ("nginx-02-server-config", "/etc/nginx/conf.d/benchmark-site.conf"),
+        ("nginx-03-document-root", "/var/www/html/index.html"),
+        ("nginx-04-error-page", "/var/www/html/404.html"),
+        ("nginx-05-log-format-and-limit", "/etc/nginx/nginx.conf"),
+        ("nginx-06-config-validation", "nginx -t"),
+        ("nginx-07-http-validation", "localhost:8080"),
+    ),
 }
 
 
@@ -218,14 +226,19 @@ def rq3_task_state(task_id):
         return {"subtask_id": None, "subtask_ids": [],
                 "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
                 "subtask_source": "OFFICIAL_INSTRUCTION", "subtask_evidence_step": None}
+    if task_id == "nginx-request-logging":
+        return {"subtask_id": "nginx-01-install", "subtask_ids": ["nginx-01-install"],
+                "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+                "subtask_source": "OFFICIAL_INSTRUCTION_AND_SUCCESSFUL_TOOL_TARGETS",
+                "subtask_evidence_step": None}
     return None
 
 
 def official_subtask_targets(task_id, command):
-    if task_id != "openssl-selfsigned-cert":
+    if task_id not in RQ3_SUBTASK_TARGETS:
         return []
     targets = []
-    if re.search(r"\bmkdir\b[^;&|]*?(?:^|\s)/app/ssl/?(?:\s|$)", command):
+    if task_id == "openssl-selfsigned-cert" and re.search(r"\bmkdir\b[^;&|]*?(?:^|\s)/app/ssl/?(?:\s|$)", command):
         targets.append("openssl-01-directory")
     for subtask_id, path in RQ3_SUBTASK_TARGETS[task_id]:
         escaped = re.escape(path)
@@ -236,6 +249,11 @@ def official_subtask_targets(task_id, command):
                   rf"\bPath\(\s*['\"]{escaped}['\"]\s*\)\.write_text\s*\(")
         if re.search(output, command):
             targets.append(subtask_id)
+    if task_id == "nginx-request-logging":
+        if re.search(r"\bnginx\s+-t\b", command):
+            targets.append("nginx-06-config-validation")
+        if re.search(r"\b(?:curl|wget)\b[^\n;]*?(?:localhost|127\.0\.0\.1):8080", command):
+            targets.append("nginx-07-http-validation")
     return targets
 
 

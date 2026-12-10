@@ -21,6 +21,8 @@ BATCH_IDS = (
     "20261207-v9-rq4-effort-only-kev-cpu-vm", "20261207-v9-rq4-info-only",
     "20261210-v9-rq2-rq4-followup", "20261210-v9-rq4-teacher-summary",
     "20261210-v9-rq4-supervision",
+    "20261210-v9-rq2-actions",
+    "20261210-v9-rq3-seed44",
 )
 BASE = Path("our-project/results/benchmark/rq1/terminal-bench-2.0")
 OUTPUT = Path("our-project/results/benchmarks")
@@ -96,13 +98,16 @@ def write_csv(path, rows):
 def load_batches(root=ROOT):
     """Return raw CSV strings for RQ5, alongside configs/comparisons/source paths."""
     root = Path(root)
-    data = {key: {} for key in ("batches", "configs", "comparisons", "sources", "rq3_boundaries")}
+    data = {key: {} for key in ("batches", "configs", "comparisons", "sources", "rq3_boundaries", "training")}
     csv.field_size_limit(16 * 1024 * 1024)
     for run_id in BATCH_IDS:
         folder = BASE / run_id
         episode_path = folder / "metrics/per_episode.csv"
         data["batches"][run_id] = list(csv.DictReader(io.StringIO(read_text(root / episode_path))))
         data["configs"][run_id] = json.loads(read_text(root / folder / "config.json"))
+        training_path = root / folder / "analysis/supervision_training.json"
+        if training_path.is_file():
+            data["training"][run_id] = json.loads(read_text(training_path))
         data["comparisons"][run_id] = json.loads(read_text(root / folder / "metrics/comparisons.json"))
         boundary_path = root / folder / "analysis/rq3_single_agent_observations.json"
         if boundary_path.is_file():
@@ -446,13 +451,14 @@ def analyze_rq3(data, batches):
             "decomposition_comparison_status": "RECORDED_OFFICIAL_PAIRED_EPISODES" if any(
                 row["valid_pair"] for row in subtask_pairs
             ) else "NOT_EVALUATED",
-            "official_subtasks_by_task": next(
-                (run.get("official_subtasks_by_task") for run in data.get("rq3_boundaries", {}).values()), {}),
+            "official_subtasks_by_task": {
+                task: targets for run in data.get("rq3_boundaries", {}).values()
+                for task, targets in run.get("official_subtasks_by_task", {}).items()},
             "source_subtask_boundary_statements": {run_id: data["configs"][run_id].get("subtask_boundary_status") for run_id in grain_batches},
             "pending": [] if any(row["valid_pair"] for row in subtask_pairs) else [
                 "固定条件下的真实子任务边界成对完整任务结果"],
-            "limitations": ["OpenSSL 有 6 项原文要求；regex-log 为单一整体目标。",
-                            "新 subtask 状态标为 FEATURE_NOT_TRAINED；结果仅覆盖 Seed43。"],
+            "limitations": ["边界仅取各批已声明的官方要求与成功工具目标；regex-log 为单一整体目标。",
+                            "新增 subtask 状态未加入训练；各批任务、Seed 与实际评分数量单列。"],
             "scope": "task_start/phase/subtask/generation；只使用原任务要求与决策前成功工具目标；不含多 Agent 数量/角色/handoff。"}, episodes, details
 
 
@@ -480,6 +486,7 @@ def analyze_rq4(data, batches):
             "model_then_effort_comparisons": hierarchical,
             "teacher_summary_comparisons": teacher_summary,
             "table_8_supervision_ablation": supervision,
+            "supervision_training": data.get("training", {}),
             "table_11_checkpoint_comparison": comparisons_for(data, batches, {"training"}),
             "teacher_comparisons": comparisons_for(data, batches, {"teacher"}),
             "pending": [f'{row["source_batch"]}: {row["left"]} vs {row["right"]} 无有效配对'
@@ -493,7 +500,7 @@ def analyze_rq4(data, batches):
                         for row in supervision if row["scored_pairs"] < row["declared_common_task_seeds"]] +
                        ([] if supervision else ["相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果"]) +
                        ["供应商实收及 Router/工具/计算资源 USD"],
-            "training_scope": "S组对照各架构固定父权重、18次更新、seed42，完整组复用11月同配方权重与Seed44官方结果；逐组重复来源与独立验证数量见training_selection和materials.json。"}
+            "training_scope": "S组对照各架构固定父权重、18次更新、seed42；Laya完整组复用11月同配方权重，Kev七组统一CPU FP32。逐组重复来源、实际训练统计和独立验证数量见training_selection与训练记录。"}
 
 
 def markdown_table(rows, columns):
@@ -595,6 +602,8 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
         results["rq5"] = {**common, **rq5}
         write_json(root / OUTPUT / "rq5_data.json", results["rq5"])
         write_csv(root / OUTPUT / "rq5_workload_comparisons.csv", rq5["table_9_workload_boundary"])
+        interactions = rq5["policy_workload_interaction"]["comparisons"]
+        write_csv(root / OUTPUT / "rq5_policy_workload_interactions.csv", interactions)
         replication = rq5["cross_seed_replication"]
         replication_columns = ["baseline", "router", "checkpoint_path", "task_id", "seeds",
                                "instruction_characters", "source_pair_count", "status"]
@@ -628,6 +637,9 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
                            ["baseline", "router", "task_id", "seeds", "category", "difficulty", "instruction_characters"]), "",
             "指令长度为这些任务的执行前观察值；连续长度阈值与完整现金收益字段仍为空。逐Seed胜负和费用见rq5_data.json，来源组索引见rq5_cross_seed_replication.csv。", "",
             "## Terra High与训练Kev OFF：独立任务类别", "", markdown_table(headline, columns), "",
+            "## 策略与任务属性的交互", "",
+            f"同批次、同固定策略和同Router的独立任务中，共{len(interactions)}组类别或难度之间的描述性对照。成功率交互为两层各自Router减固定策略的成功率差之差；费用交互采用各层费用齐全配对的每对参考费用差。", "",
+            "逐层样本数、同题Seed集合和交互数值见rq5_policy_workload_interactions.csv；分层沿原官方属性。", "",
             "全部固定模型与Router的类别、难度及四种规模对照见rq5_workload_comparisons.csv；同题集合见JSON，原比较序号对应双方Trial和费用子集。", "",
             "成功率差的95%区间采用配对胜/负概率的Bonferroni Wilson区间；不按事后轨迹生成类别或边界。", "",
         ]) + "\n")

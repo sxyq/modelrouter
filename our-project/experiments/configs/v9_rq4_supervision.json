@@ -361,6 +361,32 @@
         "S2",
         "S3"
       ]
+    },
+    {
+      "id": "kev_supervision_full",
+      "stage": "router",
+      "policy": "joint_kev",
+      "teacher_enabled": false,
+      "checkpoint": {
+        "family": "kev",
+        "path": "/home/syy/路由/runs/RQ4-S1_S2_S3-KEV-18U",
+        "device": "cuda",
+        "max_len": 8192,
+        "head_max_len": 512,
+        "command": [
+          "env",
+          "OMP_NUM_THREADS=40",
+          "HF_HUB_OFFLINE=1",
+          "/home/syy/路由/.runtime/benchmark-venv/bin/python",
+          "-m",
+          "modelrouter.v9.runtime.checkpoint"
+        ]
+      },
+      "supervision_groups": [
+        "S1",
+        "S2",
+        "S3"
+      ]
     }
   ],
   "environment_kwargs": {
@@ -405,32 +431,32 @@
       "factor": "supervision"
     },
     {
-      "left": "kev_trained_off",
+      "left": "kev_supervision_full",
       "right": "kev_supervision_S1",
       "factor": "supervision"
     },
     {
-      "left": "kev_trained_off",
+      "left": "kev_supervision_full",
       "right": "kev_supervision_S2",
       "factor": "supervision"
     },
     {
-      "left": "kev_trained_off",
+      "left": "kev_supervision_full",
       "right": "kev_supervision_S3",
       "factor": "supervision"
     },
     {
-      "left": "kev_trained_off",
+      "left": "kev_supervision_full",
       "right": "kev_supervision_S1_S2",
       "factor": "supervision"
     },
     {
-      "left": "kev_trained_off",
+      "left": "kev_supervision_full",
       "right": "kev_supervision_S1_S3",
       "factor": "supervision"
     },
     {
-      "left": "kev_trained_off",
+      "left": "kev_supervision_full",
       "right": "kev_supervision_S2_S3",
       "factor": "supervision"
     }
@@ -447,6 +473,12 @@
     "independent_joint_validation_rows": 0,
     "laya_parent": "models/laya-421m",
     "kev_parent": "models/kev-4b-adapter",
-    "full_group_reused_from": "20261111-v9-rq4-joint"
+    "full_group_reused_from": {
+      "laya": "20261111-v9-rq4-joint",
+      "kev": null
+    },
+    "kev_device": "cpu",
+    "kev_dtype": "fp32",
+    "kev_full_group": "runs/RQ4-S1_S2_S3-KEV-18U"
   }
 }

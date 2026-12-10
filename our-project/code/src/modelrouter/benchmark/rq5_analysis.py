@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from decimal import Decimal
-from itertools import product
+from itertools import combinations, product
 from math import sqrt
 
 
@@ -167,6 +167,32 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
             **direction(list(observations.values())),
         })
     gains = [row for row in replication if row["quality_nondecreasing_reference_cost_lower"]]
+    strata = defaultdict(list)
+    for number, row in enumerate(table, 1):
+        if row["subset"] == "independent" and row["workload_field"] in ("category", "difficulty"):
+            strata[tuple(row[key] for key in ("source_run_id", "source_comparison_record", "baseline_source_batch", "router_source_batch",
+                                              "baseline", "router", "workload_field"))].append((number, row))
+    interactions = []
+    for identity, rows in sorted(strata.items()):
+        for (left_number, left), (right_number, right) in combinations(sorted(rows, key=lambda item: str(item[1]["workload"])), 2):
+            def reference_difference(row):
+                count = row["reference_known_pairs"]
+                return ((row["router_reference_usd"] - row["baseline_reference_usd"]) / count
+                        if count else None)
+            a, b = reference_difference(left), reference_difference(right)
+            interactions.append({
+                **dict(zip(("source_run_id", "source_comparison_record", "baseline_source_batch", "router_source_batch", "baseline", "router", "workload_field"), identity)),
+                "left_workload": left["workload"], "right_workload": right["workload"],
+                "left_scored_pairs": left["scored_pairs"], "right_scored_pairs": right["scored_pairs"],
+                "left_workload_record": left_number, "right_workload_record": right_number,
+                "left_success_rate_difference": left["success_rate_difference"],
+                "right_success_rate_difference": right["success_rate_difference"],
+                "success_rate_interaction": left["success_rate_difference"] - right["success_rate_difference"],
+                "left_reference_known_pairs": left["reference_known_pairs"],
+                "right_reference_known_pairs": right["reference_known_pairs"],
+                "left_reference_difference_per_pair_usd": a, "right_reference_difference_per_pair_usd": b,
+                "reference_cost_interaction_usd": a - b if a is not None and b is not None else None,
+            })
     return {
         "experiment_id": "RQ5_WORKLOAD_APPLICABILITY_BOUNDARY",
         "data_origin": "OFFICIAL_HARBOR_PAIRED_RESULTS",
@@ -190,6 +216,12 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
         "task_metadata_provenance": task_metadata["provenance"],
         "benchmark_commits": sorted({config["dataset_commit"] for config in configs.values()}),
         "table_9_workload_boundary": table,
+        "policy_workload_interaction": {
+            "analysis": "DESCRIPTIVE_DIFFERENCE_OF_ROUTER_MINUS_FIXED_CONTRASTS_BETWEEN_WORKLOAD_STRATA",
+            "scope": "INDEPENDENT_SCORED_PAIRS; SAME_SOURCE_BATCHES_AND_POLICIES; OBSERVED_CATEGORY_AND_DIFFICULTY",
+            "cost_scope": "ALL_ATTEMPTS_REFERENCE_COST_PER_KNOWN_PAIR; UNKNOWN_IS_NULL",
+            "comparisons": interactions,
+        },
         "cross_seed_replication": {
             "scope": "INDEPENDENT_OFFICIAL_SAME_TASK_POLICY_CHECKPOINT_DATASET_AT_LEAST_TWO_SEEDS",
             "cost_scope": "ALL_ATTEMPTS_REFERENCE_COST; UNKNOWN_IS_NULL; NOT_COMPLETE_CASH_COST",

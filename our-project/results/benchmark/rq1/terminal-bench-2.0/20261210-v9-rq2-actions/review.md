@@ -1,0 +1,90 @@
+# Terminal-Bench 2.0 RQ1
+
+官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：cc041af9c4a5ea7ccb134e84ab92c3e136594d78。
+
+**Single-Agent；Luna/GLM-5.3-Flash/Terra；Model×Native Effort；完整T/M/H；AA精确档位能力；缓存连续性；Luna教师；Laya/Kev原始与最终训练版；A6000原Harbor；完整任务质量—总成本净收益。**
+
+共12个任务/策略/seed位置；已结束4，运行中1，未开始7，渠道档位不可用0。有效官方任务评分1/0为2/0，缺有效评分 2，原Verifier依赖失败0位置另列；固定组已报告档位不符另列，Router组保留实际Reward及内部请求/返回档位差异。
+
+已保存原Harbor Trial 4次。恢复尝试保留原Trial、原失败及费用；逐位置评分采用最后有效Trial；无有效评分时列最新Trial，全部尝试计入费用与时长。
+
+已知模型参考费$0.02591320、教师$0.00000000，合计$0.02591320；1次请求费用未知。供应商实收、Router、工具、CPU/GPU和VM美元价缺失，完整现金费用未知。
+
+费用主表包含全部已结束尝试。逐Episode表的latest_trial_*字段单列最后一次运行的参考费和API Token。official_reward保留原分数；缺有效评分包含未返回Reward及已记录请求/资源故障的原0。官方测试依赖缺失且未执行任务断言的尝试另列。
+
+Harbor命令累计墙钟1399.778753秒，内含官方Trial累计1379.102079秒；差值包含CLI启动、退出及已发生的等待。以上是并发尝试时长之和。
+
+按逐题表：1/2题已有结束记录；0题已结束全部6个固定/简单策略；0题已结束全部6个策略。
+
+GLM Low/High/Max按请求档位分组，返回档位未报告；Luna/Terra的请求与返回档位逐次登记。
+
+本批2题，旧2.1不计入。独立于训练/选择和历史暴露分别列出；缺有效评分不补0，完整实收与资源USD保持未知。已报告档位冲突的官方结果保留在逐Episode表，并从按请求档位主比较中另列。通过率分母仅为该策略已取得的有效官方评分任务。
+
+| 策略 | 已结束 | Reward1 | Reward0 | 有效评分通过率 | 评分覆盖 | 2题通过率区间 | 缺有效评分 | 运行中 | 未开始 | 渠道档位不可用 | 已知模型+教师USD |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| luna_medium | 1 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 1 | 0 | 1 | 0 | UNKNOWN |
+| terra_none | 1 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 1 | 0 | 1 | 0 | 0.00717300 |
+| terra_low | 1 | 1 | 0 | 1/1 = 100.00% | 1/2 | 50.00%—100.00% | 0 | 0 | 1 | 0 | 0.00952160 |
+| terra_medium | 1 | 1 | 0 | 1/1 = 100.00% | 1/2 | 50.00%—100.00% | 0 | 0 | 1 | 0 | 0.00921860 |
+| terra_max | 0 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 0 | 1 | 1 | 0 | UNKNOWN |
+| terra_xhigh | 0 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 0 | 0 | 2 | 0 | UNKNOWN |
+
+实际执行跨度：2026-12-10T08:03:05.447801+00:00至2026-12-10T08:26:31.508354+00:00，1406.060553秒；按最早COMMAND_START与最晚COMMAND_END计算，包含批次间等待。
+
+
+评分覆盖是已取得有效官方评分的任务数/2；通过率区间把其余位置分别按全部未通过或全部通过计算。
+
+已报告输入16,527、输出2,315 Token；1次请求缺用量。推理包含在输出内，缓存读取包含在输入内，各只计一次；数值包含模型、教师及全部已发生尝试。
+
+Router本地前向另报告输入0、输出0 Token；0次决策缺用量。其计算费用按A6000资源计量，美元单价未知。
+
+Provider实际报告缓存读取2,304 Token；1次请求未报告缓存读取；跨模型物理KV共享未知。
+
+教师请求0次，短评实际输入Router 0次；同一短评可由多次决策消费。
+
+Provider实际额外重试25次；已记录技术恢复0次，涉及0个位置。最多额外100次，原任务时限有效，4096输出耗尽不重试；逐尝试原因、耗时及已知消费沿PROVIDER_ATTEMPT和account_attempts保存。
+
+Provider报告输出超过请求额度0次；其中0个额度终止位置单列渠道故障，原官方Reward及全部费用保留。请求额度内的正常length原0继续保留；不因本项重复已评分任务。
+
+已记录Router输入截断0次，涉及0个位置；原输入及官方结果保留在逐Episode表。
+
+
+## 已报告Native Effort差异
+
+以下保留实际请求与返回档位，不改请求标签；登记菜单不代表渠道逐档已经确认。
+
+| 请求模型 | 请求Effort | 返回Effort | 请求次数 |
+|---|---|---|---:|
+| gpt-6.1-terra | none | medium | 1 |
+
+## Episode结束事件
+
+按每个位置最后结束的原Harbor Trial记录；超时且取得Reward的两项事实同时保留。
+
+| 原异常类型 | Reward1 | Reward0 | 缺有效评分 |
+|---|---:|---:|---:|
+| AgentTimeoutError | 0 | 0 | 1 |
+| NO_RECORDED_ERROR | 2 | 0 | 0 |
+| NonZeroAgentExitCodeError | 0 | 0 | 1 |
+
+## 同题训练、教师与消融对照
+
+评分对只包含两侧均有有效任务评分的同题同seed；费用对是其中两侧请求参考费均齐全的子集。通过数差异与费用差异分别按对应集合报告。
+
+| 因素 | 左侧 → 右侧 | 评分对 | 通过数左/右 | 费用齐全对 | 费用对通过数左/右 | 参考费左/右USD |
+|---|---|---:|---:|---:|---:|---|
+| native_effort | terra_none → terra_low | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| native_effort | terra_none → terra_medium | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| native_effort | terra_none → terra_max | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| native_effort | terra_none → terra_xhigh | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| native_effort | terra_low → terra_medium | 1 | 1/1 | 1 | 1/1 | 0.00952160 / 0.00921860 |
+| native_effort | terra_low → terra_max | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| native_effort | terra_low → terra_xhigh | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| native_effort | terra_medium → terra_max | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| native_effort | terra_medium → terra_xhigh | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| native_effort | terra_max → terra_xhigh | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+
+## 实际Router动作
+
+以下登记实际选中模型及请求Native Effort；Model-only组固定档位、只选择模型。教师短评输入Router，不直接写入执行模型消息。
+
