@@ -239,10 +239,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--socket", type=Path)
     parser.add_argument("--preload-config", type=Path)
+    parser.add_argument("--preload-strategy", action="append", default=[])
     args = parser.parse_args()
     adapters = {}
     if args.preload_config:
         for strategy in json.loads(args.preload_config.read_text())["strategies"]:
+            if args.preload_strategy and strategy["id"] not in args.preload_strategy:
+                continue
             checkpoint = strategy.get("checkpoint")
             if checkpoint:
                 load_adapter({"checkpoint_path": checkpoint["path"],

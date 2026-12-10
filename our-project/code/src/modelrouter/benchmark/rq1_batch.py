@@ -352,6 +352,8 @@ def main(argv=None):
                 socket_path.unlink(missing_ok=True)
                 command = strategies[0]["checkpoint"]["command"] + [
                     "--socket", str(socket_path), "--preload-config", str(root / "config.json")]
+                for strategy_id in dict.fromkeys(u["strategy_id"] for u in pending):
+                    command += ["--preload-strategy", strategy_id]
                 worker = subprocess.Popen(command, stdout=subprocess.DEVNULL)
                 # Readiness comes from the worker, not a model generation or a separate demo.
                 import select
