@@ -185,7 +185,7 @@ def main():
                               'argv': (['/home/syy/ai-serving/services/gpu_scheduler.py', 'run',
                                         '--owner', 'modelrouter-benchmark', '--model', 'ModelRouter',
                                         '--minimum-mib', '10240', '--preferred-mib', '12288',
-                                        '--priority-class', 'benchmark', '--'] if uses_cuda else [])
+                                        '--priority-class', 'benchmark', '--wait-timeout', 'inf', '--'] if uses_cuda else [])
                                        + ['/home/syy/路由/.runtime/benchmark-venv/bin/python', '-c', REMOTE]}]}]
         }, history)
         print(json.dumps({'task_resources': {k: plan.get(k) for k in
