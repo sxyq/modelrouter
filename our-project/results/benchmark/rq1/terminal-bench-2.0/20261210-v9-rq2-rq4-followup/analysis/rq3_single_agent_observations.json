@@ -2780,15 +2780,15 @@
       ]
     },
     {
-      "trial_id": "dd1b9bf9-300c-4952-ac77-b90c1b4ee212",
+      "trial_id": "9d9412bb-d0e8-4954-8402-b88272b1fcf5",
       "task_id": "openssl-selfsigned-cert",
       "policy": "luna_none",
       "seed": 44,
-      "status": "OFFICIAL_ARTIFACT_VERIFIED",
+      "status": "NOT_EVALUATED",
       "reward": null,
-      "official_reward": 0.0,
+      "official_reward": null,
       "quality_valid": false,
-      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "technical_fault": null,
       "execution_model": "singleAgent",
       "task_scope": "WHOLE_TASK_SINGLE_AGENT",
       "task_start_observed": true,
@@ -2806,7 +2806,7 @@
       "generation_granularity": "generation",
       "generations": [
         {
-          "decision_id": "dd1b9bf9-300c-4952-ac77-b90c1b4ee212-0",
+          "decision_id": "9d9412bb-d0e8-4954-8402-b88272b1fcf5-0",
           "step": 0,
           "phase": "inspect",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
@@ -6550,15 +6550,15 @@
       ]
     },
     {
-      "trial_id": "2f916ba5-83ed-4855-837a-b0a1d46f36e3",
+      "trial_id": "bc2d15f5-6a14-407a-82c1-d67ec4b16ca1",
       "task_id": "regex-log",
       "policy": "luna_none",
       "seed": 44,
-      "status": "OFFICIAL_ARTIFACT_VERIFIED",
+      "status": "NOT_EVALUATED",
       "reward": null,
-      "official_reward": 0.0,
+      "official_reward": null,
       "quality_valid": false,
-      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "technical_fault": "PROVIDER_REQUEST_FAILED",
       "execution_model": "singleAgent",
       "task_scope": "WHOLE_TASK_SINGLE_AGENT",
       "task_start_observed": true,
@@ -6566,7 +6566,7 @@
       "implemented_subtask_ids": null,
       "subtask_boundaries": null,
       "subtask_boundary_status": "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION",
-      "generation_count": 0,
+      "generation_count": 1,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 1,
       "decision_boundary_count": 1,
@@ -6574,7 +6574,7 @@
       "generation_granularity": "generation",
       "generations": [
         {
-          "decision_id": "2f916ba5-83ed-4855-837a-b0a1d46f36e3-0",
+          "decision_id": "bc2d15f5-6a14-407a-82c1-d67ec4b16ca1-0",
           "step": 0,
           "phase": "inspect",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
@@ -6592,7 +6592,7 @@
           "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
           "task_start": true,
           "model_request_started": true,
-          "model_response_recorded": false
+          "model_response_recorded": true
         }
       ]
     },

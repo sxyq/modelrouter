@@ -12,9 +12,9 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 
 | run_id | positions | ended | running | not_started | unavailable | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20261112-v9-model-only | 2136 | 2136 | 0 | 0 | 0 | 744 | 598 | 794 | 2026-12-10T15:04:42+08:00 |
-| 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 0 | 296 | 207 | 454 | 2026-12-08T06:20:29.033339+08:00 |
-| 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 0 | 512 | 545 | 456 | 2026-12-08T06:20:28.899847+08:00 |
+| 20261112-v9-model-only | 2136 | 2136 | 0 | 0 | 0 | 749 | 598 | 789 | 2026-12-11T04:08:02+08:00 |
+| 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 0 | 297 | 207 | 453 | 2026-12-11T04:00:30+08:00 |
+| 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 0 | 512 | 545 | 456 | 2026-12-11T04:07:05+08:00 |
 | 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
 | 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T07:13:28+08:00 |
 | 20261206-v9-rq3-subtask-kev-cpu | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T13:31:56+08:00 |
@@ -22,11 +22,11 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
-| 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-10T20:49:13.470548+08:00 |
+| 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-11T03:49:18+08:00 |
 | 20261210-v9-rq4-teacher-summary | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T10:31:56+08:00 |
-| 20261210-v9-rq4-supervision | 26 | 12 | 0 | 14 | 0 | 0 | 0 | 12 | 2026-12-10T21:38:19.065063+08:00 |
-| 20261210-v9-rq2-actions | 12 | 12 | 0 | 0 | 0 | 8 | 0 | 4 | 2026-12-10T21:38:17.013319+08:00 |
-| 20261210-v9-rq3-seed44 | 12 | 12 | 0 | 0 | 0 | 8 | 0 | 4 | 2026-12-10T21:38:18.659792+08:00 |
+| 20261210-v9-rq4-supervision | 26 | 11 | 1 | 14 | 0 | 7 | 0 | 4 | 2026-12-11T04:47:46+08:00 |
+| 20261210-v9-rq2-actions | 12 | 12 | 0 | 0 | 0 | 10 | 0 | 2 | 2026-12-11T04:05:32+08:00 |
+| 20261210-v9-rq3-seed44 | 12 | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 2026-12-11T04:06:23+08:00 |
 
 ## 任务规模
 
@@ -39,7 +39,7 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 
 ## 跨Seed同题方向
 
-共209个任务策略组；方向分布：DIRECTION_INCONSISTENT=9、NO_REFERENCE_GAIN=12、QUALITY_NONDECREASING_REFERENCE_COST_LOWER=12、REFERENCE_COST_UNKNOWN=176。
+共212个任务策略组；方向分布：DIRECTION_INCONSISTENT=9、NO_REFERENCE_GAIN=12、QUALITY_NONDECREASING_REFERENCE_COST_LOWER=12、REFERENCE_COST_UNKNOWN=179。
 
 以下各组在所有观察Seed与来源中均未降低质量且全部尝试参考费用更低。
 
@@ -101,9 +101,25 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 
 ## 策略与任务属性的交互
 
-同批次、同固定策略和同Router的独立任务中，共13494组类别或难度之间的描述性对照。成功率交互为两层各自Router减固定策略的成功率差之差；费用交互采用各层费用齐全配对的每对参考费用差。
+同批次、同固定策略和同Router的独立任务中，共12758组类别、难度或已知子任务结构之间的描述性对照。成功率交互为两层各自Router减固定策略的成功率差之差；费用交互采用各层费用齐全配对的每对参考费用差。
 
 逐层样本数、同题Seed集合和交互数值见rq5_policy_workload_interactions.csv；分层沿原官方属性。
+
+## 原任务子任务结构
+
+仅使用RQ3已逐项读取的官方任务要求；0表示已读取且没有内部子任务，其余未读取任务保持未知。下表沿用Terra High与训练Kev OFF，其余策略见rq5_workload_comparisons.csv。
+
+| source_run_id | baseline | router | workload_field | workload | subset | scored_pairs | baseline_passed | router_passed | reference_known_pairs | baseline_passed_reference_known | router_passed_reference_known | baseline_reference_usd | router_reference_usd |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261112-v9-joint-paired | terra_high | kev_trained_off | official_subtask_targets | 0 | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.074663 | 0.0139704 |
+| 20261112-v9-joint-paired | terra_high | kev_trained_off | official_subtask_targets | 6 | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.0201214 | 0.0154708 |
+| 20261112-v9-joint-paired | terra_high | kev_trained_off | official_subtask_targets | 7 | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.057084 | 0.019983 |
+| 20261108-v9-rq1-glm | terra_high | kev_trained_off | official_subtask_targets | 0 | independent | 1 | 1 | 1 | 0 | 0 | 0 |  |  |
+| 20261108-v9-rq1-glm | terra_high | kev_trained_off | official_subtask_targets | 6 | independent | 1 | 1 | 1 | 0 | 0 | 0 |  |  |
+| 20261111-v9-joint-followup | terra_high | kev_trained_off | official_subtask_targets | 0 | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.074663 | 0.0139704 |
+| 20261111-v9-joint-followup | terra_high | kev_trained_off | official_subtask_targets | 6 | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.0201214 | 0.0154708 |
+| 20261210-v9-rq2-rq4-followup | terra_high | kev_trained_off | official_subtask_targets | 0 | independent | 1 | 1 | 1 | 0 | 0 | 0 |  |  |
+| 20261210-v9-rq2-rq4-followup | terra_high | kev_trained_off | official_subtask_targets | 6 | independent | 1 | 1 | 1 | 0 | 0 | 0 |  |  |
 
 全部固定模型与Router的类别、难度及四种规模对照见rq5_workload_comparisons.csv；同题集合见JSON，原比较序号对应双方Trial和费用子集。
 

@@ -7,7 +7,7 @@ from itertools import combinations, product
 from math import sqrt
 
 
-def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
+def analyze_workloads(batches, configs, task_metadata, comparisons_by_run, *, official_subtasks):
     """Keep scored pairs, known reference costs and complete cash costs separate."""
     def number(row, key):
         value = row.get(key)
@@ -66,6 +66,8 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
                                   "agent_timeout_sec": definition["agent"]["timeout_sec"],
                                   "environment_cpus": definition["environment"]["cpus"],
                                   "environment_memory": definition["environment"]["memory"]}
+                    if task in official_subtasks:
+                        dimensions["official_subtask_targets"] = len(official_subtasks[task])
                     for field, label in dimensions.items():
                         groups[(a[0], b[0], field, label, "all")].append((key, left, right))
                         if independent:
@@ -169,7 +171,7 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
     gains = [row for row in replication if row["quality_nondecreasing_reference_cost_lower"]]
     strata = defaultdict(list)
     for number, row in enumerate(table, 1):
-        if row["subset"] == "independent" and row["workload_field"] in ("category", "difficulty"):
+        if row["subset"] == "independent" and row["workload_field"] in ("category", "difficulty", "official_subtask_targets"):
             strata[tuple(row[key] for key in ("source_run_id", "source_comparison_record", "baseline_source_batch", "router_source_batch",
                                               "baseline", "router", "workload_field"))].append((number, row))
     interactions = []
@@ -206,6 +208,13 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
             "source": "SAVED_BATCH_CONFIG_TASK_DEFINITIONS; DECLARED_BEFORE_EXECUTION",
         },
         "size_grouping": "EXACT_DECLARED_VALUES; NO_FITTED_THRESHOLD",
+        "subtask_structure": {
+            "source": "RQ3_OFFICIAL_INSTRUCTION_TARGETS; NO_TRAJECTORY_DERIVED_COUNTS",
+            "task_targets": official_subtasks,
+            "unknown_tasks": sorted(set(tasks) - set(official_subtasks)),
+            "zero_semantics": "REVIEWED_SINGLE_WHOLE_TASK_TARGET_WITHOUT_INTERNAL_SUBTASKS",
+            "comparison_records": sum(row["workload_field"] == "official_subtask_targets" for row in table),
+        },
         "observed_size_values": {
             field: sorted({row["workload"] for row in table if row["workload_field"] == field})
             for field in ("instruction_characters", "agent_timeout_sec", "environment_cpus", "environment_memory")
@@ -218,7 +227,7 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
         "table_9_workload_boundary": table,
         "policy_workload_interaction": {
             "analysis": "DESCRIPTIVE_DIFFERENCE_OF_ROUTER_MINUS_FIXED_CONTRASTS_BETWEEN_WORKLOAD_STRATA",
-            "scope": "INDEPENDENT_SCORED_PAIRS; SAME_SOURCE_BATCHES_AND_POLICIES; OBSERVED_CATEGORY_AND_DIFFICULTY",
+            "scope": "INDEPENDENT_SCORED_PAIRS; SAME_SOURCE_BATCHES_AND_POLICIES; OBSERVED_CATEGORY_DIFFICULTY_AND_KNOWN_OFFICIAL_SUBTASK_TARGETS",
             "cost_scope": "ALL_ATTEMPTS_REFERENCE_COST_PER_KNOWN_PAIR; UNKNOWN_IS_NULL",
             "comparisons": interactions,
         },

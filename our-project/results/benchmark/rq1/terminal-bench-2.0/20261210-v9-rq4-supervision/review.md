@@ -1,18 +1,18 @@
 # Terminal-Bench 2.0 RQ1
 
-官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：33e3cadc8f。
+官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：983c051085fab20b2c794dac7048764aa6addea3。
 
 **Single-Agent；Luna/GLM-5.3-Flash/Terra；Model×Native Effort；完整T/M/H；AA精确档位能力；缓存连续性；Luna教师；Laya/Kev原始与最终训练版；A6000原Harbor；完整任务质量—总成本净收益。**
 
-共26个任务/策略/seed位置；已结束12，运行中0，未开始14，渠道档位不可用0。有效官方任务评分1/0为0/0，缺有效评分 6，原Verifier依赖失败6位置另列；固定组已报告档位不符另列，Router组保留实际Reward及内部请求/返回档位差异。
+共26个任务/策略/seed位置；已结束11，运行中1，未开始14，渠道档位不可用0。有效官方任务评分1/0为7/0，缺有效评分 4，原Verifier依赖失败0位置另列；固定组已报告档位不符另列，Router组保留实际Reward及内部请求/返回档位差异。
 
-已保存原Harbor Trial 12次。恢复尝试保留原Trial、原失败及费用；逐位置评分采用最后有效Trial；无有效评分时列最新Trial，全部尝试计入费用与时长。
+已保存原Harbor Trial 19次。恢复尝试保留原Trial、原失败及费用；逐位置评分采用最后有效Trial；无有效评分时列最新Trial，全部尝试计入费用与时长。
 
-已知模型参考费$0.00000000、教师$0.00000000，合计$0.00000000；12次请求费用未知。供应商实收、Router、工具、CPU/GPU和VM美元价缺失，完整现金费用未知。
+已知模型参考费$0.12216451、教师$0.00000000，合计$0.12216451；21次请求费用未知。供应商实收、Router、工具、CPU/GPU和VM美元价缺失，完整现金费用未知。
 
 费用主表包含全部已结束尝试。逐Episode表的latest_trial_*字段单列最后一次运行的参考费和API Token。official_reward保留原分数；缺有效评分包含未返回Reward及已记录请求/资源故障的原0。官方测试依赖缺失且未执行任务断言的尝试另列。
 
-Harbor命令累计墙钟8435.500847秒，内含官方Trial累计8370.290999秒；差值包含CLI启动、退出及已发生的等待。以上是并发尝试时长之和。
+Harbor命令累计墙钟11635.517998秒，内含官方Trial累计11536.677131秒；差值包含CLI启动、退出及已发生的等待。以上是并发尝试时长之和。
 
 按逐题表：2/2题已有结束记录；0题已结束全部13个策略。
 
@@ -22,12 +22,12 @@ GLM Low/High/Max按请求档位分组，返回档位未报告；Luna/Terra的请
 
 | 策略 | 已结束 | Reward1 | Reward0 | 有效评分通过率 | 评分覆盖 | 2题通过率区间 | 缺有效评分 | 运行中 | 未开始 | 渠道档位不可用 | 已知模型+教师USD |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| laya_supervision_S1 | 2 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 1 | 0 | 0 | 0 | UNKNOWN |
-| laya_supervision_S2 | 2 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 1 | 0 | 0 | 0 | UNKNOWN |
-| laya_supervision_S3 | 2 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 1 | 0 | 0 | 0 | UNKNOWN |
-| laya_supervision_S1_S2 | 2 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 1 | 0 | 0 | 0 | UNKNOWN |
-| laya_supervision_S1_S3 | 2 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 1 | 0 | 0 | 0 | UNKNOWN |
-| laya_supervision_S2_S3 | 2 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 1 | 0 | 0 | 0 | UNKNOWN |
+| laya_supervision_S1 | 2 | 2 | 0 | 2/2 = 100.00% | 2/2 | 100.00%—100.00% | 0 | 0 | 0 | 0 | 0.03672940 |
+| laya_supervision_S2 | 1 | 1 | 0 | 1/1 = 100.00% | 1/2 | 50.00%—100.00% | 0 | 1 | 0 | 0 | 0.02294581 |
+| laya_supervision_S3 | 2 | 1 | 0 | 1/1 = 100.00% | 1/2 | 50.00%—100.00% | 1 | 0 | 0 | 0 | 0.01602180 |
+| laya_supervision_S1_S2 | 2 | 1 | 0 | 1/1 = 100.00% | 1/2 | 50.00%—100.00% | 1 | 0 | 0 | 0 | 0.02259670 |
+| laya_supervision_S1_S3 | 2 | 1 | 0 | 1/1 = 100.00% | 1/2 | 50.00%—100.00% | 1 | 0 | 0 | 0 | 0.01349555 |
+| laya_supervision_S2_S3 | 2 | 1 | 0 | 1/1 = 100.00% | 1/2 | 50.00%—100.00% | 1 | 0 | 0 | 0 | 0.01037525 |
 | kev_supervision_S1 | 0 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 0 | 0 | 2 | 0 | UNKNOWN |
 | kev_supervision_S2 | 0 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 0 | 0 | 2 | 0 | UNKNOWN |
 | kev_supervision_S3 | 0 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 0 | 0 | 2 | 0 | UNKNOWN |
@@ -36,20 +36,20 @@ GLM Low/High/Max按请求档位分组，返回档位未报告；Luna/Terra的请
 | kev_supervision_S2_S3 | 0 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 0 | 0 | 2 | 0 | UNKNOWN |
 | kev_supervision_full | 0 | 0 | 0 | 缺有效评分 | 0/2 | 0.00%—100.00% | 0 | 0 | 2 | 0 | UNKNOWN |
 
-实际执行跨度：2026-12-10T09:44:40.383132+00:00至2026-12-10T12:05:39.178340+00:00，8458.795208秒；按最早COMMAND_START与最晚COMMAND_END计算，包含批次间等待。
+实际执行跨度：2026-12-10T09:44:40.383132+00:00至2026-12-10T20:34:37.073646+00:00，38996.690514秒；按最早COMMAND_START与最晚COMMAND_END计算，包含批次间等待。
 
 
 评分覆盖是已取得有效官方评分的任务数/2；通过率区间把其余位置分别按全部未通过或全部通过计算。
 
-已报告输入0、输出0 Token；12次请求缺用量。推理包含在输出内，缓存读取包含在输入内，各只计一次；数值包含模型、教师及全部已发生尝试。
+已报告输入450,366、输出33,545 Token；21次请求缺用量。推理包含在输出内，缓存读取包含在输入内，各只计一次；数值包含模型、教师及全部已发生尝试。
 
-Router本地前向另报告输入71,426、输出0 Token；0次决策缺用量。其计算费用按A6000资源计量，美元单价未知。
+Router本地前向另报告输入583,729、输出0 Token；0次决策缺用量。其计算费用按A6000资源计量，美元单价未知。
 
-Provider实际报告缓存读取0 Token；12次请求未报告缓存读取；跨模型物理KV共享未知。
+Provider实际报告缓存读取252,032 Token；48次请求未报告缓存读取；跨模型物理KV共享未知。
 
 教师请求0次，短评实际输入Router 0次；同一短评可由多次决策消费。
 
-Provider实际额外重试282次；已记录技术恢复0次，涉及0个位置。最多额外100次，原任务时限有效，4096输出耗尽不重试；逐尝试原因、耗时及已知消费沿PROVIDER_ATTEMPT和account_attempts保存。
+Provider实际额外重试317次；已记录技术恢复8次，涉及8个位置。最多额外100次，原任务时限有效，4096输出耗尽不重试；逐尝试原因、耗时及已知消费沿PROVIDER_ATTEMPT和account_attempts保存。
 
 Provider报告输出超过请求额度0次；其中0个额度终止位置单列渠道故障，原官方Reward及全部费用保留。请求额度内的正常length原0继续保留；不因本项重复已评分任务。
 
@@ -69,7 +69,8 @@ Provider报告输出超过请求额度0次；其中0个额度终止位置单列�
 
 | 原异常类型 | Reward1 | Reward0 | 缺有效评分 |
 |---|---:|---:|---:|
-| AgentTimeoutError | 0 | 0 | 8 |
+| AgentTimeoutError | 0 | 0 | 1 |
+| NO_RECORDED_ERROR | 7 | 0 | 0 |
 | NonZeroAgentExitCodeError | 0 | 0 | 4 |
 
 ## 同题训练、教师与消融对照
@@ -91,12 +92,12 @@ Provider报告输出超过请求额度0次；其中0个额度终止位置单列�
 | fixed_vs_router | luna_none → kev_supervision_S1_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_none → kev_supervision_S2_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_none → kev_supervision_full | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | luna_high → laya_supervision_S1 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | luna_high → laya_supervision_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | luna_high → laya_supervision_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | luna_high → laya_supervision_S1_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | luna_high → laya_supervision_S1_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | luna_high → laya_supervision_S2_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | luna_high → laya_supervision_S1 | 2 | 2/2 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | luna_high → laya_supervision_S2 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | luna_high → laya_supervision_S3 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | luna_high → laya_supervision_S1_S2 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | luna_high → laya_supervision_S1_S3 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | luna_high → laya_supervision_S2_S3 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_high → kev_supervision_S1 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_high → kev_supervision_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_high → kev_supervision_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
@@ -104,12 +105,12 @@ Provider报告输出超过请求额度0次；其中0个额度终止位置单列�
 | fixed_vs_router | luna_high → kev_supervision_S1_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_high → kev_supervision_S2_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | luna_high → kev_supervision_full | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | glm_low → laya_supervision_S1 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | glm_low → laya_supervision_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | glm_low → laya_supervision_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | glm_low → laya_supervision_S1_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | glm_low → laya_supervision_S1_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | glm_low → laya_supervision_S2_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | glm_low → laya_supervision_S1 | 2 | 2/2 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | glm_low → laya_supervision_S2 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | glm_low → laya_supervision_S3 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | glm_low → laya_supervision_S1_S2 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | glm_low → laya_supervision_S1_S3 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | glm_low → laya_supervision_S2_S3 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | glm_low → kev_supervision_S1 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | glm_low → kev_supervision_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | glm_low → kev_supervision_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
@@ -117,12 +118,12 @@ Provider报告输出超过请求额度0次；其中0个额度终止位置单列�
 | fixed_vs_router | glm_low → kev_supervision_S1_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | glm_low → kev_supervision_S2_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | glm_low → kev_supervision_full | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | terra_high → laya_supervision_S1 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | terra_high → laya_supervision_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | terra_high → laya_supervision_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | terra_high → laya_supervision_S1_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | terra_high → laya_supervision_S1_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
-| fixed_vs_router | terra_high → laya_supervision_S2_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | terra_high → laya_supervision_S1 | 2 | 2/2 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | terra_high → laya_supervision_S2 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | terra_high → laya_supervision_S3 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | terra_high → laya_supervision_S1_S2 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | terra_high → laya_supervision_S1_S3 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
+| fixed_vs_router | terra_high → laya_supervision_S2_S3 | 1 | 1/1 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | terra_high → kev_supervision_S1 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | terra_high → kev_supervision_S2 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
 | fixed_vs_router | terra_high → kev_supervision_S3 | 0 | 0/0 | 0 | 0/0 | UNKNOWN / UNKNOWN |
@@ -135,12 +136,12 @@ Provider报告输出超过请求额度0次；其中0个额度终止位置单列�
 
 以下登记实际选中模型及请求Native Effort；Model-only组固定档位、只选择模型。教师短评输入Router，不直接写入执行模型消息。
 
-- laya_supervision_S1: `{"glm-5.3-flash:high": 2}`
-- laya_supervision_S2: `{"glm-5.3-flash:high": 2}`
-- laya_supervision_S3: `{"glm-5.3-flash:high": 2}`
-- laya_supervision_S1_S2: `{"glm-5.3-flash:high": 2}`
-- laya_supervision_S1_S3: `{"glm-5.3-flash:high": 2}`
-- laya_supervision_S2_S3: `{"glm-5.3-flash:high": 2}`
+- laya_supervision_S1: `{"glm-5.3-flash:high": 5, "gpt-6.1-terra:high": 6, "gpt-6-luna:high": 7}`
+- laya_supervision_S2: `{"glm-5.3-flash:high": 7, "gpt-6.1-terra:high": 3, "gpt-6-luna:high": 3}`
+- laya_supervision_S3: `{"glm-5.3-flash:high": 8, "gpt-6-luna:high": 3, "gpt-6.1-terra:high": 2}`
+- laya_supervision_S1_S2: `{"glm-5.3-flash:high": 6, "gpt-6.1-terra:high": 5}`
+- laya_supervision_S1_S3: `{"glm-5.3-flash:high": 10, "gpt-6-luna:high": 5, "gpt-6.1-terra:high": 1}`
+- laya_supervision_S2_S3: `{"glm-5.3-flash:high": 5, "gpt-6-luna:high": 6, "gpt-6.1-terra:high": 1}`
 - kev_supervision_S1: `{}`
 - kev_supervision_S2: `{}`
 - kev_supervision_S3: `{}`

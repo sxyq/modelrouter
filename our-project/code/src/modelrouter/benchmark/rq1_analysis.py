@@ -878,7 +878,12 @@ def _export_batch_results(root, config, output_root, units):
         write_atomic(output_root / "analysis/supervision_training.json", {
             "materials": json.loads(material_path.read_text()),
             "runs": [dict(json.loads(path.read_text()), source=str(path.relative_to(ROOT)))
-                     for path in sorted((material_path.parent / "training").glob("*.json"))],
+                     for path in sorted((material_path.parent / "training").glob("*.json"))] + [
+                dict(json.loads((ROOT / path).read_text()), source=str(path), family=family,
+                     groups=["S1", "S2", "S3"], reused_full_group=True)
+                for family, run_id in config["training_selection"]["full_group_reused_from"].items()
+                for path in [Path("our-project/results/iterations") / run_id / f"{family}_training.json"]
+            ],
         })
     metrics = output_root / "metrics"
     metrics.mkdir(exist_ok=True)

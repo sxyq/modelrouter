@@ -62,7 +62,7 @@ for index, config_path in enumerate(payload['configs']):
         status = observe(payload['attach_pid']).wait()
         if status:
             sys.exit(status)
-    if index == 0 and payload['recover_infrastructure']:
+    if payload['recover_infrastructure']:
         command.append('--recover-infrastructure')
     if not (index == 0 and payload['attach_pid']) or payload['recover_infrastructure'] or payload['restored_providers']:
         (result / 'metrics').mkdir(exist_ok=True)
@@ -95,7 +95,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('configs', nargs='+', help='Existing batch JSON files, executed in order')
     parser.add_argument('--attach-pid', type=int, help='Observe the first existing batch before continuing')
-    parser.add_argument('--recover-infrastructure', action='store_true', help='Run the existing one-time recovery for the first batch')
+    parser.add_argument('--recover-infrastructure', action='store_true', help='Run the existing recovery for each selected batch')
     parser.add_argument('--restored-provider', action='append', default=[], help='Resume failures for an exact model ID after its account recovers')
     parser.add_argument('--exclude-task', action='append', default=[], help='Leave these tasks out of resumed batches')
     parser.add_argument('--task', action='append', default=[], help='Include a task in the batch command')

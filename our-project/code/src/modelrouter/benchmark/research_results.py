@@ -455,8 +455,9 @@ def analyze_rq3(data, batches):
                 task: targets for run in data.get("rq3_boundaries", {}).values()
                 for task, targets in run.get("official_subtasks_by_task", {}).items()},
             "source_subtask_boundary_statements": {run_id: data["configs"][run_id].get("subtask_boundary_status") for run_id in grain_batches},
-            "pending": [] if any(row["valid_pair"] for row in subtask_pairs) else [
-                "固定条件下的真实子任务边界成对完整任务结果"],
+            "pending": [f'{row["source_batch"]}: {row["left"]} vs {row["right"]} 尚缺 '
+                        f'{row["declared_common_task_seeds"] - row["scored_pairs"]} 个有效任务对'
+                        for row in comparisons if row["scored_pairs"] < row["declared_common_task_seeds"]],
             "limitations": ["边界仅取各批已声明的官方要求与成功工具目标；regex-log 为单一整体目标。",
                             "新增 subtask 状态未加入训练；各批任务、Seed 与实际评分数量单列。"],
             "scope": "task_start/phase/subtask/generation；只使用原任务要求与决策前成功工具目标；不含多 Agent 数量/角色/handoff。"}, episodes, details
@@ -598,7 +599,8 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
         write_text(root / path, "\n".join(report) + "\n")
     if task_metadata is not None:
         from .rq5_analysis import analyze_workloads
-        rq5 = analyze_workloads(data["batches"], data["configs"], task_metadata, data["comparisons"])
+        rq5 = analyze_workloads(data["batches"], data["configs"], task_metadata, data["comparisons"],
+                               official_subtasks=rq3["official_subtasks_by_task"])
         results["rq5"] = {**common, **rq5}
         write_json(root / OUTPUT / "rq5_data.json", results["rq5"], indent=None)
         write_csv(root / OUTPUT / "rq5_workload_comparisons.csv", rq5["table_9_workload_boundary"])
@@ -617,6 +619,9 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
         headline = [row for row in rq5["table_9_workload_boundary"]
                     if row["workload_field"] == "category" and row["subset"] == "independent"
                     and row["baseline"] == "terra_high" and row["router"] == "kev_trained_off"]
+        subtask_rows = [row for row in rq5["table_9_workload_boundary"]
+                        if row["workload_field"] == "official_subtask_targets" and row["subset"] == "independent"
+                        and row["baseline"] == "terra_high" and row["router"] == "kev_trained_off"]
         write_text(root / OUTPUT / "rq5_review.md", "\n".join([
             "# RQ5 官方任务属性与同题收益", "",
             "类别和难度取原Terminal-Bench 2.0 task.toml；任务规模按执行前指令字符数、原任务时限、声明CPU数和内存分别分层。时限和资源量取各批保存的官方任务配置。", "",
@@ -638,8 +643,11 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
             "指令长度为这些任务的执行前观察值；连续长度阈值与完整现金收益字段仍为空。逐Seed胜负和费用见rq5_data.json，来源组索引见rq5_cross_seed_replication.csv。", "",
             "## Terra High与训练Kev OFF：独立任务类别", "", markdown_table(headline, columns), "",
             "## 策略与任务属性的交互", "",
-            f"同批次、同固定策略和同Router的独立任务中，共{len(interactions)}组类别或难度之间的描述性对照。成功率交互为两层各自Router减固定策略的成功率差之差；费用交互采用各层费用齐全配对的每对参考费用差。", "",
+            f"同批次、同固定策略和同Router的独立任务中，共{len(interactions)}组类别、难度或已知子任务结构之间的描述性对照。成功率交互为两层各自Router减固定策略的成功率差之差；费用交互采用各层费用齐全配对的每对参考费用差。", "",
             "逐层样本数、同题Seed集合和交互数值见rq5_policy_workload_interactions.csv；分层沿原官方属性。", "",
+            "## 原任务子任务结构", "",
+            "仅使用RQ3已逐项读取的官方任务要求；0表示已读取且没有内部子任务，其余未读取任务保持未知。下表沿用Terra High与训练Kev OFF，其余策略见rq5_workload_comparisons.csv。", "",
+            markdown_table(subtask_rows, columns), "",
             "全部固定模型与Router的类别、难度及四种规模对照见rq5_workload_comparisons.csv；同题集合见JSON，原比较序号对应双方Trial和费用子集。", "",
             "成功率差的95%区间采用配对胜/负概率的Bonferroni Wilson区间；不按事后轨迹生成类别或边界。", "",
         ]) + "\n")

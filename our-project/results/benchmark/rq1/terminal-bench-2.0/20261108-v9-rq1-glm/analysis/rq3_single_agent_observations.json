@@ -5,6 +5,15 @@
   "valid_subtask_pair_count": 0,
   "subtask_boundary_source": "Official instruction requirements and successful tool targets; no final Evaluator state enters decisions",
   "official_subtasks_by_task": {
+    "nginx-request-logging": [
+      "nginx-01-install",
+      "nginx-02-server-config",
+      "nginx-03-document-root",
+      "nginx-04-error-page",
+      "nginx-05-log-format-and-limit",
+      "nginx-06-config-validation",
+      "nginx-07-http-validation"
+    ],
     "openssl-selfsigned-cert": [
       "openssl-01-directory",
       "openssl-02-key",
@@ -5593,15 +5602,15 @@
       ]
     },
     {
-      "trial_id": "bfd92361-d4c5-46e8-8d79-873ce660c722",
+      "trial_id": "10462271-5095-42c0-aa46-dcfdeace9584",
       "task_id": "overfull-hbox",
       "policy": "luna_low",
       "seed": 42,
-      "status": "NOT_EVALUATED",
+      "status": "OFFICIAL_ARTIFACT_VERIFIED",
       "reward": null,
-      "official_reward": null,
+      "official_reward": 0.0,
       "quality_valid": false,
-      "technical_fault": null,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
       "execution_model": "singleAgent",
       "task_scope": "WHOLE_TASK_SINGLE_AGENT",
       "task_start_observed": true,
@@ -5613,62 +5622,47 @@
         },
         {
           "from": "recover",
-          "to": "inspect",
-          "generation": 2
+          "to": "modify",
+          "generation": 3
         },
         {
-          "from": "inspect",
+          "from": "modify",
           "to": "recover",
           "generation": 4
         },
         {
           "from": "recover",
-          "to": "inspect",
+          "to": "modify",
           "generation": 5
         },
         {
-          "from": "inspect",
-          "to": "modify",
-          "generation": 8
+          "from": "modify",
+          "to": "recover",
+          "generation": 9
         },
         {
-          "from": "modify",
+          "from": "recover",
           "to": "inspect",
-          "generation": 11
+          "generation": 10
         },
         {
           "from": "inspect",
           "to": "modify",
           "generation": 12
-        },
-        {
-          "from": "modify",
-          "to": "inspect",
-          "generation": 13
-        },
-        {
-          "from": "inspect",
-          "to": "modify",
-          "generation": 14
-        },
-        {
-          "from": "modify",
-          "to": "inspect",
-          "generation": 17
         }
       ],
       "implemented_subtask_ids": null,
       "subtask_boundaries": null,
       "subtask_boundary_status": "NOT_RECORDED",
-      "generation_count": 18,
+      "generation_count": 12,
       "generation_count_source": "RECORDED_GENERATOR_END",
-      "generator_request_count": 18,
-      "decision_boundary_count": 18,
-      "router_call_count": 18,
+      "generator_request_count": 13,
+      "decision_boundary_count": 13,
+      "router_call_count": 13,
       "generation_granularity": "generation",
       "generations": [
         {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-0",
+          "decision_id": "10462271-5095-42c0-aa46-dcfdeace9584-0",
           "step": 0,
           "phase": "inspect",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
@@ -5689,7 +5683,7 @@
           "model_response_recorded": true
         },
         {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-1",
+          "decision_id": "10462271-5095-42c0-aa46-dcfdeace9584-1",
           "step": 1,
           "phase": "recover",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
@@ -5710,9 +5704,9 @@
           "model_response_recorded": true
         },
         {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-2",
+          "decision_id": "10462271-5095-42c0-aa46-dcfdeace9584-2",
           "step": 2,
-          "phase": "inspect",
+          "phase": "recover",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
           "selected_action": {
             "provider": "codegoai",
@@ -5731,9 +5725,9 @@
           "model_response_recorded": true
         },
         {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-3",
+          "decision_id": "10462271-5095-42c0-aa46-dcfdeace9584-3",
           "step": 3,
-          "phase": "inspect",
+          "phase": "modify",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
           "selected_action": {
             "provider": "codegoai",
@@ -5752,7 +5746,7 @@
           "model_response_recorded": true
         },
         {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-4",
+          "decision_id": "10462271-5095-42c0-aa46-dcfdeace9584-4",
           "step": 4,
           "phase": "recover",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
@@ -5773,9 +5767,9 @@
           "model_response_recorded": true
         },
         {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-5",
+          "decision_id": "10462271-5095-42c0-aa46-dcfdeace9584-5",
           "step": 5,
-          "phase": "inspect",
+          "phase": "modify",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
           "selected_action": {
             "provider": "codegoai",
@@ -5794,9 +5788,9 @@
           "model_response_recorded": true
         },
         {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-6",
+          "decision_id": "10462271-5095-42c0-aa46-dcfdeace9584-6",
           "step": 6,
-          "phase": "inspect",
+          "phase": "modify",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
           "selected_action": {
             "provider": "codegoai",
@@ -5815,9 +5809,9 @@
           "model_response_recorded": true
         },
         {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-7",
+          "decision_id": "10462271-5095-42c0-aa46-dcfdeace9584-7",
           "step": 7,
-          "phase": "inspect",
+          "phase": "modify",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
           "selected_action": {
             "provider": "codegoai",
@@ -5836,7 +5830,7 @@
           "model_response_recorded": true
         },
         {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-8",
+          "decision_id": "10462271-5095-42c0-aa46-dcfdeace9584-8",
           "step": 8,
           "phase": "modify",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
@@ -5857,9 +5851,9 @@
           "model_response_recorded": true
         },
         {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-9",
+          "decision_id": "10462271-5095-42c0-aa46-dcfdeace9584-9",
           "step": 9,
-          "phase": "modify",
+          "phase": "recover",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
           "selected_action": {
             "provider": "codegoai",
@@ -5878,9 +5872,9 @@
           "model_response_recorded": true
         },
         {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-10",
+          "decision_id": "10462271-5095-42c0-aa46-dcfdeace9584-10",
           "step": 10,
-          "phase": "modify",
+          "phase": "inspect",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
           "selected_action": {
             "provider": "codegoai",
@@ -5899,7 +5893,7 @@
           "model_response_recorded": true
         },
         {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-11",
+          "decision_id": "10462271-5095-42c0-aa46-dcfdeace9584-11",
           "step": 11,
           "phase": "inspect",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
@@ -5920,7 +5914,7 @@
           "model_response_recorded": true
         },
         {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-12",
+          "decision_id": "10462271-5095-42c0-aa46-dcfdeace9584-12",
           "step": 12,
           "phase": "modify",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
@@ -5938,112 +5932,7 @@
           "subtask_tracking_status": null,
           "task_start": false,
           "model_request_started": true,
-          "model_response_recorded": true
-        },
-        {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-13",
-          "step": 13,
-          "phase": "inspect",
-          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
-          "selected_action": {
-            "provider": "codegoai",
-            "model": "gpt-6-luna",
-            "revision": "latest",
-            "native_effort": "low",
-            "action_id": "gpt-6-luna:low",
-            "pool": "Reasoning"
-          },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
-          "task_start": false,
-          "model_request_started": true,
-          "model_response_recorded": true
-        },
-        {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-14",
-          "step": 14,
-          "phase": "modify",
-          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
-          "selected_action": {
-            "provider": "codegoai",
-            "model": "gpt-6-luna",
-            "revision": "latest",
-            "native_effort": "low",
-            "action_id": "gpt-6-luna:low",
-            "pool": "Reasoning"
-          },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
-          "task_start": false,
-          "model_request_started": true,
-          "model_response_recorded": true
-        },
-        {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-15",
-          "step": 15,
-          "phase": "modify",
-          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
-          "selected_action": {
-            "provider": "codegoai",
-            "model": "gpt-6-luna",
-            "revision": "latest",
-            "native_effort": "low",
-            "action_id": "gpt-6-luna:low",
-            "pool": "Reasoning"
-          },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
-          "task_start": false,
-          "model_request_started": true,
-          "model_response_recorded": true
-        },
-        {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-16",
-          "step": 16,
-          "phase": "modify",
-          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
-          "selected_action": {
-            "provider": "codegoai",
-            "model": "gpt-6-luna",
-            "revision": "latest",
-            "native_effort": "low",
-            "action_id": "gpt-6-luna:low",
-            "pool": "Reasoning"
-          },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
-          "task_start": false,
-          "model_request_started": true,
-          "model_response_recorded": true
-        },
-        {
-          "decision_id": "bfd92361-d4c5-46e8-8d79-873ce660c722-17",
-          "step": 17,
-          "phase": "inspect",
-          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
-          "selected_action": {
-            "provider": "codegoai",
-            "model": "gpt-6-luna",
-            "revision": "latest",
-            "native_effort": "low",
-            "action_id": "gpt-6-luna:low",
-            "pool": "Reasoning"
-          },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
-          "task_start": false,
-          "model_request_started": true,
-          "model_response_recorded": true
+          "model_response_recorded": false
         }
       ]
     },
@@ -156546,9 +156435,24 @@
           "generation": 9
         }
       ],
-      "implemented_subtask_ids": null,
-      "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "implemented_subtask_ids": [
+        "nginx-01-install",
+        "nginx-06-config-validation",
+        "nginx-07-http-validation"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "nginx-01-install",
+          "to": "nginx-06-config-validation",
+          "generation": 8
+        },
+        {
+          "from": "nginx-06-config-validation",
+          "to": "nginx-07-http-validation",
+          "generation": 9
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
       "generation_count": 10,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 10,
@@ -156569,10 +156473,10 @@
             "action_id": "glm-5.3-flash:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156590,10 +156494,10 @@
             "action_id": "glm-5.3-flash:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156611,10 +156515,10 @@
             "action_id": "glm-5.3-flash:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156632,10 +156536,10 @@
             "action_id": "glm-5.3-flash:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156653,10 +156557,10 @@
             "action_id": "glm-5.3-flash:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156674,10 +156578,10 @@
             "action_id": "glm-5.3-flash:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156695,10 +156599,10 @@
             "action_id": "glm-5.3-flash:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156716,10 +156620,10 @@
             "action_id": "glm-5.3-flash:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156737,10 +156641,10 @@
             "action_id": "glm-5.3-flash:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 8,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156758,10 +156662,10 @@
             "action_id": "glm-5.3-flash:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 9,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156823,9 +156727,30 @@
           "generation": 13
         }
       ],
-      "implemented_subtask_ids": null,
-      "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "implemented_subtask_ids": [
+        "nginx-01-install",
+        "nginx-04-error-page",
+        "nginx-06-config-validation",
+        "nginx-07-http-validation"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "nginx-01-install",
+          "to": "nginx-04-error-page",
+          "generation": 10
+        },
+        {
+          "from": "nginx-04-error-page",
+          "to": "nginx-06-config-validation",
+          "generation": 13
+        },
+        {
+          "from": "nginx-06-config-validation",
+          "to": "nginx-07-http-validation",
+          "generation": 14
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
       "generation_count": 18,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 18,
@@ -156846,10 +156771,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156867,10 +156792,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156888,10 +156813,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156909,10 +156834,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156930,10 +156855,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156951,10 +156876,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156972,10 +156897,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -156993,10 +156918,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157014,10 +156939,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157035,10 +156960,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157056,10 +156981,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-04-error-page",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 10,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157077,10 +157002,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-04-error-page",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 10,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157098,10 +157023,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-04-error-page",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 10,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157119,10 +157044,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 13,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157140,10 +157065,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 14,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157161,10 +157086,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 15,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157182,10 +157107,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 15,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157203,10 +157128,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 17,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157258,9 +157183,24 @@
           "generation": 10
         }
       ],
-      "implemented_subtask_ids": null,
-      "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "implemented_subtask_ids": [
+        "nginx-01-install",
+        "nginx-06-config-validation",
+        "nginx-07-http-validation"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "nginx-01-install",
+          "to": "nginx-06-config-validation",
+          "generation": 6
+        },
+        {
+          "from": "nginx-06-config-validation",
+          "to": "nginx-07-http-validation",
+          "generation": 7
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
       "generation_count": 11,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 11,
@@ -157281,10 +157221,10 @@
             "action_id": "glm-5.3-flash:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157302,10 +157242,10 @@
             "action_id": "glm-5.3-flash:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157323,10 +157263,10 @@
             "action_id": "glm-5.3-flash:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157344,10 +157284,10 @@
             "action_id": "glm-5.3-flash:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157365,10 +157305,10 @@
             "action_id": "glm-5.3-flash:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157386,10 +157326,10 @@
             "action_id": "glm-5.3-flash:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157407,10 +157347,10 @@
             "action_id": "glm-5.3-flash:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 6,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157428,10 +157368,10 @@
             "action_id": "glm-5.3-flash:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 7,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157449,10 +157389,10 @@
             "action_id": "glm-5.3-flash:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 8,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157470,10 +157410,10 @@
             "action_id": "glm-5.3-flash:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 9,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157491,10 +157431,10 @@
             "action_id": "glm-5.3-flash:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 10,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157556,9 +157496,24 @@
           "generation": 12
         }
       ],
-      "implemented_subtask_ids": null,
-      "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "implemented_subtask_ids": [
+        "nginx-01-install",
+        "nginx-06-config-validation",
+        "nginx-07-http-validation"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "nginx-01-install",
+          "to": "nginx-06-config-validation",
+          "generation": 9
+        },
+        {
+          "from": "nginx-06-config-validation",
+          "to": "nginx-07-http-validation",
+          "generation": 11
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
       "generation_count": 14,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 14,
@@ -157579,10 +157534,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157600,10 +157555,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157621,10 +157576,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157642,10 +157597,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157663,10 +157618,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157684,10 +157639,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157705,10 +157660,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157726,10 +157681,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157747,10 +157702,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157768,10 +157723,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 9,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157789,10 +157744,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 10,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157810,10 +157765,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 11,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157831,10 +157786,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 12,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157852,10 +157807,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 13,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157917,9 +157872,24 @@
           "generation": 15
         }
       ],
-      "implemented_subtask_ids": null,
-      "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "implemented_subtask_ids": [
+        "nginx-01-install",
+        "nginx-06-config-validation",
+        "nginx-07-http-validation"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "nginx-01-install",
+          "to": "nginx-06-config-validation",
+          "generation": 11
+        },
+        {
+          "from": "nginx-06-config-validation",
+          "to": "nginx-07-http-validation",
+          "generation": 16
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
       "generation_count": 18,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 18,
@@ -157940,10 +157910,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157961,10 +157931,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -157982,10 +157952,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158003,10 +157973,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158024,10 +157994,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158045,10 +158015,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158066,10 +158036,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158087,10 +158057,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158108,10 +158078,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158129,10 +158099,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158150,10 +158120,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158171,10 +158141,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 11,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158192,10 +158162,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 11,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158213,10 +158183,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 11,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158234,10 +158204,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 11,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158255,10 +158225,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 15,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158276,10 +158246,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 16,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158297,10 +158267,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 17,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158362,9 +158332,42 @@
           "generation": 12
         }
       ],
-      "implemented_subtask_ids": null,
-      "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "implemented_subtask_ids": [
+        "nginx-01-install",
+        "nginx-07-http-validation",
+        "nginx-06-config-validation",
+        "nginx-07-http-validation",
+        "nginx-06-config-validation",
+        "nginx-07-http-validation"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "nginx-01-install",
+          "to": "nginx-07-http-validation",
+          "generation": 7
+        },
+        {
+          "from": "nginx-07-http-validation",
+          "to": "nginx-06-config-validation",
+          "generation": 12
+        },
+        {
+          "from": "nginx-06-config-validation",
+          "to": "nginx-07-http-validation",
+          "generation": 13
+        },
+        {
+          "from": "nginx-07-http-validation",
+          "to": "nginx-06-config-validation",
+          "generation": 14
+        },
+        {
+          "from": "nginx-06-config-validation",
+          "to": "nginx-07-http-validation",
+          "generation": 16
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
       "generation_count": 17,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 17,
@@ -158385,10 +158388,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158406,10 +158409,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158427,10 +158430,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158448,10 +158451,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158469,10 +158472,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158490,10 +158493,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158511,10 +158514,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158532,10 +158535,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 7,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158553,10 +158556,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 8,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158574,10 +158577,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 9,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158595,10 +158598,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 9,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158616,10 +158619,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 9,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158637,10 +158640,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 12,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158658,10 +158661,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 13,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158679,10 +158682,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 14,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158700,10 +158703,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 14,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158721,10 +158724,10 @@
             "action_id": "gpt-6-luna:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 16,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158776,9 +158779,24 @@
           "generation": 9
         }
       ],
-      "implemented_subtask_ids": null,
-      "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "implemented_subtask_ids": [
+        "nginx-01-install",
+        "nginx-07-http-validation",
+        "nginx-06-config-validation"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "nginx-01-install",
+          "to": "nginx-07-http-validation",
+          "generation": 8
+        },
+        {
+          "from": "nginx-07-http-validation",
+          "to": "nginx-06-config-validation",
+          "generation": 10
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
       "generation_count": 11,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 11,
@@ -158799,10 +158817,10 @@
             "action_id": "gpt-6.1-terra:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158820,10 +158838,10 @@
             "action_id": "gpt-6.1-terra:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158841,10 +158859,10 @@
             "action_id": "gpt-6.1-terra:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158862,10 +158880,10 @@
             "action_id": "gpt-6.1-terra:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158883,10 +158901,10 @@
             "action_id": "gpt-6.1-terra:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158904,10 +158922,10 @@
             "action_id": "gpt-6.1-terra:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158925,10 +158943,10 @@
             "action_id": "gpt-6.1-terra:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158946,10 +158964,10 @@
             "action_id": "gpt-6.1-terra:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158967,10 +158985,10 @@
             "action_id": "gpt-6.1-terra:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 8,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -158988,10 +159006,10 @@
             "action_id": "gpt-6.1-terra:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 9,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159009,10 +159027,10 @@
             "action_id": "gpt-6.1-terra:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 10,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159069,9 +159087,24 @@
           "generation": 10
         }
       ],
-      "implemented_subtask_ids": null,
-      "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "implemented_subtask_ids": [
+        "nginx-01-install",
+        "nginx-06-config-validation",
+        "nginx-07-http-validation"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "nginx-01-install",
+          "to": "nginx-06-config-validation",
+          "generation": 9
+        },
+        {
+          "from": "nginx-06-config-validation",
+          "to": "nginx-07-http-validation",
+          "generation": 10
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
       "generation_count": 11,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 11,
@@ -159092,10 +159125,10 @@
             "action_id": "gpt-6-luna:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159113,10 +159146,10 @@
             "action_id": "gpt-6-luna:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159134,10 +159167,10 @@
             "action_id": "gpt-6-luna:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159155,10 +159188,10 @@
             "action_id": "gpt-6-luna:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159176,10 +159209,10 @@
             "action_id": "gpt-6-luna:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159197,10 +159230,10 @@
             "action_id": "gpt-6-luna:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159218,10 +159251,10 @@
             "action_id": "gpt-6-luna:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159239,10 +159272,10 @@
             "action_id": "gpt-6-luna:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159260,10 +159293,10 @@
             "action_id": "gpt-6-luna:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159281,10 +159314,10 @@
             "action_id": "gpt-6-luna:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 9,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159302,10 +159335,10 @@
             "action_id": "gpt-6-luna:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 10,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159342,9 +159375,24 @@
           "generation": 7
         }
       ],
-      "implemented_subtask_ids": null,
-      "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "implemented_subtask_ids": [
+        "nginx-01-install",
+        "nginx-07-http-validation",
+        "nginx-06-config-validation"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "nginx-01-install",
+          "to": "nginx-07-http-validation",
+          "generation": 7
+        },
+        {
+          "from": "nginx-07-http-validation",
+          "to": "nginx-06-config-validation",
+          "generation": 8
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
       "generation_count": 9,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 9,
@@ -159365,10 +159413,10 @@
             "action_id": "gpt-6.1-terra:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159386,10 +159434,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159407,10 +159455,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159428,10 +159476,10 @@
             "action_id": "gpt-6.1-terra:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159449,10 +159497,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159470,10 +159518,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159491,10 +159539,10 @@
             "action_id": "gpt-6-luna:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159512,10 +159560,10 @@
             "action_id": "gpt-6.1-terra:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 7,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159533,10 +159581,10 @@
             "action_id": "gpt-6.1-terra:xhigh",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-06-config-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 8,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159557,9 +159605,11 @@
       "task_scope": "WHOLE_TASK_SINGLE_AGENT",
       "task_start_observed": true,
       "phase_changes": [],
-      "implemented_subtask_ids": null,
+      "implemented_subtask_ids": [
+        "nginx-01-install"
+      ],
       "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "subtask_boundary_status": "NO_SUBTASK_TRANSITION_OBSERVED",
       "generation_count": 0,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 2,
@@ -159580,10 +159630,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": false
@@ -159601,10 +159651,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": false
@@ -159625,9 +159675,11 @@
       "task_scope": "WHOLE_TASK_SINGLE_AGENT",
       "task_start_observed": true,
       "phase_changes": [],
-      "implemented_subtask_ids": null,
+      "implemented_subtask_ids": [
+        "nginx-01-install"
+      ],
       "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "subtask_boundary_status": "NO_SUBTASK_TRANSITION_OBSERVED",
       "generation_count": 0,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 2,
@@ -159648,10 +159700,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": false
@@ -159669,10 +159721,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": false
@@ -159693,9 +159745,11 @@
       "task_scope": "WHOLE_TASK_SINGLE_AGENT",
       "task_start_observed": true,
       "phase_changes": [],
-      "implemented_subtask_ids": null,
+      "implemented_subtask_ids": [
+        "nginx-01-install"
+      ],
       "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "subtask_boundary_status": "NO_SUBTASK_TRANSITION_OBSERVED",
       "generation_count": 0,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 2,
@@ -159716,10 +159770,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": false
@@ -159737,10 +159791,10 @@
             "action_id": "glm-5.3-flash:high",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": false
@@ -159807,9 +159861,18 @@
           "generation": 7
         }
       ],
-      "implemented_subtask_ids": null,
-      "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "implemented_subtask_ids": [
+        "nginx-01-install",
+        "nginx-07-http-validation"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "nginx-01-install",
+          "to": "nginx-07-http-validation",
+          "generation": 7
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
       "generation_count": 8,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 8,
@@ -159830,10 +159893,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159851,10 +159914,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159872,10 +159935,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159893,10 +159956,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159914,10 +159977,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159935,10 +159998,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159956,10 +160019,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -159977,10 +160040,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 7,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160017,9 +160080,18 @@
           "generation": 6
         }
       ],
-      "implemented_subtask_ids": null,
-      "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "implemented_subtask_ids": [
+        "nginx-01-install",
+        "nginx-07-http-validation"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "nginx-01-install",
+          "to": "nginx-07-http-validation",
+          "generation": 6
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
       "generation_count": 7,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 7,
@@ -160040,10 +160112,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160061,10 +160133,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160082,10 +160154,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160103,10 +160175,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160124,10 +160196,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160145,10 +160217,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160166,10 +160238,10 @@
             "action_id": "gpt-6-luna:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 6,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160201,9 +160273,11 @@
           "generation": 2
         }
       ],
-      "implemented_subtask_ids": null,
+      "implemented_subtask_ids": [
+        "nginx-01-install"
+      ],
       "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "subtask_boundary_status": "NO_SUBTASK_TRANSITION_OBSERVED",
       "generation_count": 3,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 3,
@@ -160224,10 +160298,10 @@
             "action_id": "gpt-6.1-terra:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160245,10 +160319,10 @@
             "action_id": "gpt-6.1-terra:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160266,10 +160340,10 @@
             "action_id": "gpt-6.1-terra:none",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160316,9 +160390,18 @@
           "generation": 7
         }
       ],
-      "implemented_subtask_ids": null,
-      "subtask_boundaries": null,
-      "subtask_boundary_status": "NOT_RECORDED",
+      "implemented_subtask_ids": [
+        "nginx-01-install",
+        "nginx-07-http-validation"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "nginx-01-install",
+          "to": "nginx-07-http-validation",
+          "generation": 2
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
       "generation_count": 8,
       "generation_count_source": "RECORDED_GENERATOR_END",
       "generator_request_count": 8,
@@ -160339,10 +160422,10 @@
             "action_id": "gpt-6.1-terra:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": true,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160360,10 +160443,10 @@
             "action_id": "gpt-6.1-terra:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
+          "subtask_id": "nginx-01-install",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
           "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160381,10 +160464,10 @@
             "action_id": "gpt-6.1-terra:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 2,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160402,10 +160485,10 @@
             "action_id": "gpt-6.1-terra:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 2,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160423,10 +160506,10 @@
             "action_id": "gpt-6.1-terra:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 2,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160444,10 +160527,10 @@
             "action_id": "gpt-6.1-terra:low",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 2,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160465,10 +160548,10 @@
             "action_id": "gpt-6.1-terra:max",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 6,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true
@@ -160486,10 +160569,10 @@
             "action_id": "gpt-6.1-terra:none",
             "pool": "Reasoning"
           },
-          "subtask_id": null,
-          "subtask_source": null,
-          "subtask_evidence_step": null,
-          "subtask_tracking_status": null,
+          "subtask_id": "nginx-07-http-validation",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 7,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true

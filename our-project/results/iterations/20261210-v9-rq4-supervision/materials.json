@@ -1,0 +1,146 @@
+{
+  "source": "/home/syy/路由/our-project/results/iterations/20261111-v9-rq4-joint/private/joint_train.jsonl",
+  "source_rows": 18,
+  "optimizer_updates_per_run": 18,
+  "seed": 42,
+  "independent_joint_validation_rows": 0,
+  "materials": [
+    {
+      "groups": [
+        "S1"
+      ],
+      "training_rows": 18,
+      "unique_source_rows": 2,
+      "source_row_uses": {
+        "1": 9,
+        "2": 9
+      },
+      "material_path": "/home/syy/路由/our-project/results/iterations/20261210-v9-rq4-supervision/private/S1.train18.jsonl"
+    },
+    {
+      "groups": [
+        "S2"
+      ],
+      "training_rows": 18,
+      "unique_source_rows": 8,
+      "source_row_uses": {
+        "3": 3,
+        "4": 3,
+        "5": 2,
+        "6": 2,
+        "7": 2,
+        "8": 2,
+        "9": 2,
+        "10": 2
+      },
+      "material_path": "/home/syy/路由/our-project/results/iterations/20261210-v9-rq4-supervision/private/S2.train18.jsonl"
+    },
+    {
+      "groups": [
+        "S3"
+      ],
+      "training_rows": 18,
+      "unique_source_rows": 8,
+      "source_row_uses": {
+        "11": 3,
+        "12": 3,
+        "13": 2,
+        "14": 2,
+        "15": 2,
+        "16": 2,
+        "17": 2,
+        "18": 2
+      },
+      "material_path": "/home/syy/路由/our-project/results/iterations/20261210-v9-rq4-supervision/private/S3.train18.jsonl"
+    },
+    {
+      "groups": [
+        "S1",
+        "S2"
+      ],
+      "training_rows": 18,
+      "unique_source_rows": 10,
+      "source_row_uses": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 2,
+        "8": 2,
+        "9": 1,
+        "10": 1
+      },
+      "material_path": "/home/syy/路由/our-project/results/iterations/20261210-v9-rq4-supervision/private/S1_S2.train18.jsonl"
+    },
+    {
+      "groups": [
+        "S1",
+        "S3"
+      ],
+      "training_rows": 18,
+      "unique_source_rows": 10,
+      "source_row_uses": {
+        "1": 2,
+        "2": 2,
+        "11": 2,
+        "12": 2,
+        "13": 2,
+        "14": 2,
+        "15": 2,
+        "16": 2,
+        "17": 1,
+        "18": 1
+      },
+      "material_path": "/home/syy/路由/our-project/results/iterations/20261210-v9-rq4-supervision/private/S1_S3.train18.jsonl"
+    },
+    {
+      "groups": [
+        "S2",
+        "S3"
+      ],
+      "training_rows": 18,
+      "unique_source_rows": 16,
+      "source_row_uses": {
+        "3": 2,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "14": 1,
+        "15": 1,
+        "16": 1,
+        "17": 1,
+        "18": 1
+      },
+      "material_path": "/home/syy/路由/our-project/results/iterations/20261210-v9-rq4-supervision/private/S2_S3.train18.jsonl"
+    }
+  ],
+  "full_group_reused": {
+    "laya": "runs/V9-K3-GLM-LAYA-20261111",
+    "kev": "runs/V9-K3-GLM-KEV-20261111"
+  },
+  "kev_training_recipe": {
+    "device": "cuda",
+    "dtype": "bf16",
+    "groups": [
+      "S1",
+      "S2",
+      "S3",
+      "S1_S2",
+      "S1_S3",
+      "S2_S3",
+      "S1_S2_S3"
+    ],
+    "parent_checkpoint": "models/kev-4b-adapter",
+    "base": "models/qwen3.5-4b-base",
+    "requested_optimizer_updates": 18
+  }
+}
