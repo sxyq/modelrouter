@@ -14,6 +14,8 @@
 
 **执行位置**：沿 A6000 原 Harbor、Docker VM 与原权重执行；后续按题选择原矩阵位置，固定 1 工位。Luna none 档位不符由原请求保留，导出器继续采用任务记录中的 `unsupported_effort`，不再覆盖为可比较。
 
+**12-10 13:57 新结果**：`git-leak-recovery/kev_original_off_model_only_high/43` 的 Trial `e45d5375-17ec-416b-8fee-b92c6afa458f` 新获有效官方 1，用时 917.68 秒。公开逐项产物已同步，主矩阵总表待该批结束后统一导出；该位置全部四次尝试继续保留。代理 17898 恢复后，本批已转入 Kev 原始 OFF Max。
+
 ## 按日期保留的执行记录
 
 **2026-12-07 RQ3接续已收尾**：[RQ3报告](../results/benchmark/rq3/review.md)已纳入官方任务要求与决策前边界。`openssl-selfsigned-cert`原文六项要求中，既有成功轨迹可由成功工具命令定位目录、证书、验证文件和脚本目标；`regex-log`只有整体目标。27条旧策略轨迹观察到OpenSSL子任务转移。新Seed43两个子任务边界批次形成4组Kev有效同题配对；Laya两批均无有效配对。GPU批的Laya位置为`PROVIDER_RETRY_DEADLINE`；CPU批的Laya配置位置未启动，Kev CPU批另有`VERIFIER_DEPENDENCY`和Provider期限记录。四个Kev请求费用均未知。Kev CPU批次沿用原权重、1个worker和40线程，task-resources记录耗时4808.55秒、累计CPU 20898.38秒、最大RSS 16.24 GB、退出码0；平均内存、任务树峰值及GPU峰值未知。Laya恢复批次耗时4809.76秒、累计CPU 813.63秒、最大RSS 10.90 GB。
