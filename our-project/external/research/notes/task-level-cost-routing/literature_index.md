@@ -1,6 +1,5 @@
 | 编号 | 论文标题 | 作者 | 年月 | 链接 | 状态 |
 |---|---|---|---|---|---|
-| [2] | Bi-Level Cross-System Routing for Utility-Aware LLM Inference | Mao et al. | 2026-07 | [Official PDF](https://aclanthology.org/2026.findings-acl.947.pdf) / [Page](https://aclanthology.org/2026.findings-acl.947/) / [Local PDF](pdfs/02_Bi-Level_Cross-System_Routing_for_Utility-Aware_LLM_Inference.pdf) | candidate |
 | [3] / L0300/v01 | SWE-Router: Routing in Multi-turn Agentic Software Engineering Tasks | Seongho Son et al. | 2026-06 | [Official PDF v1](https://arxiv.org/pdf/2607.00053v1) / [Page v1](https://arxiv.org/abs/2607.00053v1) / `python3 scripts/literature.py L0300 v01` | 85/S · reviewed_fulltext |
 | [4] | EvoRoute: Experience-Driven Self-Routing LLM Agent Systems | Zhang et al. | 2026-07 | [Official PDF](https://aclanthology.org/2026.acl-long.1771.pdf) / [Page](https://aclanthology.org/2026.acl-long.1771/) / [Local PDF](pdfs/04_EvoRoute_Experience-Driven_Self-Routing_LLM_Agent_Systems.pdf) | candidate |
 | [5] | PROGROUTER: Online Progress-Guided Orchestration for Multi-Agent LLM Workflows under Quality-Cost Tradeoffs | Li et al. | 2026-08 | [Official PDF](https://arxiv.org/pdf/2608.25992) / [Page](https://arxiv.org/abs/2608.25992) / [Local PDF](pdfs/05_PROGROUTER_Online_Progress-Guided_Orchestration_for_Multi-Agent_LLM_Workflows_under_Quality-Cost_Tradeoffs.pdf) | candidate |
