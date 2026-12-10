@@ -8,19 +8,19 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 ## 来源
 
-| run_id | positions | ended | running | not_started | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20261112-v9-model-only | 2136 | 2136 | 0 | 0 | 740 | 598 | 798 | 2026-12-08T06:20:29.091753+08:00 |
-| 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 296 | 207 | 454 | 2026-12-08T06:20:29.033339+08:00 |
-| 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 512 | 545 | 456 | 2026-12-08T06:20:28.899847+08:00 |
-| 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
-| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T07:13:28+08:00 |
-| 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 4 | 0 | 0 | 2026-12-07T04:25:12+08:00 |
-| 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
-| 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
-| 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
-| 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
-| 20261210-v9-rq2-rq4-followup | 40 | 39 | 0 | 1 | 35 | 1 | 3 | 2026-12-10T06:13:41+08:00 |
+| run_id | positions | ended | running | not_started | unavailable | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261112-v9-model-only | 2136 | 2136 | 0 | 0 | 0 | 740 | 598 | 798 | 2026-12-08T06:20:29.091753+08:00 |
+| 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 0 | 296 | 207 | 454 | 2026-12-08T06:20:29.033339+08:00 |
+| 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 0 | 512 | 545 | 456 | 2026-12-08T06:20:28.899847+08:00 |
+| 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
+| 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T07:13:28+08:00 |
+| 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 0 | 4 | 0 | 0 | 2026-12-07T04:25:12+08:00 |
+| 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
+| 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
+| 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
+| 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
+| 20261210-v9-rq2-rq4-followup | 40 | 39 | 0 | 0 | 1 | 37 | 1 | 1 | 2026-12-10T08:34:31+08:00 |
 
 ## 费用与路由计量（已报告部分）
 
@@ -36,7 +36,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-effort-only-kev-cpu |  |  | 0 | 4 | 0 | 4 |  |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 0.05659098 |  | 0 | 4 | 2650.43144917 | 4 |  |
 | 20261207-v9-rq4-info-only | 0.26434842 |  | 8 | 10 | 539.70249365 | 12 |  |
-| 20261210-v9-rq2-rq4-followup | 0.52540067 |  | 27 | 25 | 1304.46737173 | 39 |  |
+| 20261210-v9-rq2-rq4-followup | 0.54458455 |  | 28 | 25 | 1315.86089165 | 39 |  |
 
 ## 动作覆盖
 
@@ -195,13 +195,13 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261210-v9-rq2-rq4-followup | glm-5.3-flash | high | 55 | 0 | 0 | 55 | 0 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | glm-5.3-flash | low | 19 | 0 | 0 | 19 | 2 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | glm-5.3-flash | max | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
-| 20261210-v9-rq2-rq4-followup | gpt-6-luna | high | 30 | 19 | 0 | 11 | 1 | 0 | 1 |
+| 20261210-v9-rq2-rq4-followup | gpt-6-luna | high | 45 | 34 | 0 | 11 | 2 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | gpt-6-luna | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | gpt-6-luna | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | gpt-6-luna | medium | 35 | 34 | 0 | 1 | 0 | 0 | 0 |
-| 20261210-v9-rq2-rq4-followup | gpt-6-luna | none | 2 | 0 | 0 | 2 | 0 | 0 | 2 |
+| 20261210-v9-rq2-rq4-followup | gpt-6-luna | none | 3 | 0 | 0 | 3 | 0 | 0 | 2 |
 | 20261210-v9-rq2-rq4-followup | gpt-6-luna | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | high | 53 | 53 | 0 | 0 | 2 | 0 | 0 |
+| 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | high | 54 | 54 | 0 | 0 | 2 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | medium | 43 | 43 | 0 | 0 | 0 | 0 | 0 |
@@ -222,12 +222,11 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 ## 尚无结果
 
 - 未报告的返回档位/物理后端身份
-- 登记但没有真实生成请求的动作
 - 缺失的逐档能力与任务结果
 
 ## 运行
 
-`python3 our-project/code/src/modelrouter/benchmark/research_results.py --root /Users/sunyiyang/Desktop/Project/路由`
+`PYTHONPATH=our-project/code/src python3 -m modelrouter.benchmark.research_results --root . --task-metadata our-project/results/benchmarks/rq5_task_metadata.json`
 
 source_record 为 CSV 数据记录序号，source_comparison_record 为原 JSON 数组序号；合并行的全部原比较出处见 source_references。
 

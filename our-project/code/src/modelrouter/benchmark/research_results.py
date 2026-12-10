@@ -146,6 +146,8 @@ def source_summary(data, batches):
     def state(row):
         if row["status"] in ("EVALUATED", "PARTIAL", "BLOCKED"):
             return "ENDED"
+        if row["execution_status"] == "UNAVAILABLE_PROVIDER_EFFORT":
+            return "UNAVAILABLE"
         if row["status"] in ("PENDING", "NOT_STARTED") or row["execution_status"] == "PENDING":
             return "NOT_STARTED"
         if row["status"] == "RUNNING" or row["execution_status"] == "RUNNING":
@@ -156,6 +158,7 @@ def source_summary(data, batches):
              "ended": sum(state(row) == "ENDED" for row in rows),
              "running": sum(state(row) == "RUNNING" for row in rows),
              "not_started": sum(state(row) == "NOT_STARTED" for row in rows),
+             "unavailable": sum(state(row) == "UNAVAILABLE" for row in rows),
              "valid_reward_1": sum(row["reward"] == 1 for row in rows),
              "valid_reward_0": sum(row["reward"] == 0 for row in rows),
              "missing_reward": sum(state(row) == "ENDED" and row["reward"] is None for row in rows),
@@ -521,7 +524,7 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
                     "left_reward_1", "right_reward_1", "reference_known_pairs",
                     "left_reference_known_pairs_usd", "right_reference_known_pairs_usd",
                     "left_router_wall_s_sum", "right_router_wall_s_sum"]
-    source_table = markdown_table(common["sources"], ["run_id", "positions", "ended", "running", "not_started",
+    source_table = markdown_table(common["sources"], ["run_id", "positions", "ended", "running", "not_started", "unavailable",
                                                         "valid_reward_1", "valid_reward_0", "missing_reward",
                                                         "per_episode_mtime"])
     for rq, path, tables in (
