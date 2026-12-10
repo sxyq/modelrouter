@@ -91,6 +91,8 @@ class V9DecisionHook:
                         "assessed_through_step": state.step_index,
                         "assessment_source": "DETERMINISTIC_OBSERVED_STATE_EXTRACTION"}
                     metrics = {"status": "EXTRACTIVE", "provider_request_attempted": False,
+                               "episode_id": state.episode_id,
+                               "decision_id": self.current_context["decision_id"], "trigger_reason": reason,
                                "cost_usd": 0.0, "assessment_consumed_by_router": False,
                                "teacher_wall_ms": (time.perf_counter() - started) * 1000}
                 else:
