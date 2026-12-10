@@ -80,8 +80,8 @@ def write_text(path, text):
             time.sleep(len(chunk) / (8 * 1024 * 1024))
 
 
-def write_json(path, value):
-    write_text(path, json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+def write_json(path, value, *, indent=2):
+    write_text(path, json.dumps(value, ensure_ascii=False, indent=indent, allow_nan=False) + "\n")
 
 
 def write_csv(path, rows):
@@ -600,7 +600,7 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
         from .rq5_analysis import analyze_workloads
         rq5 = analyze_workloads(data["batches"], data["configs"], task_metadata, data["comparisons"])
         results["rq5"] = {**common, **rq5}
-        write_json(root / OUTPUT / "rq5_data.json", results["rq5"])
+        write_json(root / OUTPUT / "rq5_data.json", results["rq5"], indent=None)
         write_csv(root / OUTPUT / "rq5_workload_comparisons.csv", rq5["table_9_workload_boundary"])
         interactions = rq5["policy_workload_interaction"]["comparisons"]
         write_csv(root / OUTPUT / "rq5_policy_workload_interactions.csv", interactions)
