@@ -610,11 +610,16 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
                     and row["baseline"] == "terra_high" and row["router"] == "kev_trained_off"]
         write_text(root / OUTPUT / "rq5_review.md", "\n".join([
             "# RQ5 官方任务属性与同题收益", "",
-            "类别和难度取原Terminal-Bench 2.0 task.toml；任务规模取执行前 instruction.md 的字符数，按原长度分层。", "",
+            "类别和难度取原Terminal-Bench 2.0 task.toml；任务规模按执行前指令字符数、原任务时限、声明CPU数和内存分别分层。时限和资源量取各批保存的官方任务配置。", "",
             "评分、费用分别采用原对照的有效同题同Seed集合与费用齐全子集；费用累计全部尝试。", "",
             "all含已有训练/选参暴露位置；independent只含原表标记独立于训练和选参的双方位置。", "",
             "跨Seed结果只采用同题、同策略、同权重路径和同官方版本的独立任务；各Seed的全部来源逐项保留。", "",
             "## 来源", "", source_table, "",
+            "## 任务规模", "",
+            markdown_table([{"field": field, "minimum": values[0], "maximum": values[-1],
+                             "observed_values": len(values)}
+                            for field, values in rq5["observed_size_values"].items()],
+                           ["field", "minimum", "maximum", "observed_values"]), "",
             "## 跨Seed同题方向", "",
             f"共{replication['task_policy_groups']}个任务策略组；方向分布：" +
                 "、".join(f"{key}={count}" for key, count in sorted(direction_counts.items())) + "。", "",
@@ -623,7 +628,7 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
                            ["baseline", "router", "task_id", "seeds", "category", "difficulty", "instruction_characters"]), "",
             "指令长度为这些任务的执行前观察值；连续长度阈值与完整现金收益字段仍为空。逐Seed胜负和费用见rq5_data.json，来源组索引见rq5_cross_seed_replication.csv。", "",
             "## Terra High与训练Kev OFF：独立任务类别", "", markdown_table(headline, columns), "",
-            "全部固定模型与Router的类别、难度、指令长度对照见rq5_workload_comparisons.csv；同题集合见JSON，原比较序号对应双方Trial和费用子集。", "",
+            "全部固定模型与Router的类别、难度及四种规模对照见rq5_workload_comparisons.csv；同题集合见JSON，原比较序号对应双方Trial和费用子集。", "",
             "成功率差的95%区间采用配对胜/负概率的Bonferroni Wilson区间；不按事后轨迹生成类别或边界。", "",
         ]) + "\n")
     return results

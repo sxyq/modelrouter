@@ -1,6 +1,6 @@
 # RQ5 官方任务属性与同题收益
 
-类别和难度取原Terminal-Bench 2.0 task.toml；任务规模取执行前 instruction.md 的字符数，按原长度分层。
+类别和难度取原Terminal-Bench 2.0 task.toml；任务规模按执行前指令字符数、原任务时限、声明CPU数和内存分别分层。时限和资源量取各批保存的官方任务配置。
 
 评分、费用分别采用原对照的有效同题同Seed集合与费用齐全子集；费用累计全部尝试。
 
@@ -25,6 +25,15 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-10T12:58:19+08:00 |
 | 20261210-v9-rq4-teacher-summary | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T10:31:56+08:00 |
 | 20261210-v9-rq4-supervision | 24 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 2026-12-10T13:15:02+08:00 |
+
+## 任务规模
+
+| field | minimum | maximum | observed_values |
+| --- | --- | --- | --- |
+| instruction_characters | 123 | 4346 | 86 |
+| agent_timeout_sec | 600 | 12000 | 9 |
+| environment_cpus | 1 | 4 | 3 |
+| environment_memory | 2G | 8G | 3 |
 
 ## 跨Seed同题方向
 
@@ -88,7 +97,7 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | 20261210-v9-rq2-rq4-followup | terra_high | kev_trained_off | category | data-processing | independent | 1 | 1 | 1 | 0 | 0 | 0 |  |  |
 | 20261210-v9-rq2-rq4-followup | terra_high | kev_trained_off | category | security | independent | 1 | 1 | 1 | 0 | 0 | 0 |  |  |
 
-全部固定模型与Router的类别、难度、指令长度对照见rq5_workload_comparisons.csv；同题集合见JSON，原比较序号对应双方Trial和费用子集。
+全部固定模型与Router的类别、难度及四种规模对照见rq5_workload_comparisons.csv；同题集合见JSON，原比较序号对应双方Trial和费用子集。
 
 成功率差的95%区间采用配对胜/负概率的Bonferroni Wilson区间；不按事后轨迹生成类别或边界。
 

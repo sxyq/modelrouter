@@ -27,6 +27,8 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
     tasks = task_metadata["tasks"]
     strategies = {run: {row["id"]: row for row in config["strategies"]}
                   for run, config in configs.items()}
+    definitions = {run: {row["task_id"]: row for row in config["tasks"]}
+                   for run, config in configs.items()}
     table, seen, repeated = [], set(), defaultdict(dict)
     for source, comparisons in comparisons_by_run.items():
         for record, comparison in enumerate(comparisons, 1):
@@ -58,8 +60,13 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
                         continue
                     independent = all(flag(row, "independent_of_training_and_selection")
                                       for row in (left, right))
-                    for field in ("category", "difficulty", "instruction_characters"):
-                        label = tasks[task][field]
+                    definition = definitions[a[0]][task]
+                    dimensions = {**{field: tasks[task][field] for field in
+                                     ("category", "difficulty", "instruction_characters")},
+                                  "agent_timeout_sec": definition["agent"]["timeout_sec"],
+                                  "environment_cpus": definition["environment"]["cpus"],
+                                  "environment_memory": definition["environment"]["memory"]}
+                    for field, label in dimensions.items():
                         groups[(a[0], b[0], field, label, "all")].append((key, left, right))
                         if independent:
                             groups[(a[0], b[0], field, label, "independent")].append((key, left, right))
@@ -166,7 +173,17 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
         "analysis_design": "DESCRIPTIVE_STRATIFICATION_OF_EXISTING_RUNS",
         "workload_source": "UPSTREAM_TERMINAL_BENCH_2_0_TASK_TOML_METADATA",
         "size_measure": "UPSTREAM_INSTRUCTION_MD_CHARACTERS_BEFORE_EXECUTION",
-        "size_grouping": "EXACT_OBSERVED_LENGTH; NO_FITTED_THRESHOLD",
+        "additional_size_measures": {
+            "agent_timeout_sec": "OFFICIAL_TASK_AGENT_TIME_ALLOWANCE_SECONDS",
+            "environment_cpus": "OFFICIAL_TASK_DECLARED_CPU_COUNT",
+            "environment_memory": "OFFICIAL_TASK_DECLARED_MEMORY",
+            "source": "SAVED_BATCH_CONFIG_TASK_DEFINITIONS; DECLARED_BEFORE_EXECUTION",
+        },
+        "size_grouping": "EXACT_DECLARED_VALUES; NO_FITTED_THRESHOLD",
+        "observed_size_values": {
+            field: sorted({row["workload"] for row in table if row["workload_field"] == field})
+            for field in ("instruction_characters", "agent_timeout_sec", "environment_cpus", "environment_memory")
+        },
         "workload_grouping_preregistered": False,
         "paired_interval_method": "BONFERRONI_WILSON_WIN_LOSS_MARGINALS_Z_2_2414027276",
         "task_metadata_source": "our-project/results/benchmarks/rq5_task_metadata.json",
