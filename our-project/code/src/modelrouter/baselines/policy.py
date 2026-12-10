@@ -58,7 +58,7 @@ class BasePolicy:
 class RandomPolicy(BasePolicy):
     """Uniform random selection across all legal (model, native_effort) pairs."""
 
-    def __init__(self, seed: int = 42):
+    def __init__(self, seed: int | str = 42):
         super().__init__("random")
         self.rng = random.Random(seed)
 

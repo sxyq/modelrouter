@@ -181,7 +181,7 @@ class PolicyModel(LitellmModel):
         policy_key = {"joint_laya": "laya_v2", "joint_kev": "kev_4b"}.get(policy, policy)
         target = "gpt-6.1-terra" if policy == "fixed_strong" else "gpt-6-luna"
         target = v9_config.get("fixed_model_id", target)
-        self.policy = create_policy(policy_key, seed=seed, target_model=target)
+        self.policy = create_policy(policy_key, seed=f"{seed}:{state.task_id}", target_model=target)
         self.state, self.record_dir = state, record_dir
         self.provider = provider
         if self.provider is None:
