@@ -295,6 +295,11 @@ def analyze_rq2(data, batches):
                           for key, count in sorted(identity_counts.items(), key=lambda item: str(item[0])))
     declared_keys = {(row["model"], row["native_effort"]) for row in coverage if row["declared_in_batch"]}
     requested_keys = {(row["model"], row["native_effort"]) for row in coverage if row["generator_request_records"]}
+    action_totals = [{"model": model, "native_effort": effort,
+                      **{field: sum(row[field] for row in coverage
+                                    if (row["model"], row["native_effort"]) == (model, effort))
+                         for field in count_fields}}
+                     for model, effort in sorted(declared_keys)]
     measurements = []
     for run_id, rows in batches.items():
         measurements.append({"run_id": run_id, "positions": len(rows),
@@ -323,6 +328,10 @@ def analyze_rq2(data, batches):
                                                      if row["scored_pairs"] for side in ("left", "right")}),
               "declared_model_effort_count": len(declared_keys),
               "requested_model_effort_count": len(requested_keys),
+              "fixed_scored_model_effort_count": sum(row["fixed_position_valid_1"] + row["fixed_position_valid_0"] > 0
+                                                     for row in action_totals),
+              "action_coverage_totals": action_totals,
+              "action_coverage_totals_scope": "Distinct run positions summed; repeated tasks and seeds remain repeated observations",
               "unrequested_declared_actions": [{"model": key[0], "native_effort": key[1]}
                                               for key in sorted(declared_keys - requested_keys)],
               "table_6_action_coverage": coverage, "request_return_identities": identities,
@@ -529,6 +538,7 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
     results = {"rq2": {**common, **rq2}, "rq3": {**common, **rq3}, "rq4": {**common, **rq4}}
     write_json(root / OUTPUT / "rq2_data.json", results["rq2"])
     for name, rows in (("action_coverage", rq2["table_6_action_coverage"]),
+                       ("action_coverage_totals", rq2["action_coverage_totals"]),
                        ("request_return_identities", rq2["request_return_identities"]),
                        ("native_effort_comparisons", rq2["native_effort_comparisons"]),
                        ("model_pool_comparisons", rq2["model_pool_comparisons"]),
@@ -560,7 +570,12 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
         ("rq2", OUTPUT / "rq2_review.md", [("费用与路由计量（已报告部分）", rq2["episode_measurements"],
             ["run_id", "generator_known_reference_usd_known_sum", "teacher_known_reference_usd_known_sum",
              "unknown_provider_cost_requests_known_sum", "reference_complete_positions", "router_wall_s_known_sum",
-             "router_wall_s_reported_positions", "complete_cost_usd"]), ("动作覆盖", rq2["table_6_action_coverage"],
+             "router_wall_s_reported_positions", "complete_cost_usd"]),
+            ("登记动作汇总（逐批位置合计）", rq2["action_coverage_totals"],
+             ["model", "native_effort", "generator_request_records", "returned_effort_matched",
+              "returned_effort_different", "returned_effort_not_reported", "fixed_positions",
+              "fixed_position_valid_1", "fixed_position_valid_0", "fixed_position_missing_reward"]),
+            ("逐批动作记录", rq2["table_6_action_coverage"],
             ["run_id", "model", "native_effort", "generator_request_records", "returned_effort_matched",
              "returned_effort_different", "returned_effort_not_reported", "fixed_position_valid_1", "fixed_position_valid_0", "fixed_position_missing_reward"]),
             ("K=1、K=2 与 K=3 模型池", rq2["model_pool_comparisons"],
@@ -572,7 +587,7 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
               "subtask_boundary_status", "implemented_subtask_ids", "subtask_boundaries", "subtask_source",
               "router_call_count", "generation_count", "reference_cost_usd", "generator_known_reference_usd",
               "generator_requests", "provider_retry_count", "router_wall_s", "attempts_wall_s"]),
-            ("真实子任务边界成对结果（OpenSSL）", rq3["subtask_boundary_pairs"],
+            ("真实子任务边界与整任务对照", rq3["subtask_boundary_pairs"],
              ["source_batch", "left", "right", "task_id", "seed", "valid_pair",
               "left_reward", "left_official_reward", "left_technical_fault", "left_reference_cost_usd",
               "left_router_wall_s", "left_generator_requests", "right_reward", "right_official_reward",
