@@ -2,19 +2,19 @@
 
 ## 五个 RQ 当前整理 · 2026-12-10
 
-现有 12 批共 4,752 个位置；40 位置后续批次已经逐项实际尝试，37 通过、1 失败、2 个技术缺分。原 CPU 批次另外 4 个 Laya 位置正在按题补跑。
+现有 12 批共 4,752 个位置；40 位置后续批次已经逐项实际尝试，37 通过、1 失败、2 个技术缺分。原 CPU 批次 OpenSSL 两个 Laya 位置已通过，regex-log 两项正在执行。
 
 | RQ | 当前依据 | 剩余工作 |
 |---|---|---|
 | RQ1 总体质量与费用 | 三批主矩阵、两题 follow-up、同题同 Seed 比较已结束 | `complete_cost_usd`、供应商实收、Router/工具/计算资源美元费用及完整净收益 |
 | RQ2 模型池 | 15/15 个动作均有实际请求；K=3 与三种 K=2 组成共 6 条对照、12 个有效评分对 | Luna none 两题均返回 medium，技术缺分；未报告的返回档位、物理后端身份与逐档能力字段 |
 | RQ3 阶段与路由粒度 | 真实子任务边界有效配对 6 组：Laya 2、Kev 4 | 原 CPU 批次 4 个未启动 Laya 位置及更多独立重复 |
-| RQ4 组件消融 | Model→Effort 两架构各 2 个有效评分对；T/M/H 已覆盖 Seed43/44；教师与确定性摘要 8 个新位置全部通过 | 相同父权重、相同更新预算的 S1/S2/S3 独立及组合训练；现金费用 |
-| RQ5 工作负载边界 | 89 题的类别、难度、执行前指令字符数及配对区间 | 跨 Seed 同题方向与稳定适用范围 |
+| RQ4 组件消融 | Model→Effort 两架构各 2 个有效评分对；T/M/H 已覆盖 Seed43/44；教师与确定性摘要 8 个新位置全部通过 | 六种 S 组合各架构同父、18次更新训练及24个官方位置正在接续；全组复用11月同配方权重与Seed44结果 |
+| RQ5 工作负载边界 | 跨Seed有209个任务策略组、34题、418个来源配对；12组质量不降且参考费更低、9组方向不一致、176组费用未知、12组无参考收益 | 已有一致收益观察范围为9题、指令451–1912字符；连续阈值与完整现金收益未知 |
 
 **执行位置**：沿 A6000 原 Harbor、Docker VM 与原权重执行；后续按题选择原矩阵位置，固定 1 工位。Luna none 档位不符由原请求保留，导出器继续采用任务记录中的 `unsupported_effort`，不再覆盖为可比较。
 
-## 本轮状态
+## 按日期保留的执行记录
 
 **2026-12-07 RQ3接续已收尾**：[RQ3报告](../results/benchmark/rq3/review.md)已纳入官方任务要求与决策前边界。`openssl-selfsigned-cert`原文六项要求中，既有成功轨迹可由成功工具命令定位目录、证书、验证文件和脚本目标；`regex-log`只有整体目标。27条旧策略轨迹观察到OpenSSL子任务转移。新Seed43两个子任务边界批次形成4组Kev有效同题配对；Laya两批均无有效配对。GPU批的Laya位置为`PROVIDER_RETRY_DEADLINE`；CPU批的Laya配置位置未启动，Kev CPU批另有`VERIFIER_DEPENDENCY`和Provider期限记录。四个Kev请求费用均未知。Kev CPU批次沿用原权重、1个worker和40线程，task-resources记录耗时4808.55秒、累计CPU 20898.38秒、最大RSS 16.24 GB、退出码0；平均内存、任务树峰值及GPU峰值未知。Laya恢复批次耗时4809.76秒、累计CPU 813.63秒、最大RSS 10.90 GB。
 
@@ -40,7 +40,7 @@ Joint `vulnerable-secret/43`三项本轮尝试及原CLI／观察器均已自然�
 
 `59b2fb334`已推送，Huygens回执APT调整于2026-12-01 18:23:23 +08部署，Ubuntu／Bullseye沿自身源更新，Bookworm对齐USTC源与既有缓存。`f98e785e7`已推送，本地`prepare`对已有批次仅在返回内存配置更新`source_revision`，旧存档保留；主控于2026-12-01 19:11 +08读取Huygens回执，确认已部署，远端`prepare`第35行已读回，19:11为回执读取时间。当前Model-only、Joint、历史review的源码标签分别为`b9fba0a4`、`213d4469`、`cb4371da0`。
 
-## 当前正式导出（2026-12-09 +08）
+## 2026-12-09 正式导出记录
 
 RQ2—RQ5已按10个来源批次4704个Episode位置重析并同步本机：[固定K=3动作覆盖](../results/benchmarks/rq2_review.md)、[单Agent粒度](../results/benchmark/rq3/review.md)、[系统消融](../results/benchmarks/rq4_review.md)、[任务属性分层](../results/benchmarks/rq5_review.md)。来源包含Model-only 3739 Trial、联合1237 Trial、历史3660 Trial、follow-up 82 Trial、两个RQ3批次及三个RQ4补充批次。派生结果均为`PARTIAL_RECORDED_RESULTS`，比较保留各自来源、评分与费用齐全分母。RQ2固定K=3、15项登记动作中14项有生成请求。RQ3现有4组Kev有效子任务边界配对；Laya未形成有效配对。RQ4信息消融、固定模型Effort-only和训练/教师对照已导出；Model→Effort、S1/S2/S3及现金费用仍缺。
 

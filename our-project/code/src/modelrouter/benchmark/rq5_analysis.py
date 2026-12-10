@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from decimal import Decimal
+from itertools import product
 from math import sqrt
 
 
@@ -24,52 +25,90 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
         return max(0, center - spread), min(1, center + spread)
 
     tasks = task_metadata["tasks"]
-    table, seen = [], set()
+    strategies = {run: {row["id"]: row for row in config["strategies"]}
+                  for run, config in configs.items()}
+    table, seen, repeated = [], set(), defaultdict(dict)
     for source, comparisons in comparisons_by_run.items():
         for record, comparison in enumerate(comparisons, 1):
             if comparison["factor"] != "fixed_vs_router":
                 continue
             sides = []
             for side in ("left", "right"):
-                records = {}
+                records = defaultdict(list)
                 for run in comparison[f"{side}_run_ids"]:
-                    for row in batches[run]:
+                    for position, row in enumerate(batches[run], 1):
                         if row["strategy_id"] == comparison[side]:
-                            records[(row["task_id"], int(row["seed"]))] = row
+                            records[(row["task_id"], int(row["seed"]))].append((run, position, row))
                 sides.append(records)
             identity = (comparison["left"], comparison["right"],
                         tuple(sorted(comparison["left_run_ids"])),
                         tuple(sorted(comparison["right_run_ids"])),
                         tuple(sorted(map(tuple, comparison["scored_task_seeds"]))),
                         tuple(sorted(map(tuple, comparison["reference_known_task_seeds"]))))
-            if identity in seen:
-                continue
+            duplicate = identity in seen
             seen.add(identity)
-            known = {tuple(key) for key in comparison["reference_known_task_seeds"]}
             groups = defaultdict(list)
             for task, seed in comparison["scored_task_seeds"]:
                 key = (task, seed)
-                left, right = (side[key] for side in sides)
-                for field in ("category", "difficulty", "instruction_characters"):
-                    label = tasks[task][field]
+                for a, b in product(*(side[key] for side in sides)):
+                    left, right = a[2], b[2]
+                    if not all(number(row, "reward") in (0, 1)
+                               and flag(row, "effort_comparison_eligible")
+                               and not flag(row, "verifier_dependency_failure") for row in (left, right)):
+                        continue
                     independent = all(flag(row, "independent_of_training_and_selection")
                                       for row in (left, right))
-                    groups[(field, label, "all")].append((key, left, right))
-                    if independent:
-                        groups[(field, label, "independent")].append((key, left, right))
-            for (field, label, subset), pairs in sorted(groups.items()):
+                    for field in ("category", "difficulty", "instruction_characters"):
+                        label = tasks[task][field]
+                        groups[(a[0], b[0], field, label, "all")].append((key, left, right))
+                        if independent:
+                            groups[(a[0], b[0], field, label, "independent")].append((key, left, right))
+                    commit = configs[a[0]]["dataset_commit"]
+                    if not (independent and strategies[a[0]][comparison["left"]]["stage"] == "fixed"
+                            and strategies[b[0]][comparison["right"]]["stage"] == "router"
+                            and right["checkpoint_path"]
+                            and commit == configs[b[0]]["dataset_commit"]
+                            and all(row["official_status"] == "OFFICIAL_ARTIFACT_VERIFIED"
+                                    and row["benchmark_commit"] == commit for row in (left, right))):
+                        continue
+                    condition = (comparison["left"], comparison["right"],
+                                 right["checkpoint_path"], commit, task)
+                    origin = (a[0], a[1], b[0], b[1])
+                    observations = repeated[condition]
+                    if origin not in observations:
+                        baseline_cost, router_cost = (number(row, "reference_cost_usd") for row in (left, right))
+                        difference = int(number(right, "reward") - number(left, "reward"))
+                        observations[origin] = {
+                            "seed": seed, "baseline_source_batch": a[0], "baseline_source_record": a[1],
+                            "router_source_batch": b[0], "router_source_record": b[1],
+                            "baseline_reward": int(number(left, "reward")),
+                            "router_reward": int(number(right, "reward")), "quality_difference": difference,
+                            "quality_outcome": {1: "ROUTER_WIN", 0: "TIE", -1: "BASELINE_WIN"}[difference],
+                            "baseline_reference_usd": float(baseline_cost) if baseline_cost is not None else None,
+                            "router_reference_usd": float(router_cost) if router_cost is not None else None,
+                            "reference_cost_lower": (router_cost < baseline_cost
+                                                     if baseline_cost is not None and router_cost is not None else None),
+                            "source_references": [],
+                        }
+                    observations[origin]["source_references"].append(
+                        {"source_batch": source, "source_comparison_record": record})
+            if duplicate:
+                continue
+            for (left_run, right_run, field, label, subset), pairs in sorted(groups.items()):
                 differences = [int(number(b, "reward") - number(a, "reward"))
                                for _, a, b in pairs]
                 wins, losses = differences.count(1), differences.count(-1)
                 lower_win, upper_win = interval(wins, len(pairs))
                 lower_loss, upper_loss = interval(losses, len(pairs))
-                paid = [(key, a, b) for key, a, b in pairs if key in known]
+                paid = [(key, a, b) for key, a, b in pairs
+                        if all(number(row, "reference_cost_usd") is not None for row in (a, b))]
                 def total(rows, side, column):
                     values = [number(pair[side], column) for pair in rows]
                     return (float(sum(values, Decimal(0)))
                             if values and all(v is not None for v in values) else None)
                 row = {
                     "source_run_id": source, "source_comparison_record": record,
+                    "baseline_source_batch": left_run, "router_source_batch": right_run,
                     "baseline": comparison["left"],
                     "router": comparison["right"], "workload_field": field,
                     "workload": label, "subset": subset, "scored_pairs": len(pairs),
@@ -92,6 +131,35 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
                     for column in ("router_wall_s", "episode_wall_s", "attempts_wall_s"):
                         row[f"{side}_{column}"] = total(pairs, index, column)
                 table.append(row)
+
+    def direction(observations):
+        unknown = any(row["reference_cost_lower"] is None for row in observations)
+        outcomes = {(row["quality_difference"] >= 0, row["reference_cost_lower"])
+                    for row in observations if row["reference_cost_lower"] is not None}
+        gain = not unknown and outcomes == {(True, True)}
+        return {"quality_nondecreasing_reference_cost_lower": gain,
+                "reference_cost_unknown": unknown, "direction_inconsistent": len(outcomes) > 1,
+                "status": ("QUALITY_NONDECREASING_REFERENCE_COST_LOWER" if gain else
+                           "REFERENCE_COST_UNKNOWN" if unknown else
+                           "DIRECTION_INCONSISTENT" if len(outcomes) > 1 else "NO_REFERENCE_GAIN")}
+
+    replication = []
+    for (baseline, router, checkpoint, commit, task), observations in sorted(repeated.items()):
+        seeds = defaultdict(list)
+        for _, observation in sorted(observations.items()):
+            seeds[observation["seed"]].append(observation)
+        if len(seeds) < 2:
+            continue
+        replication.append({
+            "baseline": baseline, "router": router, "checkpoint_path": checkpoint,
+            "dataset_commit": commit, "task_id": task,
+            **{field: tasks[task][field] for field in ("category", "difficulty", "instruction_characters")},
+            "seeds": sorted(seeds), "source_pair_count": len(observations),
+            "per_seed": [{"seed": seed, **direction(rows), "sources": rows}
+                         for seed, rows in sorted(seeds.items())],
+            **direction(list(observations.values())),
+        })
+    gains = [row for row in replication if row["quality_nondecreasing_reference_cost_lower"]]
     return {
         "experiment_id": "RQ5_WORKLOAD_APPLICABILITY_BOUNDARY",
         "data_origin": "OFFICIAL_HARBOR_PAIRED_RESULTS",
@@ -105,6 +173,20 @@ def analyze_workloads(batches, configs, task_metadata, comparisons_by_run):
         "task_metadata_provenance": task_metadata["provenance"],
         "benchmark_commits": sorted({config["dataset_commit"] for config in configs.values()}),
         "table_9_workload_boundary": table,
+        "cross_seed_replication": {
+            "scope": "INDEPENDENT_OFFICIAL_SAME_TASK_POLICY_CHECKPOINT_DATASET_AT_LEAST_TWO_SEEDS",
+            "cost_scope": "ALL_ATTEMPTS_REFERENCE_COST; UNKNOWN_IS_NULL; NOT_COMPLETE_CASH_COST",
+            "source_handling": "ALL_DECLARED_SOURCE_PAIRS; NO_POOLING_OR_SOURCE_WEIGHTING",
+            "direction_rule": "ALL_SOURCES_IN_EVERY_SEED; MIXED_QUALITY_NONDECREASE_OR_COST_LOWER_IS_INCONSISTENT",
+            "task_policy_groups": len(replication), "observations": replication,
+            "consistent_reference_gain_groups": len(gains),
+            "observed_reference_gain_scope": [
+                {key: row[key] for key in ("baseline", "router", "checkpoint_path", "dataset_commit",
+                                           "task_id", "seeds", "category", "difficulty", "instruction_characters")}
+                for row in gains],
+        },
         "fig_8_phase_diagram": {"table": "table_9_workload_boundary", "gain_boundary": None,
-                                "boundary_status": "NOT_ESTIMATED"},
+                                "boundary_status": ("CROSS_SEED_REFERENCE_GAIN_OBSERVED_NO_FITTED_BOUNDARY" if gains else
+                                                    "NO_CONSISTENT_CROSS_SEED_REFERENCE_GAIN" if replication else
+                                                    "NO_ELIGIBLE_CROSS_SEED_PAIRS")},
     }

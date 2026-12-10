@@ -6,7 +6,7 @@
 
 all含已有训练/选参暴露位置；independent只含原表标记独立于训练和选参的双方位置。
 
-完整现金费用、真实子任务边界的收益分层及稳定适用边界仍缺实测字段。
+跨Seed结果只采用同题、同策略、同权重路径和同官方版本的独立任务；各Seed的全部来源逐项保留。
 
 ## 来源
 
@@ -17,7 +17,7 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 0 | 512 | 545 | 456 | 2026-12-08T06:20:28.899847+08:00 |
 | 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
 | 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T07:13:28+08:00 |
-| 20261206-v9-rq3-subtask-kev-cpu | 8 | 4 | 0 | 4 | 0 | 4 | 0 | 0 | 2026-12-07T04:25:12+08:00 |
+| 20261206-v9-rq3-subtask-kev-cpu | 8 | 6 | 0 | 2 | 0 | 6 | 0 | 0 | 2026-12-10T13:08:03+08:00 |
 | 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
@@ -25,11 +25,36 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-10T12:58:19+08:00 |
 | 20261210-v9-rq4-teacher-summary | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T10:31:56+08:00 |
 
+## 跨Seed同题方向
+
+共209个任务策略组；方向分布：DIRECTION_INCONSISTENT=9、NO_REFERENCE_GAIN=12、QUALITY_NONDECREASING_REFERENCE_COST_LOWER=12、REFERENCE_COST_UNKNOWN=176。
+
+以下各组在所有观察Seed与来源中均未降低质量且全部尝试参考费用更低。
+
+| baseline | router | task_id | seeds | category | difficulty | instruction_characters |
+| --- | --- | --- | --- | --- | --- | --- |
+| luna_high | kev_original_off | extract-elf | [42, 43] | file-operations | medium | 680 |
+| terra_high | kev_original_off | configure-git-webserver | [42, 43] | system-administration | hard | 451 |
+| terra_high | kev_original_off | extract-elf | [42, 43] | file-operations | medium | 680 |
+| terra_high | kev_original_off | headless-terminal | [42, 43] | software-engineering | medium | 755 |
+| terra_high | kev_original_off | kv-store-grpc | [42, 43] | software-engineering | medium | 1124 |
+| terra_high | kev_original_off | make-doom-for-mips | [42, 43] | software-engineering | hard | 501 |
+| terra_high | kev_original_off | multi-source-data-merger | [42, 43] | data-processing | medium | 1912 |
+| terra_high | kev_original_off | pytorch-model-recovery | [42, 43] | model-training | medium | 1379 |
+| terra_high | kev_original_off | raman-fitting | [42, 43] | scientific-computing | medium | 549 |
+| terra_high | kev_original_on | kv-store-grpc | [42, 43] | software-engineering | medium | 1124 |
+| terra_high | kev_original_on | raman-fitting | [42, 43] | scientific-computing | medium | 549 |
+| terra_high | laya_original_off | modernize-scientific-stack | [42, 43] | scientific-computing | medium | 1188 |
+
+指令长度为这些任务的执行前观察值；连续长度阈值与完整现金收益字段仍为空。逐Seed胜负和费用见rq5_data.json，来源组索引见rq5_cross_seed_replication.csv。
+
 ## Terra High与训练Kev OFF：独立任务类别
 
 | source_run_id | baseline | router | workload_field | workload | subset | scored_pairs | baseline_passed | router_passed | reference_known_pairs | baseline_passed_reference_known | router_passed_reference_known | baseline_reference_usd | router_reference_usd |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | data-processing | independent | 4 | 4 | 4 | 4 | 4 | 4 | 0.1758946 | 0.1475692 |
+| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | data-processing | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.074663 | 0.0139704 |
+| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | security | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.0201214 | 0.0154708 |
+| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | data-processing | independent | 3 | 3 | 3 | 3 | 3 | 3 | 0.1012316 | 0.1335988 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | data-querying | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.0363956 | 0.03640512 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | data-science | independent | 5 | 4 | 4 | 1 | 1 | 1 | 0.1537654 | 0.11638155 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | debugging | independent | 3 | 3 | 3 | 3 | 3 | 3 | 0.2403804 | 0.1597942 |
@@ -41,7 +66,7 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | optimization | independent | 1 | 0 | 1 | 0 | 0 | 0 |  |  |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | personal-assistant | independent | 1 | 1 | 1 | 0 | 0 | 0 |  |  |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | scientific-computing | independent | 8 | 4 | 4 | 6 | 3 | 2 | 0.356536 | 0.35298191 |
-| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | security | independent | 7 | 6 | 5 | 2 | 2 | 2 | 0.0867392 | 0.0538102 |
+| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | security | independent | 6 | 5 | 4 | 1 | 1 | 1 | 0.0666178 | 0.0383394 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | software-engineering | independent | 24 | 21 | 20 | 12 | 11 | 11 | 1.2307428 | 0.6845843 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | system-administration | independent | 9 | 6 | 5 | 5 | 3 | 3 | 0.3651648 | 0.3621424 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | video-processing | independent | 1 | 0 | 0 | 0 | 0 | 0 |  |  |

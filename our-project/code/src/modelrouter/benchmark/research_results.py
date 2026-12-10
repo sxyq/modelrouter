@@ -572,6 +572,12 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
         results["rq5"] = {**common, **rq5}
         write_json(root / OUTPUT / "rq5_data.json", results["rq5"])
         write_csv(root / OUTPUT / "rq5_workload_comparisons.csv", rq5["table_9_workload_boundary"])
+        replication = rq5["cross_seed_replication"]
+        replication_columns = ["baseline", "router", "checkpoint_path", "task_id", "seeds",
+                               "instruction_characters", "source_pair_count", "status"]
+        write_csv(root / OUTPUT / "rq5_cross_seed_replication.csv",
+                  [{key: row[key] for key in replication_columns} for row in replication["observations"]])
+        direction_counts = Counter(row["status"] for row in replication["observations"])
         columns = ["source_run_id", "baseline", "router", "workload_field", "workload", "subset",
                    "scored_pairs", "baseline_passed", "router_passed", "reference_known_pairs",
                    "baseline_passed_reference_known", "router_passed_reference_known",
@@ -584,8 +590,15 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
             "类别和难度取原Terminal-Bench 2.0 task.toml；任务规模取执行前 instruction.md 的字符数，按原长度分层。", "",
             "评分、费用分别采用原对照的有效同题同Seed集合与费用齐全子集；费用累计全部尝试。", "",
             "all含已有训练/选参暴露位置；independent只含原表标记独立于训练和选参的双方位置。", "",
-            "完整现金费用、真实子任务边界的收益分层及稳定适用边界仍缺实测字段。", "",
+            "跨Seed结果只采用同题、同策略、同权重路径和同官方版本的独立任务；各Seed的全部来源逐项保留。", "",
             "## 来源", "", source_table, "",
+            "## 跨Seed同题方向", "",
+            f"共{replication['task_policy_groups']}个任务策略组；方向分布：" +
+                "、".join(f"{key}={count}" for key, count in sorted(direction_counts.items())) + "。", "",
+            "以下各组在所有观察Seed与来源中均未降低质量且全部尝试参考费用更低。", "",
+            markdown_table(replication["observed_reference_gain_scope"],
+                           ["baseline", "router", "task_id", "seeds", "category", "difficulty", "instruction_characters"]), "",
+            "指令长度为这些任务的执行前观察值；连续长度阈值与完整现金收益字段仍为空。逐Seed胜负和费用见rq5_data.json，来源组索引见rq5_cross_seed_replication.csv。", "",
             "## Terra High与训练Kev OFF：独立任务类别", "", markdown_table(headline, columns), "",
             "全部固定模型与Router的类别、难度、指令长度对照见rq5_workload_comparisons.csv；同题集合见JSON，原比较序号对应双方Trial和费用子集。", "",
             "成功率差的95%区间采用配对胜/负概率的Bonferroni Wilson区间；不按事后轨迹生成类别或边界。", "",
