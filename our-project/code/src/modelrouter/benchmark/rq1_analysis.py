@@ -644,6 +644,10 @@ def _export_batch_results(root, config, output_root, units):
     strategies = {s["id"]: s for s in config["strategies"]}
     if units is None:
         units = json.loads((root / "manifest.json").read_text())["units"]
+    task_ids = {u["task_id"] for u in units}
+    strategy_ids = {u["strategy_id"] for u in units}
+    tasks = {key: value for key, value in tasks.items() if key in task_ids}
+    strategies = {key: value for key, value in strategies.items() if key in strategy_ids}
     job_states = {r["unit_id"]: r for r in rows(root / "jobs.jsonl")}
     episodes, command_starts, command_ends = [], [], []
     rq3_trials, rq3_events = [], []
