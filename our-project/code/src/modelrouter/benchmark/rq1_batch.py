@@ -308,7 +308,7 @@ def main(argv=None):
         destination = args.export_dir or Path(tempfile.mkdtemp(prefix="rq1-watch-export.", dir=iterations.ROOT / ".runtime"))
         async def watch():
             while True:
-                result = export_batch_results(root, config, destination)
+                result = export_batch_results(root, config, destination, units=units)
                 groups = [r for r in result["strategies"] if r["subset"] == "all"]
                 live = [pid for pid in args.watch_pids if Path(f"/proc/{pid}").exists()]
                 fields = ("tasks", "attempted", "harbor_trial_count", "reward_1", "reward_0", "no_official_reward", "running", "not_started")

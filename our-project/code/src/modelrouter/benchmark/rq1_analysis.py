@@ -619,18 +619,18 @@ def observed_research_groups(trials, events, request_rows):
     return result
 
 
-def export_batch_results(root, config, output_root=None):
+def export_batch_results(root, config, output_root=None, *, units=None):
     output_root = root if output_root is None else output_root
     output_root.mkdir(parents=True, exist_ok=True)
     lock_fd = os.open(output_root, os.O_RDONLY)
     try:
         fcntl.flock(lock_fd, fcntl.LOCK_EX)
-        return _export_batch_results(root, config, output_root)
+        return _export_batch_results(root, config, output_root, units)
     finally:
         os.close(lock_fd)
 
 
-def _export_batch_results(root, config, output_root):
+def _export_batch_results(root, config, output_root, units):
     """Collect the same Provider and official facts, including unscored paid attempts."""
     from .iterations import ROOT, rows, write_atomic, percentile
     if output_root != root:
@@ -642,7 +642,8 @@ def _export_batch_results(root, config, output_root):
             copyfile(root / name, destination)
     tasks = {t["task_id"]: t for t in config["tasks"]}
     strategies = {s["id"]: s for s in config["strategies"]}
-    units = json.loads((root / "manifest.json").read_text())["units"]
+    if units is None:
+        units = json.loads((root / "manifest.json").read_text())["units"]
     job_states = {r["unit_id"]: r for r in rows(root / "jobs.jsonl")}
     episodes, command_starts, command_ends = [], [], []
     rq3_trials, rq3_events = [], []
@@ -866,7 +867,7 @@ def _export_batch_results(root, config, output_root):
                            "technical_fault": row["technical_fault"],
                            "agent": "modelrouter"})
     from .rq3_analysis import compute_decomposition_benchmarks
-    write_atomic(root / "analysis/rq3_single_agent_observations.json",
+    write_atomic(output_root / "analysis/rq3_single_agent_observations.json",
                  compute_decomposition_benchmarks(rq3_trials, rq3_events))
     metrics = output_root / "metrics"
     metrics.mkdir(exist_ok=True)

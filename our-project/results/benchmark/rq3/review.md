@@ -15,7 +15,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 0 | 512 | 545 | 456 | 2026-12-08T06:20:28.899847+08:00 |
 | 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
 | 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T07:13:28+08:00 |
-| 20261206-v9-rq3-subtask-kev-cpu | 8 | 6 | 0 | 2 | 0 | 6 | 0 | 0 | 2026-12-10T13:08:03+08:00 |
+| 20261206-v9-rq3-subtask-kev-cpu | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T13:31:56+08:00 |
 | 20261207-v9-rq4-effort-only | 8 | 8 | 0 | 0 | 0 | 4 | 0 | 4 | 2026-12-07T16:10:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 2026-12-07T17:28:25+08:00 |
 | 20261207-v9-rq4-effort-only-kev-cpu-vm | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 2026-12-07T21:38:06.490460+08:00 |
@@ -34,7 +34,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261111-v9-joint-followup | 15 | kev_trained_on | kev_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.0100474 | 0.0098763 | 139.74823989 | 296.64335003 |
 | 20261206-v9-rq3-subtask | 1 | laya_trained_subtask | laya_trained_task_start | 2 | 2 | 2 | 2 | 0 |  |  | 18.02331345 | 28.76556588 |
 | 20261206-v9-rq3-subtask | 2 | kev_trained_subtask | kev_trained_task_start | 2 | 2 | 2 | 2 | 1 | 0.0175634 | 0.0253614 | 1836.56865421 | 1565.32335417 |
-| 20261206-v9-rq3-subtask-kev-cpu | 1 | laya_trained_subtask | laya_trained_task_start | 1 | 2 | 1 | 1 | 0 |  |  | 2.71500009 | 6.6126379 |
+| 20261206-v9-rq3-subtask-kev-cpu | 1 | laya_trained_subtask | laya_trained_task_start | 2 | 2 | 2 | 2 | 0 |  |  | 4.70698256 | 12.44537256 |
 | 20261206-v9-rq3-subtask-kev-cpu | 2 | kev_trained_subtask | kev_trained_task_start | 2 | 2 | 2 | 2 | 0 |  |  | 925.18530858 | 700.313412 |
 | 20261111-v9-joint-followup |  | laya_trained_task_start | laya_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.01836841 | 0.01365537 | 16.32503164 | 14.57268243 |
 | 20261111-v9-joint-followup |  | kev_trained_task_start | kev_trained_phase | 2 | 2 | 2 | 2 | 1 | 0.0106916 | 0.0098763 | 30.89312422 | 296.64335003 |
@@ -245,7 +245,9 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261206-v9-rq3-subtask-kev-cpu | openssl-selfsigned-cert | kev_trained_task_start | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 1 | 5 |  | 0.016115 | 6 | 26 | 352.24234278 | 1354.034333 |
 | 20261206-v9-rq3-subtask-kev-cpu | openssl-selfsigned-cert | laya_trained_subtask | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 2 | 9 |  | 0.00612752 | 9 | 5 | 2.71500009 | 449.765588 |
 | 20261206-v9-rq3-subtask-kev-cpu | openssl-selfsigned-cert | kev_trained_subtask | 43 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 2 | 4 |  | 0.0103084 | 5 | 24 | 575.81466591 | 1593.356055 |
+| 20261206-v9-rq3-subtask-kev-cpu | regex-log | laya_trained_task_start | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 6 |  | 0.00583946 | 6 | 6 | 5.83273467 | 649.129049 |
 | 20261206-v9-rq3-subtask-kev-cpu | regex-log | kev_trained_task_start | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 7 |  | 0.0196406 | 8 | 24 | 348.07106922 | 1387.186211 |
+| 20261206-v9-rq3-subtask-kev-cpu | regex-log | laya_trained_subtask | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 19 | 0.03564732 | 0.03564732 | 19 | 0 | 1.99198247 | 612.249916 |
 | 20261206-v9-rq3-subtask-kev-cpu | regex-log | kev_trained_subtask | 43 | 1 | 1 |  | NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION |  |  |  | 1 | 6 |  | 0.0215932 | 7 | 24 | 349.37064268 | 1299.57269 |
 | 20261210-v9-rq4-teacher-summary | openssl-selfsigned-cert | laya_trained_on | 44 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 3}] |  | 5 | 5 |  |  |  |  |  |  |
 | 20261210-v9-rq4-teacher-summary | openssl-selfsigned-cert | kev_trained_on | 44 | 1 | 1 |  | OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS | ['openssl-01-directory', 'openssl-06-script'] | [{'from': 'openssl-01-directory', 'to': 'openssl-06-script', 'generation': 2}] |  | 3 | 3 |  |  |  |  |  |  |
@@ -261,7 +263,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261206-v9-rq3-subtask | kev_trained_subtask | kev_trained_task_start | openssl-selfsigned-cert | 43 | True | 1 | 1 |  | 0.0175634 | 925.80384991 | 4 | 1 | 1 |  | 0.0253614 | 942.04535591 | 4 |
 | 20261206-v9-rq3-subtask | kev_trained_subtask | kev_trained_task_start | regex-log | 43 | True | 1 | 1 |  | 0.0252206 | 910.76480429 | 7 | 1 | 1 |  |  | 623.27799826 | 6 |
 | 20261206-v9-rq3-subtask-kev-cpu | laya_trained_subtask | laya_trained_task_start | openssl-selfsigned-cert | 43 | True | 1 | 1 |  |  | 2.71500009 | 9 | 1 | 1 |  | 0.01670461 | 6.6126379 | 19 |
-| 20261206-v9-rq3-subtask-kev-cpu | laya_trained_subtask | laya_trained_task_start | regex-log | 43 | False |  |  |  |  |  |  |  |  |  |  |  |  |
+| 20261206-v9-rq3-subtask-kev-cpu | laya_trained_subtask | laya_trained_task_start | regex-log | 43 | True | 1 | 1 |  | 0.03564732 | 1.99198247 | 19 | 1 | 1 |  |  | 5.83273467 | 6 |
 | 20261206-v9-rq3-subtask-kev-cpu | kev_trained_subtask | kev_trained_task_start | openssl-selfsigned-cert | 43 | True | 1 | 1 |  |  | 575.81466591 | 5 | 1 | 1 |  |  | 352.24234278 | 6 |
 | 20261206-v9-rq3-subtask-kev-cpu | kev_trained_subtask | kev_trained_task_start | regex-log | 43 | True | 1 | 1 |  |  | 349.37064268 | 7 | 1 | 1 |  |  | 348.07106922 | 8 |
 

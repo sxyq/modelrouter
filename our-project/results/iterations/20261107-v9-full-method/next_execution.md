@@ -2,6 +2,8 @@
 
 ## 本轮执行范围
 
+**2026-12-10 接续。** RQ3 两批子任务矩阵 16 个位置全部取得有效官方 1，共 8 组同题同 Seed 有效配对，Laya／Kev 各 4 组；CPU 批次最后两项 regex-log 已结束。40 位置后续矩阵为 37 通过、1 失败及 2 个 Luna none 返回 medium 的技术缺分；教师与确定性摘要 8 个位置全部通过。S1/S2/S3 六种单组或两组组合沿各架构同父权重、18 次更新训练，另复用原三组完整训练，24 个新官方位置等待权重。Model-only 的 git-leak-recovery 9 个账号失败位置正在串行恢复；前三项因任务代理 17898 退出而在安装 curl 时失败，代理正在恢复，原记录及费用保留。
+
 **2026-12-06 M51最终回执（+08）。** `train-fasttext/43`的Laya原始ON Low／High两项均结束，Trial分别为`600a50a4-b3d1-4428-98e6-60a50a7cd4c0`（`PROVIDER_REQUEST_FAILED`）与`93f0d5e7-6baf-4aa8-8c77-eb357bf0c932`（`VERIFIER_REPORT_ABSENT`），Reward均空、单元退出码2；原CLI及task-resources退出0。M共3739 Trial、740／598有效Reward、798缺分。4个`git-leak-recovery`缺分位置以401／403 `NON_RECOVERABLE`结束；另2项已有有效官方0／1，不重跑。历史`raman-fitting/glm_low/42`与`dna-insert/glm_low/42`旧`RUNNING`事件对应已结束的有效官方0，原始事件保留。
 
 12-04 22:41历史缓存的1753个缺分位置：`technical_fault`无标记1432、Provider重试到期139、Verifier报告缺失107、首生成前超时31、Router决策超时16、请求失败16、输出额度超限12。末Trial最后非空HTTP为200共571、401共201、403共33、其他88、未记录860。此为当时筛选来源，后续缺分数沿新包；认证失败保留原身份，已有有效0／1直接跳过。
