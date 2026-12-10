@@ -1,6 +1,6 @@
 # Terminal-Bench 2.0 RQ1
 
-官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：228fc42788574de78fa0f4f54f24bf32e995063f。
+官方版本：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c；源码：188f62fd9341995f464f7e9271839806f2e4c949。
 
 **Single-Agent；Luna/GLM-5.3-Flash/Terra；Model×Native Effort；完整T/M/H；AA精确档位能力；缓存连续性；Luna教师；Laya/Kev原始与最终训练版；A6000原Harbor；完整任务质量—总成本净收益。**
 

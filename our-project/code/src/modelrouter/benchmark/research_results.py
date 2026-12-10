@@ -500,7 +500,7 @@ def analyze_rq4(data, batches):
                         for row in supervision if row["scored_pairs"] < row["declared_common_task_seeds"]] +
                        ([] if supervision else ["相同父权重和预算下，S1/S2/S3 独立及组合训练监督的任务级结果"]) +
                        ["供应商实收及 Router/工具/计算资源 USD"],
-            "training_scope": "S组对照各架构固定父权重、18次更新、seed42；Laya完整组复用11月同配方权重，Kev七组统一CPU FP32。逐组重复来源、实际训练统计和独立验证数量见training_selection与训练记录。"}
+            "training_scope": "S组对照各架构固定父权重、18次更新、seed42；两模型完整组复用11月同配方权重，Kev七组统一CUDA BF16。逐组重复来源、实际训练统计和独立验证数量见training_selection与训练记录。"}
 
 
 def markdown_table(rows, columns):

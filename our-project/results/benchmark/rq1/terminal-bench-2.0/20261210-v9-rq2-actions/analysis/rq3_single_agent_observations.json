@@ -12,7 +12,8 @@
       "openssl-04-pem",
       "openssl-05-verification",
       "openssl-06-script"
-    ]
+    ],
+    "regex-log": []
   },
   "subtask_boundaries_implemented": true,
   "observations": [
@@ -316,6 +317,1262 @@
           "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
           "subtask_evidence_step": 2,
           "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        }
+      ]
+    },
+    {
+      "trial_id": "5574e9f8-9767-49a0-84e7-79d4e60758cb",
+      "task_id": "openssl-selfsigned-cert",
+      "policy": "terra_max",
+      "seed": 44,
+      "status": "OFFICIAL_ARTIFACT_VERIFIED",
+      "reward": 1.0,
+      "official_reward": 1.0,
+      "quality_valid": true,
+      "technical_fault": null,
+      "execution_model": "singleAgent",
+      "task_scope": "WHOLE_TASK_SINGLE_AGENT",
+      "task_start_observed": true,
+      "phase_changes": [
+        {
+          "from": "inspect",
+          "to": "verify",
+          "generation": 2
+        },
+        {
+          "from": "verify",
+          "to": "modify",
+          "generation": 3
+        },
+        {
+          "from": "modify",
+          "to": "recover",
+          "generation": 4
+        },
+        {
+          "from": "recover",
+          "to": "inspect",
+          "generation": 5
+        },
+        {
+          "from": "inspect",
+          "to": "modify",
+          "generation": 6
+        },
+        {
+          "from": "modify",
+          "to": "recover",
+          "generation": 7
+        },
+        {
+          "from": "recover",
+          "to": "modify",
+          "generation": 8
+        }
+      ],
+      "implemented_subtask_ids": [
+        "openssl-01-directory",
+        "openssl-06-script"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "openssl-01-directory",
+          "to": "openssl-06-script",
+          "generation": 3
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
+      "generation_count": 11,
+      "generation_count_source": "RECORDED_GENERATOR_END",
+      "generator_request_count": 11,
+      "decision_boundary_count": 11,
+      "router_call_count": 11,
+      "generation_granularity": "generation",
+      "generations": [
+        {
+          "decision_id": "5574e9f8-9767-49a0-84e7-79d4e60758cb-0",
+          "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-01-directory",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "5574e9f8-9767-49a0-84e7-79d4e60758cb-1",
+          "step": 1,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-01-directory",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "5574e9f8-9767-49a0-84e7-79d4e60758cb-2",
+          "step": 2,
+          "phase": "verify",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-01-directory",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "5574e9f8-9767-49a0-84e7-79d4e60758cb-3",
+          "step": 3,
+          "phase": "modify",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-06-script",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 3,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "5574e9f8-9767-49a0-84e7-79d4e60758cb-4",
+          "step": 4,
+          "phase": "recover",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-06-script",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 3,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "5574e9f8-9767-49a0-84e7-79d4e60758cb-5",
+          "step": 5,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-06-script",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 3,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "5574e9f8-9767-49a0-84e7-79d4e60758cb-6",
+          "step": 6,
+          "phase": "modify",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-06-script",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 3,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "5574e9f8-9767-49a0-84e7-79d4e60758cb-7",
+          "step": 7,
+          "phase": "recover",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-06-script",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 3,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "5574e9f8-9767-49a0-84e7-79d4e60758cb-8",
+          "step": 8,
+          "phase": "modify",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-06-script",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 3,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "5574e9f8-9767-49a0-84e7-79d4e60758cb-9",
+          "step": 9,
+          "phase": "modify",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-06-script",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 3,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "5574e9f8-9767-49a0-84e7-79d4e60758cb-10",
+          "step": 10,
+          "phase": "modify",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-06-script",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 3,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        }
+      ]
+    },
+    {
+      "trial_id": "7ef424ac-7eb8-4fd8-8c8e-244811edd57b",
+      "task_id": "openssl-selfsigned-cert",
+      "policy": "terra_xhigh",
+      "seed": 44,
+      "status": "OFFICIAL_ARTIFACT_VERIFIED",
+      "reward": 1.0,
+      "official_reward": 1.0,
+      "quality_valid": true,
+      "technical_fault": null,
+      "execution_model": "singleAgent",
+      "task_scope": "WHOLE_TASK_SINGLE_AGENT",
+      "task_start_observed": true,
+      "phase_changes": [
+        {
+          "from": "inspect",
+          "to": "modify",
+          "generation": 2
+        },
+        {
+          "from": "modify",
+          "to": "inspect",
+          "generation": 4
+        }
+      ],
+      "implemented_subtask_ids": [
+        "openssl-01-directory",
+        "openssl-06-script"
+      ],
+      "subtask_boundaries": [
+        {
+          "from": "openssl-01-directory",
+          "to": "openssl-06-script",
+          "generation": 2
+        }
+      ],
+      "subtask_boundary_status": "OBSERVED_FROM_SUCCESSFUL_TOOL_TARGETS",
+      "generation_count": 5,
+      "generation_count_source": "RECORDED_GENERATOR_END",
+      "generator_request_count": 5,
+      "decision_boundary_count": 5,
+      "router_call_count": 5,
+      "generation_granularity": "generation",
+      "generations": [
+        {
+          "decision_id": "7ef424ac-7eb8-4fd8-8c8e-244811edd57b-0",
+          "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "xhigh",
+            "action_id": "gpt-6.1-terra:xhigh",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-01-directory",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "7ef424ac-7eb8-4fd8-8c8e-244811edd57b-1",
+          "step": 1,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "xhigh",
+            "action_id": "gpt-6.1-terra:xhigh",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-01-directory",
+          "subtask_source": "OFFICIAL_INSTRUCTION_INITIAL_TARGET",
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "7ef424ac-7eb8-4fd8-8c8e-244811edd57b-2",
+          "step": 2,
+          "phase": "modify",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "xhigh",
+            "action_id": "gpt-6.1-terra:xhigh",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-06-script",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 2,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "7ef424ac-7eb8-4fd8-8c8e-244811edd57b-3",
+          "step": 3,
+          "phase": "modify",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "xhigh",
+            "action_id": "gpt-6.1-terra:xhigh",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-06-script",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 2,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "7ef424ac-7eb8-4fd8-8c8e-244811edd57b-4",
+          "step": 4,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "xhigh",
+            "action_id": "gpt-6.1-terra:xhigh",
+            "pool": "Reasoning"
+          },
+          "subtask_id": "openssl-06-script",
+          "subtask_source": "OFFICIAL_INSTRUCTION_AND_PRIOR_SUCCESSFUL_TOOL_TARGETS",
+          "subtask_evidence_step": 2,
+          "subtask_tracking_status": "OFFICIAL_INSTRUCTION_TARGETS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        }
+      ]
+    },
+    {
+      "trial_id": "4660b5d8-522f-4576-8995-8169926db247",
+      "task_id": "regex-log",
+      "policy": "luna_medium",
+      "seed": 44,
+      "status": "OFFICIAL_ARTIFACT_VERIFIED",
+      "reward": null,
+      "official_reward": 0.0,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
+      "execution_model": "singleAgent",
+      "task_scope": "WHOLE_TASK_SINGLE_AGENT",
+      "task_start_observed": true,
+      "phase_changes": [],
+      "implemented_subtask_ids": null,
+      "subtask_boundaries": null,
+      "subtask_boundary_status": "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION",
+      "generation_count": 1,
+      "generation_count_source": "RECORDED_GENERATOR_END",
+      "generator_request_count": 2,
+      "decision_boundary_count": 2,
+      "router_call_count": 2,
+      "generation_granularity": "generation",
+      "generations": [
+        {
+          "decision_id": "4660b5d8-522f-4576-8995-8169926db247-0",
+          "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "medium",
+            "action_id": "gpt-6-luna:medium",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "4660b5d8-522f-4576-8995-8169926db247-1",
+          "step": 1,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "medium",
+            "action_id": "gpt-6-luna:medium",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": false
+        }
+      ]
+    },
+    {
+      "trial_id": "426f3ca0-575d-4523-be96-568d94668ff3",
+      "task_id": "regex-log",
+      "policy": "terra_none",
+      "seed": 44,
+      "status": "NOT_EVALUATED",
+      "reward": null,
+      "official_reward": null,
+      "quality_valid": false,
+      "technical_fault": "PROVIDER_REQUEST_FAILED",
+      "execution_model": "singleAgent",
+      "task_scope": "WHOLE_TASK_SINGLE_AGENT",
+      "task_start_observed": true,
+      "phase_changes": [],
+      "implemented_subtask_ids": null,
+      "subtask_boundaries": null,
+      "subtask_boundary_status": "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION",
+      "generation_count": 1,
+      "generation_count_source": "RECORDED_GENERATOR_END",
+      "generator_request_count": 1,
+      "decision_boundary_count": 1,
+      "router_call_count": 1,
+      "generation_granularity": "generation",
+      "generations": [
+        {
+          "decision_id": "426f3ca0-575d-4523-be96-568d94668ff3-0",
+          "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "none",
+            "action_id": "gpt-6.1-terra:none",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": true
+        }
+      ]
+    },
+    {
+      "trial_id": "2ffb1a1b-ee9e-4fab-b4c7-c34c02c8a248",
+      "task_id": "regex-log",
+      "policy": "terra_low",
+      "seed": 44,
+      "status": "OFFICIAL_ARTIFACT_VERIFIED",
+      "reward": 1.0,
+      "official_reward": 1.0,
+      "quality_valid": true,
+      "technical_fault": null,
+      "execution_model": "singleAgent",
+      "task_scope": "WHOLE_TASK_SINGLE_AGENT",
+      "task_start_observed": true,
+      "phase_changes": [
+        {
+          "from": "inspect",
+          "to": "recover",
+          "generation": 2
+        },
+        {
+          "from": "recover",
+          "to": "inspect",
+          "generation": 3
+        },
+        {
+          "from": "inspect",
+          "to": "modify",
+          "generation": 4
+        }
+      ],
+      "implemented_subtask_ids": null,
+      "subtask_boundaries": null,
+      "subtask_boundary_status": "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION",
+      "generation_count": 5,
+      "generation_count_source": "RECORDED_GENERATOR_END",
+      "generator_request_count": 5,
+      "decision_boundary_count": 5,
+      "router_call_count": 5,
+      "generation_granularity": "generation",
+      "generations": [
+        {
+          "decision_id": "2ffb1a1b-ee9e-4fab-b4c7-c34c02c8a248-0",
+          "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "low",
+            "action_id": "gpt-6.1-terra:low",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "2ffb1a1b-ee9e-4fab-b4c7-c34c02c8a248-1",
+          "step": 1,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "low",
+            "action_id": "gpt-6.1-terra:low",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "2ffb1a1b-ee9e-4fab-b4c7-c34c02c8a248-2",
+          "step": 2,
+          "phase": "recover",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "low",
+            "action_id": "gpt-6.1-terra:low",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "2ffb1a1b-ee9e-4fab-b4c7-c34c02c8a248-3",
+          "step": 3,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "low",
+            "action_id": "gpt-6.1-terra:low",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "2ffb1a1b-ee9e-4fab-b4c7-c34c02c8a248-4",
+          "step": 4,
+          "phase": "modify",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "low",
+            "action_id": "gpt-6.1-terra:low",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        }
+      ]
+    },
+    {
+      "trial_id": "c55e9fff-92ad-48d7-beff-eccb047286ae",
+      "task_id": "regex-log",
+      "policy": "terra_medium",
+      "seed": 44,
+      "status": "OFFICIAL_ARTIFACT_VERIFIED",
+      "reward": 1.0,
+      "official_reward": 1.0,
+      "quality_valid": true,
+      "technical_fault": null,
+      "execution_model": "singleAgent",
+      "task_scope": "WHOLE_TASK_SINGLE_AGENT",
+      "task_start_observed": true,
+      "phase_changes": [
+        {
+          "from": "inspect",
+          "to": "recover",
+          "generation": 2
+        },
+        {
+          "from": "recover",
+          "to": "inspect",
+          "generation": 3
+        }
+      ],
+      "implemented_subtask_ids": null,
+      "subtask_boundaries": null,
+      "subtask_boundary_status": "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION",
+      "generation_count": 5,
+      "generation_count_source": "RECORDED_GENERATOR_END",
+      "generator_request_count": 5,
+      "decision_boundary_count": 5,
+      "router_call_count": 5,
+      "generation_granularity": "generation",
+      "generations": [
+        {
+          "decision_id": "c55e9fff-92ad-48d7-beff-eccb047286ae-0",
+          "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "medium",
+            "action_id": "gpt-6.1-terra:medium",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "c55e9fff-92ad-48d7-beff-eccb047286ae-1",
+          "step": 1,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "medium",
+            "action_id": "gpt-6.1-terra:medium",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "c55e9fff-92ad-48d7-beff-eccb047286ae-2",
+          "step": 2,
+          "phase": "recover",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "medium",
+            "action_id": "gpt-6.1-terra:medium",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "c55e9fff-92ad-48d7-beff-eccb047286ae-3",
+          "step": 3,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "medium",
+            "action_id": "gpt-6.1-terra:medium",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "c55e9fff-92ad-48d7-beff-eccb047286ae-4",
+          "step": 4,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "medium",
+            "action_id": "gpt-6.1-terra:medium",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        }
+      ]
+    },
+    {
+      "trial_id": "de03303a-87e5-4140-92a1-19ab04c97df2",
+      "task_id": "regex-log",
+      "policy": "terra_max",
+      "seed": 44,
+      "status": "OFFICIAL_ARTIFACT_VERIFIED",
+      "reward": 1.0,
+      "official_reward": 1.0,
+      "quality_valid": true,
+      "technical_fault": null,
+      "execution_model": "singleAgent",
+      "task_scope": "WHOLE_TASK_SINGLE_AGENT",
+      "task_start_observed": true,
+      "phase_changes": [
+        {
+          "from": "inspect",
+          "to": "recover",
+          "generation": 2
+        },
+        {
+          "from": "recover",
+          "to": "inspect",
+          "generation": 4
+        },
+        {
+          "from": "inspect",
+          "to": "modify",
+          "generation": 6
+        },
+        {
+          "from": "modify",
+          "to": "inspect",
+          "generation": 7
+        }
+      ],
+      "implemented_subtask_ids": null,
+      "subtask_boundaries": null,
+      "subtask_boundary_status": "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION",
+      "generation_count": 8,
+      "generation_count_source": "RECORDED_GENERATOR_END",
+      "generator_request_count": 8,
+      "decision_boundary_count": 8,
+      "router_call_count": 8,
+      "generation_granularity": "generation",
+      "generations": [
+        {
+          "decision_id": "de03303a-87e5-4140-92a1-19ab04c97df2-0",
+          "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "de03303a-87e5-4140-92a1-19ab04c97df2-1",
+          "step": 1,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "de03303a-87e5-4140-92a1-19ab04c97df2-2",
+          "step": 2,
+          "phase": "recover",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "de03303a-87e5-4140-92a1-19ab04c97df2-3",
+          "step": 3,
+          "phase": "recover",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "de03303a-87e5-4140-92a1-19ab04c97df2-4",
+          "step": 4,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "de03303a-87e5-4140-92a1-19ab04c97df2-5",
+          "step": 5,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "de03303a-87e5-4140-92a1-19ab04c97df2-6",
+          "step": 6,
+          "phase": "modify",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "de03303a-87e5-4140-92a1-19ab04c97df2-7",
+          "step": 7,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6.1-terra:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        }
+      ]
+    },
+    {
+      "trial_id": "0292cb0c-a3b3-4f78-a94e-c46363a26330",
+      "task_id": "regex-log",
+      "policy": "terra_xhigh",
+      "seed": 44,
+      "status": "OFFICIAL_ARTIFACT_VERIFIED",
+      "reward": 1.0,
+      "official_reward": 1.0,
+      "quality_valid": true,
+      "technical_fault": null,
+      "execution_model": "singleAgent",
+      "task_scope": "WHOLE_TASK_SINGLE_AGENT",
+      "task_start_observed": true,
+      "phase_changes": [
+        {
+          "from": "inspect",
+          "to": "recover",
+          "generation": 2
+        },
+        {
+          "from": "recover",
+          "to": "inspect",
+          "generation": 3
+        }
+      ],
+      "implemented_subtask_ids": null,
+      "subtask_boundaries": null,
+      "subtask_boundary_status": "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION",
+      "generation_count": 7,
+      "generation_count_source": "RECORDED_GENERATOR_END",
+      "generator_request_count": 7,
+      "decision_boundary_count": 7,
+      "router_call_count": 7,
+      "generation_granularity": "generation",
+      "generations": [
+        {
+          "decision_id": "0292cb0c-a3b3-4f78-a94e-c46363a26330-0",
+          "step": 0,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "xhigh",
+            "action_id": "gpt-6.1-terra:xhigh",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "0292cb0c-a3b3-4f78-a94e-c46363a26330-1",
+          "step": 1,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "xhigh",
+            "action_id": "gpt-6.1-terra:xhigh",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "0292cb0c-a3b3-4f78-a94e-c46363a26330-2",
+          "step": 2,
+          "phase": "recover",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "xhigh",
+            "action_id": "gpt-6.1-terra:xhigh",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "0292cb0c-a3b3-4f78-a94e-c46363a26330-3",
+          "step": 3,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "xhigh",
+            "action_id": "gpt-6.1-terra:xhigh",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "0292cb0c-a3b3-4f78-a94e-c46363a26330-4",
+          "step": 4,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "xhigh",
+            "action_id": "gpt-6.1-terra:xhigh",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "0292cb0c-a3b3-4f78-a94e-c46363a26330-5",
+          "step": 5,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "xhigh",
+            "action_id": "gpt-6.1-terra:xhigh",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "0292cb0c-a3b3-4f78-a94e-c46363a26330-6",
+          "step": 6,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "jiji",
+            "model": "gpt-6.1-terra",
+            "revision": "latest",
+            "native_effort": "xhigh",
+            "action_id": "gpt-6.1-terra:xhigh",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
           "task_start": false,
           "model_request_started": true,
           "model_response_recorded": true

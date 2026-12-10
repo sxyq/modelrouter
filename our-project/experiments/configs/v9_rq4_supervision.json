@@ -369,7 +369,7 @@
       "teacher_enabled": false,
       "checkpoint": {
         "family": "kev",
-        "path": "/home/syy/路由/runs/RQ4-S1_S2_S3-KEV-18U",
+        "path": "/home/syy/路由/runs/V9-K3-GLM-KEV-20261111",
         "device": "cuda",
         "max_len": 8192,
         "head_max_len": 512,
@@ -475,10 +475,10 @@
     "kev_parent": "models/kev-4b-adapter",
     "full_group_reused_from": {
       "laya": "20261111-v9-rq4-joint",
-      "kev": null
+      "kev": "20261111-v9-rq4-joint"
     },
-    "kev_device": "cpu",
-    "kev_dtype": "fp32",
-    "kev_full_group": "runs/RQ4-S1_S2_S3-KEV-18U"
+    "kev_device": "cuda",
+    "kev_dtype": "bf16",
+    "kev_full_group": "runs/V9-K3-GLM-KEV-20261111"
   }
 }
