@@ -183,7 +183,7 @@ def main():
                 'profiles': [{'workers': workers, 'threads': threads, 'cpu_cores': None, 'memory_gib': None,
                               'variant': json.dumps({'configs': args.configs, 'tasks': args.task,
                                                      'strategies': args.strategy, 'units': args.unit}, sort_keys=True),
-                              'argv': (['/home/syy/ai-serving/services/gpu_scheduler.py', 'run',
+                              'argv': (['/home/syy/ai-serving/bin/a6000-run',
                                         '--owner', 'modelrouter-benchmark', '--model', 'ModelRouter',
                                         '--minimum-mib', '10240', '--preferred-mib', '12288',
                                         '--priority-class', 'benchmark', '--wait-timeout', 'inf', '--'] if uses_cuda else [])

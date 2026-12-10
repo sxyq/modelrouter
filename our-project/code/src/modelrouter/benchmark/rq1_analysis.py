@@ -901,6 +901,12 @@ def _export_batch_results(root, config, output_root, units):
             finished = [r for r in group if r["status"] in ("EVALUATED", "PARTIAL", "BLOCKED")]
             running = sum(r["status"] == "RUNNING" for r in group)
             unavailable = sum(r["execution_status"] == "UNAVAILABLE_PROVIDER_EFFORT" for r in group)
+            costs = {}
+            for field in ("supplier_billed_usd", "router_compute_cost_usd",
+                          "environment_cost_usd", "complete_cost_usd"):
+                costs["known_" + field] = measured_sum(group, field)
+                costs[field] = (costs["known_" + field]
+                                if all(r.get(field) is not None for r in group) else None)
             grouped.append({"strategy_id": strategy, "subset": subset, "tasks": n,
                             "attempted": len(finished), "reward_1": one, "reward_0": zero,
                             "harbor_trial_count": sum(r["harbor_trial_count"] for r in group),
@@ -914,7 +920,7 @@ def _export_batch_results(root, config, output_root, units):
                             "generator_known_reference_usd": measured_sum(group, "generator_known_reference_usd"),
                             "teacher_known_reference_usd": measured_sum(group, "teacher_known_reference_usd"),
                             **{field: measured_sum(group, field) for field in ("generator_requests", "teacher_requests", "provider_attempt_count", "provider_retry_count", "technical_recovery_count", "prompt_tokens", "completion_tokens", "known_prompt_tokens", "known_completion_tokens", "usage_unknown_requests", "generator_known_tokens", "teacher_known_tokens", "reasoning_tokens", "known_cache_read_tokens", "cache_read_unknown_records", "unknown_provider_cost_requests", "router_wall_s", "router_known_input_tokens", "router_known_output_tokens", "router_usage_unknown_decisions", "router_cpu_time_sec", "router_gpu_wait_s", "teacher_wall_s", "logical_model_changes", "endpoint_changes")},
-                            "complete_cost_usd": None, "supplier_billed_usd": None,
+                            **costs,
                             "selected_action_counts": dict(Counter(action["action_id"] for row in group for action in row.get("selected_actions", []))),
                             "episode_total_wall_s": measured_sum(group, "attempts_wall_s"),
                             "harness_total_wall_s": measured_sum(group, "harness_command_wall_s"),
