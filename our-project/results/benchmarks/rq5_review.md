@@ -12,8 +12,8 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 
 | run_id | positions | ended | running | not_started | unavailable | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20261112-v9-model-only | 2136 | 2136 | 0 | 0 | 0 | 749 | 598 | 789 | 2026-12-11T04:08:02+08:00 |
-| 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 0 | 297 | 207 | 453 | 2026-12-11T04:00:30+08:00 |
+| 20261112-v9-model-only | 2136 | 2136 | 0 | 0 | 0 | 753 | 602 | 781 | 2026-12-11T13:06:45+08:00 |
+| 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 0 | 306 | 210 | 441 | 2026-12-11T12:41:30+08:00 |
 | 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 0 | 512 | 545 | 456 | 2026-12-11T04:07:05+08:00 |
 | 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
 | 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T07:13:28+08:00 |
@@ -40,7 +40,7 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 
 ## 跨Seed同题方向
 
-共212个任务策略组；方向分布：DIRECTION_INCONSISTENT=9、NO_REFERENCE_GAIN=12、QUALITY_NONDECREASING_REFERENCE_COST_LOWER=12、REFERENCE_COST_UNKNOWN=179。
+共215个任务策略组；方向分布：DIRECTION_INCONSISTENT=9、NO_REFERENCE_GAIN=12、QUALITY_NONDECREASING_REFERENCE_COST_LOWER=12、REFERENCE_COST_UNKNOWN=182。
 
 以下各组在所有观察Seed与来源中均未降低质量且全部尝试参考费用更低。
 
@@ -70,7 +70,7 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | data-processing | independent | 3 | 3 | 3 | 3 | 3 | 3 | 0.1012316 | 0.1335988 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | data-querying | independent | 1 | 1 | 1 | 1 | 1 | 1 | 0.0363956 | 0.03640512 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | data-science | independent | 5 | 4 | 4 | 1 | 1 | 1 | 0.1537654 | 0.11638155 |
-| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | debugging | independent | 3 | 3 | 3 | 3 | 3 | 3 | 0.2403804 | 0.1597942 |
+| 20261112-v9-joint-paired | terra_high | kev_trained_off | category | debugging | independent | 4 | 3 | 4 | 3 | 3 | 3 | 0.2403804 | 0.1597942 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | file-operations | independent | 4 | 2 | 1 | 4 | 2 | 1 | 0.2264548 | 0.2230624 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | games | independent | 1 | 0 | 1 | 1 | 0 | 1 | 0.0581814 | 0.0389792 |
 | 20261112-v9-joint-paired | terra_high | kev_trained_off | category | machine-learning | independent | 2 | 1 | 1 | 0 | 0 | 0 |  |  |
@@ -102,7 +102,7 @@ all含已有训练/选参暴露位置；independent只含原表标记独立于�
 
 ## 策略与任务属性的交互
 
-同批次、同固定策略和同Router的独立任务中，共12840组类别、难度或已知子任务结构之间的描述性对照。成功率交互为两层各自Router减固定策略的成功率差之差；费用交互采用各层费用齐全配对的每对参考费用差。
+同批次、同固定策略和同Router的独立任务中，共13169组类别、难度或已知子任务结构之间的描述性对照。成功率交互为两层各自Router减固定策略的成功率差之差；费用交互采用各层费用齐全配对的每对参考费用差。
 
 逐层样本数、同题Seed集合和交互数值见rq5_policy_workload_interactions.csv；分层沿原官方属性。
 

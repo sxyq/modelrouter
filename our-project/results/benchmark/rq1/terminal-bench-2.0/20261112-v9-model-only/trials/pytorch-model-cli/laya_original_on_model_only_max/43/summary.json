@@ -8,7 +8,7 @@
   "benchmark_name": "Terminal-Bench",
   "benchmark_version": "2.0",
   "benchmark_commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
-  "source_revision": "b9fba0a4488731c76718221e0572e5e7f2e8f936",
+  "source_revision": "df5371104cc0fb6d0749bc0bcab69a4e7b56cd46",
   "original_subset": "external_dev",
   "historically_exposed": true,
   "used_for_current_training": false,
@@ -29,7 +29,7 @@
   },
   "reward": null,
   "error_type": "AgentTimeoutError",
-  "execution_status": "UNKNOWN",
+  "execution_status": "FINISHED",
   "effort_comparison_eligible": true,
   "episode_wall_s": 1004.467109,
   "generator_known_reference_usd": 0.01514196,
@@ -91,7 +91,7 @@
       "error_type": "AgentTimeoutError",
       "official_reward": null,
       "quality_valid": false,
-      "technical_fault": "ROUTER_DECISION_TIMEOUT",
+      "technical_fault": null,
       "raw_verifier_rewards": [
         null
       ],
@@ -1472,7 +1472,7 @@
   ],
   "technical_recovery_count": 1,
   "started_tool_calls": 0,
-  "completed_tool_calls": 40,
+  "completed_tool_calls": 41,
   "latest_trial_known_reference_usd": 0.0001724,
   "latest_trial_unknown_cost_requests": 1,
   "latest_trial_prompt_tokens": null,
@@ -1493,14 +1493,14 @@
   "cache_read_unknown_records": 3,
   "reported_cache_write_tokens": null,
   "cache_write_unknown_records": 19,
-  "router_wall_s": 2885.503699690468,
+  "router_wall_s": 33.91680717840791,
   "initial_gpu_queue_wait_s": 0.00017571263015270233,
-  "router_known_input_tokens": 123715,
+  "router_known_input_tokens": 155549,
   "router_known_output_tokens": 0,
-  "router_usage_unknown_decisions": 6,
-  "router_cpu_time_sec": null,
-  "router_gpu_wait_s": null,
-  "router_transfer_s": null,
+  "router_usage_unknown_decisions": 0,
+  "router_cpu_time_sec": 33.590685000002395,
+  "router_gpu_wait_s": 0.0005445964634418488,
+  "router_transfer_s": 27.832955952733755,
   "teacher_wall_s": 63.362931156530976,
   "generator_wall_s": 1312.16735355556,
   "selected_actions": [
@@ -1574,6 +1574,54 @@
       "revision": "latest",
       "native_effort": "max",
       "action_id": "glm-5.3-flash:max",
+      "pool": "Reasoning"
+    },
+    {
+      "provider": "codegoai",
+      "model": "gpt-6-luna",
+      "revision": "latest",
+      "native_effort": "max",
+      "action_id": "gpt-6-luna:max",
+      "pool": "Reasoning"
+    },
+    {
+      "provider": "codegoai",
+      "model": "gpt-6-luna",
+      "revision": "latest",
+      "native_effort": "max",
+      "action_id": "gpt-6-luna:max",
+      "pool": "Reasoning"
+    },
+    {
+      "provider": "codegoai",
+      "model": "gpt-6-luna",
+      "revision": "latest",
+      "native_effort": "max",
+      "action_id": "gpt-6-luna:max",
+      "pool": "Reasoning"
+    },
+    {
+      "provider": "codegoai",
+      "model": "gpt-6-luna",
+      "revision": "latest",
+      "native_effort": "max",
+      "action_id": "gpt-6-luna:max",
+      "pool": "Reasoning"
+    },
+    {
+      "provider": "codegoai",
+      "model": "gpt-6-luna",
+      "revision": "latest",
+      "native_effort": "max",
+      "action_id": "gpt-6-luna:max",
+      "pool": "Reasoning"
+    },
+    {
+      "provider": "codegoai",
+      "model": "gpt-6-luna",
+      "revision": "latest",
+      "native_effort": "max",
+      "action_id": "gpt-6-luna:max",
       "pool": "Reasoning"
     },
     {
