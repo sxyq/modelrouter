@@ -25,7 +25,7 @@
 
 校外执行 `ssh a6000-offcampus`；原评测控制器加 `--ssh-host a6000-offcampus`，结果同步使用同一别名。A6000认证仍由本机密钥完成，校外不绑定`en0`；校内原命令与默认目标保留。
 
-2026-12-12：官方评测依赖沿原`benchmark_runtime.json`管理，`PIP_INDEX_URL`与`UV_INDEX_URL`使用`https://pypi.org/simple`；清华PyPI镜像实测403。评测期间由原控制器维持`17898`转发，结束后撤除。
+2026-12-12：官方评测依赖沿原`benchmark_runtime.json`管理，`PIP_INDEX_URL`与`UV_INDEX_URL`使用`https://pypi.org/simple`；清华PyPI镜像实测403。容器复制`bin/env`时沿用该配置的`UV_INDEX_URL`。评测期间由原控制器维持`17898`转发，结束后撤除。
 
 ---
 
