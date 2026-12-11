@@ -171,7 +171,7 @@ def response_error(body, protocol):
     if body.get("error") is not None:
         error = body["error"]
         if error.get("type") == "error":
-            error = error["error"]
+            error = error.get("error", error)
         kind = error.get("type")
         return kind if kind in ("server_error", "rate_limit_error", "overloaded_error") else error.get("code") or kind or "unknown"
     if protocol == "responses":
