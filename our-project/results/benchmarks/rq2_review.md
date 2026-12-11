@@ -22,7 +22,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
 | 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-11T04:57:26+08:00 |
 | 20261210-v9-rq4-teacher-summary | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T10:31:56+08:00 |
-| 20261210-v9-rq4-supervision | 26 | 11 | 1 | 14 | 0 | 7 | 0 | 4 | 2026-12-11T04:47:46+08:00 |
+| 20261210-v9-rq4-supervision | 26 | 26 | 0 | 0 | 0 | 20 | 4 | 2 | 2026-12-11T07:19:16+08:00 |
 | 20261210-v9-rq2-actions | 12 | 12 | 0 | 0 | 0 | 10 | 0 | 2 | 2026-12-11T04:05:32+08:00 |
 | 20261210-v9-rq3-seed44 | 12 | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 2026-12-11T04:06:23+08:00 |
 | 20261211-v9-rq1-simple-controls | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 2026-12-11T05:59:01+08:00 |
@@ -43,7 +43,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-info-only | 0.26434842 |  | 8 | 10 | 539.70249365 | 12 |  |
 | 20261210-v9-rq2-rq4-followup | 0.54617465 |  | 32 | 25 | 1315.86191498 | 40 |  |
 | 20261210-v9-rq4-teacher-summary | 0.07191158 | 0.0006088 | 7 | 5 | 213.11340616 | 8 |  |
-| 20261210-v9-rq4-supervision | 0.12216451 |  | 21 | 0 | 192.40059282 | 12 |  |
+| 20261210-v9-rq4-supervision | 0.43082017 |  | 35 | 10 | 1453.0931546 | 26 |  |
 | 20261210-v9-rq2-actions | 0.34124436 |  | 5 | 10 | 0.02323944 | 12 |  |
 | 20261210-v9-rq3-seed44 | 0.22689602 |  | 9 | 5 | 3112.42555639 | 12 |  |
 | 20261211-v9-rq1-simple-controls | 0.07974778 |  | 0 | 4 | 0.00479559 | 4 |  |
@@ -52,21 +52,55 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 | model | native_effort | generator_request_records | returned_effort_matched | returned_effort_different | returned_effort_not_reported | fixed_positions | fixed_position_valid_1 | fixed_position_valid_0 | fixed_position_missing_reward |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| glm-5.3-flash | high | 7600 | 0 | 0 | 7600 | 91 | 40 | 45 | 6 |
-| glm-5.3-flash | low | 7574 | 0 | 0 | 7574 | 180 | 87 | 82 | 11 |
+| glm-5.3-flash | high | 7609 | 0 | 0 | 7609 | 91 | 40 | 45 | 6 |
+| glm-5.3-flash | low | 7587 | 0 | 0 | 7587 | 180 | 87 | 82 | 11 |
 | glm-5.3-flash | max | 8033 | 0 | 0 | 8033 | 91 | 37 | 46 | 8 |
-| gpt-6-luna | high | 11530 | 10477 | 0 | 1053 | 180 | 72 | 99 | 9 |
-| gpt-6-luna | low | 7603 | 6597 | 0 | 1006 | 91 | 22 | 62 | 7 |
+| gpt-6-luna | high | 11561 | 10506 | 0 | 1055 | 180 | 72 | 99 | 9 |
+| gpt-6-luna | low | 7616 | 6610 | 0 | 1006 | 91 | 22 | 62 | 7 |
 | gpt-6-luna | max | 5903 | 5360 | 0 | 543 | 91 | 35 | 44 | 12 |
 | gpt-6-luna | medium | 196 | 155 | 0 | 41 | 2 | 2 | 0 | 0 |
 | gpt-6-luna | none | 7 | 0 | 1 | 6 | 2 | 0 | 0 | 2 |
-| gpt-6-luna | xhigh | 2783 | 2732 | 0 | 51 | 91 | 43 | 41 | 7 |
-| gpt-6.1-terra | high | 9447 | 9238 | 0 | 209 | 180 | 119 | 54 | 7 |
+| gpt-6-luna | xhigh | 2791 | 2739 | 0 | 52 | 91 | 43 | 41 | 7 |
+| gpt-6.1-terra | high | 9478 | 9269 | 0 | 209 | 180 | 119 | 54 | 7 |
 | gpt-6.1-terra | low | 3068 | 2991 | 0 | 77 | 2 | 2 | 0 | 0 |
-| gpt-6.1-terra | max | 6648 | 6405 | 6 | 237 | 2 | 2 | 0 | 0 |
-| gpt-6.1-terra | medium | 2231 | 2194 | 0 | 37 | 2 | 2 | 0 | 0 |
-| gpt-6.1-terra | none | 69 | 0 | 68 | 1 | 2 | 0 | 0 | 2 |
+| gpt-6.1-terra | max | 6649 | 6406 | 6 | 237 | 2 | 2 | 0 | 0 |
+| gpt-6.1-terra | medium | 2241 | 2204 | 0 | 37 | 2 | 2 | 0 | 0 |
+| gpt-6.1-terra | none | 75 | 0 | 70 | 5 | 2 | 0 | 0 | 2 |
 | gpt-6.1-terra | xhigh | 852 | 831 | 0 | 21 | 2 | 2 | 0 | 0 |
+
+## 固定动作的官方评分与全部尝试参考费
+
+| run_id | model | native_effort | positions | scored_positions | passed | failed | success_rate | reference_complete_scored_positions | passed_reference_complete | all_attempts_reference_usd_on_complete_scored_positions | mean_reference_usd_on_complete_scored_positions |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261112-v9-joint-paired | glm-5.3-flash | low | 87 | 78 | 42 | 36 | 0.53846154 | 59 | 36 | 1.51448315 | 0.02566921 |
+| 20261112-v9-joint-paired | gpt-6-luna | high | 87 | 86 | 38 | 48 | 0.44186047 | 11 | 4 | 0.08534524 | 0.00775866 |
+| 20261112-v9-joint-paired | gpt-6.1-terra | high | 87 | 86 | 63 | 23 | 0.73255814 | 52 | 39 | 3.9875014 | 0.07668272 |
+| 20261108-v9-rq1-glm | glm-5.3-flash | low | 89 | 87 | 42 | 45 | 0.48275862 | 16 | 12 | 0.21674509 | 0.01354657 |
+| 20261108-v9-rq1-glm | glm-5.3-flash | high | 89 | 83 | 38 | 45 | 0.45783133 | 8 | 5 | 0.14516521 | 0.01814565 |
+| 20261108-v9-rq1-glm | glm-5.3-flash | max | 89 | 83 | 37 | 46 | 0.44578313 | 8 | 5 | 0.17929958 | 0.02241245 |
+| 20261108-v9-rq1-glm | gpt-6-luna | low | 89 | 82 | 21 | 61 | 0.25609756 | 63 | 16 | 0.26179464 | 0.00415547 |
+| 20261108-v9-rq1-glm | gpt-6-luna | high | 89 | 81 | 30 | 51 | 0.37037037 | 55 | 21 | 0.72475196 | 0.01317731 |
+| 20261108-v9-rq1-glm | gpt-6-luna | max | 89 | 77 | 33 | 44 | 0.42857143 | 48 | 22 | 1.19847804 | 0.02496829 |
+| 20261108-v9-rq1-glm | gpt-6.1-terra | high | 89 | 83 | 52 | 31 | 0.62650602 | 58 | 34 | 6.820819 | 0.11760033 |
+| 20261108-v9-rq1-glm | gpt-6-luna | xhigh | 89 | 82 | 42 | 40 | 0.51219512 | 50 | 26 | 0.99957308 | 0.01999146 |
+| 20261111-v9-joint-followup | glm-5.3-flash | low | 2 | 2 | 1 | 1 | 0.5 | 1 | 1 | 0.00219704 | 0.00219704 |
+| 20261111-v9-joint-followup | glm-5.3-flash | high | 2 | 2 | 2 | 0 | 1 | 1 | 1 | 0.02341415 | 0.02341415 |
+| 20261111-v9-joint-followup | glm-5.3-flash | max | 2 | 0 | 0 | 0 |  | 0 | 0 |  |  |
+| 20261111-v9-joint-followup | gpt-6-luna | low | 2 | 2 | 1 | 1 | 0.5 | 2 | 1 | 0.00584564 | 0.00292282 |
+| 20261111-v9-joint-followup | gpt-6-luna | high | 2 | 2 | 2 | 0 | 1 | 2 | 2 | 0.01336268 | 0.00668134 |
+| 20261111-v9-joint-followup | gpt-6-luna | max | 2 | 2 | 2 | 0 | 1 | 2 | 2 | 0.03233184 | 0.01616592 |
+| 20261111-v9-joint-followup | gpt-6.1-terra | high | 2 | 2 | 2 | 0 | 1 | 2 | 2 | 0.0947844 | 0.0473922 |
+| 20261111-v9-joint-followup | gpt-6-luna | xhigh | 2 | 2 | 1 | 1 | 0.5 | 1 | 1 | 0.0024624 | 0.0024624 |
+| 20261210-v9-rq2-rq4-followup | gpt-6-luna | none | 2 | 0 | 0 | 0 |  | 0 | 0 |  |  |
+| 20261210-v9-rq2-rq4-followup | gpt-6-luna | high | 2 | 2 | 2 | 0 | 1 | 0 | 0 |  |  |
+| 20261210-v9-rq2-rq4-followup | glm-5.3-flash | low | 2 | 2 | 2 | 0 | 1 | 2 | 2 | 0.00872788 | 0.00436394 |
+| 20261210-v9-rq2-rq4-followup | gpt-6.1-terra | high | 2 | 2 | 2 | 0 | 1 | 0 | 0 |  |  |
+| 20261210-v9-rq2-actions | gpt-6-luna | medium | 2 | 2 | 2 | 0 | 1 | 0 | 0 |  |  |
+| 20261210-v9-rq2-actions | gpt-6.1-terra | none | 2 | 0 | 0 | 0 |  | 0 | 0 |  |  |
+| 20261210-v9-rq2-actions | gpt-6.1-terra | low | 2 | 2 | 2 | 0 | 1 | 2 | 2 | 0.0239962 | 0.0119981 |
+| 20261210-v9-rq2-actions | gpt-6.1-terra | medium | 2 | 2 | 2 | 0 | 1 | 2 | 2 | 0.023036 | 0.011518 |
+| 20261210-v9-rq2-actions | gpt-6.1-terra | max | 2 | 2 | 2 | 0 | 1 | 2 | 2 | 0.2193178 | 0.1096589 |
+| 20261210-v9-rq2-actions | gpt-6.1-terra | xhigh | 2 | 2 | 2 | 0 | 1 | 2 | 2 | 0.0410026 | 0.0205013 |
 
 ## 逐批动作记录
 
@@ -252,20 +286,20 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261210-v9-rq4-teacher-summary | gpt-6.1-terra | medium | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq4-teacher-summary | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq4-teacher-summary | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261210-v9-rq4-supervision | glm-5.3-flash | high | 41 | 0 | 0 | 41 | 0 | 0 | 0 |
-| 20261210-v9-rq4-supervision | glm-5.3-flash | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-supervision | glm-5.3-flash | high | 50 | 0 | 0 | 50 | 0 | 0 | 0 |
+| 20261210-v9-rq4-supervision | glm-5.3-flash | low | 13 | 0 | 0 | 13 | 0 | 0 | 0 |
 | 20261210-v9-rq4-supervision | glm-5.3-flash | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261210-v9-rq4-supervision | gpt-6-luna | high | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
-| 20261210-v9-rq4-supervision | gpt-6-luna | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-supervision | gpt-6-luna | high | 55 | 53 | 0 | 2 | 0 | 0 | 0 |
+| 20261210-v9-rq4-supervision | gpt-6-luna | low | 13 | 13 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq4-supervision | gpt-6-luna | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq4-supervision | gpt-6-luna | medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq4-supervision | gpt-6-luna | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261210-v9-rq4-supervision | gpt-6-luna | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261210-v9-rq4-supervision | gpt-6.1-terra | high | 18 | 18 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-supervision | gpt-6-luna | xhigh | 8 | 7 | 0 | 1 | 0 | 0 | 0 |
+| 20261210-v9-rq4-supervision | gpt-6.1-terra | high | 49 | 49 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq4-supervision | gpt-6.1-terra | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261210-v9-rq4-supervision | gpt-6.1-terra | max | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261210-v9-rq4-supervision | gpt-6.1-terra | medium | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 20261210-v9-rq4-supervision | gpt-6.1-terra | none | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-supervision | gpt-6.1-terra | max | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-supervision | gpt-6.1-terra | medium | 10 | 10 | 0 | 0 | 0 | 0 | 0 |
+| 20261210-v9-rq4-supervision | gpt-6.1-terra | none | 6 | 0 | 2 | 4 | 0 | 0 | 0 |
 | 20261210-v9-rq4-supervision | gpt-6.1-terra | xhigh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq2-actions | glm-5.3-flash | high | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 20261210-v9-rq2-actions | glm-5.3-flash | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -341,4 +375,4 @@ source_record 为 CSV 数据记录序号，source_comparison_record 为原 JSON 
 
 requesting_episode_* 是含该请求的整任务终局，不能作为动态单动作成功率；fixed_position_* 为固定动作策略。
 
-动作归属费用为空；逐 Episode 的费用、未知请求数和路由耗时取 sources.per_episode 原字段。
+固定动作费用采用评分有效且费用齐全的位置，累计全部尝试；动态动作归属费用为空。逐 Episode 的费用、未知请求数和路由耗时见 sources.per_episode。

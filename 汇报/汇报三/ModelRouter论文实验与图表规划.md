@@ -1,6 +1,6 @@
-# ModelRouter · 论文研究问题、实验与图表规划（V9｜2026-12-10结果）
+# ModelRouter · 论文研究问题、实验与图表规划（V9｜2026-12-11结果）
 
-> **RQ2–RQ5当前事实来源**：[RQ2](../../our-project/results/benchmarks/rq2_review.md)、[RQ3](../../our-project/results/benchmark/rq3/review.md)、[RQ4](../../our-project/results/benchmarks/rq4_review.md)、[RQ5](../../our-project/results/benchmarks/rq5_review.md)由原[research_results.py](../../our-project/code/src/modelrouter/benchmark/research_results.py)从15批、4,802个计划位置的公开CSV、配对和官方任务属性导出。每批来源时点、有效评分与缺分均单列；当前执行与研究余项见[研究总纲](../../our-project/planning/RESEARCH_OVERVIEW.md)。
+> **RQ2–RQ5当前事实来源**：[RQ2](../../our-project/results/benchmarks/rq2_review.md)、[RQ3](../../our-project/results/benchmark/rq3/review.md)、[RQ4](../../our-project/results/benchmarks/rq4_review.md)、[RQ5](../../our-project/results/benchmarks/rq5_review.md)由原[research_results.py](../../our-project/code/src/modelrouter/benchmark/research_results.py)从16批、4,806个计划位置的公开CSV、配对和官方任务属性导出。每批来源时点、有效评分与缺分均单列；当前执行与研究余项见[研究总纲](../../our-project/planning/RESEARCH_OVERVIEW.md)。
 
 | 原批次 | 源per_episode mtime（+08） | 位置 | 有效1／有效0／缺分 |
 |---|---|---:|---:|
@@ -303,7 +303,7 @@ flowchart LR
 - Laya / Kev 的不同训练阶段、代表性 Checkpoint/数据配比可在同条件下对照，但不能把异质数据行当独立决策标签，更不能由已执行轨迹生成未选动作的最优答案。
 - 训练配方本身与学习器架构差异应分开对照；若资源不足先做最能判别因果的重点对照，不为 92 种组合穷举而耗费大量 API。
 
-**已有结果与未完范围（2026-12-11）**：已汇总原始／训练权重、Teacher OFF／ON、固定档位及Joint／Model-only同题比较。Effort-only、Model→Effort各有Laya/Kev两题有效配对；T/M/H单组覆盖Seed43/44；教师与确定性摘要新增8个位置全部通过。S1/S2/S3六种单组或两组组合的Laya／Kev均已完成各18次实际更新；两模型完整组复用11月同父同配方的18次更新实体，Kev七组统一CUDA BF16，参数差异仅为等价路径写法。26个官方评测位置已有7个通过，1个运行、4个技术缺分、14个待执行。独立联合验证集为0，原始重复来源、失败尝试及实际训练统计均保留，终局结果不参与权重选择。
+**已有结果与未完范围（2026-12-11）**：已汇总原始／训练权重、Teacher OFF／ON、固定档位及Joint／Model-only同题比较。Effort-only、Model→Effort各有Laya/Kev两题有效配对；T/M/H单组覆盖Seed43/44；教师与确定性摘要新增8个位置全部通过。S1/S2/S3六种单组或两组组合的Laya／Kev均已完成各18次实际更新；两模型完整组复用11月同父同配方的18次更新实体，Kev七组统一CUDA BF16。26个官方评测位置已全部尝试，20通过、4失败；Kev S2+S3两位置因NATIVE_EFFORT_MISMATCH缺分。Laya S3两题1/2，其他五组合2/2；Kev S1、S1+S2、S1+S3及完整组2/2，S2为0/2、S3为1/2。独立联合验证集为0，原始重复来源、失败尝试及实际训练统计均保留，终局结果不参与权重选择。
 
 **RQ4-D｜净费用与必要性**（Fig.7）：
 - 汇总每个消融配置的 Task Success、完整 Episode USD、Cost/Resolved、Router 延迟与额外费用；真实 token、reasoning、cache、失败重试费用可从 T10 复用。

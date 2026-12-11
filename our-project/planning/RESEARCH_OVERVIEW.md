@@ -1,18 +1,18 @@
 # ModelRouter · 研究总纲、相关工作与方法设计
 
-## 当前研究与结果入口 · 2026-12-10
+## 当前研究与结果入口 · 2026-12-11
 
 正式执行沿Harbor → ModelRouterMiniSweAgent → DefaultAgent及原Evaluator，研究对象为单Agent的Model×Native Effort路由。固定候选池为Luna、GLM-5.3-Flash、Terra；Laya/Kev采用各批原权重，T/M/H、教师、4096输出上限及任务期限保持原实验身份。
 
-现有 15 批共 4,802 个计划位置。新增 40 位置矩阵已逐项实际尝试，37 通过、1 失败、2 个技术缺分；教师与确定性摘要批次 8 个位置全部通过。RQ2 缺动作、RQ3 Seed44 和 RQ4 监督消融分别为 12、12、26 个位置；实际进度由下列结果入口记录。
+现有 16 批共 4,806 个计划位置。40 位置矩阵为37通过、1失败、2缺分；教师与确定性摘要8个位置全部通过。RQ2新增动作12位置为10通过、2缺分；RQ3 Seed44的12位置全部通过；RQ4监督消融26位置为20通过、4失败、2缺分。新增简单策略4位置全部通过。各位置保留历史尝试及费用。
 
 | 研究问题 | 现有正式来源与已覆盖内容 | 尚缺的结果或定义 |
 |---|---|---|
 | RQ1 完整任务质量与费用 | [三批汇总](../results/benchmark/README.md)及[两题follow-up](../results/benchmark/rq1/terminal-bench-2.0/20261111-v9-joint-followup/review.md)，含同题同Seed的质量、费用及全部恢复尝试 | `complete_cost_usd`、供应商实收、Router/工具/计算资源美元费用及完整净收益 |
-| RQ2 候选池与原生档位 | [动作、档位、身份和模型池对照](../results/benchmarks/rq2_review.md)，15/15动作实际请求；K=1对K=3有4个评分对，三种K=2组成对K=3有12个评分对 | 新增六种固定动作各两题正在执行；Luna none 技术缺分、Terra none 返回 medium；GLM返回Effort、逐档能力及物理后端身份仍缺 |
-| RQ3 单Agent路由粒度 | [任务起点、阶段、子任务边界和逐生成比较](../results/benchmark/rq3/review.md)；原两批已有Laya 4组、Kev 4组有效配对，16个位置全部通过 | Seed44 两题重复和 Nginx 新任务正在执行；regex-log 为整体目标，真实内部边界由 OpenSSL 与 Nginx 记录 |
-| RQ4 系统组件 | [输入、训练版本、教师及动作比较](../results/benchmarks/rq4_review.md)；T/M/H覆盖Seed43/44，Model→Effort共4个有效评分对，确定性摘要与教师8个新增位置均通过；Laya 六组各完成18次实际更新 | Laya 监督组官方评测排队；Kev 七组以相同父权重、CPU FP32配方依次训练，目标各18次更新；完整现金费用 |
-| RQ5 适用工作负载 | [跨Seed同题方向与任务规模](../results/benchmarks/rq5_review.md)，30,564条属性分层、13,494组策略与属性交互；209个任务策略组覆盖34题、418个来源配对，12组质量不降且参考费更低 | 一致收益观察覆盖9题、指令451–1912字符；完整现金收益仍缺实际费用来源 |
+| RQ2 候选池与原生档位 | [动作、档位、身份和模型池对照](../results/benchmarks/rq2_review.md)，15/15动作实际请求、13种固定动作有有效评分；逐批固定动作质量与全部尝试参考费已导出 | Luna none、Terra none缺有效评分；GLM返回Effort、逐档能力及物理后端身份仍缺 |
+| RQ3 单Agent路由粒度 | [任务起点、阶段、子任务边界和逐生成比较](../results/benchmark/rq3/review.md)；三批形成14组有效子任务/任务起点配对，覆盖3题、Seed43/44，双方均通过 | 已测粒度对照齐全；完整现金费用缺实际来源 |
+| RQ4 系统组件 | [输入、训练版本、教师及动作比较](../results/benchmarks/rq4_review.md)；T/M/H覆盖Seed43/44，Model→Effort共4个有效评分对；两模型六组新增训练各18次实际更新，完整组复用原同父实体 | Kev S2+S3两位置因返回档位不符缺分；独立联合Val=0；完整现金费用 |
+| RQ5 适用工作负载 | [跨Seed同题方向与任务规模](../results/benchmarks/rq5_review.md)，31,488条属性分层、12,840组策略与属性交互；212个任务策略组中12组质量不降且参考费更低 | 一致收益观察覆盖9题、指令451–1912字符；通用收益边界和完整现金收益尚无结果 |
 
 RQ3子任务来源取官方任务原文及决策前已成功工具目标：OpenSSL 的六项要求、Nginx 的配置文件、网页文件及配置和HTTP验证；`regex-log`是一个整体正则目标。原GPU与CPU两批的Laya位置已分题补齐。历史Provider错误和全部尝试继续保存。
 

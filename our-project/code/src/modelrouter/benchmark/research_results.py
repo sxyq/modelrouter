@@ -238,7 +238,7 @@ def comparisons_for(data, batches, factors):
 
 
 def analyze_rq2(data, batches):
-    coverage, identities = [], []
+    coverage, identities, fixed_outcomes = [], [], []
     for run_id, rows in batches.items():
         strategies = {row["id"]: row for row in data["configs"][run_id]["strategies"]}
         declared = {(row["model"], row["native_effort"]): row
@@ -278,6 +278,25 @@ def analyze_rq2(data, batches):
                     stats[f"fixed_effort_eligible_{outcome}"] += 1
                 else:
                     stats["fixed_effort_ineligible_positions"] += 1
+        for strategy in strategies.values():
+            if not strategy.get("model") or not strategy.get("effort"):
+                continue
+            fixed = [row for row in rows if row["strategy_id"] == strategy["id"]]
+            scored = [row for row in fixed if row["reward"] in (0, 1)
+                      and row["effort_comparison_eligible"] is True]
+            costed = [row for row in scored if row["reference_cost_usd"] is not None]
+            passed = sum(row["reward"] == 1 for row in scored)
+            cost_sum = total(costed, "reference_cost_usd")
+            fixed_outcomes.append({"run_id": run_id, "strategy_id": strategy["id"],
+                "model": strategy["model"], "native_effort": strategy["effort"],
+                "positions": len(fixed), "scored_positions": len(scored),
+                "passed": passed, "failed": len(scored) - passed,
+                "success_rate": passed / len(scored) if scored else None,
+                "reference_complete_scored_positions": len(costed),
+                "passed_reference_complete": sum(row["reward"] == 1 for row in costed),
+                "all_attempts_reference_usd_on_complete_scored_positions": cost_sum,
+                "mean_reference_usd_on_complete_scored_positions": cost_sum / len(costed) if costed else None,
+                "source_csv": data["sources"][run_id]["per_episode"]})
         count_fields = """recorded_router_returns selecting_positions generator_request_records requesting_positions
             returned_model_matched returned_model_different returned_model_not_reported
             returned_effort_matched returned_effort_different returned_effort_not_reported
@@ -336,10 +355,11 @@ def analyze_rq2(data, batches):
               "unrequested_declared_actions": [{"model": key[0], "native_effort": key[1]}
                                               for key in sorted(declared_keys - requested_keys)],
               "table_6_action_coverage": coverage, "request_return_identities": identities,
+              "table_6_fixed_action_outcomes": fixed_outcomes,
               "episode_measurements": measurements,
               "native_effort_comparisons": comparisons_for(data, batches, {"native_effort"}),
               "outcome_scope": "requesting_episode_* 是含该请求的整任务终局，不能作为动态单动作成功率；fixed_position_* 为固定动作策略。",
-              "cost_scope": "动作归属费用为空；逐 Episode 的费用、未知请求数和路由耗时取 sources.per_episode 原字段。",
+              "cost_scope": "固定动作费用采用评分有效且费用齐全的位置，累计全部尝试；动态动作归属费用为空。逐 Episode 的费用、未知请求数和路由耗时见 sources.per_episode。",
               "pending": ["未报告的返回档位/物理后端身份"] +
                          (["登记但没有真实生成请求的动作"] if declared_keys - requested_keys else []) +
                          ["缺失的逐档能力与任务结果"]}
@@ -601,6 +621,7 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
     results = {"rq2": {**common, **rq2}, "rq3": {**common, **rq3}, "rq4": {**common, **rq4}}
     write_json(root / OUTPUT / "rq2_data.json", results["rq2"])
     for name, rows in (("action_coverage", rq2["table_6_action_coverage"]),
+                       ("fixed_action_outcomes", rq2["table_6_fixed_action_outcomes"]),
                        ("action_coverage_totals", rq2["action_coverage_totals"]),
                        ("request_return_identities", rq2["request_return_identities"]),
                        ("native_effort_comparisons", rq2["native_effort_comparisons"]),
@@ -638,6 +659,11 @@ def export_results(root=ROOT, data=None, *, task_metadata=None):
              ["model", "native_effort", "generator_request_records", "returned_effort_matched",
               "returned_effort_different", "returned_effort_not_reported", "fixed_positions",
               "fixed_position_valid_1", "fixed_position_valid_0", "fixed_position_missing_reward"]),
+            ("固定动作的官方评分与全部尝试参考费", rq2["table_6_fixed_action_outcomes"],
+             ["run_id", "model", "native_effort", "positions", "scored_positions", "passed", "failed",
+              "success_rate", "reference_complete_scored_positions", "passed_reference_complete",
+              "all_attempts_reference_usd_on_complete_scored_positions",
+              "mean_reference_usd_on_complete_scored_positions"]),
             ("逐批动作记录", rq2["table_6_action_coverage"],
             ["run_id", "model", "native_effort", "generator_request_records", "returned_effort_matched",
              "returned_effort_different", "returned_effort_not_reported", "fixed_position_valid_1", "fixed_position_valid_0", "fixed_position_missing_reward"]),

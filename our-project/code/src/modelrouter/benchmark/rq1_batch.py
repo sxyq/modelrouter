@@ -243,6 +243,7 @@ def run_unit(root, config, unit, strategy, recover_infrastructure=False, restore
     with (path / "batch.log").open("a") as output:
         result = subprocess.run([sys.executable, "-m", "modelrouter.benchmark", "resume", str(path)],
                                 stdout=output, stderr=subprocess.STDOUT, env=dict(os.environ))
+    job = path / "jobs" / json.loads(state.read_text())["units"][-1]["job_name"]
     observed = audit_job(job)
     mismatch = next((e for e in iterations.rows(path / "events.jsonl")
                      if e.get("native_effort_status") == "PROVIDER_REPORTED_MISMATCH"), None)

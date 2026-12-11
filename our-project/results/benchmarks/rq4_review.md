@@ -22,7 +22,7 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261207-v9-rq4-info-only | 12 | 12 | 0 | 0 | 0 | 11 | 1 | 0 | 2026-12-09T03:42:32+08:00 |
 | 20261210-v9-rq2-rq4-followup | 40 | 40 | 0 | 0 | 0 | 37 | 1 | 2 | 2026-12-11T04:57:26+08:00 |
 | 20261210-v9-rq4-teacher-summary | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T10:31:56+08:00 |
-| 20261210-v9-rq4-supervision | 26 | 11 | 1 | 14 | 0 | 7 | 0 | 4 | 2026-12-11T04:47:46+08:00 |
+| 20261210-v9-rq4-supervision | 26 | 26 | 0 | 0 | 0 | 20 | 4 | 2 | 2026-12-11T07:19:16+08:00 |
 | 20261210-v9-rq2-actions | 12 | 12 | 0 | 0 | 0 | 10 | 0 | 2 | 2026-12-11T04:05:32+08:00 |
 | 20261210-v9-rq3-seed44 | 12 | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 2026-12-11T04:06:23+08:00 |
 | 20261211-v9-rq1-simple-controls | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 2026-12-11T05:59:01+08:00 |
@@ -79,22 +79,66 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261111-v9-joint-followup | 7 | kev_original_off | kev_trained_off | 2 | 2 | 1 | 2 | 1 | 0.00152466 | 0.0154708 | 197.32804872 | 184.58347157 |
 | 20261111-v9-joint-followup | 8 | kev_original_on | kev_trained_on | 2 | 2 | 1 | 2 | 2 | 0.0030061 | 0.0318371 | 122.05339282 | 139.74823989 |
 
-## S1/S2/S3同父18次更新
+## S1/S2/S3同父监督对照
 
-| source_batch | source_comparison_record | left | right | scored_pairs | declared_common_task_seeds | left_reward_1 | right_reward_1 | reference_known_pairs | left_reference_known_pairs_usd | right_reference_known_pairs_usd | left_router_wall_s_sum | right_router_wall_s_sum |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20261210-v9-rq4-supervision | 1 | laya_trained_off | laya_supervision_S1 | 2 | 2 | 2 | 2 | 0 |  |  | 83.93022485 | 38.92131916 |
-| 20261210-v9-rq4-supervision | 2 | laya_trained_off | laya_supervision_S2 | 1 | 2 | 1 | 1 | 0 |  |  | 54.08902831 | 36.87773829 |
-| 20261210-v9-rq4-supervision | 3 | laya_trained_off | laya_supervision_S3 | 1 | 2 | 1 | 1 | 0 |  |  | 54.08902831 | 38.70830293 |
-| 20261210-v9-rq4-supervision | 4 | laya_trained_off | laya_supervision_S1_S2 | 1 | 2 | 1 | 1 | 0 |  |  | 54.08902831 | 19.23834754 |
-| 20261210-v9-rq4-supervision | 5 | laya_trained_off | laya_supervision_S1_S3 | 1 | 2 | 1 | 1 | 0 |  |  | 54.08902831 | 26.6756998 |
-| 20261210-v9-rq4-supervision | 6 | laya_trained_off | laya_supervision_S2_S3 | 1 | 2 | 1 | 1 | 0 |  |  | 54.08902831 | 21.4092944 |
-| 20261210-v9-rq4-supervision | 7 | kev_supervision_full | kev_supervision_S1 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
-| 20261210-v9-rq4-supervision | 8 | kev_supervision_full | kev_supervision_S2 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
-| 20261210-v9-rq4-supervision | 9 | kev_supervision_full | kev_supervision_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
-| 20261210-v9-rq4-supervision | 10 | kev_supervision_full | kev_supervision_S1_S2 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
-| 20261210-v9-rq4-supervision | 11 | kev_supervision_full | kev_supervision_S1_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
-| 20261210-v9-rq4-supervision | 12 | kev_supervision_full | kev_supervision_S2_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  |
+| source_batch | source_comparison_record | left | right | scored_pairs | declared_common_task_seeds | left_reward_1 | right_reward_1 | reference_known_pairs | left_reference_known_pairs_usd | right_reference_known_pairs_usd | left_router_wall_s_sum | right_router_wall_s_sum | requested_optimizer_updates | left_optimizer_steps | right_optimizer_steps | left_optimizer_steps_field | right_optimizer_steps_field | left_training_source | right_training_source |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261210-v9-rq4-supervision | 1 | laya_trained_off | laya_supervision_S1 | 2 | 2 | 2 | 2 | 0 |  |  | 83.93022485 | 38.92131916 | 18 | 18 | 18 | optimizer_steps | optimizer_steps | our-project/results/iterations/20261111-v9-rq4-joint/laya_training.json | our-project/results/iterations/20261210-v9-rq4-supervision/training/laya_S1.json |
+| 20261210-v9-rq4-supervision | 2 | laya_trained_off | laya_supervision_S2 | 2 | 2 | 2 | 2 | 0 |  |  | 83.93022485 | 51.77946067 | 18 | 18 | 18 | optimizer_steps | optimizer_steps | our-project/results/iterations/20261111-v9-rq4-joint/laya_training.json | our-project/results/iterations/20261210-v9-rq4-supervision/training/laya_S2.json |
+| 20261210-v9-rq4-supervision | 3 | laya_trained_off | laya_supervision_S3 | 2 | 2 | 2 | 1 | 0 |  |  | 83.93022485 | 51.49531579 | 18 | 18 | 18 | optimizer_steps | optimizer_steps | our-project/results/iterations/20261111-v9-rq4-joint/laya_training.json | our-project/results/iterations/20261210-v9-rq4-supervision/training/laya_S3.json |
+| 20261210-v9-rq4-supervision | 4 | laya_trained_off | laya_supervision_S1_S2 | 2 | 2 | 2 | 2 | 0 |  |  | 83.93022485 | 32.54197663 | 18 | 18 | 18 | optimizer_steps | optimizer_steps | our-project/results/iterations/20261111-v9-rq4-joint/laya_training.json | our-project/results/iterations/20261210-v9-rq4-supervision/training/laya_S1_S2.json |
+| 20261210-v9-rq4-supervision | 5 | laya_trained_off | laya_supervision_S1_S3 | 2 | 2 | 2 | 2 | 0 |  |  | 83.93022485 | 41.40318738 | 18 | 18 | 18 | optimizer_steps | optimizer_steps | our-project/results/iterations/20261111-v9-rq4-joint/laya_training.json | our-project/results/iterations/20261210-v9-rq4-supervision/training/laya_S1_S3.json |
+| 20261210-v9-rq4-supervision | 6 | laya_trained_off | laya_supervision_S2_S3 | 2 | 2 | 2 | 2 | 0 |  |  | 83.93022485 | 45.61047574 | 18 | 18 | 18 | optimizer_steps | optimizer_steps | our-project/results/iterations/20261111-v9-rq4-joint/laya_training.json | our-project/results/iterations/20261210-v9-rq4-supervision/training/laya_S2_S3.json |
+| 20261210-v9-rq4-supervision | 7 | kev_supervision_full | kev_supervision_S1 | 2 | 2 | 2 | 2 | 0 |  |  | 143.71964013 | 159.03787672 | 18 | 18 | 18 | optimizer_steps | native_metrics.optimizer_steps | our-project/results/iterations/20261111-v9-rq4-joint/kev_training.json | our-project/results/iterations/20261210-v9-rq4-supervision/training/kev_S1.json |
+| 20261210-v9-rq4-supervision | 8 | kev_supervision_full | kev_supervision_S2 | 2 | 2 | 2 | 0 | 2 | 0.0617528 | 0.00540813 | 143.71964013 | 194.60330607 | 18 | 18 | 18 | optimizer_steps | native_metrics.optimizer_steps | our-project/results/iterations/20261111-v9-rq4-joint/kev_training.json | our-project/results/iterations/20261210-v9-rq4-supervision/training/kev_S2.json |
+| 20261210-v9-rq4-supervision | 9 | kev_supervision_full | kev_supervision_S3 | 2 | 2 | 2 | 1 | 1 | 0.0520348 | 0.00195086 | 143.71964013 | 194.27990193 | 18 | 18 | 18 | optimizer_steps | native_metrics.optimizer_steps | our-project/results/iterations/20261111-v9-rq4-joint/kev_training.json | our-project/results/iterations/20261210-v9-rq4-supervision/training/kev_S3.json |
+| 20261210-v9-rq4-supervision | 10 | kev_supervision_full | kev_supervision_S1_S2 | 2 | 2 | 2 | 2 | 2 | 0.0617528 | 0.01144948 | 143.71964013 | 170.51249164 | 18 | 18 | 18 | optimizer_steps | native_metrics.optimizer_steps | our-project/results/iterations/20261111-v9-rq4-joint/kev_training.json | our-project/results/iterations/20261210-v9-rq4-supervision/training/kev_S1_S2.json |
+| 20261210-v9-rq4-supervision | 11 | kev_supervision_full | kev_supervision_S1_S3 | 2 | 2 | 2 | 2 | 1 | 0.009718 | 0.01785546 | 143.71964013 | 216.51783869 | 18 | 18 | 18 | optimizer_steps | native_metrics.optimizer_steps | our-project/results/iterations/20261111-v9-rq4-joint/kev_training.json | our-project/results/iterations/20261210-v9-rq4-supervision/training/kev_S1_S3.json |
+| 20261210-v9-rq4-supervision | 12 | kev_supervision_full | kev_supervision_S2_S3 | 0 | 2 | 0 | 0 | 0 |  |  |  |  | 18 | 18 | 18 | optimizer_steps | native_metrics.optimizer_steps | our-project/results/iterations/20261111-v9-rq4-joint/kev_training.json | our-project/results/iterations/20261210-v9-rq4-supervision/training/kev_S2_S3.json |
+
+## 监督训练次数与独立验证
+
+| source_batch | recorded_attempts | new_successful_runs | failed_attempts | reused_full_groups | independent_joint_validation_rows | source |
+| --- | --- | --- | --- | --- | --- | --- |
+| 20261210-v9-rq4-supervision | 15 | 12 | 1 | 2 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/analysis/supervision_training.json |
+
+## 当前官方监督评测范围
+
+| source_batch | strategy_id | family | supervision_groups | checkpoint | positions | task_ids | seeds | status_counts | scored_positions | independent_joint_validation_rows | source_csv |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261210-v9-rq4-supervision | laya_supervision_S1 | laya | ['S1'] | /home/syy/路由/runs/RQ4-S1-LAYA-18U | 2 | ['openssl-selfsigned-cert', 'regex-log'] | [44] | {'PARTIAL': 2} | 2 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/metrics/per_episode.csv |
+| 20261210-v9-rq4-supervision | laya_supervision_S2 | laya | ['S2'] | /home/syy/路由/runs/RQ4-S2-LAYA-18U | 2 | ['openssl-selfsigned-cert', 'regex-log'] | [44] | {'PARTIAL': 2} | 2 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/metrics/per_episode.csv |
+| 20261210-v9-rq4-supervision | laya_supervision_S3 | laya | ['S3'] | /home/syy/路由/runs/RQ4-S3-LAYA-18U | 2 | ['openssl-selfsigned-cert', 'regex-log'] | [44] | {'PARTIAL': 2} | 2 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/metrics/per_episode.csv |
+| 20261210-v9-rq4-supervision | laya_supervision_S1_S2 | laya | ['S1', 'S2'] | /home/syy/路由/runs/RQ4-S1_S2-LAYA-18U | 2 | ['openssl-selfsigned-cert', 'regex-log'] | [44] | {'PARTIAL': 2} | 2 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/metrics/per_episode.csv |
+| 20261210-v9-rq4-supervision | laya_supervision_S1_S3 | laya | ['S1', 'S3'] | /home/syy/路由/runs/RQ4-S1_S3-LAYA-18U | 2 | ['openssl-selfsigned-cert', 'regex-log'] | [44] | {'PARTIAL': 2} | 2 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/metrics/per_episode.csv |
+| 20261210-v9-rq4-supervision | laya_supervision_S2_S3 | laya | ['S2', 'S3'] | /home/syy/路由/runs/RQ4-S2_S3-LAYA-18U | 2 | ['openssl-selfsigned-cert', 'regex-log'] | [44] | {'PARTIAL': 2} | 2 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/metrics/per_episode.csv |
+| 20261210-v9-rq4-supervision | kev_supervision_S1 | kev | ['S1'] | /home/syy/路由/runs/RQ4-S1-KEV-18U | 2 | ['openssl-selfsigned-cert', 'regex-log'] | [44] | {'EVALUATED': 2} | 2 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/metrics/per_episode.csv |
+| 20261210-v9-rq4-supervision | kev_supervision_S2 | kev | ['S2'] | /home/syy/路由/runs/RQ4-S2-KEV-18U | 2 | ['openssl-selfsigned-cert', 'regex-log'] | [44] | {'EVALUATED': 2} | 2 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/metrics/per_episode.csv |
+| 20261210-v9-rq4-supervision | kev_supervision_S3 | kev | ['S3'] | /home/syy/路由/runs/RQ4-S3-KEV-18U | 2 | ['openssl-selfsigned-cert', 'regex-log'] | [44] | {'EVALUATED': 2} | 2 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/metrics/per_episode.csv |
+| 20261210-v9-rq4-supervision | kev_supervision_S1_S2 | kev | ['S1', 'S2'] | /home/syy/路由/runs/RQ4-S1_S2-KEV-18U | 2 | ['openssl-selfsigned-cert', 'regex-log'] | [44] | {'EVALUATED': 2} | 2 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/metrics/per_episode.csv |
+| 20261210-v9-rq4-supervision | kev_supervision_S1_S3 | kev | ['S1', 'S3'] | /home/syy/路由/runs/RQ4-S1_S3-KEV-18U | 2 | ['openssl-selfsigned-cert', 'regex-log'] | [44] | {'EVALUATED': 2} | 2 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/metrics/per_episode.csv |
+| 20261210-v9-rq4-supervision | kev_supervision_S2_S3 | kev | ['S2', 'S3'] | /home/syy/路由/runs/RQ4-S2_S3-KEV-18U | 2 | ['openssl-selfsigned-cert', 'regex-log'] | [44] | {'PARTIAL': 2} | 0 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/metrics/per_episode.csv |
+| 20261210-v9-rq4-supervision | kev_supervision_full | kev | ['S1', 'S2', 'S3'] | /home/syy/路由/runs/V9-K3-GLM-KEV-20261111 | 2 | ['openssl-selfsigned-cert', 'regex-log'] | [44] | {'EVALUATED': 2} | 2 | 0 | our-project/results/benchmark/rq1/terminal-bench-2.0/20261210-v9-rq4-supervision/metrics/per_episode.csv |
+
+## 逐次训练证据（含历史失败与完整组复用）
+
+| source_batch | family | groups | exit_code | reused_full_group | requested_optimizer_updates | actual_optimizer_steps | actual_optimizer_steps_field | optimizer_steps_source | requested_rows | actual_training_records | actual_training_records_field | independent_joint_validation_rows | checkpoint | source |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261210-v9-rq4-supervision | kev | ['S1'] | 0 |  | 18 | 18 | native_metrics.optimizer_steps |  | 18 | 18 | native_metrics.records_seen | 0 | /home/syy/路由/runs/RQ4-S1-KEV-18U | our-project/results/iterations/20261210-v9-rq4-supervision/training/kev_S1.json |
+| 20261210-v9-rq4-supervision | kev | ['S1', 'S2'] | 0 |  | 18 | 18 | native_metrics.optimizer_steps | ORIGINAL_TRAINER_METRICS | 18 | 18 | native_metrics.records_seen | 0 | /home/syy/路由/runs/RQ4-S1_S2-KEV-18U | our-project/results/iterations/20261210-v9-rq4-supervision/training/kev_S1_S2.json |
+| 20261210-v9-rq4-supervision | kev | ['S1', 'S3'] | 0 |  | 18 | 18 | native_metrics.optimizer_steps |  | 18 | 18 | native_metrics.records_seen | 0 | /home/syy/路由/runs/RQ4-S1_S3-KEV-18U | our-project/results/iterations/20261210-v9-rq4-supervision/training/kev_S1_S3.json |
+| 20261210-v9-rq4-supervision | kev | ['S1'] | 2 |  | 18 |  |  |  | 18 |  |  | 0 | /home/syy/路由/runs/RQ4-S1-KEV-18U | our-project/results/iterations/20261210-v9-rq4-supervision/training/kev_S1_previous_attempt.json |
+| 20261210-v9-rq4-supervision | kev | ['S2'] | 0 |  | 18 | 18 | native_metrics.optimizer_steps | ORIGINAL_TRAINER_METRICS | 18 | 18 | native_metrics.records_seen | 0 | /home/syy/路由/runs/RQ4-S2-KEV-18U | our-project/results/iterations/20261210-v9-rq4-supervision/training/kev_S2.json |
+| 20261210-v9-rq4-supervision | kev | ['S2', 'S3'] | 0 |  | 18 | 18 | native_metrics.optimizer_steps |  | 18 | 18 | native_metrics.records_seen | 0 | /home/syy/路由/runs/RQ4-S2_S3-KEV-18U | our-project/results/iterations/20261210-v9-rq4-supervision/training/kev_S2_S3.json |
+| 20261210-v9-rq4-supervision | kev | ['S3'] | 0 |  | 18 | 18 | native_metrics.optimizer_steps | ORIGINAL_TRAINER_METRICS | 18 | 18 | native_metrics.records_seen | 0 | /home/syy/路由/runs/RQ4-S3-KEV-18U | our-project/results/iterations/20261210-v9-rq4-supervision/training/kev_S3.json |
+| 20261210-v9-rq4-supervision | laya | ['S1'] | 0 |  | 18 | 18 | optimizer_steps | ORIGINAL_TRAINER_LOG | 18 | 18 | train_items | 0 | /home/syy/路由/runs/RQ4-S1-LAYA-18U | our-project/results/iterations/20261210-v9-rq4-supervision/training/laya_S1.json |
+| 20261210-v9-rq4-supervision | laya | ['S1', 'S2'] | 0 |  | 18 | 18 | optimizer_steps | ORIGINAL_TRAINER_LOG | 18 | 18 | train_items | 0 | /home/syy/路由/runs/RQ4-S1_S2-LAYA-18U | our-project/results/iterations/20261210-v9-rq4-supervision/training/laya_S1_S2.json |
+| 20261210-v9-rq4-supervision | laya | ['S1', 'S3'] | 0 |  | 18 | 18 | optimizer_steps | ORIGINAL_TRAINER_LOG | 18 | 18 | train_items | 0 | /home/syy/路由/runs/RQ4-S1_S3-LAYA-18U | our-project/results/iterations/20261210-v9-rq4-supervision/training/laya_S1_S3.json |
+| 20261210-v9-rq4-supervision | laya | ['S2'] | 0 |  | 18 | 18 | optimizer_steps | ORIGINAL_TRAINER_LOG | 18 | 18 | train_items | 0 | /home/syy/路由/runs/RQ4-S2-LAYA-18U | our-project/results/iterations/20261210-v9-rq4-supervision/training/laya_S2.json |
+| 20261210-v9-rq4-supervision | laya | ['S2', 'S3'] | 0 |  | 18 | 18 | optimizer_steps | ORIGINAL_TRAINER_LOG | 18 | 18 | train_items | 0 | /home/syy/路由/runs/RQ4-S2_S3-LAYA-18U | our-project/results/iterations/20261210-v9-rq4-supervision/training/laya_S2_S3.json |
+| 20261210-v9-rq4-supervision | laya | ['S3'] | 0 |  | 18 | 18 | optimizer_steps | ORIGINAL_TRAINER_LOG | 18 | 18 | train_items | 0 | /home/syy/路由/runs/RQ4-S3-LAYA-18U | our-project/results/iterations/20261210-v9-rq4-supervision/training/laya_S3.json |
+| 20261210-v9-rq4-supervision | laya | ['S1', 'S2', 'S3'] |  | True |  | 18 | optimizer_steps | Original Trainer logged 18 optimizer updates, steps 1 through 18 |  | 18 | train_items |  |  | our-project/results/iterations/20261111-v9-rq4-joint/laya_training.json |
+| 20261210-v9-rq4-supervision | kev | ['S1', 'S2', 'S3'] |  | True |  | 18 | optimizer_steps |  |  | 18 | records_seen |  | runs/V9-K3-GLM-KEV-20261111 | our-project/results/iterations/20261111-v9-rq4-joint/kev_training.json |
 
 ## 教师
 
@@ -183,16 +227,6 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 
 ## 尚无结果
 
-- laya_supervision_S2 与完整S组尚缺 1 个有效任务对
-- laya_supervision_S3 与完整S组尚缺 1 个有效任务对
-- laya_supervision_S1_S2 与完整S组尚缺 1 个有效任务对
-- laya_supervision_S1_S3 与完整S组尚缺 1 个有效任务对
-- laya_supervision_S2_S3 与完整S组尚缺 1 个有效任务对
-- kev_supervision_S1 与完整S组尚缺 2 个有效任务对
-- kev_supervision_S2 与完整S组尚缺 2 个有效任务对
-- kev_supervision_S3 与完整S组尚缺 2 个有效任务对
-- kev_supervision_S1_S2 与完整S组尚缺 2 个有效任务对
-- kev_supervision_S1_S3 与完整S组尚缺 2 个有效任务对
 - kev_supervision_S2_S3 与完整S组尚缺 2 个有效任务对
 - 供应商实收及 Router/工具/计算资源 USD
 
@@ -201,3 +235,5 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 `PYTHONPATH=our-project/code/src python3 -m modelrouter.benchmark.research_results --root . --task-metadata our-project/results/benchmarks/rq5_task_metadata.json`
 
 source_record 为 CSV 数据记录序号，source_comparison_record 为原 JSON 数组序号；合并行的全部原比较出处见 source_references。
+
+S组固定各架构父权重与seed42；requested字段仅为计划，实际更新及记录数取原训练日志或native_metrics，缺失保留为空。两模型完整组复用20261111-v9-rq4-joint权重，复用记录与新增训练、历史失败分列；kev_supervision_full在当前批的两题官方评测沿原记录统计。独立联合验证为0；官方任务评分另列，不计作训练验证。
