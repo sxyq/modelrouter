@@ -94,6 +94,7 @@ sys.exit(status)
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('configs', nargs='+', help='Existing batch JSON files, executed in order')
+    parser.add_argument('--ssh-host', default='syy@10.16.15.202', help='SSH destination or configured alias')
     parser.add_argument('--attach-pid', type=int, help='Observe the first existing batch before continuing')
     parser.add_argument('--recover-infrastructure', action='store_true', help='Run the existing recovery for each selected batch')
     parser.add_argument('--restored-provider', action='append', default=[], help='Resume failures for an exact model ID after its account recovers')
@@ -141,7 +142,7 @@ def main():
                     break
                 time.sleep(5)
         live = ' || '.join(f'test -d /proc/{pid}' for pid in args.proxy_for_pid)
-        command += ['syy@10.16.15.202', f'while {live}; do sleep 1200; done']
+        command += [args.ssh_host, f'while {live}; do sleep 1200; done']
         while True:
             started = time.monotonic()
             result = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -178,7 +179,7 @@ def main():
                      'workload': {'unit': 'requested_positions' if args.task or args.unit else 'batch_configs', 'amount': amount}},
             'candidates': [{'id': 'a6000-modelrouter', 'authorized': True, 'ready': True,
                 'cwd': '/home/syy/路由', **({'gpu_index': 0} if uses_cuda else {}),
-                'ssh': {'host': 'syy@10.16.15.202',
+                'ssh': {'host': args.ssh_host,
                         'identity_file': str(Path.home() / '.ssh/id_ed25519_remote_server')},
                 'profiles': [{'workers': workers, 'threads': threads, 'cpu_cores': None, 'memory_gib': None,
                               'variant': json.dumps({'configs': args.configs, 'tasks': args.task,
@@ -198,7 +199,7 @@ def main():
                             ('task', 'machine', 'cwd', 'argv', 'settings', 'stats_path', 'budget', 'warnings')},
                             'marker': marker}
         remote = resources['ssh_command'](plan['ssh'], '_execute', resource_payload)[-1]
-    command += ['syy@10.16.15.202', remote]
+    command += [args.ssh_host, remote]
     credentials = json.loads((Path.home() / '.agent-global/外部文本模型.local.json').read_text())
     result = subprocess.run(command, input=json.dumps({'configs': args.configs,
                             'attach_pid': args.attach_pid,
