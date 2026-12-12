@@ -45492,31 +45492,82 @@
       ]
     },
     {
-      "trial_id": "b2dc6d6a-1860-4d78-899f-ae9f83051102",
+      "trial_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf",
       "task_id": "cobol-modernization",
       "policy": "luna_high",
       "seed": 42,
-      "status": "NOT_EVALUATED",
-      "reward": null,
-      "official_reward": null,
-      "quality_valid": false,
+      "status": "OFFICIAL_ARTIFACT_VERIFIED",
+      "reward": 1.0,
+      "official_reward": 1.0,
+      "quality_valid": true,
       "technical_fault": null,
       "execution_model": "singleAgent",
       "task_scope": "WHOLE_TASK_SINGLE_AGENT",
       "task_start_observed": true,
-      "phase_changes": [],
+      "phase_changes": [
+        {
+          "from": "inspect",
+          "to": "recover",
+          "generation": 1
+        },
+        {
+          "from": "recover",
+          "to": "inspect",
+          "generation": 2
+        },
+        {
+          "from": "inspect",
+          "to": "recover",
+          "generation": 6
+        },
+        {
+          "from": "recover",
+          "to": "inspect",
+          "generation": 7
+        },
+        {
+          "from": "inspect",
+          "to": "modify",
+          "generation": 8
+        },
+        {
+          "from": "modify",
+          "to": "recover",
+          "generation": 9
+        },
+        {
+          "from": "recover",
+          "to": "inspect",
+          "generation": 10
+        },
+        {
+          "from": "inspect",
+          "to": "modify",
+          "generation": 12
+        },
+        {
+          "from": "modify",
+          "to": "recover",
+          "generation": 13
+        },
+        {
+          "from": "recover",
+          "to": "modify",
+          "generation": 14
+        }
+      ],
       "implemented_subtask_ids": null,
       "subtask_boundaries": null,
       "subtask_boundary_status": "NOT_RECORDED",
-      "generation_count": 0,
+      "generation_count": 15,
       "generation_count_source": "RECORDED_GENERATOR_END",
-      "generator_request_count": 1,
-      "decision_boundary_count": 1,
-      "router_call_count": 1,
+      "generator_request_count": 15,
+      "decision_boundary_count": 15,
+      "router_call_count": 15,
       "generation_granularity": "generation",
       "generations": [
         {
-          "decision_id": "b2dc6d6a-1860-4d78-899f-ae9f83051102-0",
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-0",
           "step": 0,
           "phase": "inspect",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
@@ -45534,36 +45585,351 @@
           "subtask_tracking_status": null,
           "task_start": true,
           "model_request_started": true,
-          "model_response_recorded": false
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-1",
+          "step": 1,
+          "phase": "recover",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-2",
+          "step": 2,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-3",
+          "step": 3,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-4",
+          "step": 4,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-5",
+          "step": 5,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-6",
+          "step": 6,
+          "phase": "recover",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-7",
+          "step": 7,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-8",
+          "step": 8,
+          "phase": "modify",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-9",
+          "step": 9,
+          "phase": "recover",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-10",
+          "step": 10,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-11",
+          "step": 11,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-12",
+          "step": 12,
+          "phase": "modify",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-13",
+          "step": 13,
+          "phase": "recover",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "04aa8edf-7620-4de6-88ad-7fc7c16aa0bf-14",
+          "step": 14,
+          "phase": "modify",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "high",
+            "action_id": "gpt-6-luna:high",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
         }
       ]
     },
     {
-      "trial_id": "4ea8b4c1-83df-401b-8d1d-c9618297d86c",
+      "trial_id": "b21095a8-acda-47b7-b0a0-30d6ac9a1340",
       "task_id": "cobol-modernization",
       "policy": "luna_max",
       "seed": 42,
-      "status": "NOT_EVALUATED",
+      "status": "OFFICIAL_ARTIFACT_VERIFIED",
       "reward": null,
-      "official_reward": null,
+      "official_reward": 0.0,
       "quality_valid": false,
-      "technical_fault": null,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
       "execution_model": "singleAgent",
       "task_scope": "WHOLE_TASK_SINGLE_AGENT",
       "task_start_observed": true,
-      "phase_changes": [],
+      "phase_changes": [
+        {
+          "from": "inspect",
+          "to": "recover",
+          "generation": 1
+        },
+        {
+          "from": "recover",
+          "to": "inspect",
+          "generation": 2
+        },
+        {
+          "from": "inspect",
+          "to": "recover",
+          "generation": 4
+        },
+        {
+          "from": "recover",
+          "to": "inspect",
+          "generation": 5
+        }
+      ],
       "implemented_subtask_ids": null,
       "subtask_boundaries": null,
       "subtask_boundary_status": "NOT_RECORDED",
-      "generation_count": 0,
+      "generation_count": 8,
       "generation_count_source": "RECORDED_GENERATOR_END",
-      "generator_request_count": 1,
-      "decision_boundary_count": 1,
-      "router_call_count": 1,
+      "generator_request_count": 9,
+      "decision_boundary_count": 9,
+      "router_call_count": 9,
       "generation_granularity": "generation",
       "generations": [
         {
-          "decision_id": "4ea8b4c1-83df-401b-8d1d-c9618297d86c-0",
+          "decision_id": "b21095a8-acda-47b7-b0a0-30d6ac9a1340-0",
           "step": 0,
           "phase": "inspect",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
@@ -45580,6 +45946,174 @@
           "subtask_evidence_step": null,
           "subtask_tracking_status": null,
           "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "b21095a8-acda-47b7-b0a0-30d6ac9a1340-1",
+          "step": 1,
+          "phase": "recover",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6-luna:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "b21095a8-acda-47b7-b0a0-30d6ac9a1340-2",
+          "step": 2,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6-luna:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "b21095a8-acda-47b7-b0a0-30d6ac9a1340-3",
+          "step": 3,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6-luna:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "b21095a8-acda-47b7-b0a0-30d6ac9a1340-4",
+          "step": 4,
+          "phase": "recover",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6-luna:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "b21095a8-acda-47b7-b0a0-30d6ac9a1340-5",
+          "step": 5,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6-luna:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "b21095a8-acda-47b7-b0a0-30d6ac9a1340-6",
+          "step": 6,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6-luna:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "b21095a8-acda-47b7-b0a0-30d6ac9a1340-7",
+          "step": 7,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6-luna:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "b21095a8-acda-47b7-b0a0-30d6ac9a1340-8",
+          "step": 8,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6-luna:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": null,
+          "task_start": false,
           "model_request_started": true,
           "model_response_recorded": false
         }
@@ -222786,15 +223320,15 @@
       ]
     },
     {
-      "trial_id": "6c2fafb5-068c-47dc-9039-e11a8e367e96",
+      "trial_id": "b44a6a61-2120-4da7-8611-39012fc8233c",
       "task_id": "regex-log",
       "policy": "luna_max",
       "seed": 42,
-      "status": "NOT_EVALUATED",
+      "status": "OFFICIAL_ARTIFACT_VERIFIED",
       "reward": null,
-      "official_reward": null,
+      "official_reward": 0.0,
       "quality_valid": false,
-      "technical_fault": null,
+      "technical_fault": "PROVIDER_RETRY_DEADLINE",
       "execution_model": "singleAgent",
       "task_scope": "WHOLE_TASK_SINGLE_AGENT",
       "task_start_observed": true,
@@ -222802,15 +223336,15 @@
       "implemented_subtask_ids": null,
       "subtask_boundaries": null,
       "subtask_boundary_status": "NO_INTERNAL_SUBTASKS_IN_OFFICIAL_INSTRUCTION",
-      "generation_count": 0,
+      "generation_count": 1,
       "generation_count_source": "RECORDED_GENERATOR_END",
-      "generator_request_count": 1,
-      "decision_boundary_count": 1,
-      "router_call_count": 1,
+      "generator_request_count": 2,
+      "decision_boundary_count": 2,
+      "router_call_count": 2,
       "generation_granularity": "generation",
       "generations": [
         {
-          "decision_id": "6c2fafb5-068c-47dc-9039-e11a8e367e96-0",
+          "decision_id": "b44a6a61-2120-4da7-8611-39012fc8233c-0",
           "step": 0,
           "phase": "inspect",
           "phase_source": "OBSERVED_COMMAND_HEURISTIC",
@@ -222827,6 +223361,27 @@
           "subtask_evidence_step": null,
           "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
           "task_start": true,
+          "model_request_started": true,
+          "model_response_recorded": true
+        },
+        {
+          "decision_id": "b44a6a61-2120-4da7-8611-39012fc8233c-1",
+          "step": 1,
+          "phase": "inspect",
+          "phase_source": "OBSERVED_COMMAND_HEURISTIC",
+          "selected_action": {
+            "provider": "codegoai",
+            "model": "gpt-6-luna",
+            "revision": "latest",
+            "native_effort": "max",
+            "action_id": "gpt-6-luna:max",
+            "pool": "Reasoning"
+          },
+          "subtask_id": null,
+          "subtask_source": null,
+          "subtask_evidence_step": null,
+          "subtask_tracking_status": "OFFICIAL_TASK_HAS_NO_INTERNAL_SUBTASKS",
+          "task_start": false,
           "model_request_started": true,
           "model_response_recorded": false
         }

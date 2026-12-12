@@ -11,8 +11,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | run_id | positions | ended | running | not_started | unavailable | valid_reward_1 | valid_reward_0 | missing_reward | per_episode_mtime |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 20261112-v9-model-only | 2136 | 2136 | 0 | 0 | 0 | 753 | 602 | 781 | 2026-12-11T13:06:45+08:00 |
-| 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 0 | 306 | 210 | 441 | 2026-12-11T12:41:30+08:00 |
-| 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 0 | 513 | 545 | 455 | 2026-12-11T13:45:26+08:00 |
+| 20261112-v9-joint-paired | 957 | 957 | 0 | 0 | 0 | 311 | 213 | 433 | 2026-12-12T08:43:44+08:00 |
+| 20261108-v9-rq1-glm | 1513 | 1513 | 0 | 0 | 0 | 514 | 545 | 454 | 2026-12-12T07:41:28+08:00 |
 | 20261111-v9-joint-followup | 54 | 54 | 0 | 0 | 0 | 46 | 5 | 3 | 2026-12-05T08:32:45.649071+08:00 |
 | 20261206-v9-rq3-subtask | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T07:13:28+08:00 |
 | 20261206-v9-rq3-subtask-kev-cpu | 8 | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 2026-12-10T13:31:56+08:00 |
@@ -58,8 +58,8 @@ reward 沿正式 CSV：有效 0/1 与缺分分列；official_reward 保留原官
 | 20261112-v9-joint-paired | build-cython-ext | kev_trained_on | 43 | 0 | 0 |  | NOT_RECORDED |  |  |  | 11 | 10 |  |  |  |  |  |  |
 | 20261112-v9-joint-paired | build-pmars | laya_trained_on | 43 |  | 0 | PROVIDER_RETRY_DEADLINE | NOT_RECORDED |  |  |  | 15 | 14 |  |  |  |  |  |  |
 | 20261112-v9-joint-paired | build-pmars | kev_trained_on | 43 | 1 | 1 |  | NOT_RECORDED |  |  |  | 14 | 14 |  |  |  |  |  |  |
-| 20261112-v9-joint-paired | cancel-async-tasks | laya_trained_on | 43 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
-| 20261112-v9-joint-paired | cancel-async-tasks | kev_trained_on | 43 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
+| 20261112-v9-joint-paired | cancel-async-tasks | laya_trained_on | 43 | 1 | 1 |  | NOT_RECORDED |  |  |  | 6 | 6 |  |  |  |  |  |  |
+| 20261112-v9-joint-paired | cancel-async-tasks | kev_trained_on | 43 | 1 | 1 |  | NOT_RECORDED |  |  |  | 4 | 4 |  |  |  |  |  |  |
 | 20261112-v9-joint-paired | chess-best-move | laya_trained_on | 43 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
 | 20261112-v9-joint-paired | chess-best-move | kev_trained_on | 43 | 1 | 1 |  | NOT_RECORDED |  |  |  | 13 | 13 |  |  |  |  |  |  |
 | 20261112-v9-joint-paired | cobol-modernization | laya_trained_on | 43 |  |  |  | NOT_RECORDED |  |  |  | 2 | 0 |  |  |  |  |  |  |
