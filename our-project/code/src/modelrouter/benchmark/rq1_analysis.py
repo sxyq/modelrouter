@@ -118,6 +118,12 @@ def technical_interruption(trial, events):
     failures = [e for e in episode_events if e.get("event") == "AGENT_PROVIDER_FAILURE"]
     if trial.get("reward") != 1 and failures:
         failure = failures[-1]
+        failed_request = next((request for request in reversed(provider_requests(trial, events))
+                               if request["role"] == "generator" and request.get("account_attempts")), {})
+        failed_attempts = failed_request.get("account_attempts", [])
+        if failed_attempts and failed_attempts[-1].get("response_status") in (
+                "MODEL_IDENTITY_MISMATCH", "NATIVE_EFFORT_MISMATCH"):
+            return failed_attempts[-1]["response_status"]
         request_error = next((e for e in reversed(episode_events)
                               if e.get("event") == "ERROR" and e.get("category") == "PROVIDER"
                               and e.get("role") == "generator"), {})

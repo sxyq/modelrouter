@@ -85,6 +85,8 @@ def recovery_reason(path, restored_providers=()):
         return None
     trial = max(observed, key=lambda t: t.get("finished_at") or "")
     interruption = technical_interruption(trial, events)
+    if interruption in ("MODEL_IDENTITY_MISMATCH", "NATIVE_EFFORT_MISMATCH"):
+        return None
     if interruption:
         return interruption
     error = trial.get("error") or {}
